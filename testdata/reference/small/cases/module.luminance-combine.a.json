@@ -1,0 +1,50 @@
+{
+  "format" : 1,
+  "id" : "module.luminance-combine.a",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb",
+      "width" : 48
+    },
+    {
+      "channels" : 3,
+      "file" : "data/inputs/second.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "second",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.luminance-combine",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/module.luminance-combine.a.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "amount" : 0.25,
+    "image" : {
+      "image" : "second"
+    },
+    "method" : "mix"
+  },
+  "tolerance" : "pointwise"
+}

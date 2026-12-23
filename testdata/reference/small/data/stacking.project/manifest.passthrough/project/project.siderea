@@ -1,0 +1,16 @@
+{"version": 1, "name": "Passthrough", "timeZone": "Europe/Berlin",
+ "frames": [
+  {"path": "@CASE@/frames/light-1.fits", "group": "lights", "tile": "tile-b"},
+  {"path": "@CASE@/frames/light-2.fits", "group": "lights", "tile": "tile-missing"},
+  {"path": "@CASE@/frames/light-3.fits", "group": "lights", "tile": "tile-a"}],
+ "tiles": [
+  {"id": "tile-b", "number": 2, "ra": 83.8, "dec": -5.4, "name": "Sword", "lastReference": "@CASE@/frames/light-1.fits"},
+  {"id": "tile-a", "number": 1, "ra": 84.1, "dec": -5.0},
+  {"id": "tile-a", "number": 3, "ra": 1.0, "dec": 1.0}],
+ "variants": [
+  {"id": "6E8D2B3A-4C1F-4E57-9A0B-1F2E3D4C5B6A", "name": "Without flats", "stacks": true, "lightSessions": ["night-2026-04-21", "night-2026-04-20"],
+   "choices": [{"kind": "flat", "set": "L", "source": "none"}]},
+  {"id": "6E8D2B3A-4C1F-4E57-9A0B-1F2E3D4C5B6A", "name": "Duplicate id"},
+  {"id": "not-a-uuid", "name": "Unreadable id"},
+  {"id": "0A1B2C3D-0000-4000-8000-000000000001", "name": "Plain"}],
+ "exportOverlay": {"enabled": true}}

@@ -1,0 +1,135 @@
+{
+  "format" : 1,
+  "id" : "stacking.project.checks.blockers",
+  "inputs" : [
+
+  ],
+  "note" : "Why the Start button is disabled: the order of precedence and the sentences",
+  "operation" : "StackStartBlocker.reason",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+    "inputs" : [
+      {
+        "hasWork" : true,
+        "isImporting" : false,
+        "isRunning" : false,
+        "mosaicError" : null,
+        "stackedFrameCount" : 3
+      },
+      {
+        "hasWork" : true,
+        "isImporting" : false,
+        "isRunning" : true,
+        "mosaicError" : null,
+        "stackedFrameCount" : 3
+      },
+      {
+        "hasWork" : true,
+        "isImporting" : true,
+        "isRunning" : false,
+        "mosaicError" : null,
+        "stackedFrameCount" : 3
+      },
+      {
+        "hasWork" : true,
+        "isImporting" : false,
+        "isRunning" : false,
+        "mosaicError" : null,
+        "stackedFrameCount" : 0
+      },
+      {
+        "hasWork" : false,
+        "isImporting" : false,
+        "isRunning" : false,
+        "mosaicError" : null,
+        "stackedFrameCount" : 3
+      },
+      {
+        "hasWork" : true,
+        "isImporting" : false,
+        "isRunning" : false,
+        "mosaicError" : "Tile 2 has no frames.",
+        "stackedFrameCount" : 3
+      },
+      {
+        "hasWork" : false,
+        "isImporting" : true,
+        "isRunning" : true,
+        "mosaicError" : "X",
+        "stackedFrameCount" : 0
+      },
+      {
+        "hasWork" : true,
+        "isImporting" : true,
+        "isRunning" : false,
+        "mosaicError" : "X",
+        "stackedFrameCount" : 0
+      },
+      {
+        "hasWork" : false,
+        "isImporting" : false,
+        "isRunning" : false,
+        "mosaicError" : "X",
+        "stackedFrameCount" : 0
+      },
+      {
+        "hasWork" : false,
+        "isImporting" : false,
+        "isRunning" : false,
+        "mosaicError" : null,
+        "stackedFrameCount" : 0
+      }
+    ],
+    "locale" : "en_GB",
+    "root" : "data/stacking.project/checks.blockers",
+    "time_zone" : "Europe/Berlin"
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "reasons" : [
+      {
+        "message" : null,
+        "reason" : null
+      },
+      {
+        "message" : "A stack is running. Cancel it first.",
+        "reason" : "running"
+      },
+      {
+        "message" : "Frames are still being added. Wait until they are read, or cancel adding them.",
+        "reason" : "importing"
+      },
+      {
+        "message" : "There is nothing to stack. Add frames, or put excluded ones back, in the Frames step.",
+        "reason" : "nothingToStack"
+      },
+      {
+        "message" : "The frames give the run nothing to do. Add light frames, or calibration frames that still need a master, in the Frames step.",
+        "reason" : "nothingToDo"
+      },
+      {
+        "message" : "Tile 2 has no frames.",
+        "reason" : "mosaic"
+      },
+      {
+        "message" : "A stack is running. Cancel it first.",
+        "reason" : "running"
+      },
+      {
+        "message" : "Frames are still being added. Wait until they are read, or cancel adding them.",
+        "reason" : "importing"
+      },
+      {
+        "message" : "X",
+        "reason" : "mosaic"
+      },
+      {
+        "message" : "There is nothing to stack. Add frames, or put excluded ones back, in the Frames step.",
+        "reason" : "nothingToStack"
+      }
+    ]
+  },
+  "values_tolerance" : "exact"
+}

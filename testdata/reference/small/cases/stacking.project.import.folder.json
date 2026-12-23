@@ -1,0 +1,276 @@
+{
+  "format" : 1,
+  "id" : "stacking.project.import.folder",
+  "inputs" : [
+
+  ],
+  "note" : "A folder of mixed frames: IMAGETYP and folder names decide the group, a dark flat, a broken file and non-images are rejected, a file named twice and a known one are duplicates",
+  "operation" : "StackingSession.scan",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+    "known" : [
+      "import/Lights/light-2.fits"
+    ],
+    "locale" : "en_GB",
+    "root" : "data/stacking.project/import.folder",
+    "time_zone" : "Europe/Berlin",
+    "urls" : [
+      "loose/readme.txt",
+      "import",
+      "loose/picture.png",
+      "import/Lights/light-1.fits"
+    ]
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "asLight" : {
+      "added" : [
+        {
+          "channelCount" : 1,
+          "dateObs" : null,
+          "exposureTime" : 0,
+          "filter" : null,
+          "frameType" : "bias",
+          "group" : "bias",
+          "height" : 4,
+          "path" : "@CASE@/import/Bias/bias-1.fits",
+          "width" : 4
+        },
+        {
+          "channelCount" : 1,
+          "dateObs" : null,
+          "exposureTime" : 60,
+          "filter" : null,
+          "frameType" : "dark",
+          "group" : "darks",
+          "height" : 4,
+          "path" : "@CASE@/import/Darks/dark-1.fits",
+          "width" : 4
+        },
+        {
+          "channelCount" : 1,
+          "dateObs" : null,
+          "exposureTime" : 2,
+          "filter" : "L",
+          "frameType" : "flat",
+          "group" : "flats",
+          "height" : 4,
+          "path" : "@CASE@/import/Flats/flat-1.fits",
+          "width" : 4
+        },
+        {
+          "channelCount" : 1,
+          "dateObs" : null,
+          "exposureTime" : 2,
+          "filter" : "L",
+          "frameType" : null,
+          "group" : "flats",
+          "height" : 4,
+          "path" : "@CASE@/import/Flats/folder-flat.fits",
+          "width" : 4
+        },
+        {
+          "channelCount" : 1,
+          "dateObs" : "2026-04-20T21:50:00",
+          "exposureTime" : 60,
+          "filter" : "L",
+          "frameType" : "light",
+          "group" : "lights",
+          "height" : 4,
+          "path" : "@CASE@/import/Lights/light-1.fits",
+          "width" : 4
+        },
+        {
+          "channelCount" : 1,
+          "dateObs" : "2026-04-20T22:10:00",
+          "exposureTime" : 60,
+          "filter" : "L",
+          "frameType" : "light",
+          "group" : "lights",
+          "height" : 4,
+          "path" : "@CASE@/import/Lights/light-10.fits",
+          "width" : 4
+        },
+        {
+          "channelCount" : 1,
+          "dateObs" : null,
+          "exposureTime" : 60,
+          "filter" : null,
+          "frameType" : null,
+          "group" : "darks",
+          "height" : 4,
+          "path" : "@CASE@/import/Misc/nested/Dunkel/dunkel-1.fits",
+          "width" : 4
+        },
+        {
+          "channelCount" : 1,
+          "dateObs" : null,
+          "exposureTime" : 60,
+          "filter" : null,
+          "frameType" : null,
+          "group" : "lights",
+          "height" : 4,
+          "path" : "@CASE@/import/Misc/nested/Light-set/folder-light.fits",
+          "width" : 4
+        },
+        {
+          "channelCount" : 1,
+          "dateObs" : null,
+          "exposureTime" : 30,
+          "filter" : null,
+          "frameType" : null,
+          "group" : "lights",
+          "height" : 4,
+          "path" : "@CASE@/import/Misc/unknown-1.fits",
+          "width" : 4
+        }
+      ],
+      "duplicates" : 2,
+      "rejected" : [
+        {
+          "path" : "@CASE@/loose/readme.txt",
+          "reason" : "Not a FITS or camera RAW file"
+        },
+        {
+          "path" : "@CASE@/loose/picture.png",
+          "reason" : "Not a FITS or camera RAW file"
+        },
+        {
+          "path" : "@CASE@/import/Misc/broken.fits",
+          "reason" : "The file could not be read: FITS header has no END card. Check that the file is complete and not damaged; if it came from a card or drive, copy it again."
+        },
+        {
+          "path" : "@CASE@/import/Misc/darkflat-1.fits",
+          "reason" : "Dark flats are not supported yet"
+        }
+      ],
+      "wasCancelled" : false
+    },
+    "unsorted" : {
+      "added" : [
+        {
+          "channelCount" : 1,
+          "dateObs" : null,
+          "exposureTime" : 0,
+          "filter" : null,
+          "frameType" : "bias",
+          "group" : "bias",
+          "height" : 4,
+          "path" : "@CASE@/import/Bias/bias-1.fits",
+          "width" : 4
+        },
+        {
+          "channelCount" : 1,
+          "dateObs" : null,
+          "exposureTime" : 60,
+          "filter" : null,
+          "frameType" : "dark",
+          "group" : "darks",
+          "height" : 4,
+          "path" : "@CASE@/import/Darks/dark-1.fits",
+          "width" : 4
+        },
+        {
+          "channelCount" : 1,
+          "dateObs" : null,
+          "exposureTime" : 2,
+          "filter" : "L",
+          "frameType" : "flat",
+          "group" : "flats",
+          "height" : 4,
+          "path" : "@CASE@/import/Flats/flat-1.fits",
+          "width" : 4
+        },
+        {
+          "channelCount" : 1,
+          "dateObs" : null,
+          "exposureTime" : 2,
+          "filter" : "L",
+          "frameType" : null,
+          "group" : "flats",
+          "height" : 4,
+          "path" : "@CASE@/import/Flats/folder-flat.fits",
+          "width" : 4
+        },
+        {
+          "channelCount" : 1,
+          "dateObs" : "2026-04-20T21:50:00",
+          "exposureTime" : 60,
+          "filter" : "L",
+          "frameType" : "light",
+          "group" : "lights",
+          "height" : 4,
+          "path" : "@CASE@/import/Lights/light-1.fits",
+          "width" : 4
+        },
+        {
+          "channelCount" : 1,
+          "dateObs" : "2026-04-20T22:10:00",
+          "exposureTime" : 60,
+          "filter" : "L",
+          "frameType" : "light",
+          "group" : "lights",
+          "height" : 4,
+          "path" : "@CASE@/import/Lights/light-10.fits",
+          "width" : 4
+        },
+        {
+          "channelCount" : 1,
+          "dateObs" : null,
+          "exposureTime" : 60,
+          "filter" : null,
+          "frameType" : null,
+          "group" : "darks",
+          "height" : 4,
+          "path" : "@CASE@/import/Misc/nested/Dunkel/dunkel-1.fits",
+          "width" : 4
+        },
+        {
+          "channelCount" : 1,
+          "dateObs" : null,
+          "exposureTime" : 60,
+          "filter" : null,
+          "frameType" : null,
+          "group" : "lights",
+          "height" : 4,
+          "path" : "@CASE@/import/Misc/nested/Light-set/folder-light.fits",
+          "width" : 4
+        },
+        {
+          "channelCount" : 1,
+          "dateObs" : null,
+          "exposureTime" : 30,
+          "filter" : null,
+          "frameType" : null,
+          "group" : "unsorted",
+          "height" : 4,
+          "path" : "@CASE@/import/Misc/unknown-1.fits",
+          "width" : 4
+        }
+      ],
+      "duplicates" : 2,
+      "rejected" : [
+        {
+          "path" : "@CASE@/loose/readme.txt",
+          "reason" : "Not a FITS or camera RAW file"
+        },
+        {
+          "path" : "@CASE@/loose/picture.png",
+          "reason" : "Not a FITS or camera RAW file"
+        },
+        {
+          "path" : "@CASE@/import/Misc/broken.fits",
+          "reason" : "The file could not be read: FITS header has no END card. Check that the file is complete and not damaged; if it came from a card or drive, copy it again."
+        },
+        {
+          "path" : "@CASE@/import/Misc/darkflat-1.fits",
+          "reason" : "Dark flats are not supported yet"
+        }
+      ],
+      "wasCancelled" : false
+    }
+  },
+  "values_tolerance" : "exact"
+}

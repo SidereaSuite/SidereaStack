@@ -1,0 +1,31 @@
+{
+  "frames" : [
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/light-1.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/light-2.fits"
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-1.fits"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/flat-1.fits"
+    },
+    {
+      "group" : "bias",
+      "path" : "@CASE@/frames/bias-1.fits"
+    },
+    {
+      "group" : "unsorted",
+      "path" : "@CASE@/frames/unknown-1.fits"
+    }
+  ],
+  "name" : "Basic",
+  "timeZone" : "Europe/Berlin",
+  "version" : 1
+}

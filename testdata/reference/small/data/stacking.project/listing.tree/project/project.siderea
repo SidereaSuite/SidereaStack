@@ -1,0 +1,118 @@
+{
+  "frames" : [
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/la-1.fits"
+    },
+    {
+      "excluded" : true,
+      "group" : "lights",
+      "path" : "@CASE@/frames/la-2.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/la-3.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/lb-1.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/lb-big.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/lb-rgb.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/lb-plain.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/lc-1.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/l-10.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/l-9.fits"
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-60-1.fits"
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-60-2.fits"
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-120.fits"
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-noexp.fits"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/flat-L-1.fits"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/flat-L-2.fits"
+    },
+    {
+      "excluded" : true,
+      "group" : "flats",
+      "path" : "@CASE@/frames/flat-L-3.fits"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/flat-Ha.fits"
+    },
+    {
+      "group" : "bias",
+      "path" : "@CASE@/frames/bias-1.fits"
+    },
+    {
+      "group" : "bias",
+      "path" : "@CASE@/frames/bias-2.fits"
+    },
+    {
+      "group" : "unsorted",
+      "path" : "@CASE@/frames/unknown-1.fits"
+    },
+    {
+      "excluded" : true,
+      "group" : "lights",
+      "path" : "@CASE@/frames/gone-light.fits"
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/gone-dark.fits"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/gone-flat.fits"
+    }
+  ],
+  "name" : "Listing",
+  "sessions" : [
+    {
+      "excluded" : true,
+      "id" : "night-2026-04-22",
+      "night" : "2026-04-22"
+    },
+    {
+      "id" : "night-2026-04-21",
+      "name" : "Second night",
+      "night" : "2026-04-21"
+    }
+  ],
+  "timeZone" : "Europe/Berlin",
+  "version" : 1
+}

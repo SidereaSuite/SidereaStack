@@ -1,0 +1,279 @@
+{
+  "format" : 1,
+  "id" : "astrometry.overlay.pole",
+  "inputs" : [
+
+  ],
+  "operation" : "SkyOverlay.make",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+    "boundsHeight" : 520,
+    "boundsWidth" : 770,
+    "dec" : 89.200000000000003,
+    "height" : 2000,
+    "language" : "en",
+    "mirrored" : false,
+    "originX" : 10,
+    "originY" : 20,
+    "ra" : 37.950000000000003,
+    "rotation" : 10,
+    "scale" : 12,
+    "viewScale" : 0.25,
+    "width" : 3000
+  },
+  "tolerance" : "measured",
+  "values" : {
+    "objects" : [
+      {
+        "angle" : 0,
+        "id" : "NGC 188",
+        "label" : "NGC 188",
+        "name" : null,
+        "prominence" : 10.395946532723613,
+        "semiMajor" : 44.25,
+        "semiMinor" : 44.25,
+        "shape" : "ellipse",
+        "type" : "openCluster",
+        "x" : 2294.799568001381,
+        "y" : 1911.6259797021362
+      },
+      {
+        "angle" : -1.7251449679983888,
+        "id" : "NGC 2300",
+        "label" : "NGC 2300",
+        "name" : null,
+        "prominence" : 5.8085996786935716,
+        "semiMajor" : 7.625,
+        "semiMinor" : 5.8499999999999988,
+        "shape" : "ellipse",
+        "type" : "galaxy",
+        "x" : 288.02431354269061,
+        "y" : 1305.3430977779224
+      },
+      {
+        "angle" : -0.78683692166233965,
+        "id" : "NGC 2276",
+        "label" : "NGC 2276",
+        "name" : null,
+        "prominence" : 5.1966097260963213,
+        "semiMajor" : 5.5750000000000002,
+        "semiMinor" : 4.3250000000000002,
+        "shape" : "ellipse",
+        "type" : "galaxy",
+        "x" : 312.58543627824201,
+        "y" : 1325.2092074405309
+      },
+      {
+        "angle" : -3.0718436494955061,
+        "id" : "IC 512",
+        "label" : "IC 512",
+        "name" : null,
+        "prominence" : 3.3610568938150984,
+        "semiMajor" : 4.2999999999999998,
+        "semiMinor" : 3.3500000000000001,
+        "shape" : "ellipse",
+        "type" : "galaxy",
+        "x" : 106.0248659396284,
+        "y" : 810.13812899913682
+      },
+      {
+        "angle" : -1.8671581587724719,
+        "id" : "IC 469",
+        "label" : "IC 469",
+        "name" : null,
+        "prominence" : 3.2621357245434721,
+        "semiMajor" : 5.875,
+        "semiMinor" : 2.2749999999999999,
+        "shape" : "ellipse",
+        "type" : "galaxy",
+        "x" : 81.086820709557969,
+        "y" : 1235.9611048169693
+      },
+      {
+        "angle" : -1.4593058772750978,
+        "id" : "IC 499",
+        "label" : "IC 499",
+        "name" : null,
+        "prominence" : 2.7183156985273595,
+        "semiMajor" : 4.7000000000000002,
+        "semiMinor" : 2.25,
+        "shape" : "ellipse",
+        "type" : "galaxy",
+        "x" : 185.82457175389845,
+        "y" : 910.92666423795356
+      },
+      {
+        "angle" : -0.80241465619643793,
+        "id" : "NGC 3172",
+        "label" : "NGC 3172 · Polarissima Borealis",
+        "name" : "Polarissima Borealis",
+        "prominence" : 2.6138097026729454,
+        "semiMajor" : 2.8499999999999996,
+        "semiMinor" : 2.5,
+        "shape" : "cross",
+        "type" : "galaxy",
+        "x" : 1245.8744666374746,
+        "y" : 592.34837153913281
+      }
+    ],
+    "placed" : [
+      {
+        "height" : 18,
+        "id" : "NGC 188",
+        "position" : "right",
+        "width" : 57,
+        "x" : 597.88739200034524,
+        "y" : 489.03149492553405
+      },
+      {
+        "height" : 18,
+        "id" : "star:Polaris",
+        "position" : "right",
+        "width" : 113,
+        "x" : 391.16074214235681,
+        "y" : 256.26563273940587
+      },
+      {
+        "height" : 18,
+        "id" : "NGC 2300",
+        "position" : "left",
+        "width" : 64,
+        "x" : 11.131078385672652,
+        "y" : 337.46077444448059
+      },
+      {
+        "height" : 18,
+        "id" : "NGC 2276",
+        "position" : "right",
+        "width" : 64,
+        "x" : 95.271359069560503,
+        "y" : 342.42730186013273
+      },
+      {
+        "height" : 18,
+        "id" : "IC 512",
+        "position" : "right",
+        "width" : 50,
+        "x" : 43.6312164849071,
+        "y" : 213.65953224978421
+      },
+      {
+        "height" : 18,
+        "id" : "IC 469",
+        "position" : "above",
+        "width" : 50,
+        "x" : 5.3967051773894923,
+        "y" : 304.11527620424232
+      },
+      {
+        "height" : 18,
+        "id" : "IC 499",
+        "position" : "right",
+        "width" : 50,
+        "x" : 63.581142938474613,
+        "y" : 238.85666605948839
+      },
+      {
+        "height" : 18,
+        "id" : "NGC 3172",
+        "position" : "right",
+        "width" : 225,
+        "x" : 328.59361665936865,
+        "y" : 159.2120928847832
+      }
+    ],
+    "requests" : [
+      {
+        "anchorX" : 583.82489200034524,
+        "anchorY" : 498.03149492553405,
+        "halfHeight" : 11.0625,
+        "halfWidth" : 11.0625,
+        "height" : 18,
+        "id" : "NGC 188",
+        "priority" : 10.395946532723613,
+        "width" : 57
+      },
+      {
+        "anchorX" : 82.131078385672652,
+        "anchorY" : 346.46077444448059,
+        "halfHeight" : 4,
+        "halfWidth" : 4,
+        "height" : 18,
+        "id" : "NGC 2300",
+        "priority" : 5.8085996786935716,
+        "width" : 64
+      },
+      {
+        "anchorX" : 88.271359069560503,
+        "anchorY" : 351.42730186013273,
+        "halfHeight" : 4,
+        "halfWidth" : 4,
+        "height" : 18,
+        "id" : "NGC 2276",
+        "priority" : 5.1966097260963213,
+        "width" : 64
+      },
+      {
+        "anchorX" : 36.6312164849071,
+        "anchorY" : 222.65953224978421,
+        "halfHeight" : 4,
+        "halfWidth" : 4,
+        "height" : 18,
+        "id" : "IC 512",
+        "priority" : 3.3610568938150984,
+        "width" : 50
+      },
+      {
+        "anchorX" : 30.396705177389492,
+        "anchorY" : 329.11527620424232,
+        "halfHeight" : 4,
+        "halfWidth" : 4,
+        "height" : 18,
+        "id" : "IC 469",
+        "priority" : 3.2621357245434721,
+        "width" : 50
+      },
+      {
+        "anchorX" : 56.581142938474613,
+        "anchorY" : 247.85666605948839,
+        "halfHeight" : 4,
+        "halfWidth" : 4,
+        "height" : 18,
+        "id" : "IC 499",
+        "priority" : 2.7183156985273595,
+        "width" : 50
+      },
+      {
+        "anchorX" : 321.59361665936865,
+        "anchorY" : 168.2120928847832,
+        "halfHeight" : 4,
+        "halfWidth" : 4,
+        "height" : 18,
+        "id" : "NGC 3172",
+        "priority" : 2.6138097026729454,
+        "width" : 225
+      },
+      {
+        "anchorX" : 384.16074214235681,
+        "anchorY" : 265.26563273940587,
+        "halfHeight" : 4,
+        "halfWidth" : 4,
+        "height" : 18,
+        "id" : "star:Polaris",
+        "priority" : 9.870000000000001,
+        "width" : 113
+      }
+    ],
+    "stars" : [
+      {
+        "id" : "Polaris",
+        "label" : "Polaris · α UMi",
+        "prominence" : 9.870000000000001,
+        "x" : 1496.1429685694272,
+        "y" : 980.56253095762361
+      }
+    ]
+  }
+}

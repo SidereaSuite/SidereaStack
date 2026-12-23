@@ -1,0 +1,22 @@
+{
+  "format" : 1,
+  "id" : "astrometry.catalog.info",
+  "inputs" : [
+
+  ],
+  "operation" : "StarCatalog.info",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "checksum" : 2298500930,
+    "count" : 945957,
+    "epoch" : 2000,
+    "magnitudeLimit" : 11,
+    "sourceName" : "Tycho-2"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "flatOverrides" : [
+    {
+      "filter" : "l",
+      "session" : "night-2026-04-20",
+      "source" : "none"
+    }
+  ],
+  "frames" : [
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/la-1.fits"
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-1.fits"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/fa-1.fits",
+      "session" : "night-2026-04-21"
+    }
+  ],
+  "name" : "One night",
+  "timeZone" : "Europe/Berlin",
+  "version" : 1
+}

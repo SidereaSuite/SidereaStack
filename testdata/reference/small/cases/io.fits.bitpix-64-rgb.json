@@ -1,0 +1,50 @@
+{
+  "format" : 1,
+  "id" : "io.fits.bitpix-64-rgb",
+  "inputs" : [
+
+  ],
+  "note" : "BITPIX -64, RGB, CD matrix",
+  "operation" : "FITSReader.read",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/io.fits.bitpix-64-rgb.result.f32",
+      "height" : 2,
+      "layout" : "planar",
+      "metadata" : {
+        "has_wcs" : true
+      },
+      "name" : "result",
+      "width" : 4
+    }
+  ],
+  "parameters" : {
+    "fits_file" : "data/io/io.fits.bitpix-64-rgb.fits"
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "metadata" : {
+      "header_cards" : {
+
+      },
+      "wcs" : {
+        "cd" : [
+          -0.00089999999999999998,
+          -0.0001,
+          0.0001,
+          -0.00089999999999999998
+        ],
+        "crpix" : {
+          "x" : 1.5,
+          "y" : 0.5
+        },
+        "crval" : {
+          "dec" : -5.3899999999999997,
+          "ra" : 83.819999999999993
+        }
+      }
+    }
+  },
+  "values_tolerance" : "exact"
+}

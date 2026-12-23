@@ -1,0 +1,35 @@
+{
+  "format" : 1,
+  "id" : "io.raster.png16-mono",
+  "inputs" : [
+
+  ],
+  "note" : "ExportWriter png16: sRGB-encoded samples tagged sRGB",
+  "operation" : "ImageIOReader.read",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/io.raster.png16-mono.result.f32",
+      "height" : 16,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 24
+    }
+  ],
+  "parameters" : {
+    "file" : "data/io/io.raster.png16-mono.png",
+    "max_difference" : 2.0000000000000002e-05
+  },
+  "tolerance" : "measured",
+  "values" : {
+    "metadata" : {
+      "header_cards" : {
+
+      }
+    }
+  },
+  "values_tolerance" : "exact"
+}

@@ -1,0 +1,50 @@
+{
+  "format" : 1,
+  "id" : "module.luminance-combine.mono-a",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/mono.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "mono",
+      "width" : 48
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/second-mono.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "second-mono",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.luminance-combine",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/module.luminance-combine.mono-a.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "amount" : 0.25,
+    "image" : {
+      "image" : "second-mono"
+    },
+    "method" : "mix"
+  },
+  "tolerance" : "pointwise"
+}

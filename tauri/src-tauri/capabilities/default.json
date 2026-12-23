@@ -1,0 +1,17 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "What the main window uses: events (drag and drop, menu, files opened by the system), the app name and version, the window title, moving the window by its title bar and the open dialog",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:event:default",
+    "core:app:default",
+    "core:webview:default",
+    "core:window:allow-set-title",
+    "core:window:allow-start-dragging",
+    "dialog:allow-open",
+    "dialog:allow-save"
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "format" : 1,
+  "id" : "astrometry.overlay.andromeda",
+  "inputs" : [
+
+  ],
+  "operation" : "SkyOverlay.make",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+    "boundsHeight" : 520,
+    "boundsWidth" : 770,
+    "dec" : 41.270000000000003,
+    "height" : 2000,
+    "language" : "de",
+    "mirrored" : false,
+    "originX" : 10,
+    "originY" : 20,
+    "ra" : 10.68,
+    "rotation" : 70,
+    "scale" : 8,
+    "viewScale" : 0.25,
+    "width" : 3000
+  },
+  "tolerance" : "measured",
+  "values" : {
+    "objects" : [
+      {
+        "angle" : 2.8798891878726955,
+        "id" : "NGC 224",
+        "label" : "M 31 · Andromedagalaxie",
+        "name" : "Andromedagalaxie",
+        "prominence" : 21.560010056973791,
+        "semiMajor" : 666.86250000000007,
+        "semiMinor" : 261.22499999999997,
+        "shape" : "ellipse",
+        "type" : "galaxy",
+        "x" : 1499.3433350695163,
+        "y" : 1001.1670720165232
+      },
+      {
+        "angle" : 0.51684310243261578,
+        "id" : "NGC 205",
+        "label" : "M 110",
+        "name" : null,
+        "prominence" : 13.270101699750274,
+        "semiMajor" : 60.824999999999996,
+        "semiMinor" : 35.962499999999999,
+        "shape" : "ellipse",
+        "type" : "galaxy",
+        "x" : 1390.8322108388347,
+        "y" : 749.65263759044183
+      },
+      {
+        "angle" : 0.5235431369381458,
+        "id" : "NGC 221",
+        "label" : "M 32",
+        "name" : null,
+        "prominence" : 12.647481921365785,
+        "semiMajor" : 29.025000000000002,
+        "semiMinor" : 18.225000000000001,
+        "shape" : "ellipse",
+        "type" : "galaxy",
+        "x" : 1671.3079906477506,
+        "y" : 1059.9650491484265
+      }
+    ],
+    "placed" : [
+      {
+        "height" : 18,
+        "id" : "NGC 224",
+        "position" : "right",
+        "width" : 169,
+        "x" : 549.88387359931335,
+        "y" : 261.4167680041308
+      },
+      {
+        "height" : 18,
+        "id" : "NGC 205",
+        "position" : "right",
+        "width" : 43,
+        "x" : 374.77962308881558,
+        "y" : 198.53815939761046
+      },
+      {
+        "height" : 18,
+        "id" : "NGC 221",
+        "position" : "right",
+        "width" : 36,
+        "x" : 437.63640214530847,
+        "y" : 276.11626228710662
+      }
+    ],
+    "requests" : [
+      {
+        "anchorX" : 384.96083376737909,
+        "anchorY" : 270.4167680041308,
+        "halfHeight" : 76.419467937096755,
+        "halfWidth" : 161.92303983193426,
+        "height" : 18,
+        "id" : "NGC 224",
+        "priority" : 21.560010056973791,
+        "width" : 169
+      },
+      {
+        "anchorX" : 357.83305270970868,
+        "anchorY" : 207.53815939761046,
+        "halfHeight" : 10.842257680655949,
+        "halfWidth" : 13.946570379106904,
+        "height" : 18,
+        "id" : "NGC 205",
+        "priority" : 13.270101699750274,
+        "width" : 43
+      },
+      {
+        "anchorX" : 427.95199766193764,
+        "anchorY" : 285.11626228710662,
+        "halfHeight" : 5.3601599628827952,
+        "halfWidth" : 6.6844044833708507,
+        "height" : 18,
+        "id" : "NGC 221",
+        "priority" : 12.647481921365785,
+        "width" : 36
+      }
+    ],
+    "stars" : [
+
+    ]
+  }
+}

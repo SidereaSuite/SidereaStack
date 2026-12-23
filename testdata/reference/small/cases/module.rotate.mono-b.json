@@ -1,0 +1,35 @@
+{
+  "format" : 1,
+  "id" : "module.rotate.mono-b",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/mono.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "mono",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.rotate",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/module.rotate.mono-b.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "operation" : "flip-vertical"
+  },
+  "tolerance" : "interpolation"
+}

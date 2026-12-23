@@ -1,0 +1,38 @@
+{
+  "format" : 1,
+  "id" : "module.gradient-removal.default",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.gradient-removal",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/module.gradient-removal.default.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "degree" : 2,
+    "mode" : "subtract",
+    "samples" : 12,
+    "tolerance" : 2
+  },
+  "tolerance" : "accumulation"
+}

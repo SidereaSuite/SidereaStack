@@ -1,0 +1,35 @@
+{
+  "format" : 1,
+  "id" : "io.fits.bitpix8-mono",
+  "inputs" : [
+
+  ],
+  "note" : "BITPIX 8, bottom-up",
+  "operation" : "FITSReader.read",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/io.fits.bitpix8-mono.result.f32",
+      "height" : 3,
+      "layout" : "planar",
+      "metadata" : {
+        "exposure_time" : 10.5
+      },
+      "name" : "result",
+      "width" : 5
+    }
+  ],
+  "parameters" : {
+    "fits_file" : "data/io/io.fits.bitpix8-mono.fits"
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "metadata" : {
+      "exposure_time" : 10.5,
+      "header_cards" : {
+
+      }
+    }
+  },
+  "values_tolerance" : "exact"
+}

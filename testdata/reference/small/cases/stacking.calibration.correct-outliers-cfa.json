@@ -1,0 +1,39 @@
+{
+  "format" : 1,
+  "id" : "stacking.calibration.correct-outliers-cfa",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/calibration-light.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "exposure_time" : 60,
+        "frame_type" : "light"
+      },
+      "name" : "calibration-light",
+      "width" : 64
+    }
+  ],
+  "operation" : "correctingOutliers(sigma:)",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/stacking.calibration.correct-outliers-cfa.result.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "exposure_time" : 60,
+        "frame_type" : "light"
+      },
+      "name" : "result",
+      "width" : 64
+    }
+  ],
+  "parameters" : {
+    "sigma" : 5
+  },
+  "tolerance" : "pointwise"
+}

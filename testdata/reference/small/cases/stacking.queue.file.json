@@ -1,0 +1,28 @@
+{
+  "format" : 1,
+  "id" : "stacking.queue.file",
+  "inputs" : [
+
+  ],
+  "note" : "The queue file as Swift writes it (every status, warnings, unicode in names) and what a restart makes of it",
+  "operation" : "StackQueueFile.encode",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "encoded" : "{\n  \"entries\" : [\n    {\n      \"addedAt\" : \"2027-01-15T08:00:00Z\",\n      \"finishedAt\" : \"2027-01-15T09:00:00Z\",\n      \"folderPath\" : \"\\/projects\\/a\",\n      \"id\" : \"0A1B2C3D-0000-4000-8000-000000000000\",\n      \"lightCount\" : 36,\n      \"name\" : \"a\",\n      \"startedAt\" : \"2027-01-15T09:00:00Z\",\n      \"status\" : {\n        \"finished\" : {\n          \"resultPaths\" : [\n            \"\\/projects\\/a\\/results\\/a.fits\",\n            \"\\/projects\\/a\\/results\\/a CL.fits\"\n          ]\n        }\n      },\n      \"warnings\" : [\n        \"Could not save “x”\"\n      ]\n    },\n    {\n      \"addedAt\" : \"2027-01-15T08:01:00Z\",\n      \"finishedAt\" : \"2027-01-15T09:00:00Z\",\n      \"folderPath\" : \"\\/projects\\/b\",\n      \"id\" : \"0A1B2C3D-0000-4000-8000-000000000001\",\n      \"name\" : \"Project “b” \\/ ü\",\n      \"startedAt\" : \"2027-01-15T09:00:00Z\",\n      \"status\" : {\n        \"failed\" : {\n          \"message\" : \"boom \\/ “quoted”\"\n        }\n      },\n      \"warnings\" : [\n\n      ]\n    },\n    {\n      \"addedAt\" : \"2027-01-15T08:02:00Z\",\n      \"finishedAt\" : \"2027-01-15T09:00:00Z\",\n      \"folderPath\" : \"\\/projects\\/c\",\n      \"id\" : \"0A1B2C3D-0000-4000-8000-000000000002\",\n      \"lightCount\" : 36,\n      \"name\" : \"Project “c” \\/ ü\",\n      \"startedAt\" : \"2027-01-15T09:00:00Z\",\n      \"status\" : {\n        \"cancelled\" : {\n\n        }\n      },\n      \"warnings\" : [\n\n      ]\n    },\n    {\n      \"addedAt\" : \"2027-01-15T08:03:00Z\",\n      \"folderPath\" : \"\\/projects\\/d\",\n      \"id\" : \"0A1B2C3D-0000-4000-8000-000000000003\",\n      \"name\" : \"Project “d” \\/ ü\",\n      \"startedAt\" : \"2027-01-15T09:00:00Z\",\n      \"status\" : {\n        \"running\" : {\n          \"fraction\" : 0.625,\n          \"stepName\" : \"Align\"\n        }\n      },\n      \"warnings\" : [\n\n      ]\n    },\n    {\n      \"addedAt\" : \"2027-01-15T08:04:00Z\",\n      \"folderPath\" : \"\\/projects\\/e\",\n      \"id\" : \"0A1B2C3D-0000-4000-8000-000000000004\",\n      \"lightCount\" : 36,\n      \"name\" : \"Project “e” \\/ ü\",\n      \"status\" : {\n        \"waiting\" : {\n\n        }\n      },\n      \"warnings\" : [\n\n      ]\n    },\n    {\n      \"addedAt\" : \"2027-01-15T08:05:00Z\",\n      \"finishedAt\" : \"2027-01-15T09:00:00Z\",\n      \"folderPath\" : \"\\/projects\\/f\",\n      \"id\" : \"0A1B2C3D-0000-4000-8000-000000000005\",\n      \"name\" : \"Project “f” \\/ ü\",\n      \"status\" : {\n        \"failed\" : {\n          \"message\" : \"Not solved\"\n        }\n      },\n      \"warnings\" : [\n\n      ]\n    }\n  ],\n  \"version\" : 1\n}",
+    "restored" : [
+      "finished",
+      "failed",
+      "cancelled",
+      "waiting",
+      "waiting",
+      "failed"
+    ]
+  },
+  "values_tolerance" : "exact"
+}

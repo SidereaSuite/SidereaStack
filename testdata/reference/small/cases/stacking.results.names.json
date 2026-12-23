@@ -1,0 +1,197 @@
+{
+  "format" : 1,
+  "id" : "stacking.results.names",
+  "inputs" : [
+
+  ],
+  "note" : "The file names of saved stacks",
+  "operation" : "ProjectResults.save",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "names" : [
+      {
+        "filter" : null,
+        "mosaic" : false,
+        "name" : "M31-20270115-080000Z",
+        "project" : "M31",
+        "seconds" : 1800000000,
+        "variant" : null
+      },
+      {
+        "filter" : null,
+        "mosaic" : false,
+        "name" : "M31- Nacht-2-20270115-080000Z",
+        "project" : "M31: Nacht/2",
+        "seconds" : 1800000000,
+        "variant" : null
+      },
+      {
+        "filter" : null,
+        "mosaic" : false,
+        "name" : "Stack-20270115-080000Z",
+        "project" : "",
+        "seconds" : 1800000000,
+        "variant" : null
+      },
+      {
+        "filter" : "CL",
+        "mosaic" : false,
+        "name" : "M31-CL-20270115-080000Z",
+        "project" : "M31",
+        "seconds" : 1800000000,
+        "variant" : null
+      },
+      {
+        "filter" : "Ha 7nm/2",
+        "mosaic" : false,
+        "name" : "M31-Ha 7nm-2-20270115-080000Z",
+        "project" : "M31",
+        "seconds" : 1800000000,
+        "variant" : null
+      },
+      {
+        "filter" : "  ",
+        "mosaic" : false,
+        "name" : "M31-20270115-080000Z",
+        "project" : "M31",
+        "seconds" : 1800000000,
+        "variant" : null
+      },
+      {
+        "filter" : "CL",
+        "mosaic" : true,
+        "name" : "M31-mosaic-CL-20270115-080000Z",
+        "project" : "M31",
+        "seconds" : 1800000000,
+        "variant" : null
+      },
+      {
+        "filter" : null,
+        "mosaic" : true,
+        "name" : "M31-mosaic-20270115-080000Z",
+        "project" : "M31",
+        "seconds" : 1800000000,
+        "variant" : null
+      },
+      {
+        "filter" : "Ha",
+        "mosaic" : false,
+        "name" : "M31-Night-B-flats-Ha-20270115-080000Z",
+        "project" : "M31",
+        "seconds" : 1800000000,
+        "variant" : "Night-B-flats"
+      },
+      {
+        "filter" : null,
+        "mosaic" : false,
+        "name" : "M31-Night-B-flats-20270115-080000Z",
+        "project" : "M31",
+        "seconds" : 1800000000,
+        "variant" : "Night-B-flats"
+      },
+      {
+        "filter" : "Ha",
+        "mosaic" : true,
+        "name" : "M31-mosaic-v1a2b3c4d-Ha-20270115-080000Z",
+        "project" : "M31",
+        "seconds" : 1800000000,
+        "variant" : "v1a2b3c4d"
+      },
+      {
+        "filter" : "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "mosaic" : false,
+        "name" : "M31-ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff-20270115-080000Z",
+        "project" : "M31",
+        "seconds" : 1800000000,
+        "variant" : null
+      },
+      {
+        "filter" : "üüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüü",
+        "mosaic" : false,
+        "name" : "M31-üüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüüü-20270115-080000Z",
+        "project" : "M31",
+        "seconds" : 1800000000,
+        "variant" : null
+      },
+      {
+        "filter" : "Grün ☀",
+        "mosaic" : false,
+        "name" : "M31-Grün ☀-20270115-080000Z",
+        "project" : "M31",
+        "seconds" : 1800000000,
+        "variant" : null
+      },
+      {
+        "filter" : ".hidden",
+        "mosaic" : false,
+        "name" : "M31-hidden-20270115-080000Z",
+        "project" : "M31",
+        "seconds" : 1800000000,
+        "variant" : null
+      },
+      {
+        "filter" : "a\nb",
+        "mosaic" : false,
+        "name" : "M31-a b-20270115-080000Z",
+        "project" : "M31",
+        "seconds" : 1800000000,
+        "variant" : null
+      },
+      {
+        "filter" : null,
+        "mosaic" : false,
+        "name" : "M31-19700101-000000Z",
+        "project" : "M31",
+        "seconds" : 0,
+        "variant" : null
+      },
+      {
+        "filter" : null,
+        "mosaic" : false,
+        "name" : "M31-19691231-235959Z",
+        "project" : "M31",
+        "seconds" : -1,
+        "variant" : null
+      },
+      {
+        "filter" : null,
+        "mosaic" : false,
+        "name" : "M31-20261003-040000Z",
+        "project" : "M31",
+        "seconds" : 1791000000,
+        "variant" : null
+      },
+      {
+        "filter" : null,
+        "mosaic" : false,
+        "name" : "M31-21000101-000000Z",
+        "project" : "M31",
+        "seconds" : 4102444800,
+        "variant" : null
+      },
+      {
+        "filter" : null,
+        "mosaic" : false,
+        "name" : "Nebel Ü ☕-20251025-003000Z",
+        "project" : "Nebel Ü ☕",
+        "seconds" : 1761352200,
+        "variant" : null
+      },
+      {
+        "filter" : null,
+        "mosaic" : false,
+        "name" : "M31-20251025-003000Z",
+        "project" : "M31",
+        "seconds" : 1761352200,
+        "variant" : null
+      }
+    ]
+  },
+  "values_tolerance" : "exact"
+}

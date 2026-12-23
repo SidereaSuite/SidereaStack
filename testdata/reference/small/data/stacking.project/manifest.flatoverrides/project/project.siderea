@@ -1,0 +1,87 @@
+{
+  "flatOverrides" : [
+    {
+      "filter" : "l",
+      "session" : "night-2026-04-20",
+      "source" : "none"
+    },
+    {
+      "session" : "night-2026-04-21",
+      "source" : "none"
+    },
+    {
+      "filter" : "ha",
+      "session" : "night-2026-04-21",
+      "source" : "none"
+    }
+  ],
+  "frames" : [
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/la-1.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/la-2.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/la-3.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/lb-1.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/lb-2.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/lc-1.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/lc-2.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/l-nodate.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/lm-1.fits"
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-60-1.fits"
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-60-2.fits"
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-120-1.fits"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/flat-L-1.fits"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/flat-L-2.fits"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/flat-Ha-1.fits"
+    },
+    {
+      "group" : "bias",
+      "path" : "@CASE@/frames/bias-1.fits"
+    }
+  ],
+  "name" : "Overrides",
+  "timeZone" : "Europe/Berlin",
+  "version" : 1
+}

@@ -1,0 +1,150 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Data section is truncated": {
+      "comment": "Error detail",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Datenbereich ist abgeschnitten"
+          }
+        }
+      }
+    },
+    "FITS header has no END card": {
+      "comment": "Error detail",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dem FITS-Header fehlt die END-Karte"
+          }
+        }
+      }
+    },
+    "FITS header is too long": {
+      "comment": "Error detail",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der FITS-Header ist zu lang"
+          }
+        }
+      }
+    },
+    "FITS image geometry is invalid": {
+      "comment": "Error detail",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Bildgeometrie der FITS-Datei ist ungültig"
+          }
+        }
+      }
+    },
+    "FITS with BITPIX=%lld": {
+      "comment": "Error detail",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FITS mit BITPIX=%lld"
+          }
+        }
+      }
+    },
+    "FITS with NAXIS=%lld and %lld planes": {
+      "comment": "Error detail",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FITS mit NAXIS=%lld und %lld Ebenen"
+          }
+        }
+      }
+    },
+    "Image could not be decoded": {
+      "comment": "Error detail",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Bild konnte nicht dekodiert werden"
+          }
+        }
+      }
+    },
+    "Missing BITPIX or NAXIS keywords": {
+      "comment": "Error detail",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BITPIX- oder NAXIS-Schlüsselwörter fehlen"
+          }
+        }
+      }
+    },
+    "Requested rows are outside the image": {
+      "comment": "Error detail",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die angeforderten Zeilen liegen außerhalb des Bildes"
+          }
+        }
+      }
+    },
+    "The file could not be read: %@. Check that the file is complete and not damaged; if it came from a card or drive, copy it again.": {
+      "comment": "Error message",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Datei konnte nicht gelesen werden: %@. Prüfe, ob die Datei vollständig und unbeschädigt ist; stammt sie von einer Karte oder einem Laufwerk, kopiere sie erneut."
+          }
+        }
+      }
+    },
+    "This project was mirrored by a newer version of Siderea Stack. Update the app to open it.": {
+      "comment": "Mirror manifest error",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Projekt wurde von einer neueren Siderea-Stack-Version gespiegelt. Aktualisiere die App, um es zu öffnen."
+          }
+        }
+      }
+    },
+    "Unsupported file format: %@. Open a FITS, XISF, TIFF, PNG, JPEG or camera RAW file, or convert this one to FITS or TIFF.": {
+      "comment": "Error message",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht unterstütztes Dateiformat: %@. Öffne eine FITS-, XISF-, TIFF-, PNG-, JPEG- oder Kamera-RAW-Datei oder wandle diese in FITS oder TIFF um."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

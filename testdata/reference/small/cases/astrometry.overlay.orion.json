@@ -1,0 +1,240 @@
+{
+  "format" : 1,
+  "id" : "astrometry.overlay.orion",
+  "inputs" : [
+
+  ],
+  "operation" : "SkyOverlay.make",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+    "boundsHeight" : 520,
+    "boundsWidth" : 770,
+    "dec" : -5.4000000000000004,
+    "height" : 2000,
+    "language" : "en",
+    "mirrored" : false,
+    "originX" : 10,
+    "originY" : 20,
+    "ra" : 83.799999999999997,
+    "rotation" : 25,
+    "scale" : 2.3999999999999999,
+    "viewScale" : 0.25,
+    "width" : 3000
+  },
+  "tolerance" : "measured",
+  "values" : {
+    "objects" : [
+      {
+        "angle" : 0,
+        "id" : "NGC 1976",
+        "label" : "M 42 · Great Orion Nebula",
+        "name" : "Great Orion Nebula",
+        "prominence" : 20.40848501887865,
+        "semiMajor" : 937.50000000000023,
+        "semiMinor" : 937.50000000000023,
+        "shape" : "ellipse",
+        "type" : "emissionNebula",
+        "x" : 1467.6827716251462,
+        "y" : 997.24024700170901
+      },
+      {
+        "angle" : 0,
+        "id" : "NGC 1980",
+        "label" : "NGC 1980 · Lower Sword",
+        "name" : "Lower Sword",
+        "prominence" : 16.936965897107868,
+        "semiMajor" : 116.25000000000003,
+        "semiMinor" : 116.25000000000003,
+        "shape" : "ellipse",
+        "type" : "emissionNebula",
+        "x" : 1743.9186992328218,
+        "y" : 1729.4550446318854
+      },
+      {
+        "angle" : 0,
+        "id" : "NGC 1982",
+        "label" : "M 43 · Mairan's Nebula",
+        "name" : "Mairan's Nebula",
+        "prominence" : 14.102059991327963,
+        "semiMajor" : 218.75000000000006,
+        "semiMinor" : 218.75000000000006,
+        "shape" : "ellipse",
+        "type" : "emissionNebula",
+        "x" : 1306.1754442007775,
+        "y" : 870.31092582978795
+      },
+      {
+        "angle" : 0,
+        "id" : "NGC 1975",
+        "label" : "NGC 1975",
+        "name" : null,
+        "prominence" : 11,
+        "semiMajor" : 93.750000000000028,
+        "semiMinor" : 93.750000000000028,
+        "shape" : "ellipse",
+        "type" : "other",
+        "x" : 1013.1600391344596,
+        "y" : 43.214675481365475
+      },
+      {
+        "angle" : 0,
+        "id" : "NGC 1973",
+        "label" : "NGC 1973",
+        "name" : null,
+        "prominence" : 10.397940008672037,
+        "semiMajor" : 62.500000000000014,
+        "semiMinor" : 62.500000000000014,
+        "shape" : "ellipse",
+        "type" : "other",
+        "x" : 1116.6342544448653,
+        "y" : 72.035368779540818
+      },
+      {
+        "angle" : 0,
+        "id" : "NGC 1977",
+        "label" : "NGC 1977 · Running Man Nebula",
+        "name" : "Running Man Nebula",
+        "prominence" : 6.517200343523835,
+        "semiMajor" : 127.50000000000003,
+        "semiMinor" : 127.50000000000003,
+        "shape" : "ellipse",
+        "type" : "emissionNebula",
+        "x" : 1125.7902249597494,
+        "y" : 254.06418751446711
+      }
+    ],
+    "placed" : [
+      {
+        "height" : 18,
+        "id" : "NGC 1976",
+        "position" : "inside",
+        "width" : 183,
+        "x" : 285.54569290628655,
+        "y" : 260.43506175042728
+      },
+      {
+        "height" : 18,
+        "id" : "NGC 1980",
+        "position" : "right",
+        "width" : 162,
+        "x" : 478.16717480820546,
+        "y" : 443.48876115797134
+      },
+      {
+        "height" : 18,
+        "id" : "NGC 1982",
+        "position" : "right",
+        "width" : 162,
+        "x" : 394.35636105019438,
+        "y" : 228.70273145744699
+      },
+      {
+        "height" : 18,
+        "id" : "NGC 1975",
+        "position" : "left",
+        "width" : 64,
+        "x" : 172.97750978361489,
+        "y" : 21.928668870341369
+      },
+      {
+        "height" : 18,
+        "id" : "NGC 1973",
+        "position" : "right",
+        "width" : 64,
+        "x" : 307.90856361121632,
+        "y" : 29.133842194885204
+      },
+      {
+        "height" : 18,
+        "id" : "NGC 1977",
+        "position" : "right",
+        "width" : 211,
+        "x" : 326.44755623993734,
+        "y" : 74.641046878616777
+      }
+    ],
+    "requests" : [
+      {
+        "anchorX" : 377.04569290628655,
+        "anchorY" : 269.43506175042728,
+        "halfHeight" : 234.37500000000006,
+        "halfWidth" : 234.37500000000006,
+        "height" : 18,
+        "id" : "NGC 1976",
+        "priority" : 20.40848501887865,
+        "width" : 183
+      },
+      {
+        "anchorX" : 446.10467480820546,
+        "anchorY" : 452.48876115797134,
+        "halfHeight" : 29.062500000000007,
+        "halfWidth" : 29.062500000000007,
+        "height" : 18,
+        "id" : "NGC 1980",
+        "priority" : 16.936965897107868,
+        "width" : 162
+      },
+      {
+        "anchorX" : 336.66886105019438,
+        "anchorY" : 237.70273145744699,
+        "halfHeight" : 54.687500000000014,
+        "halfWidth" : 54.687500000000014,
+        "height" : 18,
+        "id" : "NGC 1982",
+        "priority" : 14.102059991327963,
+        "width" : 162
+      },
+      {
+        "anchorX" : 263.41500978361489,
+        "anchorY" : 30.928668870341369,
+        "halfHeight" : 23.437500000000007,
+        "halfWidth" : 23.437500000000007,
+        "height" : 18,
+        "id" : "NGC 1975",
+        "priority" : 11,
+        "width" : 64
+      },
+      {
+        "anchorX" : 289.28356361121632,
+        "anchorY" : 38.133842194885204,
+        "halfHeight" : 15.625000000000004,
+        "halfWidth" : 15.625000000000004,
+        "height" : 18,
+        "id" : "NGC 1973",
+        "priority" : 10.397940008672037,
+        "width" : 64
+      },
+      {
+        "anchorX" : 291.57255623993734,
+        "anchorY" : 83.641046878616777,
+        "halfHeight" : 31.875000000000007,
+        "halfWidth" : 31.875000000000007,
+        "height" : 18,
+        "id" : "NGC 1977",
+        "priority" : 6.517200343523835,
+        "width" : 211
+      },
+      {
+        "anchorX" : 446.11723640613184,
+        "anchorY" : 452.48745400605048,
+        "halfHeight" : 4,
+        "halfWidth" : 4,
+        "height" : 18,
+        "id" : "star:Hatysa",
+        "priority" : 9.1999999999999993,
+        "width" : 106
+      }
+    ],
+    "stars" : [
+      {
+        "id" : "Hatysa",
+        "label" : "Hatysa · ι Ori",
+        "prominence" : 9.1999999999999993,
+        "x" : 1743.9689456245274,
+        "y" : 1729.4498160242019
+      }
+    ]
+  }
+}

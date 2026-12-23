@@ -1,0 +1,39 @@
+{
+  "format" : 1,
+  "id" : "stacking.project.manifest.errors",
+  "inputs" : [
+
+  ],
+  "note" : "Manifests of a newer version or damaged, and a folder without a manifest: the message of the error",
+  "operation" : "FrameProject.init(decoding:)",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+    "locale" : "en_GB",
+    "root" : "data/stacking.project/manifest.errors",
+    "time_zone" : "Europe/Berlin"
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "errors" : {
+      "notAProjectFolder" : {
+        "folder" : "empty-folder",
+        "message" : "This folder is not a Siderea Stack project: it has no project.siderea file. Choose the project folder itself, the one that contains project.siderea."
+      },
+      "unreadable_not_json" : {
+        "folder" : "unreadable_not_json",
+        "message" : "This folder's project.siderea is not a valid Siderea Stack project, or it is damaged. Restore project.siderea from a backup, or choose another folder."
+      },
+      "unreadable_wrong_type" : {
+        "folder" : "unreadable_wrong_type",
+        "message" : "This folder's project.siderea is not a valid Siderea Stack project, or it is damaged. Restore project.siderea from a backup, or choose another folder."
+      },
+      "unsupportedVersion" : {
+        "folder" : "unsupportedVersion",
+        "message" : "This project was saved by a newer version of Siderea Stack (file format 2). Update Siderea Stack to open it."
+      }
+    }
+  },
+  "values_tolerance" : "exact"
+}

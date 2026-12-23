@@ -1,0 +1,38 @@
+{
+  "format" : 1,
+  "id" : "app.export.histogram-stretch.b",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb",
+      "width" : 48
+    }
+  ],
+  "note" : "Histogram Stretch (linked), then ExportPixels.prepared as displayed with the auto stretch of the result.",
+  "operation" : "builtin.histogram-stretch",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/app.export.histogram-stretch.b.displayed.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "displayed",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "highlights" : 0.94999999999999996,
+    "midtones" : 0.69999999999999996,
+    "shadows" : 0.10000000000000001
+  },
+  "tolerance" : "accumulation"
+}

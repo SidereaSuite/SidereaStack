@@ -1,0 +1,66 @@
+/*
+ * The "Carbon" design of the Siderea suite, mapped onto VitePress' theme variables. The values are the tokens in
+ * carbon-tokens.css, the copy of SidereaDesign's generated dist/carbon.css (scripts/sync-carbon.sh); nothing is written out here.
+ * The site is always dark; the app's help viewer sets data-theme="redlight" on <html> while the app shows red light.
+ */
+:root,
+.dark {
+  --vp-c-bg: var(--bg);
+  --vp-c-bg-alt: var(--panel);
+  --vp-c-bg-elv: var(--chrome);
+  --vp-c-bg-soft: var(--chrome);
+  --vp-c-divider: var(--raised);
+  --vp-c-border: var(--raised-h);
+  --vp-c-gutter: var(--line);
+
+  --vp-c-text-1: var(--text);
+  --vp-c-text-2: var(--muted);
+  /* Placeholders and subtle texts still need 4.5:1 on the window, panel and chrome colours; a darker grey does not reach it. */
+  --vp-c-text-3: var(--muted);
+
+  --vp-c-brand-1: var(--accent);
+  --vp-c-brand-2: var(--accent-h);
+  --vp-c-brand-3: var(--accent);
+  --vp-c-brand-soft: var(--accent-soft);
+
+  --vp-button-brand-bg: var(--accent);
+  --vp-button-brand-text: var(--on-accent);
+  --vp-button-brand-hover-bg: var(--accent-h);
+  --vp-button-brand-hover-text: var(--on-accent);
+  --vp-button-brand-active-bg: var(--accent);
+  --vp-button-alt-bg: var(--raised);
+
+  --vp-code-block-bg: var(--field);
+  --vp-c-default-soft: var(--raised);
+
+  --vp-home-hero-name-color: var(--accent);
+  --vp-nav-bg-color: var(--chrome);
+  --vp-sidebar-bg-color: var(--panel);
+  --vp-local-search-bg: var(--panel);
+}
+
+/* Body text at 18px (1.125rem, so it follows the browser's font size): the docs are read, not scanned like the app chrome. */
+.vp-doc p,
+.vp-doc li,
+.vp-doc td,
+.vp-doc th {
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+/* A tip's title must not be smaller than its text. */
+.vp-doc .custom-block-title {
+  font-size: 1rem;
+}
+
+/* Screenshots sit on the canvas color, like the image in the app. */
+.vp-doc img {
+  border: var(--hairline) solid var(--vp-c-border);
+  border-radius: var(--r-l);
+  background: var(--canvas);
+}
+
+/* Parameter tables: keep a value on one line. */
+.vp-doc td code {
+  white-space: nowrap;
+}

@@ -1,0 +1,37 @@
+{
+  "format" : 1,
+  "id" : "io.painted-mask.painted",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/mask-painted.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "name" : "mask-painted",
+      "width" : 48
+    }
+  ],
+  "operation" : "PaintedMaskCodec",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/io.painted-mask.painted.bytes.f32",
+      "height" : 1,
+      "layout" : "planar",
+      "name" : "bytes",
+      "width" : 955
+    },
+    {
+      "channels" : 1,
+      "file" : "data/io.painted-mask.painted.decoded.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "name" : "decoded",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+
+  },
+  "tolerance" : "exact"
+}

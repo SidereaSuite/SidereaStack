@@ -1,0 +1,182 @@
+{
+  "format" : 1,
+  "id" : "stacking.overlay.compositor",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/overlay-rgb.f32",
+      "height" : 40,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "overlay-rgb",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/overlay-mono.f32",
+      "height" : 40,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "overlay-mono",
+      "width" : 64
+    }
+  ],
+  "operation" : "OverlayCompositor.apply",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/stacking.overlay.compositor.result-rgb.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result-rgb",
+      "width" : 68
+    },
+    {
+      "channels" : 1,
+      "file" : "data/stacking.overlay.compositor.result-mono.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result-mono",
+      "width" : 68
+    }
+  ],
+  "parameters" : {
+    "context" : {
+      "camera" : null,
+      "filter" : null,
+      "firstDay" : null,
+      "focalLength" : null,
+      "lastDay" : null,
+      "objectName" : "M 31",
+      "telescope" : null,
+      "totalExposure" : null
+    },
+    "overlay" : {
+      "blocks" : [
+        {
+          "content" : {
+            "text" : {
+              "_0" : {
+                "alignment" : "leading",
+                "color" : {
+                  "alpha" : 1,
+                  "blue" : 1,
+                  "green" : 1,
+                  "red" : 1
+                },
+                "fontFamily" : "Helvetica Neue",
+                "fontStyle" : "Regular",
+                "lineSpacing" : 1.2,
+                "text" : "abc\n{Objekt}"
+              }
+            }
+          },
+          "id" : "00000000-0000-4000-8000-000000000001",
+          "placement" : {
+            "anchor" : "topLeading",
+            "marginX" : 4,
+            "marginY" : 4,
+            "reference" : "image",
+            "size" : 10
+          }
+        },
+        {
+          "content" : {
+            "text" : {
+              "_0" : {
+                "alignment" : "leading",
+                "color" : {
+                  "alpha" : 1,
+                  "blue" : 1,
+                  "green" : 1,
+                  "red" : 1
+                },
+                "fontFamily" : "Helvetica Neue",
+                "fontStyle" : "Regular",
+                "lineSpacing" : 1.2,
+                "text" : "wxyz"
+              }
+            }
+          },
+          "id" : "00000000-0000-4000-8000-000000000002",
+          "placement" : {
+            "anchor" : "bottomTrailing",
+            "marginX" : 2,
+            "marginY" : 3,
+            "reference" : "canvas",
+            "size" : 12
+          }
+        },
+        {
+          "content" : {
+            "logo" : {
+              "_0" : {
+                "aspectRatio" : 2,
+                "imageData" : "AQ==",
+                "opacity" : 0.80000000000000004
+              }
+            }
+          },
+          "id" : "00000000-0000-4000-8000-000000000003",
+          "placement" : {
+            "anchor" : "bottomLeading",
+            "marginX" : 1,
+            "marginY" : 1,
+            "reference" : "canvas",
+            "size" : 20
+          }
+        },
+        {
+          "content" : {
+            "logo" : {
+              "_0" : {
+                "aspectRatio" : 1.5,
+                "imageData" : "AQ==",
+                "opacity" : 1,
+                "tint" : {
+                  "alpha" : 1,
+                  "blue" : 1,
+                  "green" : 1,
+                  "red" : 0
+                }
+              }
+            }
+          },
+          "id" : "00000000-0000-4000-8000-000000000004",
+          "placement" : {
+            "anchor" : "topTrailing",
+            "marginX" : 3,
+            "marginY" : 5,
+            "reference" : "image",
+            "size" : 25
+          }
+        }
+      ],
+      "border" : {
+        "bottom" : 15,
+        "color" : {
+          "alpha" : 1,
+          "blue" : 0.10000000000000001,
+          "green" : 0.40000000000000002,
+          "red" : 0.80000000000000004
+        },
+        "leading" : 8,
+        "top" : 5,
+        "trailing" : 3
+      },
+      "version" : 1
+    },
+    "solidAlpha" : 0.75
+  },
+  "tolerance" : "pointwise"
+}

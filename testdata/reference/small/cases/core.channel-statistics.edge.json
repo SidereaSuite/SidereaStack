@@ -1,0 +1,41 @@
+{
+  "format" : 1,
+  "id" : "core.channel-statistics.edge",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/edge.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "edge",
+      "width" : 48
+    }
+  ],
+  "operation" : "channelStatistics",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+
+  },
+  "tolerance" : "accumulation",
+  "values" : {
+    "channels" : [
+      {
+        "mad" : 0.0077064260840415955,
+        "median" : 0.093096718192100525
+      },
+      {
+        "mad" : 0.0080993771553039551,
+        "median" : 0.097751550376415253
+      },
+      {
+        "mad" : 0.0069223865866661072,
+        "median" : 0.083787046372890472
+      }
+    ]
+  }
+}

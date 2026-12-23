@@ -1,0 +1,55 @@
+{
+  "format" : 1,
+  "id" : "core.paint-stroke.paint-and-erase",
+  "inputs" : [
+
+  ],
+  "operation" : "PaintStroke.add",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/core.paint-stroke.paint-and-erase.painted-mask.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "name" : "painted-mask",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "erase" : {
+      "opacity" : 1,
+      "points" : [
+        [
+          26,
+          14
+        ],
+        [
+          30,
+          22
+        ]
+      ],
+      "size" : 8,
+      "softness" : 0
+    },
+    "paint" : {
+      "opacity" : 0.80000000000000004,
+      "points" : [
+        [
+          10,
+          10
+        ],
+        [
+          28,
+          18
+        ],
+        [
+          36,
+          38
+        ]
+      ],
+      "size" : 14,
+      "softness" : 0.5
+    }
+  },
+  "tolerance" : "pointwise"
+}

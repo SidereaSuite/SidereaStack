@@ -1,0 +1,54 @@
+{
+  "frames" : [
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/la-1.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/la-2.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/lb-1.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/lb-2.fits"
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-60.fits"
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-90.fits",
+      "session" : "night-2026-04-21"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/fa-1.fits"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/fb-1.fits"
+    },
+    {
+      "group" : "bias",
+      "path" : "@CASE@/frames/bias-1.fits",
+      "sessions" : [
+        "manual-unused",
+        "night-2026-04-20"
+      ]
+    }
+  ],
+  "name" : "two_nights",
+  "sessions" : [
+    {
+      "id" : "manual-unused",
+      "name" : "Unused"
+    }
+  ],
+  "timeZone" : "Europe/Berlin",
+  "version" : 1
+}

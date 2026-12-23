@@ -1,0 +1,158 @@
+{
+  "format" : 1,
+  "id" : "stacking.project.manifest.stacksettings",
+  "inputs" : [
+
+  ],
+  "note" : "Every stack setting off its default",
+  "operation" : "FrameProject.init(decoding:)",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+    "locale" : "en_GB",
+    "projects" : [
+      {
+        "fallback_time_zone" : "Europe/Berlin",
+        "manifest" : "project/project.siderea",
+        "name" : "main"
+      }
+    ],
+    "root" : "data/stacking.project/manifest.stacksettings",
+    "time_zone" : "Europe/Berlin"
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "projects" : {
+      "main" : {
+        "manifest" : {
+          "captureSessions" : [
+
+          ],
+          "flatOverrides" : [
+
+          ],
+          "frames" : [
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-20T22:00:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-20T22:00:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "lights",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/light-1.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-20",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-20T22:01:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-20T22:01:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "lights",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/light-2.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-20",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            }
+          ],
+          "masterChoices" : [
+
+          ],
+          "name" : "Settings",
+          "stackedLightCount" : 2,
+          "stackSettings" : {
+            "addsMastersToLibrary" : true,
+            "bayerOverride" : "grbg",
+            "correctsCosmetics" : false,
+            "highSigma" : 3.25,
+            "lowSigma" : 2.5,
+            "makesRejectionMap" : true,
+            "mirrorsResults" : false,
+            "mosaic" : true,
+            "normalizes" : false,
+            "reference" : "@CASE@/frames/light-2.fits",
+            "savesDiskSpace" : true
+          },
+          "tiles" : [
+
+          ],
+          "timeZone" : "Europe/Berlin",
+          "variants" : [
+
+          ]
+        },
+        "sessions" : {
+          "scopeTitles" : [
+            {
+              "key" : "all",
+              "title" : "All Sessions"
+            },
+            {
+              "key" : "night-2026-04-20",
+              "title" : "20 Apr 2026"
+            }
+          ],
+          "sessionList" : [
+            {
+              "excluded" : false,
+              "fileLabel" : "2026-04-20",
+              "id" : "night-2026-04-20",
+              "name" : null,
+              "night" : "2026-04-20",
+              "notes" : null,
+              "title" : "20 Apr 2026"
+            }
+          ],
+          "stacked" : {
+            "autoFlatNights" : [
+
+            ],
+            "isEmpty" : true,
+            "labels" : {
+
+            },
+            "order" : [
+
+            ],
+            "scopes" : [
+
+            ],
+            "titles" : {
+
+            },
+            "withoutFlat" : [
+
+            ]
+          }
+        }
+      }
+    },
+    "reencoded" : {
+      "main" : "{\n  \"frames\" : [\n    {\n      \"group\" : \"lights\",\n      \"path\" : \"@CASE@/frames/light-1.fits\"\n    },\n    {\n      \"group\" : \"lights\",\n      \"path\" : \"@CASE@/frames/light-2.fits\"\n    }\n  ],\n  \"name\" : \"Settings\",\n  \"stackSettings\" : {\n    \"addsMastersToLibrary\" : true,\n    \"bayerOverride\" : \"grbg\",\n    \"correctsCosmetics\" : false,\n    \"highSigma\" : 3.25,\n    \"lowSigma\" : 2.5,\n    \"makesRejectionMap\" : true,\n    \"mirrorsResults\" : false,\n    \"mosaic\" : true,\n    \"normalizes\" : false,\n    \"reference\" : \"@CASE@/frames/light-2.fits\",\n    \"savesDiskSpace\" : true\n  },\n  \"timeZone\" : \"Europe/Berlin\",\n  \"version\" : 1\n}"
+    }
+  },
+  "values_tolerance" : "exact"
+}

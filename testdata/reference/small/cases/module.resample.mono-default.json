@@ -1,0 +1,37 @@
+{
+  "format" : 1,
+  "id" : "module.resample.mono-default",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/mono.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "mono",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.resample",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/module.resample.mono-default.result.f32",
+      "height" : 24,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 24
+    }
+  ],
+  "parameters" : {
+    "factor" : 0.5,
+    "interpolation" : "bilinear",
+    "method" : "bin2"
+  },
+  "tolerance" : "interpolation"
+}

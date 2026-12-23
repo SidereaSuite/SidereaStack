@@ -1,0 +1,353 @@
+{
+  "format" : 1,
+  "id" : "stacking.project.space.estimate",
+  "inputs" : [
+
+  ],
+  "note" : "Disk space check of a run on tiny frames against fixed free sizes, with Save Disk Space on and off (the plan is the pipeline's)",
+  "operation" : "StackingSpace.check",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+    "frames" : [
+      "frames/light-1.fits",
+      "frames/light-2.fits",
+      "frames/light-3.fits",
+      "frames/dark-1.fits",
+      "frames/dark-2.fits",
+      "frames/flat-1.fits",
+      "frames/flat-2.fits",
+      "frames/bias-1.fits"
+    ],
+    "locale" : "en_GB",
+    "root" : "data/stacking.project/space.estimate",
+    "scenarios" : [
+      {
+        "availableBytes" : 0,
+        "savesDiskSpace" : false
+      },
+      {
+        "availableBytes" : 250,
+        "savesDiskSpace" : false
+      },
+      {
+        "availableBytes" : 500,
+        "savesDiskSpace" : false
+      },
+      {
+        "availableBytes" : 750,
+        "savesDiskSpace" : false
+      },
+      {
+        "availableBytes" : 1000,
+        "savesDiskSpace" : false
+      },
+      {
+        "availableBytes" : 1250,
+        "savesDiskSpace" : false
+      },
+      {
+        "availableBytes" : 1500,
+        "savesDiskSpace" : false
+      },
+      {
+        "availableBytes" : 1750,
+        "savesDiskSpace" : false
+      },
+      {
+        "availableBytes" : 2000,
+        "savesDiskSpace" : false
+      },
+      {
+        "availableBytes" : 2250,
+        "savesDiskSpace" : false
+      },
+      {
+        "availableBytes" : 2500,
+        "savesDiskSpace" : false
+      },
+      {
+        "availableBytes" : 2750,
+        "savesDiskSpace" : false
+      },
+      {
+        "availableBytes" : 3000,
+        "savesDiskSpace" : false
+      },
+      {
+        "availableBytes" : 10000,
+        "savesDiskSpace" : false
+      },
+      {
+        "availableBytes" : 5000000000,
+        "savesDiskSpace" : false
+      },
+      {
+        "availableBytes" : 0,
+        "savesDiskSpace" : true
+      },
+      {
+        "availableBytes" : 250,
+        "savesDiskSpace" : true
+      },
+      {
+        "availableBytes" : 500,
+        "savesDiskSpace" : true
+      },
+      {
+        "availableBytes" : 750,
+        "savesDiskSpace" : true
+      },
+      {
+        "availableBytes" : 1000,
+        "savesDiskSpace" : true
+      },
+      {
+        "availableBytes" : 1250,
+        "savesDiskSpace" : true
+      },
+      {
+        "availableBytes" : 1500,
+        "savesDiskSpace" : true
+      },
+      {
+        "availableBytes" : 1750,
+        "savesDiskSpace" : true
+      },
+      {
+        "availableBytes" : 2000,
+        "savesDiskSpace" : true
+      },
+      {
+        "availableBytes" : 2250,
+        "savesDiskSpace" : true
+      },
+      {
+        "availableBytes" : 2500,
+        "savesDiskSpace" : true
+      },
+      {
+        "availableBytes" : 2750,
+        "savesDiskSpace" : true
+      },
+      {
+        "availableBytes" : 3000,
+        "savesDiskSpace" : true
+      },
+      {
+        "availableBytes" : 10000,
+        "savesDiskSpace" : true
+      },
+      {
+        "availableBytes" : 5000000000,
+        "savesDiskSpace" : true
+      }
+    ],
+    "time_zone" : "Europe/Berlin"
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "results" : [
+      {
+        "availableBytes" : 0,
+        "savesDiskSpace" : false,
+        "warning" : {
+          "message" : "This stack needs about 2.3 KB of additional disk space on “Test Disk”, but only 0 B are free. Clear the cache or switch on Save Disk Space in the settings, or put the project folder on another drive.",
+          "severity" : "warning"
+        }
+      },
+      {
+        "availableBytes" : 250,
+        "savesDiskSpace" : false,
+        "warning" : {
+          "message" : "This stack needs about 2.3 KB of additional disk space on “Test Disk”, but only 250 B are free. Clear the cache or switch on Save Disk Space in the settings, or put the project folder on another drive.",
+          "severity" : "warning"
+        }
+      },
+      {
+        "availableBytes" : 500,
+        "savesDiskSpace" : false,
+        "warning" : {
+          "message" : "This stack needs about 2.3 KB of additional disk space on “Test Disk”, but only 500 B are free. Clear the cache or switch on Save Disk Space in the settings, or put the project folder on another drive.",
+          "severity" : "warning"
+        }
+      },
+      {
+        "availableBytes" : 750,
+        "savesDiskSpace" : false,
+        "warning" : {
+          "message" : "This stack needs about 2.3 KB of additional disk space on “Test Disk”, but only 750 B are free. Clear the cache or switch on Save Disk Space in the settings, or put the project folder on another drive.",
+          "severity" : "warning"
+        }
+      },
+      {
+        "availableBytes" : 1000,
+        "savesDiskSpace" : false,
+        "warning" : {
+          "message" : "This stack needs about 2.3 KB of additional disk space on “Test Disk”, but only 1.0 KB are free. Clear the cache or switch on Save Disk Space in the settings, or put the project folder on another drive.",
+          "severity" : "warning"
+        }
+      },
+      {
+        "availableBytes" : 1250,
+        "savesDiskSpace" : false,
+        "warning" : {
+          "message" : "This stack needs about 2.3 KB of additional disk space on “Test Disk”, but only 1.2 KB are free. Clear the cache or switch on Save Disk Space in the settings, or put the project folder on another drive.",
+          "severity" : "warning"
+        }
+      },
+      {
+        "availableBytes" : 1500,
+        "savesDiskSpace" : false,
+        "warning" : {
+          "message" : "This stack needs about 2.3 KB of additional disk space on “Test Disk”, but only 1.5 KB are free. Clear the cache or switch on Save Disk Space in the settings, or put the project folder on another drive.",
+          "severity" : "warning"
+        }
+      },
+      {
+        "availableBytes" : 1750,
+        "savesDiskSpace" : false,
+        "warning" : {
+          "message" : "This stack needs about 2.3 KB of additional disk space on “Test Disk”, but only 1.8 KB are free. Clear the cache or switch on Save Disk Space in the settings, or put the project folder on another drive.",
+          "severity" : "warning"
+        }
+      },
+      {
+        "availableBytes" : 2000,
+        "savesDiskSpace" : false,
+        "warning" : {
+          "message" : "This stack needs about 2.3 KB of additional disk space on “Test Disk”, but only 2.0 KB are free. Clear the cache or switch on Save Disk Space in the settings, or put the project folder on another drive.",
+          "severity" : "warning"
+        }
+      },
+      {
+        "availableBytes" : 2250,
+        "savesDiskSpace" : false,
+        "warning" : {
+          "message" : "This stack needs about 2.3 KB of additional disk space on “Test Disk”, but only 2.2 KB are free. Clear the cache or switch on Save Disk Space in the settings, or put the project folder on another drive.",
+          "severity" : "warning"
+        }
+      },
+      {
+        "availableBytes" : 2500,
+        "savesDiskSpace" : false,
+        "warning" : {
+          "message" : "Disk space on “Test Disk” is tight: this stack needs about 2.3 KB more and 2.5 KB are free.",
+          "severity" : "info"
+        }
+      },
+      {
+        "availableBytes" : 2750,
+        "savesDiskSpace" : false,
+        "warning" : null
+      },
+      {
+        "availableBytes" : 3000,
+        "savesDiskSpace" : false,
+        "warning" : null
+      },
+      {
+        "availableBytes" : 10000,
+        "savesDiskSpace" : false,
+        "warning" : null
+      },
+      {
+        "availableBytes" : 5000000000,
+        "savesDiskSpace" : false,
+        "warning" : null
+      },
+      {
+        "availableBytes" : 0,
+        "savesDiskSpace" : true,
+        "warning" : {
+          "message" : "This stack needs about 960 B of additional disk space on “Test Disk”, but only 0 B are free. Clear the cache in the settings or put the project folder on another drive.",
+          "severity" : "warning"
+        }
+      },
+      {
+        "availableBytes" : 250,
+        "savesDiskSpace" : true,
+        "warning" : {
+          "message" : "This stack needs about 960 B of additional disk space on “Test Disk”, but only 250 B are free. Clear the cache in the settings or put the project folder on another drive.",
+          "severity" : "warning"
+        }
+      },
+      {
+        "availableBytes" : 500,
+        "savesDiskSpace" : true,
+        "warning" : {
+          "message" : "This stack needs about 960 B of additional disk space on “Test Disk”, but only 500 B are free. Clear the cache in the settings or put the project folder on another drive.",
+          "severity" : "warning"
+        }
+      },
+      {
+        "availableBytes" : 750,
+        "savesDiskSpace" : true,
+        "warning" : {
+          "message" : "This stack needs about 960 B of additional disk space on “Test Disk”, but only 750 B are free. Clear the cache in the settings or put the project folder on another drive.",
+          "severity" : "warning"
+        }
+      },
+      {
+        "availableBytes" : 1000,
+        "savesDiskSpace" : true,
+        "warning" : {
+          "message" : "Disk space on “Test Disk” is tight: this stack needs about 960 B more and 1.0 KB are free.",
+          "severity" : "info"
+        }
+      },
+      {
+        "availableBytes" : 1250,
+        "savesDiskSpace" : true,
+        "warning" : null
+      },
+      {
+        "availableBytes" : 1500,
+        "savesDiskSpace" : true,
+        "warning" : null
+      },
+      {
+        "availableBytes" : 1750,
+        "savesDiskSpace" : true,
+        "warning" : null
+      },
+      {
+        "availableBytes" : 2000,
+        "savesDiskSpace" : true,
+        "warning" : null
+      },
+      {
+        "availableBytes" : 2250,
+        "savesDiskSpace" : true,
+        "warning" : null
+      },
+      {
+        "availableBytes" : 2500,
+        "savesDiskSpace" : true,
+        "warning" : null
+      },
+      {
+        "availableBytes" : 2750,
+        "savesDiskSpace" : true,
+        "warning" : null
+      },
+      {
+        "availableBytes" : 3000,
+        "savesDiskSpace" : true,
+        "warning" : null
+      },
+      {
+        "availableBytes" : 10000,
+        "savesDiskSpace" : true,
+        "warning" : null
+      },
+      {
+        "availableBytes" : 5000000000,
+        "savesDiskSpace" : true,
+        "warning" : null
+      }
+    ]
+  },
+  "values_tolerance" : "exact"
+}

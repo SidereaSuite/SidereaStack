@@ -1,0 +1,64 @@
+{
+  "format" : 1,
+  "id" : "stacking.trail.nan-borders",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/trail-nan-borders-image.f32",
+      "height" : 192,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "trail-nan-borders-image",
+      "width" : 256
+    }
+  ],
+  "note" : "Empty borders on all four sides as of an aligned frame, a steep sky gradient and a streak through the data.",
+  "operation" : "TrailDetector.detect + maskedByTrails",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/stacking.trail.nan-borders.masked.f32",
+      "height" : 192,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "masked",
+      "width" : 256
+    }
+  ],
+  "parameters" : {
+    "detector" : {
+      "detection_sigma" : 3,
+      "max_gap" : 3,
+      "max_trails" : 8,
+      "max_working_dimension" : 1024,
+      "min_aspect" : 15,
+      "min_fill" : 0.59999999999999998,
+      "min_length_fraction" : 0.10000000000000001,
+      "min_length_pixels" : 32
+    }
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "blanked" : 1295,
+    "trails" : [
+      {
+        "rho" : -9.156224450908951,
+        "segments" : [
+          [
+            165.26621651927613,
+            128.13616807445672,
+            27.222220404928162,
+            11.078702289682376
+          ]
+        ],
+        "theta" : 2.2741119476858231,
+        "width" : 3.3620628988083521
+      }
+    ]
+  },
+  "values_tolerance" : "measured"
+}

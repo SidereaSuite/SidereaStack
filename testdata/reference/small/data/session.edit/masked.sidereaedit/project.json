@@ -1,0 +1,157 @@
+{
+  "source" : {
+    "bookmark" : "AQID+g==",
+    "kind" : "file",
+    "path" : "\/sky\/m31.fits",
+    "rawSensorData" : true
+  },
+  "steps" : [
+    {
+      "moduleID" : "builtin.all-kinds",
+      "moduleName" : "All kinds",
+      "parameters" : {
+        "choice" : {
+          "choice" : "rggb"
+        },
+        "curve" : {
+          "curve" : {
+            "blue" : {
+              "points" : [
+                {
+                  "x" : 0,
+                  "y" : 0
+                },
+                {
+                  "x" : 0.125,
+                  "y" : 0.0625
+                },
+                {
+                  "x" : 0.25,
+                  "y" : 0.25
+                },
+                {
+                  "x" : 0.625,
+                  "y" : 0.8125
+                },
+                {
+                  "x" : 1,
+                  "y" : 1
+                }
+              ]
+            },
+            "green" : {
+              "points" : [
+                {
+                  "x" : 0,
+                  "y" : 0
+                },
+                {
+                  "x" : 0.125,
+                  "y" : 0.0625
+                },
+                {
+                  "x" : 0.25,
+                  "y" : 0.25
+                },
+                {
+                  "x" : 0.625,
+                  "y" : 0.8125
+                },
+                {
+                  "x" : 1,
+                  "y" : 1
+                }
+              ]
+            },
+            "master" : {
+              "points" : [
+                {
+                  "x" : 0,
+                  "y" : 0
+                },
+                {
+                  "x" : 0.125,
+                  "y" : 0.0625
+                },
+                {
+                  "x" : 0.25,
+                  "y" : 0.25
+                },
+                {
+                  "x" : 0.625,
+                  "y" : 0.8125
+                },
+                {
+                  "x" : 1,
+                  "y" : 1
+                }
+              ]
+            },
+            "pivot" : 0.25,
+            "red" : {
+              "points" : [
+                {
+                  "x" : 0,
+                  "y" : 0
+                },
+                {
+                  "x" : 0.125,
+                  "y" : 0.0625
+                },
+                {
+                  "x" : 0.25,
+                  "y" : 0.25
+                },
+                {
+                  "x" : 0.625,
+                  "y" : 0.8125
+                },
+                {
+                  "x" : 1,
+                  "y" : 1
+                }
+              ]
+            }
+          }
+        },
+        "image" : {
+          "image" : {
+            "path" : "\/results\/stack.fits",
+            "title" : "Stack CL"
+          }
+        },
+        "noImage" : {
+          "image" : null
+        },
+        "number" : {
+          "number" : 1.25
+        },
+        "toggle" : {
+          "toggle" : true
+        }
+      }
+    },
+    {
+      "moduleID" : "builtin.invert",
+      "moduleName" : "Invert",
+      "parameters" : {
+
+      }
+    },
+    {
+      "mask" : {
+        "growth" : 3,
+        "kind" : "outsideStars",
+        "softness" : 0.25
+      },
+      "moduleID" : "builtin.saturation",
+      "moduleName" : "Saturation",
+      "parameters" : {
+        "amount" : {
+          "number" : 0.5
+        }
+      }
+    }
+  ],
+  "version" : 2
+}

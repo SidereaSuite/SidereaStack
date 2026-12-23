@@ -1,0 +1,36 @@
+{
+  "format" : 1,
+  "id" : "module.green-removal.a",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.green-removal",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/module.green-removal.a.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "method" : "maximum",
+    "strength" : 0.25
+  },
+  "tolerance" : "pointwise"
+}

@@ -1,0 +1,42 @@
+{
+  "frames" : [
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/la-1.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/la-2.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/lb-1.fits"
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-60.fits"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/fa-1.fits"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/fb-1.fits"
+    },
+    {
+      "group" : "bias",
+      "path" : "@CASE@/frames/bias-1.fits"
+    }
+  ],
+  "masterChoices" : [
+    {
+      "kind" : "flat",
+      "master" : "master-flat-L",
+      "set" : "L"
+    }
+  ],
+  "name" : "Matching",
+  "timeZone" : "Europe/Berlin",
+  "version" : 1
+}

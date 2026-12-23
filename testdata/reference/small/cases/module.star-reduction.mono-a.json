@@ -1,0 +1,37 @@
+{
+  "format" : 1,
+  "id" : "module.star-reduction.mono-a",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/mono.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "mono",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.star-reduction",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/module.star-reduction.mono-a.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "erosionSize" : 2,
+    "maskGrowth" : 3,
+    "strength" : 0.25
+  },
+  "tolerance" : "convolution"
+}

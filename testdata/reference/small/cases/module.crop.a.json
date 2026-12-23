@@ -1,0 +1,39 @@
+{
+  "format" : 1,
+  "id" : "module.crop.a",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.crop",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/module.crop.a.result.f32",
+      "height" : 41,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 42
+    }
+  ],
+  "parameters" : {
+    "aspect" : "1:1",
+    "bottom" : 5,
+    "left" : 4,
+    "right" : 2,
+    "top" : 2
+  },
+  "tolerance" : "exact"
+}

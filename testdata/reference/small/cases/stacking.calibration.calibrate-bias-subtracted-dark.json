@@ -1,0 +1,82 @@
+{
+  "format" : 1,
+  "id" : "stacking.calibration.calibrate-bias-subtracted-dark",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/calibration-light.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "exposure_time" : 60,
+        "frame_type" : "light"
+      },
+      "name" : "calibration-light",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/calibration-bias.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "exposure_time" : 0,
+        "frame_type" : "bias"
+      },
+      "name" : "calibration-bias",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/calibration-dark-bias-subtracted.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "exposure_time" : 120,
+        "frame_type" : "dark",
+        "header_cards" : {
+          "BIASSUB" : "T"
+        }
+      },
+      "name" : "calibration-dark-bias-subtracted",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/calibration-flat-normalized.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "exposure_time" : 2,
+        "frame_type" : "flat"
+      },
+      "name" : "calibration-flat-normalized",
+      "width" : 64
+    }
+  ],
+  "operation" : "CalibrationStep.calibrate",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/stacking.calibration.calibrate-bias-subtracted-dark.result.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "exposure_time" : 60,
+        "frame_type" : "light"
+      },
+      "name" : "result",
+      "width" : 64
+    }
+  ],
+  "parameters" : {
+    "corrects_cosmetics" : true,
+    "cosmetic_sigma" : 5
+  },
+  "tolerance" : "pointwise"
+}

@@ -1,0 +1,248 @@
+{
+  "format" : 1,
+  "id" : "stacking.mosaic.compose",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/mosaic-compose-a.f32",
+      "height" : 144,
+      "layout" : "planar",
+      "metadata" : {
+        "header_cards" : {
+          "NCOMBINE" : "10"
+        }
+      },
+      "name" : "mosaic-compose-a",
+      "width" : 192
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/mosaic-compose-b.f32",
+      "height" : 144,
+      "layout" : "planar",
+      "metadata" : {
+        "header_cards" : {
+          "NCOMBINE" : "10"
+        }
+      },
+      "name" : "mosaic-compose-b",
+      "width" : 192
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/mosaic-compose-c.f32",
+      "height" : 144,
+      "layout" : "planar",
+      "metadata" : {
+        "header_cards" : {
+          "NCOMBINE" : "10"
+        }
+      },
+      "name" : "mosaic-compose-c",
+      "width" : 192
+    }
+  ],
+  "operation" : "MosaicComposer.compose",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/stacking.mosaic.compose.mosaic.f32",
+      "height" : 233,
+      "layout" : "planar",
+      "metadata" : {
+        "has_wcs" : true,
+        "header_cards" : {
+          "MOSAIC" : "T",
+          "MOSTILES" : "3",
+          "NCOMBINE" : "30"
+        }
+      },
+      "name" : "mosaic",
+      "width" : 308
+    }
+  ],
+  "parameters" : {
+    "reference" : "a",
+    "rim" : 3,
+    "set" : "L",
+    "tiles" : [
+      {
+        "cd" : [
+          -0.00055555555555555556,
+          0,
+          -0,
+          -0.00055555555555555556
+        ],
+        "crpix" : {
+          "x" : 95.5,
+          "y" : 71.5
+        },
+        "crval" : {
+          "dec" : -5.3899999999999997,
+          "ra" : 83.819999999999993
+        },
+        "frames" : 10,
+        "id" : "a",
+        "rms" : 0.29999999999999999,
+        "seconds" : 1800,
+        "title" : "Tile a"
+      },
+      {
+        "cd" : [
+          -0.00055479418597476321,
+          2.9075531246079905e-05,
+          -2.9075531246079905e-05,
+          -0.00055479418597476321
+        ],
+        "crpix" : {
+          "x" : 97,
+          "y" : 70.5
+        },
+        "crval" : {
+          "dec" : -5.3899969250554998,
+          "ra" : 83.758617501845947
+        },
+        "frames" : 10,
+        "id" : "b",
+        "rms" : 0.29999999999999999,
+        "seconds" : 1800,
+        "title" : "Tile b"
+      },
+      {
+        "cd" : [
+          -0.00055521712612171983,
+          -1.9388609279167206e-05,
+          1.9388609279167206e-05,
+          -0.00055521712612171983
+        ],
+        "crpix" : {
+          "x" : 95.5,
+          "y" : 71.5
+        },
+        "crval" : {
+          "dec" : -5.4344444355301746,
+          "ra" : 83.819999999999993
+        },
+        "frames" : 10,
+        "id" : "c",
+        "rms" : 0.29999999999999999,
+        "seconds" : 1800,
+        "title" : "Tile c"
+      }
+    ]
+  },
+  "tolerance" : "interpolation",
+  "values" : {
+    "height" : 233,
+    "messages" : [
+
+    ],
+    "mostiles" : "3",
+    "ncombine" : "30",
+    "origin" : {
+      "x" : 3,
+      "y" : 5
+    },
+    "tiles" : [
+      {
+        "box" : {
+          "height" : 144,
+          "width" : 192,
+          "x" : 3,
+          "y" : 5
+        },
+        "correction" : {
+          "dx" : 0,
+          "dy" : 0,
+          "rotation" : 0,
+          "scale" : 0
+        },
+        "frames" : 10,
+        "noise" : 0.010118761099874973,
+        "planes" : [
+          {
+            "offset" : 0,
+            "slopeU" : 0,
+            "slopeV" : 0
+          }
+        ],
+        "reference" : "/lights/a.fits",
+        "scale" : 1,
+        "seconds" : 1800,
+        "tile" : "a"
+      },
+      {
+        "box" : {
+          "height" : 155,
+          "width" : 201,
+          "x" : 107,
+          "y" : 0
+        },
+        "correction" : {
+          "dx" : 1.5379553130486578,
+          "dy" : -0.90007067755526482,
+          "rotation" : 0.00014377218830096845,
+          "scale" : -0.00022873347211344543
+        },
+        "frames" : 10,
+        "noise" : 0.010708624754255491,
+        "planes" : [
+          {
+            "offset" : 0.030666427471942311,
+            "slopeU" : 0,
+            "slopeV" : 0.00040823111778960067
+          }
+        ],
+        "reference" : "/lights/b.fits",
+        "scale" : 0.7955373488568992,
+        "seconds" : 1800,
+        "tile" : "b"
+      },
+      {
+        "box" : {
+          "height" : 152,
+          "width" : 198,
+          "x" : 0,
+          "y" : 81
+        },
+        "correction" : {
+          "dx" : -0.0062384744450262207,
+          "dy" : 0.0012672616751495229,
+          "rotation" : 0.00029512848351229744,
+          "scale" : -0.00014029307195446809
+        },
+        "frames" : 10,
+        "noise" : 0.010842955031063179,
+        "planes" : [
+          {
+            "offset" : 0,
+            "slopeU" : 0,
+            "slopeV" : 0
+          }
+        ],
+        "reference" : "/lights/c.fits",
+        "scale" : 1.291095279457263,
+        "seconds" : 1800,
+        "tile" : "c"
+      }
+    ],
+    "wcs" : {
+      "cd" : [
+        -0.00055555555555555556,
+        0,
+        -0,
+        -0.00055555555555555556
+      ],
+      "crpix" : {
+        "x" : 98.5,
+        "y" : 76.5
+      },
+      "crval" : {
+        "dec" : -5.3899999999999997,
+        "ra" : 83.819999999999993
+      }
+    },
+    "width" : 308
+  },
+  "values_tolerance" : "measured"
+}

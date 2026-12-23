@@ -1,0 +1,1532 @@
+{
+  "format" : 1,
+  "id" : "astrometry.constellation.lookup",
+  "inputs" : [
+
+  ],
+  "operation" : "ConstellationCatalog.constellation(containing:)",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+    "points" : [
+      [
+        0,
+        -90
+      ],
+      [
+        0,
+        -75
+      ],
+      [
+        0,
+        -45
+      ],
+      [
+        0,
+        -20
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        20
+      ],
+      [
+        0,
+        45
+      ],
+      [
+        0,
+        70
+      ],
+      [
+        0,
+        85
+      ],
+      [
+        0,
+        90
+      ],
+      [
+        22.5,
+        -90
+      ],
+      [
+        22.5,
+        -75
+      ],
+      [
+        22.5,
+        -45
+      ],
+      [
+        22.5,
+        -20
+      ],
+      [
+        22.5,
+        0
+      ],
+      [
+        22.5,
+        20
+      ],
+      [
+        22.5,
+        45
+      ],
+      [
+        22.5,
+        70
+      ],
+      [
+        22.5,
+        85
+      ],
+      [
+        22.5,
+        90
+      ],
+      [
+        45,
+        -90
+      ],
+      [
+        45,
+        -75
+      ],
+      [
+        45,
+        -45
+      ],
+      [
+        45,
+        -20
+      ],
+      [
+        45,
+        0
+      ],
+      [
+        45,
+        20
+      ],
+      [
+        45,
+        45
+      ],
+      [
+        45,
+        70
+      ],
+      [
+        45,
+        85
+      ],
+      [
+        45,
+        90
+      ],
+      [
+        67.5,
+        -90
+      ],
+      [
+        67.5,
+        -75
+      ],
+      [
+        67.5,
+        -45
+      ],
+      [
+        67.5,
+        -20
+      ],
+      [
+        67.5,
+        0
+      ],
+      [
+        67.5,
+        20
+      ],
+      [
+        67.5,
+        45
+      ],
+      [
+        67.5,
+        70
+      ],
+      [
+        67.5,
+        85
+      ],
+      [
+        67.5,
+        90
+      ],
+      [
+        90,
+        -90
+      ],
+      [
+        90,
+        -75
+      ],
+      [
+        90,
+        -45
+      ],
+      [
+        90,
+        -20
+      ],
+      [
+        90,
+        0
+      ],
+      [
+        90,
+        20
+      ],
+      [
+        90,
+        45
+      ],
+      [
+        90,
+        70
+      ],
+      [
+        90,
+        85
+      ],
+      [
+        90,
+        90
+      ],
+      [
+        112.5,
+        -90
+      ],
+      [
+        112.5,
+        -75
+      ],
+      [
+        112.5,
+        -45
+      ],
+      [
+        112.5,
+        -20
+      ],
+      [
+        112.5,
+        0
+      ],
+      [
+        112.5,
+        20
+      ],
+      [
+        112.5,
+        45
+      ],
+      [
+        112.5,
+        70
+      ],
+      [
+        112.5,
+        85
+      ],
+      [
+        112.5,
+        90
+      ],
+      [
+        135,
+        -90
+      ],
+      [
+        135,
+        -75
+      ],
+      [
+        135,
+        -45
+      ],
+      [
+        135,
+        -20
+      ],
+      [
+        135,
+        0
+      ],
+      [
+        135,
+        20
+      ],
+      [
+        135,
+        45
+      ],
+      [
+        135,
+        70
+      ],
+      [
+        135,
+        85
+      ],
+      [
+        135,
+        90
+      ],
+      [
+        157.5,
+        -90
+      ],
+      [
+        157.5,
+        -75
+      ],
+      [
+        157.5,
+        -45
+      ],
+      [
+        157.5,
+        -20
+      ],
+      [
+        157.5,
+        0
+      ],
+      [
+        157.5,
+        20
+      ],
+      [
+        157.5,
+        45
+      ],
+      [
+        157.5,
+        70
+      ],
+      [
+        157.5,
+        85
+      ],
+      [
+        157.5,
+        90
+      ],
+      [
+        180,
+        -90
+      ],
+      [
+        180,
+        -75
+      ],
+      [
+        180,
+        -45
+      ],
+      [
+        180,
+        -20
+      ],
+      [
+        180,
+        0
+      ],
+      [
+        180,
+        20
+      ],
+      [
+        180,
+        45
+      ],
+      [
+        180,
+        70
+      ],
+      [
+        180,
+        85
+      ],
+      [
+        180,
+        90
+      ],
+      [
+        202.5,
+        -90
+      ],
+      [
+        202.5,
+        -75
+      ],
+      [
+        202.5,
+        -45
+      ],
+      [
+        202.5,
+        -20
+      ],
+      [
+        202.5,
+        0
+      ],
+      [
+        202.5,
+        20
+      ],
+      [
+        202.5,
+        45
+      ],
+      [
+        202.5,
+        70
+      ],
+      [
+        202.5,
+        85
+      ],
+      [
+        202.5,
+        90
+      ],
+      [
+        225,
+        -90
+      ],
+      [
+        225,
+        -75
+      ],
+      [
+        225,
+        -45
+      ],
+      [
+        225,
+        -20
+      ],
+      [
+        225,
+        0
+      ],
+      [
+        225,
+        20
+      ],
+      [
+        225,
+        45
+      ],
+      [
+        225,
+        70
+      ],
+      [
+        225,
+        85
+      ],
+      [
+        225,
+        90
+      ],
+      [
+        247.5,
+        -90
+      ],
+      [
+        247.5,
+        -75
+      ],
+      [
+        247.5,
+        -45
+      ],
+      [
+        247.5,
+        -20
+      ],
+      [
+        247.5,
+        0
+      ],
+      [
+        247.5,
+        20
+      ],
+      [
+        247.5,
+        45
+      ],
+      [
+        247.5,
+        70
+      ],
+      [
+        247.5,
+        85
+      ],
+      [
+        247.5,
+        90
+      ],
+      [
+        270,
+        -90
+      ],
+      [
+        270,
+        -75
+      ],
+      [
+        270,
+        -45
+      ],
+      [
+        270,
+        -20
+      ],
+      [
+        270,
+        0
+      ],
+      [
+        270,
+        20
+      ],
+      [
+        270,
+        45
+      ],
+      [
+        270,
+        70
+      ],
+      [
+        270,
+        85
+      ],
+      [
+        270,
+        90
+      ],
+      [
+        292.5,
+        -90
+      ],
+      [
+        292.5,
+        -75
+      ],
+      [
+        292.5,
+        -45
+      ],
+      [
+        292.5,
+        -20
+      ],
+      [
+        292.5,
+        0
+      ],
+      [
+        292.5,
+        20
+      ],
+      [
+        292.5,
+        45
+      ],
+      [
+        292.5,
+        70
+      ],
+      [
+        292.5,
+        85
+      ],
+      [
+        292.5,
+        90
+      ],
+      [
+        315,
+        -90
+      ],
+      [
+        315,
+        -75
+      ],
+      [
+        315,
+        -45
+      ],
+      [
+        315,
+        -20
+      ],
+      [
+        315,
+        0
+      ],
+      [
+        315,
+        20
+      ],
+      [
+        315,
+        45
+      ],
+      [
+        315,
+        70
+      ],
+      [
+        315,
+        85
+      ],
+      [
+        315,
+        90
+      ],
+      [
+        337.5,
+        -90
+      ],
+      [
+        337.5,
+        -75
+      ],
+      [
+        337.5,
+        -45
+      ],
+      [
+        337.5,
+        -20
+      ],
+      [
+        337.5,
+        0
+      ],
+      [
+        337.5,
+        20
+      ],
+      [
+        337.5,
+        45
+      ],
+      [
+        337.5,
+        70
+      ],
+      [
+        337.5,
+        85
+      ],
+      [
+        337.5,
+        90
+      ],
+      [
+        359.99000000000001,
+        34
+      ],
+      [
+        0.01,
+        34
+      ],
+      [
+        83.819999999999993,
+        -5.3899999999999997
+      ],
+      [
+        10.68,
+        41.270000000000003
+      ],
+      [
+        37.950000000000003,
+        89.260000000000005
+      ],
+      [
+        201.30000000000001,
+        -43
+      ],
+      [
+        0,
+        90
+      ],
+      [
+        180,
+        -90
+      ]
+    ]
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "constellations" : [
+      {
+        "abbreviation" : "Oct",
+        "de" : "Oktant",
+        "en" : "Octans"
+      },
+      {
+        "abbreviation" : "Oct",
+        "de" : "Oktant",
+        "en" : "Octans"
+      },
+      {
+        "abbreviation" : "Phe",
+        "de" : "Phönix",
+        "en" : "Phoenix"
+      },
+      {
+        "abbreviation" : "Cet",
+        "de" : "Walfisch",
+        "en" : "Cetus"
+      },
+      {
+        "abbreviation" : "Psc",
+        "de" : "Fische",
+        "en" : "Pisces"
+      },
+      {
+        "abbreviation" : "Peg",
+        "de" : "Pegasus",
+        "en" : "Pegasus"
+      },
+      {
+        "abbreviation" : "And",
+        "de" : "Andromeda",
+        "en" : "Andromeda"
+      },
+      {
+        "abbreviation" : "Cep",
+        "de" : "Kepheus",
+        "en" : "Cepheus"
+      },
+      {
+        "abbreviation" : "Cep",
+        "de" : "Kepheus",
+        "en" : "Cepheus"
+      },
+      {
+        "abbreviation" : "UMi",
+        "de" : "Kleiner Bär",
+        "en" : "Ursa Minor"
+      },
+      {
+        "abbreviation" : "Oct",
+        "de" : "Oktant",
+        "en" : "Octans"
+      },
+      {
+        "abbreviation" : "Hyi",
+        "de" : "Kleine Wasserschlange",
+        "en" : "Hydrus"
+      },
+      {
+        "abbreviation" : "Phe",
+        "de" : "Phönix",
+        "en" : "Phoenix"
+      },
+      {
+        "abbreviation" : "Cet",
+        "de" : "Walfisch",
+        "en" : "Cetus"
+      },
+      {
+        "abbreviation" : "Cet",
+        "de" : "Walfisch",
+        "en" : "Cetus"
+      },
+      {
+        "abbreviation" : "Psc",
+        "de" : "Fische",
+        "en" : "Pisces"
+      },
+      {
+        "abbreviation" : "And",
+        "de" : "Andromeda",
+        "en" : "Andromeda"
+      },
+      {
+        "abbreviation" : "Cas",
+        "de" : "Kassiopeia",
+        "en" : "Cassiopeia"
+      },
+      {
+        "abbreviation" : "Cep",
+        "de" : "Kepheus",
+        "en" : "Cepheus"
+      },
+      {
+        "abbreviation" : "UMi",
+        "de" : "Kleiner Bär",
+        "en" : "Ursa Minor"
+      },
+      {
+        "abbreviation" : "Oct",
+        "de" : "Oktant",
+        "en" : "Octans"
+      },
+      {
+        "abbreviation" : "Hyi",
+        "de" : "Kleine Wasserschlange",
+        "en" : "Hydrus"
+      },
+      {
+        "abbreviation" : "Eri",
+        "de" : "Eridanus",
+        "en" : "Eridanus"
+      },
+      {
+        "abbreviation" : "Eri",
+        "de" : "Eridanus",
+        "en" : "Eridanus"
+      },
+      {
+        "abbreviation" : "Cet",
+        "de" : "Walfisch",
+        "en" : "Cetus"
+      },
+      {
+        "abbreviation" : "Ari",
+        "de" : "Widder",
+        "en" : "Aries"
+      },
+      {
+        "abbreviation" : "Per",
+        "de" : "Perseus",
+        "en" : "Perseus"
+      },
+      {
+        "abbreviation" : "Cas",
+        "de" : "Kassiopeia",
+        "en" : "Cassiopeia"
+      },
+      {
+        "abbreviation" : "Cep",
+        "de" : "Kepheus",
+        "en" : "Cepheus"
+      },
+      {
+        "abbreviation" : "UMi",
+        "de" : "Kleiner Bär",
+        "en" : "Ursa Minor"
+      },
+      {
+        "abbreviation" : "Oct",
+        "de" : "Oktant",
+        "en" : "Octans"
+      },
+      {
+        "abbreviation" : "Men",
+        "de" : "Tafelberg",
+        "en" : "Mensa"
+      },
+      {
+        "abbreviation" : "Cae",
+        "de" : "Grabstichel",
+        "en" : "Caelum"
+      },
+      {
+        "abbreviation" : "Eri",
+        "de" : "Eridanus",
+        "en" : "Eridanus"
+      },
+      {
+        "abbreviation" : "Eri",
+        "de" : "Eridanus",
+        "en" : "Eridanus"
+      },
+      {
+        "abbreviation" : "Tau",
+        "de" : "Stier",
+        "en" : "Taurus"
+      },
+      {
+        "abbreviation" : "Per",
+        "de" : "Perseus",
+        "en" : "Perseus"
+      },
+      {
+        "abbreviation" : "Cam",
+        "de" : "Giraffe",
+        "en" : "Camelopardalis"
+      },
+      {
+        "abbreviation" : "Cep",
+        "de" : "Kepheus",
+        "en" : "Cepheus"
+      },
+      {
+        "abbreviation" : "UMi",
+        "de" : "Kleiner Bär",
+        "en" : "Ursa Minor"
+      },
+      {
+        "abbreviation" : "Oct",
+        "de" : "Oktant",
+        "en" : "Octans"
+      },
+      {
+        "abbreviation" : "Men",
+        "de" : "Tafelberg",
+        "en" : "Mensa"
+      },
+      {
+        "abbreviation" : "Pic",
+        "de" : "Maler",
+        "en" : "Pictor"
+      },
+      {
+        "abbreviation" : "Lep",
+        "de" : "Hase",
+        "en" : "Lepus"
+      },
+      {
+        "abbreviation" : "Ori",
+        "de" : "Orion",
+        "en" : "Orion"
+      },
+      {
+        "abbreviation" : "Ori",
+        "de" : "Orion",
+        "en" : "Orion"
+      },
+      {
+        "abbreviation" : "Aur",
+        "de" : "Fuhrmann",
+        "en" : "Auriga"
+      },
+      {
+        "abbreviation" : "Cam",
+        "de" : "Giraffe",
+        "en" : "Camelopardalis"
+      },
+      {
+        "abbreviation" : "Cam",
+        "de" : "Giraffe",
+        "en" : "Camelopardalis"
+      },
+      {
+        "abbreviation" : "UMi",
+        "de" : "Kleiner Bär",
+        "en" : "Ursa Minor"
+      },
+      {
+        "abbreviation" : "Oct",
+        "de" : "Oktant",
+        "en" : "Octans"
+      },
+      {
+        "abbreviation" : "Vol",
+        "de" : "Fliegender Fisch",
+        "en" : "Volans"
+      },
+      {
+        "abbreviation" : "Pup",
+        "de" : "Achterdeck des Schiffs",
+        "en" : "Puppis"
+      },
+      {
+        "abbreviation" : "Pup",
+        "de" : "Achterdeck des Schiffs",
+        "en" : "Puppis"
+      },
+      {
+        "abbreviation" : "CMi",
+        "de" : "Kleiner Hund",
+        "en" : "Canis Minor"
+      },
+      {
+        "abbreviation" : "Gem",
+        "de" : "Zwillinge",
+        "en" : "Gemini"
+      },
+      {
+        "abbreviation" : "Lyn",
+        "de" : "Luchs",
+        "en" : "Lynx"
+      },
+      {
+        "abbreviation" : "Cam",
+        "de" : "Giraffe",
+        "en" : "Camelopardalis"
+      },
+      {
+        "abbreviation" : "Cep",
+        "de" : "Kepheus",
+        "en" : "Cepheus"
+      },
+      {
+        "abbreviation" : "UMi",
+        "de" : "Kleiner Bär",
+        "en" : "Ursa Minor"
+      },
+      {
+        "abbreviation" : "Oct",
+        "de" : "Oktant",
+        "en" : "Octans"
+      },
+      {
+        "abbreviation" : "Vol",
+        "de" : "Fliegender Fisch",
+        "en" : "Volans"
+      },
+      {
+        "abbreviation" : "Vel",
+        "de" : "Segel des Schiffs",
+        "en" : "Vela"
+      },
+      {
+        "abbreviation" : "Pyx",
+        "de" : "Schiffskompass",
+        "en" : "Pyxis"
+      },
+      {
+        "abbreviation" : "Hya",
+        "de" : "Wasserschlange",
+        "en" : "Hydra"
+      },
+      {
+        "abbreviation" : "Cnc",
+        "de" : "Krebs",
+        "en" : "Cancer"
+      },
+      {
+        "abbreviation" : "Lyn",
+        "de" : "Luchs",
+        "en" : "Lynx"
+      },
+      {
+        "abbreviation" : "UMa",
+        "de" : "Großer Bär",
+        "en" : "Ursa Major"
+      },
+      {
+        "abbreviation" : "Cam",
+        "de" : "Giraffe",
+        "en" : "Camelopardalis"
+      },
+      {
+        "abbreviation" : "UMi",
+        "de" : "Kleiner Bär",
+        "en" : "Ursa Minor"
+      },
+      {
+        "abbreviation" : "Oct",
+        "de" : "Oktant",
+        "en" : "Octans"
+      },
+      {
+        "abbreviation" : "Car",
+        "de" : "Kiel des Schiffs",
+        "en" : "Carina"
+      },
+      {
+        "abbreviation" : "Vel",
+        "de" : "Segel des Schiffs",
+        "en" : "Vela"
+      },
+      {
+        "abbreviation" : "Hya",
+        "de" : "Wasserschlange",
+        "en" : "Hydra"
+      },
+      {
+        "abbreviation" : "Sex",
+        "de" : "Sextant",
+        "en" : "Sextans"
+      },
+      {
+        "abbreviation" : "Leo",
+        "de" : "Löwe",
+        "en" : "Leo"
+      },
+      {
+        "abbreviation" : "UMa",
+        "de" : "Großer Bär",
+        "en" : "Ursa Major"
+      },
+      {
+        "abbreviation" : "UMa",
+        "de" : "Großer Bär",
+        "en" : "Ursa Major"
+      },
+      {
+        "abbreviation" : "Cam",
+        "de" : "Giraffe",
+        "en" : "Camelopardalis"
+      },
+      {
+        "abbreviation" : "UMi",
+        "de" : "Kleiner Bär",
+        "en" : "Ursa Minor"
+      },
+      {
+        "abbreviation" : "Oct",
+        "de" : "Oktant",
+        "en" : "Octans"
+      },
+      {
+        "abbreviation" : "Mus",
+        "de" : "Fliege",
+        "en" : "Musca"
+      },
+      {
+        "abbreviation" : "Cen",
+        "de" : "Zentaur",
+        "en" : "Centaurus"
+      },
+      {
+        "abbreviation" : "Crv",
+        "de" : "Rabe",
+        "en" : "Corvus"
+      },
+      {
+        "abbreviation" : "Vir",
+        "de" : "Jungfrau",
+        "en" : "Virgo"
+      },
+      {
+        "abbreviation" : "Com",
+        "de" : "Haar der Berenike",
+        "en" : "Coma Berenices"
+      },
+      {
+        "abbreviation" : "UMa",
+        "de" : "Großer Bär",
+        "en" : "Ursa Major"
+      },
+      {
+        "abbreviation" : "Dra",
+        "de" : "Drache",
+        "en" : "Draco"
+      },
+      {
+        "abbreviation" : "Cam",
+        "de" : "Giraffe",
+        "en" : "Camelopardalis"
+      },
+      {
+        "abbreviation" : "UMi",
+        "de" : "Kleiner Bär",
+        "en" : "Ursa Minor"
+      },
+      {
+        "abbreviation" : "Oct",
+        "de" : "Oktant",
+        "en" : "Octans"
+      },
+      {
+        "abbreviation" : "Mus",
+        "de" : "Fliege",
+        "en" : "Musca"
+      },
+      {
+        "abbreviation" : "Cen",
+        "de" : "Zentaur",
+        "en" : "Centaurus"
+      },
+      {
+        "abbreviation" : "Vir",
+        "de" : "Jungfrau",
+        "en" : "Virgo"
+      },
+      {
+        "abbreviation" : "Vir",
+        "de" : "Jungfrau",
+        "en" : "Virgo"
+      },
+      {
+        "abbreviation" : "Com",
+        "de" : "Haar der Berenike",
+        "en" : "Coma Berenices"
+      },
+      {
+        "abbreviation" : "CVn",
+        "de" : "Jagdhunde",
+        "en" : "Canes Venatici"
+      },
+      {
+        "abbreviation" : "UMi",
+        "de" : "Kleiner Bär",
+        "en" : "Ursa Minor"
+      },
+      {
+        "abbreviation" : "Cam",
+        "de" : "Giraffe",
+        "en" : "Camelopardalis"
+      },
+      {
+        "abbreviation" : "UMi",
+        "de" : "Kleiner Bär",
+        "en" : "Ursa Minor"
+      },
+      {
+        "abbreviation" : "Oct",
+        "de" : "Oktant",
+        "en" : "Octans"
+      },
+      {
+        "abbreviation" : "Aps",
+        "de" : "Paradiesvogel",
+        "en" : "Apus"
+      },
+      {
+        "abbreviation" : "Lup",
+        "de" : "Wolf",
+        "en" : "Lupus"
+      },
+      {
+        "abbreviation" : "Lib",
+        "de" : "Waage",
+        "en" : "Libra"
+      },
+      {
+        "abbreviation" : "Vir",
+        "de" : "Jungfrau",
+        "en" : "Virgo"
+      },
+      {
+        "abbreviation" : "Boo",
+        "de" : "Bärenhüter",
+        "en" : "Boötes"
+      },
+      {
+        "abbreviation" : "Boo",
+        "de" : "Bärenhüter",
+        "en" : "Boötes"
+      },
+      {
+        "abbreviation" : "UMi",
+        "de" : "Kleiner Bär",
+        "en" : "Ursa Minor"
+      },
+      {
+        "abbreviation" : "UMi",
+        "de" : "Kleiner Bär",
+        "en" : "Ursa Minor"
+      },
+      {
+        "abbreviation" : "UMi",
+        "de" : "Kleiner Bär",
+        "en" : "Ursa Minor"
+      },
+      {
+        "abbreviation" : "Oct",
+        "de" : "Oktant",
+        "en" : "Octans"
+      },
+      {
+        "abbreviation" : "Aps",
+        "de" : "Paradiesvogel",
+        "en" : "Apus"
+      },
+      {
+        "abbreviation" : "Nor",
+        "de" : "Winkelmaß",
+        "en" : "Norma"
+      },
+      {
+        "abbreviation" : "Oph",
+        "de" : "Schlangenträger",
+        "en" : "Ophiuchus"
+      },
+      {
+        "abbreviation" : "Oph",
+        "de" : "Schlangenträger",
+        "en" : "Ophiuchus"
+      },
+      {
+        "abbreviation" : "Her",
+        "de" : "Herkules",
+        "en" : "Hercules"
+      },
+      {
+        "abbreviation" : "Her",
+        "de" : "Herkules",
+        "en" : "Hercules"
+      },
+      {
+        "abbreviation" : "UMi",
+        "de" : "Kleiner Bär",
+        "en" : "Ursa Minor"
+      },
+      {
+        "abbreviation" : "UMi",
+        "de" : "Kleiner Bär",
+        "en" : "Ursa Minor"
+      },
+      {
+        "abbreviation" : "UMi",
+        "de" : "Kleiner Bär",
+        "en" : "Ursa Minor"
+      },
+      {
+        "abbreviation" : "Oct",
+        "de" : "Oktant",
+        "en" : "Octans"
+      },
+      {
+        "abbreviation" : "Aps",
+        "de" : "Paradiesvogel",
+        "en" : "Apus"
+      },
+      {
+        "abbreviation" : "CrA",
+        "de" : "Südliche Krone",
+        "en" : "Corona Australis"
+      },
+      {
+        "abbreviation" : "Sgr",
+        "de" : "Schütze",
+        "en" : "Sagittarius"
+      },
+      {
+        "abbreviation" : "Oph",
+        "de" : "Schlangenträger",
+        "en" : "Ophiuchus"
+      },
+      {
+        "abbreviation" : "Her",
+        "de" : "Herkules",
+        "en" : "Hercules"
+      },
+      {
+        "abbreviation" : "Her",
+        "de" : "Herkules",
+        "en" : "Hercules"
+      },
+      {
+        "abbreviation" : "Dra",
+        "de" : "Drache",
+        "en" : "Draco"
+      },
+      {
+        "abbreviation" : "Dra",
+        "de" : "Drache",
+        "en" : "Draco"
+      },
+      {
+        "abbreviation" : "UMi",
+        "de" : "Kleiner Bär",
+        "en" : "Ursa Minor"
+      },
+      {
+        "abbreviation" : "Oct",
+        "de" : "Oktant",
+        "en" : "Octans"
+      },
+      {
+        "abbreviation" : "Oct",
+        "de" : "Oktant",
+        "en" : "Octans"
+      },
+      {
+        "abbreviation" : "Sgr",
+        "de" : "Schütze",
+        "en" : "Sagittarius"
+      },
+      {
+        "abbreviation" : "Sgr",
+        "de" : "Schütze",
+        "en" : "Sagittarius"
+      },
+      {
+        "abbreviation" : "Aql",
+        "de" : "Adler",
+        "en" : "Aquila"
+      },
+      {
+        "abbreviation" : "Vul",
+        "de" : "Fuchs",
+        "en" : "Vulpecula"
+      },
+      {
+        "abbreviation" : "Cyg",
+        "de" : "Schwan",
+        "en" : "Cygnus"
+      },
+      {
+        "abbreviation" : "Dra",
+        "de" : "Drache",
+        "en" : "Draco"
+      },
+      {
+        "abbreviation" : "Dra",
+        "de" : "Drache",
+        "en" : "Draco"
+      },
+      {
+        "abbreviation" : "UMi",
+        "de" : "Kleiner Bär",
+        "en" : "Ursa Minor"
+      },
+      {
+        "abbreviation" : "Oct",
+        "de" : "Oktant",
+        "en" : "Octans"
+      },
+      {
+        "abbreviation" : "Oct",
+        "de" : "Oktant",
+        "en" : "Octans"
+      },
+      {
+        "abbreviation" : "Mic",
+        "de" : "Mikroskop",
+        "en" : "Microscopium"
+      },
+      {
+        "abbreviation" : "Cap",
+        "de" : "Steinbock",
+        "en" : "Capricornus"
+      },
+      {
+        "abbreviation" : "Aqr",
+        "de" : "Wassermann",
+        "en" : "Aquarius"
+      },
+      {
+        "abbreviation" : "Vul",
+        "de" : "Fuchs",
+        "en" : "Vulpecula"
+      },
+      {
+        "abbreviation" : "Cyg",
+        "de" : "Schwan",
+        "en" : "Cygnus"
+      },
+      {
+        "abbreviation" : "Cep",
+        "de" : "Kepheus",
+        "en" : "Cepheus"
+      },
+      {
+        "abbreviation" : "Cep",
+        "de" : "Kepheus",
+        "en" : "Cepheus"
+      },
+      {
+        "abbreviation" : "UMi",
+        "de" : "Kleiner Bär",
+        "en" : "Ursa Minor"
+      },
+      {
+        "abbreviation" : "Oct",
+        "de" : "Oktant",
+        "en" : "Octans"
+      },
+      {
+        "abbreviation" : "Oct",
+        "de" : "Oktant",
+        "en" : "Octans"
+      },
+      {
+        "abbreviation" : "Gru",
+        "de" : "Kranich",
+        "en" : "Grus"
+      },
+      {
+        "abbreviation" : "Aqr",
+        "de" : "Wassermann",
+        "en" : "Aquarius"
+      },
+      {
+        "abbreviation" : "Aqr",
+        "de" : "Wassermann",
+        "en" : "Aquarius"
+      },
+      {
+        "abbreviation" : "Peg",
+        "de" : "Pegasus",
+        "en" : "Pegasus"
+      },
+      {
+        "abbreviation" : "Lac",
+        "de" : "Eidechse",
+        "en" : "Lacerta"
+      },
+      {
+        "abbreviation" : "Cep",
+        "de" : "Kepheus",
+        "en" : "Cepheus"
+      },
+      {
+        "abbreviation" : "Cep",
+        "de" : "Kepheus",
+        "en" : "Cepheus"
+      },
+      {
+        "abbreviation" : "UMi",
+        "de" : "Kleiner Bär",
+        "en" : "Ursa Minor"
+      },
+      {
+        "abbreviation" : "And",
+        "de" : "Andromeda",
+        "en" : "Andromeda"
+      },
+      {
+        "abbreviation" : "And",
+        "de" : "Andromeda",
+        "en" : "Andromeda"
+      },
+      {
+        "abbreviation" : "Ori",
+        "de" : "Orion",
+        "en" : "Orion"
+      },
+      {
+        "abbreviation" : "And",
+        "de" : "Andromeda",
+        "en" : "Andromeda"
+      },
+      {
+        "abbreviation" : "UMi",
+        "de" : "Kleiner Bär",
+        "en" : "Ursa Minor"
+      },
+      {
+        "abbreviation" : "Cen",
+        "de" : "Zentaur",
+        "en" : "Centaurus"
+      },
+      {
+        "abbreviation" : "UMi",
+        "de" : "Kleiner Bär",
+        "en" : "Ursa Minor"
+      },
+      {
+        "abbreviation" : "Oct",
+        "de" : "Oktant",
+        "en" : "Octans"
+      }
+    ]
+  }
+}

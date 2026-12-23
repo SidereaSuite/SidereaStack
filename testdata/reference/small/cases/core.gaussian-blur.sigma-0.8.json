@@ -1,0 +1,35 @@
+{
+  "format" : 1,
+  "id" : "core.gaussian-blur.sigma-0.8",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb",
+      "width" : 48
+    }
+  ],
+  "operation" : "gaussianBlurred",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/core.gaussian-blur.sigma-0.8.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "sigma" : 0.80000000000000004
+  },
+  "tolerance" : "convolution"
+}

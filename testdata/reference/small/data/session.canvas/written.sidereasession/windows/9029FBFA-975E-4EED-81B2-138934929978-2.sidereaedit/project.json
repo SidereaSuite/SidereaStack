@@ -1,0 +1,17 @@
+{
+  "source" : {
+    "kind" : "file",
+    "path" : "\/sky\/frame-3.fits",
+    "rawSensorData" : false
+  },
+  "steps" : [
+    {
+      "moduleID" : "builtin.invert",
+      "moduleName" : "Invert",
+      "parameters" : {
+
+      }
+    }
+  ],
+  "version" : 1
+}

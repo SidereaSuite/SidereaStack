@@ -1,0 +1,12 @@
+{"version": 1, "name": "Missing", "timeZone": "Europe/Berlin",
+ "frames": [
+  {"path": "@CASE@/frames/light-1.fits", "group": "lights"},
+  {"path": "@CASE@/frames/gone-1.fits", "group": "lights", "excluded": true, "bookmark": "AQID", "session": "night-2026-04-20"},
+  {"path": "@CASE@/frames/light-2.fits", "group": "lights", "keep": true},
+  {"path": "@CASE@/frames/light-2.fits", "group": "darks"},
+  {"path": "@CASE@/frames/gone-2.fits", "group": "lights"},
+  {"path": "@CASE@/frames/dark-1.fits", "group": "darks"},
+  {"path": "@CASE@/frames/garbage.fits", "group": "darks", "session": "night-2026-04-20"},
+  {"path": "@CASE@/frames/gone-3.fits", "group": "flats", "sessions": ["night-2026-04-20", "night-2026-04-21"]},
+  {"path": "@CASE@/frames/gone-4.fits", "group": "unsorted", "keep": true}
+ ]}

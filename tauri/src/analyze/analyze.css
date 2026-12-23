@@ -1,0 +1,59 @@
+/* The Analyze step's own look (SIDEREA-259) is the Carbon tokens and the Frames step's building blocks (`frames/frames.css`); this file only
+   holds what the step needs beyond them. */
+.analyze-step {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+}
+.analyze-split {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(140px, 32%) minmax(0, 1fr);
+}
+.analyze-lower {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr);
+  border-top: var(--hairline) solid var(--line);
+}
+.analyze-right {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+}
+.analyze-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-8);
+  color: var(--muted);
+  text-align: center;
+}
+.analyze-empty h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--fs-l, 16px);
+}
+.analyze-message {
+  margin: 0;
+  padding: var(--s-6) var(--s-12);
+  color: var(--danger);
+  background: var(--chrome);
+  border-bottom: var(--hairline) solid var(--line);
+}
+
+/* Check boxes, sliders and the progress bar follow the accent (and so stay red under Red Light); pop-ups look like the ones of the panels. */
+.analyze-step :is(input[type="checkbox"], input[type="range"], progress) {
+  accent-color: var(--accent);
+}
+.analyze-step select {
+  height: var(--h-field);
+  background: var(--field);
+  border: var(--hairline) solid var(--line-strong);
+  border-radius: var(--r);
+}

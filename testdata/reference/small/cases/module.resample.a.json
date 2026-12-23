@@ -1,0 +1,37 @@
+{
+  "format" : 1,
+  "id" : "module.resample.a",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.resample",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/module.resample.a.result.f32",
+      "height" : 16,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 16
+    }
+  ],
+  "parameters" : {
+    "factor" : 0.25148668593658713,
+    "interpolation" : "lanczos3",
+    "method" : "bin3"
+  },
+  "tolerance" : "interpolation"
+}

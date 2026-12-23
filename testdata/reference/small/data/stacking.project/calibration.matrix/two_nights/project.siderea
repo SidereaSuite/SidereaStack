@@ -1,0 +1,77 @@
+{
+  "frames" : [
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/la-1.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/la-2.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/la-3.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/lb-1.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/lb-2.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/lbd-1.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/lbd-2.fits"
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-60-1.fits"
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-60-2.fits"
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-60-3.fits"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/fc-1.fits",
+      "session" : "night-2026-04-20"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/fc-2.fits",
+      "session" : "night-2026-04-20"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/fd-1.fits"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/fd-2.fits"
+    }
+  ],
+  "masterChoices" : [
+    {
+      "kind" : "dark",
+      "master" : "master-dark-60",
+      "set" : "60"
+    },
+    {
+      "kind" : "flat",
+      "master" : "master-flat-Ha",
+      "set" : "Ha"
+    }
+  ],
+  "name" : "Two nights",
+  "timeZone" : "Europe/Berlin",
+  "version" : 1
+}

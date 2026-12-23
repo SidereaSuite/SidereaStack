@@ -1,0 +1,35 @@
+{
+  "format" : 1,
+  "id" : "core.debayer.gbrg",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/mosaic-gbrg.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "gbrg"
+      },
+      "name" : "mosaic-gbrg",
+      "width" : 48
+    }
+  ],
+  "operation" : "debayered",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/core.debayer.gbrg.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "pattern" : "gbrg"
+  },
+  "tolerance" : "convolution"
+}

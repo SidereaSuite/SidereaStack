@@ -1,0 +1,37 @@
+[package]
+name = "stack-stacking"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Multi-frame stacking pipeline of Siderea Stack"
+
+[dependencies]
+stack-core = { path = "../core" }
+stack-io = { path = "../io" }
+# Plate solving for the reference frame of a run (SIDEREA-254): the stored solutions, the solver and the sky overlay of a solved image.
+stack-astrometry = { path = "../astrometry" }
+# Time zones for capture nights (time.rs). The tz database is bundled, so no system tzdata is needed (Windows has none).
+jiff = { version = "1", default-features = false, features = ["std", "tzdb-bundle-always"] }
+# Project manifest and recent-projects list (JSON, bookmarks as base64) — SIDEREA-246.
+serde = { version = "1", features = ["derive"] }
+# float_roundtrip: the file stamps of the step records are f64 seconds and must read back exactly, or a cache hit fails at random.
+serde_json = { version = "1", features = ["float_roundtrip"] }
+base64 = "0.22"
+# File name text is cut at user-perceived characters, like Swift's `Character` (master_naming.rs).
+unicode-segmentation = "1"
+# The frame report's PDF (SIDEREA-254): krilla writes the tagged PDF/UA, harfrust shapes the text (krilla's own `simple-text` feature would
+# pull the unmaintained rustybuzz, RUSTSEC-2026-0206). The font is the bundled IBM Plex Sans, as in the export overlay.
+krilla = { version = "0.8.2", default-features = false }
+harfrust = "0.16.2"
+# The id of the overlay preset a project's export overlay came from (project_export_overlay.rs); the type of stack-io's presets.
+uuid = "1"
+
+[dev-dependencies]
+# Compares results with the Swift core (SIDEREA-232); a dev-dependency of every crate that has reference cases.
+stack-reference = { path = "../reference" }
+# Reads the frame report PDF back to check its page breaks and tags (SIDEREA-254); test only.
+lopdf = { version = "0.48.0", default-features = false }
+
+[lints]
+workspace = true

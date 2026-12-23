@@ -1,0 +1,445 @@
+{
+ "source": "The 88 IAU constellations: abbreviations and English names as in the IAU boundary table; German names are the common ones.",
+ "constellations": [
+  {
+   "abbreviation": "And",
+   "en": "Andromeda",
+   "de": "Andromeda"
+  },
+  {
+   "abbreviation": "Ant",
+   "en": "Antlia",
+   "de": "Luftpumpe"
+  },
+  {
+   "abbreviation": "Aps",
+   "en": "Apus",
+   "de": "Paradiesvogel"
+  },
+  {
+   "abbreviation": "Aqr",
+   "en": "Aquarius",
+   "de": "Wassermann"
+  },
+  {
+   "abbreviation": "Aql",
+   "en": "Aquila",
+   "de": "Adler"
+  },
+  {
+   "abbreviation": "Ara",
+   "en": "Ara",
+   "de": "Altar"
+  },
+  {
+   "abbreviation": "Ari",
+   "en": "Aries",
+   "de": "Widder"
+  },
+  {
+   "abbreviation": "Aur",
+   "en": "Auriga",
+   "de": "Fuhrmann"
+  },
+  {
+   "abbreviation": "Boo",
+   "en": "Boötes",
+   "de": "Bärenhüter"
+  },
+  {
+   "abbreviation": "Cae",
+   "en": "Caelum",
+   "de": "Grabstichel"
+  },
+  {
+   "abbreviation": "Cam",
+   "en": "Camelopardalis",
+   "de": "Giraffe"
+  },
+  {
+   "abbreviation": "Cnc",
+   "en": "Cancer",
+   "de": "Krebs"
+  },
+  {
+   "abbreviation": "CVn",
+   "en": "Canes Venatici",
+   "de": "Jagdhunde"
+  },
+  {
+   "abbreviation": "CMa",
+   "en": "Canis Major",
+   "de": "Großer Hund"
+  },
+  {
+   "abbreviation": "CMi",
+   "en": "Canis Minor",
+   "de": "Kleiner Hund"
+  },
+  {
+   "abbreviation": "Cap",
+   "en": "Capricornus",
+   "de": "Steinbock"
+  },
+  {
+   "abbreviation": "Car",
+   "en": "Carina",
+   "de": "Kiel des Schiffs"
+  },
+  {
+   "abbreviation": "Cas",
+   "en": "Cassiopeia",
+   "de": "Kassiopeia"
+  },
+  {
+   "abbreviation": "Cen",
+   "en": "Centaurus",
+   "de": "Zentaur"
+  },
+  {
+   "abbreviation": "Cep",
+   "en": "Cepheus",
+   "de": "Kepheus"
+  },
+  {
+   "abbreviation": "Cet",
+   "en": "Cetus",
+   "de": "Walfisch"
+  },
+  {
+   "abbreviation": "Cha",
+   "en": "Chamaeleon",
+   "de": "Chamäleon"
+  },
+  {
+   "abbreviation": "Cir",
+   "en": "Circinus",
+   "de": "Zirkel"
+  },
+  {
+   "abbreviation": "Col",
+   "en": "Columba",
+   "de": "Taube"
+  },
+  {
+   "abbreviation": "Com",
+   "en": "Coma Berenices",
+   "de": "Haar der Berenike"
+  },
+  {
+   "abbreviation": "CrA",
+   "en": "Corona Australis",
+   "de": "Südliche Krone"
+  },
+  {
+   "abbreviation": "CrB",
+   "en": "Corona Borealis",
+   "de": "Nördliche Krone"
+  },
+  {
+   "abbreviation": "Crv",
+   "en": "Corvus",
+   "de": "Rabe"
+  },
+  {
+   "abbreviation": "Crt",
+   "en": "Crater",
+   "de": "Becher"
+  },
+  {
+   "abbreviation": "Cru",
+   "en": "Crux",
+   "de": "Kreuz des Südens"
+  },
+  {
+   "abbreviation": "Cyg",
+   "en": "Cygnus",
+   "de": "Schwan"
+  },
+  {
+   "abbreviation": "Del",
+   "en": "Delphinus",
+   "de": "Delphin"
+  },
+  {
+   "abbreviation": "Dor",
+   "en": "Dorado",
+   "de": "Schwertfisch"
+  },
+  {
+   "abbreviation": "Dra",
+   "en": "Draco",
+   "de": "Drache"
+  },
+  {
+   "abbreviation": "Equ",
+   "en": "Equuleus",
+   "de": "Füllen"
+  },
+  {
+   "abbreviation": "Eri",
+   "en": "Eridanus",
+   "de": "Eridanus"
+  },
+  {
+   "abbreviation": "For",
+   "en": "Fornax",
+   "de": "Chemischer Ofen"
+  },
+  {
+   "abbreviation": "Gem",
+   "en": "Gemini",
+   "de": "Zwillinge"
+  },
+  {
+   "abbreviation": "Gru",
+   "en": "Grus",
+   "de": "Kranich"
+  },
+  {
+   "abbreviation": "Her",
+   "en": "Hercules",
+   "de": "Herkules"
+  },
+  {
+   "abbreviation": "Hor",
+   "en": "Horologium",
+   "de": "Pendeluhr"
+  },
+  {
+   "abbreviation": "Hya",
+   "en": "Hydra",
+   "de": "Wasserschlange"
+  },
+  {
+   "abbreviation": "Hyi",
+   "en": "Hydrus",
+   "de": "Kleine Wasserschlange"
+  },
+  {
+   "abbreviation": "Ind",
+   "en": "Indus",
+   "de": "Inder"
+  },
+  {
+   "abbreviation": "Lac",
+   "en": "Lacerta",
+   "de": "Eidechse"
+  },
+  {
+   "abbreviation": "Leo",
+   "en": "Leo",
+   "de": "Löwe"
+  },
+  {
+   "abbreviation": "LMi",
+   "en": "Leo Minor",
+   "de": "Kleiner Löwe"
+  },
+  {
+   "abbreviation": "Lep",
+   "en": "Lepus",
+   "de": "Hase"
+  },
+  {
+   "abbreviation": "Lib",
+   "en": "Libra",
+   "de": "Waage"
+  },
+  {
+   "abbreviation": "Lup",
+   "en": "Lupus",
+   "de": "Wolf"
+  },
+  {
+   "abbreviation": "Lyn",
+   "en": "Lynx",
+   "de": "Luchs"
+  },
+  {
+   "abbreviation": "Lyr",
+   "en": "Lyra",
+   "de": "Leier"
+  },
+  {
+   "abbreviation": "Men",
+   "en": "Mensa",
+   "de": "Tafelberg"
+  },
+  {
+   "abbreviation": "Mic",
+   "en": "Microscopium",
+   "de": "Mikroskop"
+  },
+  {
+   "abbreviation": "Mon",
+   "en": "Monoceros",
+   "de": "Einhorn"
+  },
+  {
+   "abbreviation": "Mus",
+   "en": "Musca",
+   "de": "Fliege"
+  },
+  {
+   "abbreviation": "Nor",
+   "en": "Norma",
+   "de": "Winkelmaß"
+  },
+  {
+   "abbreviation": "Oct",
+   "en": "Octans",
+   "de": "Oktant"
+  },
+  {
+   "abbreviation": "Oph",
+   "en": "Ophiuchus",
+   "de": "Schlangenträger"
+  },
+  {
+   "abbreviation": "Ori",
+   "en": "Orion",
+   "de": "Orion"
+  },
+  {
+   "abbreviation": "Pav",
+   "en": "Pavo",
+   "de": "Pfau"
+  },
+  {
+   "abbreviation": "Peg",
+   "en": "Pegasus",
+   "de": "Pegasus"
+  },
+  {
+   "abbreviation": "Per",
+   "en": "Perseus",
+   "de": "Perseus"
+  },
+  {
+   "abbreviation": "Phe",
+   "en": "Phoenix",
+   "de": "Phönix"
+  },
+  {
+   "abbreviation": "Pic",
+   "en": "Pictor",
+   "de": "Maler"
+  },
+  {
+   "abbreviation": "Psc",
+   "en": "Pisces",
+   "de": "Fische"
+  },
+  {
+   "abbreviation": "PsA",
+   "en": "Piscis Austrinus",
+   "de": "Südlicher Fisch"
+  },
+  {
+   "abbreviation": "Pup",
+   "en": "Puppis",
+   "de": "Achterdeck des Schiffs"
+  },
+  {
+   "abbreviation": "Pyx",
+   "en": "Pyxis",
+   "de": "Schiffskompass"
+  },
+  {
+   "abbreviation": "Ret",
+   "en": "Reticulum",
+   "de": "Netz"
+  },
+  {
+   "abbreviation": "Sge",
+   "en": "Sagitta",
+   "de": "Pfeil"
+  },
+  {
+   "abbreviation": "Sgr",
+   "en": "Sagittarius",
+   "de": "Schütze"
+  },
+  {
+   "abbreviation": "Sco",
+   "en": "Scorpius",
+   "de": "Skorpion"
+  },
+  {
+   "abbreviation": "Scl",
+   "en": "Sculptor",
+   "de": "Bildhauer"
+  },
+  {
+   "abbreviation": "Sct",
+   "en": "Scutum",
+   "de": "Schild"
+  },
+  {
+   "abbreviation": "Ser",
+   "en": "Serpens",
+   "de": "Schlange"
+  },
+  {
+   "abbreviation": "Sex",
+   "en": "Sextans",
+   "de": "Sextant"
+  },
+  {
+   "abbreviation": "Tau",
+   "en": "Taurus",
+   "de": "Stier"
+  },
+  {
+   "abbreviation": "Tel",
+   "en": "Telescopium",
+   "de": "Teleskop"
+  },
+  {
+   "abbreviation": "Tri",
+   "en": "Triangulum",
+   "de": "Dreieck"
+  },
+  {
+   "abbreviation": "TrA",
+   "en": "Triangulum Australe",
+   "de": "Südliches Dreieck"
+  },
+  {
+   "abbreviation": "Tuc",
+   "en": "Tucana",
+   "de": "Tukan"
+  },
+  {
+   "abbreviation": "UMa",
+   "en": "Ursa Major",
+   "de": "Großer Bär"
+  },
+  {
+   "abbreviation": "UMi",
+   "en": "Ursa Minor",
+   "de": "Kleiner Bär"
+  },
+  {
+   "abbreviation": "Vel",
+   "en": "Vela",
+   "de": "Segel des Schiffs"
+  },
+  {
+   "abbreviation": "Vir",
+   "en": "Virgo",
+   "de": "Jungfrau"
+  },
+  {
+   "abbreviation": "Vol",
+   "en": "Volans",
+   "de": "Fliegender Fisch"
+  },
+  {
+   "abbreviation": "Vul",
+   "en": "Vulpecula",
+   "de": "Fuchs"
+  }
+ ]
+}

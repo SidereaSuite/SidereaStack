@@ -1,0 +1,41 @@
+{
+  "format" : 1,
+  "id" : "module.color-calibration.a",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb-wide.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb-wide",
+      "width" : 64
+    }
+  ],
+  "operation" : "builtin.color-calibration",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/module.color-calibration.a.result.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 64
+    }
+  ],
+  "parameters" : {
+    "blue" : 0.316227766016838,
+    "camera" : "osc-nominal",
+    "filter" : "uv-ir-cut-nominal",
+    "green" : 0.316227766016838,
+    "mode" : "stars",
+    "ownCurve" : null,
+    "red" : 0.316227766016838
+  },
+  "tolerance" : "accumulation"
+}

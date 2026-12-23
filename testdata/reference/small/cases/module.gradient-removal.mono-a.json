@@ -1,0 +1,38 @@
+{
+  "format" : 1,
+  "id" : "module.gradient-removal.mono-a",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/mono.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "mono",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.gradient-removal",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/module.gradient-removal.mono-a.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "degree" : 2,
+    "mode" : "divide",
+    "samples" : 11,
+    "tolerance" : 1.6000000000000001
+  },
+  "tolerance" : "accumulation"
+}

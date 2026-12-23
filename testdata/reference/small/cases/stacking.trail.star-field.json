@@ -1,0 +1,64 @@
+{
+  "format" : 1,
+  "id" : "stacking.trail.star-field",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/trail-star-field-image.f32",
+      "height" : 192,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "trail-star-field-image",
+      "width" : 256
+    }
+  ],
+  "note" : "A streak at 20 degrees through a star field, with bright stars on the line every 31 px (the stars are no part of the trail).",
+  "operation" : "TrailDetector.detect + maskedByTrails",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/stacking.trail.star-field.masked.f32",
+      "height" : 192,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "masked",
+      "width" : 256
+    }
+  ],
+  "parameters" : {
+    "detector" : {
+      "detection_sigma" : 3,
+      "max_gap" : 3,
+      "max_trails" : 8,
+      "max_working_dimension" : 1024,
+      "min_aspect" : 15,
+      "min_fill" : 0.59999999999999998,
+      "min_length_fraction" : 0.10000000000000001,
+      "min_length_pixels" : 32
+    }
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "blanked" : 2028,
+    "trails" : [
+      {
+        "rho" : 46.143669870989577,
+        "segments" : [
+          [
+            255.62027043315004,
+            142.37700222180655,
+            0.095646433178453449,
+            49.153569453690722
+          ]
+        ],
+        "theta" : 1.9206224865054582,
+        "width" : 3.625319097848184
+      }
+    ]
+  },
+  "values_tolerance" : "measured"
+}

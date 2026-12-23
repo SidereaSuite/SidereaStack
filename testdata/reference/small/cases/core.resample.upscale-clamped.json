@@ -1,0 +1,44 @@
+{
+  "format" : 1,
+  "id" : "core.resample.upscale-clamped",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb",
+      "width" : 48
+    }
+  ],
+  "operation" : "resampled",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/core.resample.upscale-clamped.result.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 64
+    }
+  ],
+  "parameters" : {
+    "clamping_positions" : true,
+    "height" : 64,
+    "interpolation" : "lanczos3",
+    "transform" : {
+      "rotation" : 0,
+      "scale" : 0.75,
+      "tx" : 0,
+      "ty" : 0
+    },
+    "width" : 64
+  },
+  "tolerance" : "interpolation"
+}

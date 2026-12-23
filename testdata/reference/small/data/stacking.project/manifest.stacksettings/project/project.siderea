@@ -1,0 +1,28 @@
+{
+  "frames" : [
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/light-1.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/light-2.fits"
+    }
+  ],
+  "name" : "Settings",
+  "stackSettings" : {
+    "addsMastersToLibrary" : true,
+    "bayerOverride" : "grbg",
+    "correctsCosmetics" : false,
+    "highSigma" : 3.25,
+    "lowSigma" : 2.5,
+    "makesRejectionMap" : true,
+    "mirrorsResults" : false,
+    "mosaic" : true,
+    "normalizes" : false,
+    "reference" : "@CASE@/frames/light-2.fits",
+    "savesDiskSpace" : true
+  },
+  "timeZone" : "Europe/Berlin",
+  "version" : 1
+}

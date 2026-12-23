@@ -1,0 +1,43 @@
+{
+  "frames" : [
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/la-1.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/lb-1.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/lb-2.fits"
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-60-1.fits"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/fc-1.fits"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/fc-2.fits"
+    },
+    {
+      "group" : "bias",
+      "path" : "@CASE@/frames/bias-1.fits"
+    }
+  ],
+  "name" : "Excluded night",
+  "sessions" : [
+    {
+      "excluded" : true,
+      "id" : "night-2026-04-21",
+      "name" : "Backyard",
+      "night" : "2026-04-21"
+    }
+  ],
+  "timeZone" : "Europe/Berlin",
+  "version" : 1
+}

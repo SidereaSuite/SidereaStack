@@ -1,0 +1,64 @@
+/* What the Frames step adds to the Carbon tokens (SIDEREA-257): the colours of the frame groups (`Theme.Colors.frame*` of the Swift app) and the
+   small building blocks its dialogs and pages share. */
+:root,
+[data-theme="dark"] {
+  --frame-light: #e8c77a;
+  --frame-dark: #9b8ce0;
+  --frame-flat: #5fb8c9;
+  --frame-bias: #8fbf7a;
+}
+[data-theme="light"] {
+  --frame-light: #6f5209;
+  --frame-dark: #5847a7;
+  --frame-flat: #185f6e;
+  --frame-bias: #366127;
+}
+[data-theme="redlight"] {
+  --frame-light: var(--series-2);
+  --frame-dark: var(--series-2);
+  --frame-flat: var(--series-2);
+  --frame-bias: var(--series-2);
+}
+
+.fr-btn-ghost {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  height: var(--h-btn);
+  padding: 0 var(--s-8);
+  border-radius: var(--r);
+}
+.fr-btn-ghost:hover:not(:disabled) {
+  background: var(--raised-h);
+  color: var(--text);
+}
+.fr-btn-ghost:disabled {
+  opacity: var(--o-disabled);
+}
+.fr-field {
+  height: var(--h-field);
+  padding: 0 var(--s-8);
+  background: var(--field);
+  border: var(--hairline) solid var(--line-strong);
+  border-radius: var(--r);
+  user-select: text;
+  -webkit-user-select: text;
+}
+.fr-muted {
+  color: var(--muted);
+}
+.fr-title {
+  font-size: var(--fs);
+  font-weight: var(--fw-strong);
+}
+.fr-tag {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Switches and check boxes follow the accent (and so stay red under Red Light). */
+.step input[type="checkbox"] {
+  accent-color: var(--accent);
+}

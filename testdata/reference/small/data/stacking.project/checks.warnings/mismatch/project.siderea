@@ -1,0 +1,67 @@
+{
+  "frames" : [
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/la-1.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/la-2.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/l-big.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/l-gain200.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/l-mono.fits"
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-60.fits"
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-30.fits"
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-warm.fits"
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-gain50.fits"
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-wide.fits"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/flat-L.fits"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/flat-Ha.fits"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/flat-rgb.fits"
+    },
+    {
+      "group" : "bias",
+      "path" : "@CASE@/frames/bias-1.fits"
+    },
+    {
+      "group" : "unsorted",
+      "path" : "@CASE@/frames/unknown-1.fits"
+    }
+  ],
+  "name" : "mismatch",
+  "timeZone" : "Europe/Berlin",
+  "version" : 1
+}

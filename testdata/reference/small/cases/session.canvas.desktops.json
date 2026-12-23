@@ -1,0 +1,1113 @@
+{
+  "format" : 1,
+  "id" : "session.canvas.desktops",
+  "inputs" : [
+
+  ],
+  "note" : "CanvasDesktops: a sequence of steps; see CanvasSessionCases.swift.",
+  "operation" : "session.canvas.desktops",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+    "canvas" : {
+      "height" : 700,
+      "width" : 1000,
+      "x" : 0,
+      "y" : 0
+    }
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "steps" : [
+      {
+        "result" : null,
+        "state" : {
+          "activeIndex" : 0,
+          "desktops" : [
+            {
+              "activeID" : 3,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 10,
+                    "y" : 10
+                  },
+                  "id" : 1,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                },
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 20,
+                    "y" : 20
+                  },
+                  "id" : 2,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                },
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 30,
+                    "y" : 30
+                  },
+                  "id" : 3,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                }
+              ]
+            }
+          ],
+          "labels" : [
+            "Desktop 1"
+          ],
+          "names" : [
+            ""
+          ],
+          "titles" : [
+            "Desktop 1"
+          ]
+        },
+        "step" : "add 3 windows"
+      },
+      {
+        "result" : 1,
+        "state" : {
+          "activeIndex" : 1,
+          "desktops" : [
+            {
+              "activeID" : 3,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 10,
+                    "y" : 10
+                  },
+                  "id" : 1,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                },
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 20,
+                    "y" : 20
+                  },
+                  "id" : 2,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                },
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 30,
+                    "y" : 30
+                  },
+                  "id" : 3,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                }
+              ]
+            },
+            {
+              "activeID" : null,
+              "windows" : [
+
+              ]
+            }
+          ],
+          "labels" : [
+            "Desktop 1",
+            "Desktop 2"
+          ],
+          "names" : [
+            "",
+            ""
+          ],
+          "titles" : [
+            "Desktop 1",
+            "Desktop 2"
+          ]
+        },
+        "step" : "add desktop"
+      },
+      {
+        "result" : null,
+        "state" : {
+          "activeIndex" : 1,
+          "desktops" : [
+            {
+              "activeID" : 3,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 20,
+                    "y" : 20
+                  },
+                  "id" : 2,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                },
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 30,
+                    "y" : 30
+                  },
+                  "id" : 3,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                }
+              ]
+            },
+            {
+              "activeID" : 1,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 24,
+                    "y" : 24
+                  },
+                  "id" : 1,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                }
+              ]
+            }
+          ],
+          "labels" : [
+            "Desktop 1",
+            "Desktop 2"
+          ],
+          "names" : [
+            "",
+            ""
+          ],
+          "titles" : [
+            "Desktop 1",
+            "Desktop 2"
+          ]
+        },
+        "step" : "move 1 to desktop 1"
+      },
+      {
+        "result" : null,
+        "state" : {
+          "activeIndex" : 1,
+          "desktops" : [
+            {
+              "activeID" : 3,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 20,
+                    "y" : 20
+                  },
+                  "id" : 2,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                },
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 30,
+                    "y" : 30
+                  },
+                  "id" : 3,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                }
+              ]
+            },
+            {
+              "activeID" : 4,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 24,
+                    "y" : 24
+                  },
+                  "id" : 1,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                },
+                {
+                  "frame" : {
+                    "height" : 400,
+                    "width" : 500,
+                    "x" : 0,
+                    "y" : 0
+                  },
+                  "id" : 4,
+                  "isMinimized" : false,
+                  "state" : "maximized"
+                }
+              ]
+            }
+          ],
+          "labels" : [
+            "Desktop 1",
+            "Desktop 2"
+          ],
+          "names" : [
+            "",
+            ""
+          ],
+          "titles" : [
+            "Desktop 1",
+            "Desktop 2"
+          ]
+        },
+        "step" : "add 4 to the shown desktop"
+      },
+      {
+        "result" : true,
+        "state" : {
+          "activeIndex" : 1,
+          "desktops" : [
+            {
+              "activeID" : 3,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 30,
+                    "y" : 30
+                  },
+                  "id" : 3,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                }
+              ]
+            },
+            {
+              "activeID" : 4,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 24,
+                    "y" : 24
+                  },
+                  "id" : 1,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                },
+                {
+                  "frame" : {
+                    "height" : 400,
+                    "width" : 500,
+                    "x" : 0,
+                    "y" : 0
+                  },
+                  "id" : 4,
+                  "isMinimized" : false,
+                  "state" : "maximized"
+                }
+              ]
+            },
+            {
+              "activeID" : 2,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 24,
+                    "y" : 24
+                  },
+                  "id" : 2,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                }
+              ]
+            }
+          ],
+          "labels" : [
+            "Desktop 1",
+            "Desktop 2",
+            "Desktop 3"
+          ],
+          "names" : [
+            "",
+            "",
+            ""
+          ],
+          "titles" : [
+            "Desktop 1",
+            "Desktop 2",
+            "Desktop 3"
+          ]
+        },
+        "step" : "move 2 to a new desktop"
+      },
+      {
+        "result" : null,
+        "state" : {
+          "activeIndex" : 1,
+          "desktops" : [
+            {
+              "activeID" : 3,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 30,
+                    "y" : 30
+                  },
+                  "id" : 3,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                }
+              ]
+            },
+            {
+              "activeID" : 4,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 24,
+                    "y" : 24
+                  },
+                  "id" : 1,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                },
+                {
+                  "frame" : {
+                    "height" : 400,
+                    "width" : 500,
+                    "x" : 0,
+                    "y" : 0
+                  },
+                  "id" : 4,
+                  "isMinimized" : false,
+                  "state" : "maximized"
+                }
+              ]
+            },
+            {
+              "activeID" : 2,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 24,
+                    "y" : 24
+                  },
+                  "id" : 2,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                }
+              ]
+            }
+          ],
+          "labels" : [
+            "1 · Lights and\tdarks",
+            "2 · éééééééééééééééééééééééééééééééééééééééé",
+            "3 · Finish"
+          ],
+          "names" : [
+            "Lights and\tdarks",
+            "éééééééééééééééééééééééééééééééééééééééé",
+            "Finish"
+          ],
+          "titles" : [
+            "Lights and\tdarks",
+            "éééééééééééééééééééééééééééééééééééééééé",
+            "Finish"
+          ]
+        },
+        "step" : "rename"
+      },
+      {
+        "result" : null,
+        "state" : {
+          "activeIndex" : 2,
+          "desktops" : [
+            {
+              "activeID" : 3,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 30,
+                    "y" : 30
+                  },
+                  "id" : 3,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                }
+              ]
+            },
+            {
+              "activeID" : 4,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 24,
+                    "y" : 24
+                  },
+                  "id" : 1,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                },
+                {
+                  "frame" : {
+                    "height" : 400,
+                    "width" : 500,
+                    "x" : 0,
+                    "y" : 0
+                  },
+                  "id" : 4,
+                  "isMinimized" : false,
+                  "state" : "maximized"
+                }
+              ]
+            },
+            {
+              "activeID" : 2,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 24,
+                    "y" : 24
+                  },
+                  "id" : 2,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                }
+              ]
+            }
+          ],
+          "labels" : [
+            "1 · Lights and\tdarks",
+            "2 · éééééééééééééééééééééééééééééééééééééééé",
+            "3 · Finish"
+          ],
+          "names" : [
+            "Lights and\tdarks",
+            "éééééééééééééééééééééééééééééééééééééééé",
+            "Finish"
+          ],
+          "titles" : [
+            "Lights and\tdarks",
+            "éééééééééééééééééééééééééééééééééééééééé",
+            "Finish"
+          ]
+        },
+        "step" : "select 2"
+      },
+      {
+        "result" : null,
+        "state" : {
+          "activeIndex" : 2,
+          "desktops" : [
+            {
+              "activeID" : 3,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 30,
+                    "y" : 30
+                  },
+                  "id" : 3,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                }
+              ]
+            },
+            {
+              "activeID" : 4,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 24,
+                    "y" : 24
+                  },
+                  "id" : 1,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                },
+                {
+                  "frame" : {
+                    "height" : 400,
+                    "width" : 500,
+                    "x" : 0,
+                    "y" : 0
+                  },
+                  "id" : 4,
+                  "isMinimized" : false,
+                  "state" : "maximized"
+                }
+              ]
+            },
+            {
+              "activeID" : 2,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 24,
+                    "y" : 24
+                  },
+                  "id" : 2,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                }
+              ]
+            }
+          ],
+          "labels" : [
+            "1 · Lights and\tdarks",
+            "2 · éééééééééééééééééééééééééééééééééééééééé",
+            "3 · Finish"
+          ],
+          "names" : [
+            "Lights and\tdarks",
+            "éééééééééééééééééééééééééééééééééééééééé",
+            "Finish"
+          ],
+          "titles" : [
+            "Lights and\tdarks",
+            "éééééééééééééééééééééééééééééééééééééééé",
+            "Finish"
+          ]
+        },
+        "step" : "select 7 (does not exist)"
+      },
+      {
+        "result" : 1,
+        "state" : {
+          "activeIndex" : 2,
+          "desktops" : [
+            {
+              "activeID" : 3,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 30,
+                    "y" : 30
+                  },
+                  "id" : 3,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                }
+              ]
+            },
+            {
+              "activeID" : 4,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 24,
+                    "y" : 24
+                  },
+                  "id" : 1,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                },
+                {
+                  "frame" : {
+                    "height" : 400,
+                    "width" : 500,
+                    "x" : 0,
+                    "y" : 0
+                  },
+                  "id" : 4,
+                  "isMinimized" : false,
+                  "state" : "maximized"
+                }
+              ]
+            },
+            {
+              "activeID" : 2,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 24,
+                    "y" : 24
+                  },
+                  "id" : 2,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                }
+              ]
+            }
+          ],
+          "labels" : [
+            "1 · Lights and\tdarks",
+            "2 · éééééééééééééééééééééééééééééééééééééééé",
+            "3 · Finish"
+          ],
+          "names" : [
+            "Lights and\tdarks",
+            "éééééééééééééééééééééééééééééééééééééééé",
+            "Finish"
+          ],
+          "titles" : [
+            "Lights and\tdarks",
+            "éééééééééééééééééééééééééééééééééééééééé",
+            "Finish"
+          ]
+        },
+        "step" : "default removal target of 0"
+      },
+      {
+        "result" : [
+
+        ],
+        "state" : {
+          "activeIndex" : 2,
+          "desktops" : [
+            {
+              "activeID" : 3,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 30,
+                    "y" : 30
+                  },
+                  "id" : 3,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                }
+              ]
+            },
+            {
+              "activeID" : 4,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 24,
+                    "y" : 24
+                  },
+                  "id" : 1,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                },
+                {
+                  "frame" : {
+                    "height" : 400,
+                    "width" : 500,
+                    "x" : 0,
+                    "y" : 0
+                  },
+                  "id" : 4,
+                  "isMinimized" : false,
+                  "state" : "maximized"
+                }
+              ]
+            },
+            {
+              "activeID" : 2,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 24,
+                    "y" : 24
+                  },
+                  "id" : 2,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                }
+              ]
+            }
+          ],
+          "labels" : [
+            "1 · Lights and\tdarks",
+            "2 · éééééééééééééééééééééééééééééééééééééééé",
+            "3 · Finish"
+          ],
+          "names" : [
+            "Lights and\tdarks",
+            "éééééééééééééééééééééééééééééééééééééééé",
+            "Finish"
+          ],
+          "titles" : [
+            "Lights and\tdarks",
+            "éééééééééééééééééééééééééééééééééééééééé",
+            "Finish"
+          ]
+        },
+        "step" : "remove 9 (does not exist)"
+      },
+      {
+        "result" : [
+
+        ],
+        "state" : {
+          "activeIndex" : 2,
+          "desktops" : [
+            {
+              "activeID" : 3,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 30,
+                    "y" : 30
+                  },
+                  "id" : 3,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                }
+              ]
+            },
+            {
+              "activeID" : 4,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 24,
+                    "y" : 24
+                  },
+                  "id" : 1,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                },
+                {
+                  "frame" : {
+                    "height" : 400,
+                    "width" : 500,
+                    "x" : 0,
+                    "y" : 0
+                  },
+                  "id" : 4,
+                  "isMinimized" : false,
+                  "state" : "maximized"
+                }
+              ]
+            },
+            {
+              "activeID" : 2,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 24,
+                    "y" : 24
+                  },
+                  "id" : 2,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                }
+              ]
+            }
+          ],
+          "labels" : [
+            "1 · Lights and\tdarks",
+            "2 · éééééééééééééééééééééééééééééééééééééééé",
+            "3 · Finish"
+          ],
+          "names" : [
+            "Lights and\tdarks",
+            "éééééééééééééééééééééééééééééééééééééééé",
+            "Finish"
+          ],
+          "titles" : [
+            "Lights and\tdarks",
+            "éééééééééééééééééééééééééééééééééééééééé",
+            "Finish"
+          ]
+        },
+        "step" : "remove 0 onto itself"
+      },
+      {
+        "result" : [
+
+        ],
+        "state" : {
+          "activeIndex" : 1,
+          "desktops" : [
+            {
+              "activeID" : 4,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 24,
+                    "y" : 24
+                  },
+                  "id" : 1,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                },
+                {
+                  "frame" : {
+                    "height" : 400,
+                    "width" : 500,
+                    "x" : 0,
+                    "y" : 0
+                  },
+                  "id" : 4,
+                  "isMinimized" : false,
+                  "state" : "maximized"
+                }
+              ]
+            },
+            {
+              "activeID" : 3,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 24,
+                    "y" : 24
+                  },
+                  "id" : 2,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                },
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 52,
+                    "y" : 52
+                  },
+                  "id" : 3,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                }
+              ]
+            }
+          ],
+          "labels" : [
+            "1 · éééééééééééééééééééééééééééééééééééééééé",
+            "2 · Finish"
+          ],
+          "names" : [
+            "éééééééééééééééééééééééééééééééééééééééé",
+            "Finish"
+          ],
+          "titles" : [
+            "éééééééééééééééééééééééééééééééééééééééé",
+            "Finish"
+          ]
+        },
+        "step" : "remove 0, windows to 2"
+      },
+      {
+        "result" : [
+          1,
+          4
+        ],
+        "state" : {
+          "activeIndex" : 0,
+          "desktops" : [
+            {
+              "activeID" : 3,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 24,
+                    "y" : 24
+                  },
+                  "id" : 2,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                },
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 52,
+                    "y" : 52
+                  },
+                  "id" : 3,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                }
+              ]
+            }
+          ],
+          "labels" : [
+            "1 · Finish"
+          ],
+          "names" : [
+            "Finish"
+          ],
+          "titles" : [
+            "Finish"
+          ]
+        },
+        "step" : "remove 0, discard"
+      },
+      {
+        "result" : null,
+        "state" : {
+          "activeIndex" : 0,
+          "desktops" : [
+            {
+              "activeID" : 3,
+              "windows" : [
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 24,
+                    "y" : 24
+                  },
+                  "id" : 2,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                },
+                {
+                  "frame" : {
+                    "height" : 200,
+                    "width" : 300,
+                    "x" : 52,
+                    "y" : 52
+                  },
+                  "id" : 3,
+                  "isMinimized" : false,
+                  "state" : "normal"
+                }
+              ]
+            },
+            {
+              "activeID" : null,
+              "windows" : [
+
+              ]
+            },
+            {
+              "activeID" : null,
+              "windows" : [
+
+              ]
+            },
+            {
+              "activeID" : null,
+              "windows" : [
+
+              ]
+            },
+            {
+              "activeID" : null,
+              "windows" : [
+
+              ]
+            },
+            {
+              "activeID" : null,
+              "windows" : [
+
+              ]
+            },
+            {
+              "activeID" : null,
+              "windows" : [
+
+              ]
+            },
+            {
+              "activeID" : null,
+              "windows" : [
+
+              ]
+            },
+            {
+              "activeID" : null,
+              "windows" : [
+
+              ]
+            }
+          ],
+          "labels" : [
+            "1 · Finish",
+            "Desktop 2",
+            "Desktop 3",
+            "Desktop 4",
+            "Desktop 5",
+            "Desktop 6",
+            "Desktop 7",
+            "Desktop 8",
+            "Desktop 9"
+          ],
+          "names" : [
+            "Finish",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "titles" : [
+            "Finish",
+            "Desktop 2",
+            "Desktop 3",
+            "Desktop 4",
+            "Desktop 5",
+            "Desktop 6",
+            "Desktop 7",
+            "Desktop 8",
+            "Desktop 9"
+          ]
+        },
+        "step" : "add desktops up to the limit"
+      }
+    ]
+  },
+  "values_tolerance" : "exact"
+}

@@ -1,0 +1,41 @@
+{
+  "format" : 1,
+  "id" : "core.resample.lanczos3",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb",
+      "width" : 48
+    }
+  ],
+  "operation" : "resampled",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/core.resample.lanczos3.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "interpolation" : "lanczos3",
+    "transform" : {
+      "rotation" : 0.069813170079773182,
+      "scale" : 1.02,
+      "tx" : 2.2999999999999998,
+      "ty" : -1.7
+    }
+  },
+  "tolerance" : "interpolation"
+}

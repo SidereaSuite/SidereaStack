@@ -1,0 +1,3 @@
+# German names of IAU-named stars, only where a common German name differs from the IAU name.
+# Format: IAU name;German name. Lines starting with # are comments.
+Polaris;Polarstern

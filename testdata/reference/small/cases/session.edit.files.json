@@ -1,0 +1,793 @@
+{
+  "format" : 1,
+  "id" : "session.edit.files",
+  "inputs" : [
+
+  ],
+  "note" : "Edit project packages written by EditProjectFile; Rust reads them, writes them again and must give the same project.json.",
+  "operation" : "session.edit.files",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+    "folder" : "data/session.edit"
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "embedded" : {
+      "json" : {
+        "source" : {
+          "kind" : "embedded"
+        },
+        "steps" : [
+          {
+            "moduleID" : "builtin.all-kinds",
+            "moduleName" : "All kinds",
+            "parameters" : {
+              "choice" : {
+                "choice" : "rggb"
+              },
+              "curve" : {
+                "curve" : {
+                  "blue" : {
+                    "points" : [
+                      {
+                        "x" : 0,
+                        "y" : 0
+                      },
+                      {
+                        "x" : 0.125,
+                        "y" : 0.0625
+                      },
+                      {
+                        "x" : 0.25,
+                        "y" : 0.25
+                      },
+                      {
+                        "x" : 0.625,
+                        "y" : 0.8125
+                      },
+                      {
+                        "x" : 1,
+                        "y" : 1
+                      }
+                    ]
+                  },
+                  "green" : {
+                    "points" : [
+                      {
+                        "x" : 0,
+                        "y" : 0
+                      },
+                      {
+                        "x" : 0.125,
+                        "y" : 0.0625
+                      },
+                      {
+                        "x" : 0.25,
+                        "y" : 0.25
+                      },
+                      {
+                        "x" : 0.625,
+                        "y" : 0.8125
+                      },
+                      {
+                        "x" : 1,
+                        "y" : 1
+                      }
+                    ]
+                  },
+                  "master" : {
+                    "points" : [
+                      {
+                        "x" : 0,
+                        "y" : 0
+                      },
+                      {
+                        "x" : 0.125,
+                        "y" : 0.0625
+                      },
+                      {
+                        "x" : 0.25,
+                        "y" : 0.25
+                      },
+                      {
+                        "x" : 0.625,
+                        "y" : 0.8125
+                      },
+                      {
+                        "x" : 1,
+                        "y" : 1
+                      }
+                    ]
+                  },
+                  "pivot" : 0.25,
+                  "red" : {
+                    "points" : [
+                      {
+                        "x" : 0,
+                        "y" : 0
+                      },
+                      {
+                        "x" : 0.125,
+                        "y" : 0.0625
+                      },
+                      {
+                        "x" : 0.25,
+                        "y" : 0.25
+                      },
+                      {
+                        "x" : 0.625,
+                        "y" : 0.8125
+                      },
+                      {
+                        "x" : 1,
+                        "y" : 1
+                      }
+                    ]
+                  }
+                }
+              },
+              "image" : {
+                "image" : {
+                  "path" : "/results/stack.fits",
+                  "title" : "Stack CL"
+                }
+              },
+              "noImage" : {
+                "image" : null
+              },
+              "number" : {
+                "number" : 1.25
+              },
+              "toggle" : {
+                "toggle" : true
+              }
+            }
+          },
+          {
+            "moduleID" : "builtin.invert",
+            "moduleName" : "Invert",
+            "parameters" : {
+
+            }
+          }
+        ],
+        "version" : 1
+      },
+      "masks" : {
+
+      },
+      "original" : true
+    },
+    "errors" : {
+      "maskPath" : "paintedMaskMissing ../mask-1.sdmask",
+      "newer" : "unsupportedVersion 99",
+      "noPath" : "unreadable",
+      "unknownKind" : "unreadable",
+      "unknownMask" : "unreadable"
+    },
+    "legacy" : {
+      "json" : {
+        "source" : {
+          "kind" : "file",
+          "path" : "/a.fits"
+        },
+        "steps" : [
+          {
+            "moduleID" : "m",
+            "moduleName" : "M",
+            "parameters" : {
+              "a" : {
+                "toggle" : false
+              }
+            }
+          }
+        ],
+        "version" : 1
+      },
+      "masks" : {
+
+      },
+      "original" : false
+    },
+    "masked" : {
+      "json" : {
+        "source" : {
+          "bookmark" : "AQID+g==",
+          "kind" : "file",
+          "path" : "/sky/m31.fits",
+          "rawSensorData" : true
+        },
+        "steps" : [
+          {
+            "moduleID" : "builtin.all-kinds",
+            "moduleName" : "All kinds",
+            "parameters" : {
+              "choice" : {
+                "choice" : "rggb"
+              },
+              "curve" : {
+                "curve" : {
+                  "blue" : {
+                    "points" : [
+                      {
+                        "x" : 0,
+                        "y" : 0
+                      },
+                      {
+                        "x" : 0.125,
+                        "y" : 0.0625
+                      },
+                      {
+                        "x" : 0.25,
+                        "y" : 0.25
+                      },
+                      {
+                        "x" : 0.625,
+                        "y" : 0.8125
+                      },
+                      {
+                        "x" : 1,
+                        "y" : 1
+                      }
+                    ]
+                  },
+                  "green" : {
+                    "points" : [
+                      {
+                        "x" : 0,
+                        "y" : 0
+                      },
+                      {
+                        "x" : 0.125,
+                        "y" : 0.0625
+                      },
+                      {
+                        "x" : 0.25,
+                        "y" : 0.25
+                      },
+                      {
+                        "x" : 0.625,
+                        "y" : 0.8125
+                      },
+                      {
+                        "x" : 1,
+                        "y" : 1
+                      }
+                    ]
+                  },
+                  "master" : {
+                    "points" : [
+                      {
+                        "x" : 0,
+                        "y" : 0
+                      },
+                      {
+                        "x" : 0.125,
+                        "y" : 0.0625
+                      },
+                      {
+                        "x" : 0.25,
+                        "y" : 0.25
+                      },
+                      {
+                        "x" : 0.625,
+                        "y" : 0.8125
+                      },
+                      {
+                        "x" : 1,
+                        "y" : 1
+                      }
+                    ]
+                  },
+                  "pivot" : 0.25,
+                  "red" : {
+                    "points" : [
+                      {
+                        "x" : 0,
+                        "y" : 0
+                      },
+                      {
+                        "x" : 0.125,
+                        "y" : 0.0625
+                      },
+                      {
+                        "x" : 0.25,
+                        "y" : 0.25
+                      },
+                      {
+                        "x" : 0.625,
+                        "y" : 0.8125
+                      },
+                      {
+                        "x" : 1,
+                        "y" : 1
+                      }
+                    ]
+                  }
+                }
+              },
+              "image" : {
+                "image" : {
+                  "path" : "/results/stack.fits",
+                  "title" : "Stack CL"
+                }
+              },
+              "noImage" : {
+                "image" : null
+              },
+              "number" : {
+                "number" : 1.25
+              },
+              "toggle" : {
+                "toggle" : true
+              }
+            }
+          },
+          {
+            "moduleID" : "builtin.invert",
+            "moduleName" : "Invert",
+            "parameters" : {
+
+            }
+          },
+          {
+            "mask" : {
+              "growth" : 3,
+              "kind" : "outsideStars",
+              "softness" : 0.25
+            },
+            "moduleID" : "builtin.saturation",
+            "moduleName" : "Saturation",
+            "parameters" : {
+              "amount" : {
+                "number" : 0.5
+              }
+            }
+          }
+        ],
+        "version" : 2
+      },
+      "masks" : {
+
+      },
+      "original" : false
+    },
+    "painted" : {
+      "json" : {
+        "paintedMask" : "mask-3.sdmask",
+        "source" : {
+          "kind" : "file",
+          "path" : "results/stack.fits",
+          "rawSensorData" : false
+        },
+        "steps" : [
+          {
+            "moduleID" : "builtin.all-kinds",
+            "moduleName" : "All kinds",
+            "parameters" : {
+              "choice" : {
+                "choice" : "rggb"
+              },
+              "curve" : {
+                "curve" : {
+                  "blue" : {
+                    "points" : [
+                      {
+                        "x" : 0,
+                        "y" : 0
+                      },
+                      {
+                        "x" : 0.125,
+                        "y" : 0.0625
+                      },
+                      {
+                        "x" : 0.25,
+                        "y" : 0.25
+                      },
+                      {
+                        "x" : 0.625,
+                        "y" : 0.8125
+                      },
+                      {
+                        "x" : 1,
+                        "y" : 1
+                      }
+                    ]
+                  },
+                  "green" : {
+                    "points" : [
+                      {
+                        "x" : 0,
+                        "y" : 0
+                      },
+                      {
+                        "x" : 0.125,
+                        "y" : 0.0625
+                      },
+                      {
+                        "x" : 0.25,
+                        "y" : 0.25
+                      },
+                      {
+                        "x" : 0.625,
+                        "y" : 0.8125
+                      },
+                      {
+                        "x" : 1,
+                        "y" : 1
+                      }
+                    ]
+                  },
+                  "master" : {
+                    "points" : [
+                      {
+                        "x" : 0,
+                        "y" : 0
+                      },
+                      {
+                        "x" : 0.125,
+                        "y" : 0.0625
+                      },
+                      {
+                        "x" : 0.25,
+                        "y" : 0.25
+                      },
+                      {
+                        "x" : 0.625,
+                        "y" : 0.8125
+                      },
+                      {
+                        "x" : 1,
+                        "y" : 1
+                      }
+                    ]
+                  },
+                  "pivot" : 0.25,
+                  "red" : {
+                    "points" : [
+                      {
+                        "x" : 0,
+                        "y" : 0
+                      },
+                      {
+                        "x" : 0.125,
+                        "y" : 0.0625
+                      },
+                      {
+                        "x" : 0.25,
+                        "y" : 0.25
+                      },
+                      {
+                        "x" : 0.625,
+                        "y" : 0.8125
+                      },
+                      {
+                        "x" : 1,
+                        "y" : 1
+                      }
+                    ]
+                  }
+                }
+              },
+              "image" : {
+                "image" : {
+                  "path" : "/results/stack.fits",
+                  "title" : "Stack CL"
+                }
+              },
+              "noImage" : {
+                "image" : null
+              },
+              "number" : {
+                "number" : 1.25
+              },
+              "toggle" : {
+                "toggle" : true
+              }
+            }
+          },
+          {
+            "moduleID" : "builtin.invert",
+            "moduleName" : "Invert",
+            "parameters" : {
+
+            }
+          },
+          {
+            "mask" : {
+              "growth" : 3,
+              "kind" : "outsideStars",
+              "softness" : 0.25
+            },
+            "moduleID" : "builtin.saturation",
+            "moduleName" : "Saturation",
+            "parameters" : {
+              "amount" : {
+                "number" : 0.5
+              }
+            }
+          },
+          {
+            "mask" : {
+              "file" : "mask-1.sdmask",
+              "kind" : "painted"
+            },
+            "moduleID" : "builtin.invert",
+            "moduleName" : "Invert",
+            "parameters" : {
+
+            }
+          },
+          {
+            "mask" : {
+              "file" : "mask-1.sdmask",
+              "kind" : "outsidePainted"
+            },
+            "moduleID" : "builtin.invert",
+            "moduleName" : "Invert",
+            "parameters" : {
+
+            }
+          },
+          {
+            "mask" : {
+              "file" : "mask-2.sdmask",
+              "kind" : "painted"
+            },
+            "moduleID" : "builtin.invert",
+            "moduleName" : "Invert",
+            "parameters" : {
+
+            }
+          }
+        ],
+        "version" : 3
+      },
+      "masks" : {
+        "mask-1.sdmask" : {
+          "height" : 4,
+          "values" : [
+            0.011764706112444401,
+            0.15686275064945221,
+            0.30196079611778259,
+            0.44705882668495178,
+            0.59215688705444336,
+            0.73725491762161255,
+            0.88235294818878174,
+            0.023529412224888802,
+            0.16862745583057404,
+            0.31372550129890442,
+            0.45882353186607361,
+            0.60392159223556519,
+            0.74901962280273438,
+            0.89411765336990356,
+            0.035294119268655777,
+            0.18039216101169586,
+            0.32549020648002625,
+            0.47058823704719543,
+            0.61568629741668701,
+            0.7607843279838562,
+            0.90588235855102539,
+            0.047058824449777603,
+            0.19215686619281769,
+            0.33725491166114807
+          ],
+          "width" : 6
+        },
+        "mask-2.sdmask" : {
+          "height" : 4,
+          "values" : [
+            0.38823530077934265,
+            0.53333336114883423,
+            0.67843139171600342,
+            0.82352942228317261,
+            0.9686274528503418,
+            0.10980392247438431,
+            0.25490197539329529,
+            0.40000000596046448,
+            0.54509806632995605,
+            0.69019609689712524,
+            0.83529412746429443,
+            0.98039215803146362,
+            0.12156862765550613,
+            0.26666668057441711,
+            0.4117647111415863,
+            0.55686277151107788,
+            0.70196080207824707,
+            0.84705883264541626,
+            0.99215686321258545,
+            0.13333334028720856,
+            0.27843138575553894,
+            0.42352941632270813,
+            0.56862747669219971,
+            0.7137255072593689
+          ],
+          "width" : 6
+        },
+        "mask-3.sdmask" : {
+          "height" : 4,
+          "values" : [
+            0.027450980618596077,
+            0.17254902422428131,
+            0.31764706969261169,
+            0.46274510025978088,
+            0.60784316062927246,
+            0.75294119119644165,
+            0.89803922176361084,
+            0.039215687662363052,
+            0.18431372940540314,
+            0.32941177487373352,
+            0.47450980544090271,
+            0.61960786581039429,
+            0.76470589637756348,
+            0.90980392694473267,
+            0.050980392843484879,
+            0.19607843458652496,
+            0.34117648005485535,
+            0.48627451062202454,
+            0.63137257099151611,
+            0.7764706015586853,
+            0.92156863212585449,
+            0.062745101749897003,
+            0.20784313976764679,
+            0.35294118523597717
+          ],
+          "width" : 6
+        }
+      },
+      "original" : false
+    },
+    "plain" : {
+      "json" : {
+        "source" : {
+          "bookmark" : "AQID+g==",
+          "kind" : "file",
+          "path" : "/sky/m31.fits",
+          "rawSensorData" : true
+        },
+        "steps" : [
+          {
+            "moduleID" : "builtin.all-kinds",
+            "moduleName" : "All kinds",
+            "parameters" : {
+              "choice" : {
+                "choice" : "rggb"
+              },
+              "curve" : {
+                "curve" : {
+                  "blue" : {
+                    "points" : [
+                      {
+                        "x" : 0,
+                        "y" : 0
+                      },
+                      {
+                        "x" : 0.125,
+                        "y" : 0.0625
+                      },
+                      {
+                        "x" : 0.25,
+                        "y" : 0.25
+                      },
+                      {
+                        "x" : 0.625,
+                        "y" : 0.8125
+                      },
+                      {
+                        "x" : 1,
+                        "y" : 1
+                      }
+                    ]
+                  },
+                  "green" : {
+                    "points" : [
+                      {
+                        "x" : 0,
+                        "y" : 0
+                      },
+                      {
+                        "x" : 0.125,
+                        "y" : 0.0625
+                      },
+                      {
+                        "x" : 0.25,
+                        "y" : 0.25
+                      },
+                      {
+                        "x" : 0.625,
+                        "y" : 0.8125
+                      },
+                      {
+                        "x" : 1,
+                        "y" : 1
+                      }
+                    ]
+                  },
+                  "master" : {
+                    "points" : [
+                      {
+                        "x" : 0,
+                        "y" : 0
+                      },
+                      {
+                        "x" : 0.125,
+                        "y" : 0.0625
+                      },
+                      {
+                        "x" : 0.25,
+                        "y" : 0.25
+                      },
+                      {
+                        "x" : 0.625,
+                        "y" : 0.8125
+                      },
+                      {
+                        "x" : 1,
+                        "y" : 1
+                      }
+                    ]
+                  },
+                  "pivot" : 0.25,
+                  "red" : {
+                    "points" : [
+                      {
+                        "x" : 0,
+                        "y" : 0
+                      },
+                      {
+                        "x" : 0.125,
+                        "y" : 0.0625
+                      },
+                      {
+                        "x" : 0.25,
+                        "y" : 0.25
+                      },
+                      {
+                        "x" : 0.625,
+                        "y" : 0.8125
+                      },
+                      {
+                        "x" : 1,
+                        "y" : 1
+                      }
+                    ]
+                  }
+                }
+              },
+              "image" : {
+                "image" : {
+                  "path" : "/results/stack.fits",
+                  "title" : "Stack CL"
+                }
+              },
+              "noImage" : {
+                "image" : null
+              },
+              "number" : {
+                "number" : 1.25
+              },
+              "toggle" : {
+                "toggle" : true
+              }
+            }
+          },
+          {
+            "moduleID" : "builtin.invert",
+            "moduleName" : "Invert",
+            "parameters" : {
+
+            }
+          }
+        ],
+        "version" : 1
+      },
+      "masks" : {
+
+      },
+      "original" : false
+    }
+  },
+  "values_tolerance" : "exact"
+}

@@ -1,0 +1,36 @@
+{
+  "format" : 1,
+  "id" : "session.edit.replay",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb",
+      "width" : 48
+    }
+  ],
+  "note" : "The steps of an edit project replayed over its embedded original: the Rust modules must reach the same image.",
+  "operation" : "session.edit.replay",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/session.edit.replay.replayed.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "replayed",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "folder" : "data/session.edit/replay.sidereaedit"
+  },
+  "tolerance" : "pointwise"
+}

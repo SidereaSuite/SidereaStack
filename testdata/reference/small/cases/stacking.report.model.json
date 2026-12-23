@@ -1,0 +1,1347 @@
+{
+  "format" : 1,
+  "id" : "stacking.report.model",
+  "inputs" : [
+
+  ],
+  "operation" : "FrameReport.init",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "models" : [
+      {
+        "level" : "overview",
+        "model" : {
+          "assignments" : [
+            {
+              "bias" : "Built from 1 frame",
+              "dark" : "Built from 2 frames · Bias: Built from 1 frame",
+              "flat" : "Built from 2 frames · Bias: Built from 1 frame",
+              "lights" : "Ha, 7nm · 60 s · 1 light",
+              "session" : "No Date"
+            },
+            {
+              "bias" : "Built from 1 frame",
+              "dark" : "Built from 2 frames · Bias: Built from 1 frame",
+              "flat" : "Built from 2 frames · Bias: Built from 1 frame",
+              "lights" : "Ha, 7nm · 180 s · 4 lights",
+              "session" : "28 Mar 2026"
+            }
+          ],
+          "calibration" : {
+            "columns" : [
+              "Flat Ha, 7nm",
+              "Dark 60 s",
+              "Dark 180 s",
+              "Bias"
+            ],
+            "rows" : [
+              {
+                "cells" : [
+                  {
+                    "text" : "All Sessions (2)",
+                    "warns" : false
+                  },
+                  {
+                    "text" : "–",
+                    "warns" : false
+                  },
+                  {
+                    "text" : "All Sessions (2)",
+                    "warns" : false
+                  },
+                  {
+                    "text" : "All Sessions (1)",
+                    "warns" : false
+                  }
+                ],
+                "isExcluded" : false,
+                "title" : "28 Mar 2026"
+              },
+              {
+                "cells" : [
+                  {
+                    "text" : "All Sessions (2)",
+                    "warns" : false
+                  },
+                  {
+                    "text" : "All Sessions (2)",
+                    "warns" : true
+                  },
+                  {
+                    "text" : "–",
+                    "warns" : false
+                  },
+                  {
+                    "text" : "All Sessions (1)",
+                    "warns" : false
+                  }
+                ],
+                "isExcluded" : false,
+                "title" : "No Date"
+              }
+            ],
+            "warnings" : [
+
+            ]
+          },
+          "createdLine" : "Created 12 Apr 2026 at 15:20",
+          "field" : {
+            "line" : "Field: 05h35m17.4s  −05°23′28″ · 2.7° × 1.8° · 3.2″/px · Mirrored",
+            "objectsLine" : "Main objects: Orion Nebula, Running Man Nebula",
+            "sourceLine" : "Solved from the reference frame Light_M42_0.fits"
+          },
+          "footnotes" : [
+
+          ],
+          "headings" : {
+            "bias" : "Bias",
+            "darks" : "Darks",
+            "exposure" : "Exp.",
+            "exposureTotal" : "Exposure",
+            "file" : "File",
+            "filter" : "Filter",
+            "flats" : "Flats",
+            "fwhm" : "FWHM",
+            "gain" : "Gain",
+            "lightGroup" : "Lights",
+            "lights" : "Lights",
+            "local" : "Local",
+            "night" : "Night",
+            "reference" : "Reference",
+            "score" : "Score",
+            "session" : "Session",
+            "stars" : "Stars",
+            "status" : "Status",
+            "temperature" : "Temp.",
+            "tile" : "Tile",
+            "utc" : "UTC",
+            "weight" : "Weight"
+          },
+          "languageCode" : "en",
+          "mosaicTiles" : [
+
+          ],
+          "nights" : [
+            {
+              "bias" : "–",
+              "darks" : "2",
+              "flats" : "–",
+              "id" : "2026-03-19",
+              "leftOut" : null,
+              "lights" : [
+
+              ],
+              "title" : "19 Mar 2026"
+            },
+            {
+              "bias" : "1",
+              "darks" : "–",
+              "flats" : "–",
+              "id" : "2026-03-20",
+              "leftOut" : null,
+              "lights" : [
+
+              ],
+              "title" : "20 Mar 2026"
+            },
+            {
+              "bias" : "–",
+              "darks" : "–",
+              "flats" : "1",
+              "id" : "2026-03-28",
+              "leftOut" : null,
+              "lights" : [
+                "Ha, 7nm 4 × 180 s"
+              ],
+              "title" : "28 Mar 2026"
+            },
+            {
+              "bias" : "–",
+              "darks" : "–",
+              "flats" : "1",
+              "id" : "2026-03-29",
+              "leftOut" : null,
+              "lights" : [
+
+              ],
+              "title" : "29 Mar 2026"
+            },
+            {
+              "bias" : "–",
+              "darks" : "–",
+              "flats" : "–",
+              "id" : "nodate",
+              "leftOut" : "1 left out",
+              "lights" : [
+
+              ],
+              "title" : "No Date"
+            }
+          ],
+          "resultLine" : "Result NGC281-20260421-120000.fits",
+          "sections" : [
+
+          ],
+          "sectionTitles" : {
+            "calibration" : "Calibration",
+            "calibrationPerGroup" : "Calibration per group of lights",
+            "files" : "Files",
+            "nights" : "Nights",
+            "tiles" : "Tiles"
+          },
+          "spanLine" : "28 Mar 2026 · 12 min exposure in the stack",
+          "tiles" : [
+            {
+              "label" : "Lights",
+              "note" : "1 left out",
+              "value" : "4"
+            },
+            {
+              "label" : "Flats",
+              "note" : null,
+              "value" : "2"
+            },
+            {
+              "label" : "Darks",
+              "note" : null,
+              "value" : "2"
+            },
+            {
+              "label" : "Bias",
+              "note" : null,
+              "value" : "1"
+            },
+            {
+              "label" : "Night",
+              "note" : null,
+              "value" : "1"
+            }
+          ],
+          "title" : "NGC 281"
+        },
+        "name" : "plain"
+      },
+      {
+        "level" : "detailed",
+        "model" : {
+          "assignments" : [
+            {
+              "bias" : "Built from 1 frame",
+              "dark" : "Built from 2 frames · Bias: Built from 1 frame",
+              "flat" : "Built from 2 frames · Bias: Built from 1 frame",
+              "lights" : "Ha, 7nm · 60 s · 1 light",
+              "session" : "No Date"
+            },
+            {
+              "bias" : "Built from 1 frame",
+              "dark" : "Built from 2 frames · Bias: Built from 1 frame",
+              "flat" : "Built from 2 frames · Bias: Built from 1 frame",
+              "lights" : "Ha, 7nm · 180 s · 4 lights",
+              "session" : "28 Mar 2026"
+            }
+          ],
+          "calibration" : {
+            "columns" : [
+              "Flat Ha, 7nm",
+              "Dark 60 s",
+              "Dark 180 s",
+              "Bias"
+            ],
+            "rows" : [
+              {
+                "cells" : [
+                  {
+                    "text" : "All Sessions (2)",
+                    "warns" : false
+                  },
+                  {
+                    "text" : "–",
+                    "warns" : false
+                  },
+                  {
+                    "text" : "All Sessions (2)",
+                    "warns" : false
+                  },
+                  {
+                    "text" : "All Sessions (1)",
+                    "warns" : false
+                  }
+                ],
+                "isExcluded" : false,
+                "title" : "28 Mar 2026"
+              },
+              {
+                "cells" : [
+                  {
+                    "text" : "All Sessions (2)",
+                    "warns" : false
+                  },
+                  {
+                    "text" : "All Sessions (2)",
+                    "warns" : true
+                  },
+                  {
+                    "text" : "–",
+                    "warns" : false
+                  },
+                  {
+                    "text" : "All Sessions (1)",
+                    "warns" : false
+                  }
+                ],
+                "isExcluded" : false,
+                "title" : "No Date"
+              }
+            ],
+            "warnings" : [
+
+            ]
+          },
+          "createdLine" : "Created 12 Apr 2026 at 15:20",
+          "field" : {
+            "line" : "Field: 05h35m17.4s  −05°23′28″ · 2.7° × 1.8° · 3.2″/px · Mirrored",
+            "objectsLine" : "Main objects: Orion Nebula, Running Man Nebula",
+            "sourceLine" : "Solved from the reference frame Light_M42_0.fits"
+          },
+          "footnotes" : [
+            "+1d and −1d: the capture is on a later or earlier calendar day than the evening that names the night.",
+            "Local times are in the time zone Europe/Berlin."
+          ],
+          "headings" : {
+            "bias" : "Bias",
+            "darks" : "Darks",
+            "exposure" : "Exp.",
+            "exposureTotal" : "Exposure",
+            "file" : "File",
+            "filter" : "Filter",
+            "flats" : "Flats",
+            "fwhm" : "FWHM",
+            "gain" : "Gain",
+            "lightGroup" : "Lights",
+            "lights" : "Lights",
+            "local" : "Local",
+            "night" : "Night",
+            "reference" : "Reference",
+            "score" : "Score",
+            "session" : "Session",
+            "stars" : "Stars",
+            "status" : "Status",
+            "temperature" : "Temp.",
+            "tile" : "Tile",
+            "utc" : "UTC",
+            "weight" : "Weight"
+          },
+          "languageCode" : "en",
+          "mosaicTiles" : [
+
+          ],
+          "nights" : [
+            {
+              "bias" : "–",
+              "darks" : "2",
+              "flats" : "–",
+              "id" : "2026-03-19",
+              "leftOut" : null,
+              "lights" : [
+
+              ],
+              "title" : "19 Mar 2026"
+            },
+            {
+              "bias" : "1",
+              "darks" : "–",
+              "flats" : "–",
+              "id" : "2026-03-20",
+              "leftOut" : null,
+              "lights" : [
+
+              ],
+              "title" : "20 Mar 2026"
+            },
+            {
+              "bias" : "–",
+              "darks" : "–",
+              "flats" : "1",
+              "id" : "2026-03-28",
+              "leftOut" : null,
+              "lights" : [
+                "Ha, 7nm 4 × 180 s"
+              ],
+              "title" : "28 Mar 2026"
+            },
+            {
+              "bias" : "–",
+              "darks" : "–",
+              "flats" : "1",
+              "id" : "2026-03-29",
+              "leftOut" : null,
+              "lights" : [
+
+              ],
+              "title" : "29 Mar 2026"
+            },
+            {
+              "bias" : "–",
+              "darks" : "–",
+              "flats" : "–",
+              "id" : "nodate",
+              "leftOut" : "1 left out",
+              "lights" : [
+
+              ],
+              "title" : "No Date"
+            }
+          ],
+          "resultLine" : "Result NGC281-20260421-120000.fits",
+          "sections" : [
+            {
+              "blocks" : [
+                {
+                  "rows" : [
+                    {
+                      "exposure" : "180 s",
+                      "filter" : "–",
+                      "fwhm" : "–",
+                      "gain" : "–",
+                      "local" : "11:00:00 +1d",
+                      "name" : "dark0.fits",
+                      "note" : null,
+                      "score" : "–",
+                      "stars" : "–",
+                      "status" : "Used",
+                      "statusKind" : "used",
+                      "temperature" : "–",
+                      "tile" : null,
+                      "usesCameraClock" : false,
+                      "utc" : "10:00:00 +1d"
+                    },
+                    {
+                      "exposure" : "180 s",
+                      "filter" : "–",
+                      "fwhm" : "–",
+                      "gain" : "–",
+                      "local" : "11:05:00 +1d",
+                      "name" : "dark1.fits",
+                      "note" : null,
+                      "score" : "–",
+                      "stars" : "–",
+                      "status" : "Used",
+                      "statusKind" : "used",
+                      "temperature" : "–",
+                      "tile" : null,
+                      "usesCameraClock" : false,
+                      "utc" : "10:05:00 +1d"
+                    }
+                  ],
+                  "title" : "Darks (2) · All Sessions"
+                }
+              ],
+              "title" : "19 Mar 2026"
+            },
+            {
+              "blocks" : [
+                {
+                  "rows" : [
+                    {
+                      "exposure" : "0 s",
+                      "filter" : "–",
+                      "fwhm" : "–",
+                      "gain" : "–",
+                      "local" : "13:00:00",
+                      "name" : "bias0.fits",
+                      "note" : null,
+                      "score" : "–",
+                      "stars" : "–",
+                      "status" : "Used",
+                      "statusKind" : "used",
+                      "temperature" : "–",
+                      "tile" : null,
+                      "usesCameraClock" : false,
+                      "utc" : "12:00:00"
+                    }
+                  ],
+                  "title" : "Bias (1) · All Sessions"
+                }
+              ],
+              "title" : "20 Mar 2026"
+            },
+            {
+              "blocks" : [
+                {
+                  "rows" : [
+                    {
+                      "exposure" : "180 s",
+                      "filter" : "Ha, 7nm",
+                      "fwhm" : "–",
+                      "gain" : "–",
+                      "local" : "21:15:30",
+                      "name" : "Light, \"M 42\" 0.fits",
+                      "note" : null,
+                      "score" : "–",
+                      "stars" : "–",
+                      "status" : "Used",
+                      "statusKind" : "used",
+                      "temperature" : "–",
+                      "tile" : null,
+                      "usesCameraClock" : false,
+                      "utc" : "20:15:30"
+                    },
+                    {
+                      "exposure" : "180 s",
+                      "filter" : "Ha, 7nm",
+                      "fwhm" : "–",
+                      "gain" : "–",
+                      "local" : "22:15:30",
+                      "name" : "Light, \"M 42\" 1.fits",
+                      "note" : null,
+                      "score" : "–",
+                      "stars" : "–",
+                      "status" : "Used",
+                      "statusKind" : "used",
+                      "temperature" : "–",
+                      "tile" : null,
+                      "usesCameraClock" : false,
+                      "utc" : "21:15:30"
+                    },
+                    {
+                      "exposure" : "180 s",
+                      "filter" : "Ha, 7nm",
+                      "fwhm" : "–",
+                      "gain" : "–",
+                      "local" : "04:30:10 +1d",
+                      "name" : "Light, \"M 42\" 2.fits",
+                      "note" : null,
+                      "score" : "–",
+                      "stars" : "–",
+                      "status" : "Used",
+                      "statusKind" : "used",
+                      "temperature" : "–",
+                      "tile" : null,
+                      "usesCameraClock" : false,
+                      "utc" : "02:30:10 +1d"
+                    },
+                    {
+                      "exposure" : "180 s",
+                      "filter" : "Ha, 7nm",
+                      "fwhm" : "–",
+                      "gain" : "–",
+                      "local" : "06:59:59 +1d",
+                      "name" : "Light, \"M 42\" 3.fits",
+                      "note" : null,
+                      "score" : "–",
+                      "stars" : "–",
+                      "status" : "Used",
+                      "statusKind" : "used",
+                      "temperature" : "–",
+                      "tile" : null,
+                      "usesCameraClock" : false,
+                      "utc" : "04:59:59 +1d"
+                    }
+                  ],
+                  "title" : "Lights (4)"
+                },
+                {
+                  "rows" : [
+                    {
+                      "exposure" : "1 s",
+                      "filter" : "Ha, 7nm",
+                      "fwhm" : "–",
+                      "gain" : "–",
+                      "local" : "18:00:00",
+                      "name" : "flat0.fits",
+                      "note" : null,
+                      "score" : "–",
+                      "stars" : "–",
+                      "status" : "Used",
+                      "statusKind" : "used",
+                      "temperature" : "–",
+                      "tile" : null,
+                      "usesCameraClock" : false,
+                      "utc" : "17:00:00"
+                    }
+                  ],
+                  "title" : "Flats (1) · All Sessions"
+                }
+              ],
+              "title" : "28 Mar 2026"
+            },
+            {
+              "blocks" : [
+                {
+                  "rows" : [
+                    {
+                      "exposure" : "1 s",
+                      "filter" : "Ha, 7nm",
+                      "fwhm" : "–",
+                      "gain" : "–",
+                      "local" : "19:00:00",
+                      "name" : "flat1.fits",
+                      "note" : null,
+                      "score" : "–",
+                      "stars" : "–",
+                      "status" : "Used",
+                      "statusKind" : "used",
+                      "temperature" : "–",
+                      "tile" : null,
+                      "usesCameraClock" : false,
+                      "utc" : "17:00:00"
+                    }
+                  ],
+                  "title" : "Flats (1) · All Sessions"
+                }
+              ],
+              "title" : "29 Mar 2026"
+            },
+            {
+              "blocks" : [
+                {
+                  "rows" : [
+                    {
+                      "exposure" : "60 s",
+                      "filter" : "Ha, 7nm",
+                      "fwhm" : "–",
+                      "gain" : "100.5",
+                      "local" : "–",
+                      "name" : "nodate.fits",
+                      "note" : "No date",
+                      "score" : "–",
+                      "stars" : "–",
+                      "status" : "Skipped",
+                      "statusKind" : "skipped",
+                      "temperature" : "–",
+                      "tile" : null,
+                      "usesCameraClock" : false,
+                      "utc" : "–"
+                    }
+                  ],
+                  "title" : "Lights (1)"
+                }
+              ],
+              "title" : "No Date"
+            }
+          ],
+          "sectionTitles" : {
+            "calibration" : "Calibration",
+            "calibrationPerGroup" : "Calibration per group of lights",
+            "files" : "Files",
+            "nights" : "Nights",
+            "tiles" : "Tiles"
+          },
+          "spanLine" : "28 Mar 2026 · 12 min exposure in the stack",
+          "tiles" : [
+            {
+              "label" : "Lights",
+              "note" : "1 left out",
+              "value" : "4"
+            },
+            {
+              "label" : "Flats",
+              "note" : null,
+              "value" : "2"
+            },
+            {
+              "label" : "Darks",
+              "note" : null,
+              "value" : "2"
+            },
+            {
+              "label" : "Bias",
+              "note" : null,
+              "value" : "1"
+            },
+            {
+              "label" : "Night",
+              "note" : null,
+              "value" : "1"
+            }
+          ],
+          "title" : "NGC 281"
+        },
+        "name" : "plain"
+      },
+      {
+        "level" : "overview",
+        "model" : {
+          "assignments" : [
+            {
+              "bias" : "Built from 1 frame",
+              "dark" : "Built from 2 frames · Bias: Built from 1 frame",
+              "flat" : "Built from 2 frames · Bias: Built from 1 frame",
+              "lights" : "Ha, 7nm · 60 s · 1 light",
+              "session" : "No Date"
+            },
+            {
+              "bias" : "Built from 1 frame",
+              "dark" : "Built from 2 frames · Bias: Built from 1 frame",
+              "flat" : "Built from 2 frames · Bias: Built from 1 frame",
+              "lights" : "Ha, 7nm · 180 s · 4 lights",
+              "session" : "28 Mar 2026"
+            }
+          ],
+          "calibration" : {
+            "columns" : [
+              "Flat Ha, 7nm",
+              "Dark 60 s",
+              "Dark 180 s",
+              "Bias"
+            ],
+            "rows" : [
+              {
+                "cells" : [
+                  {
+                    "text" : "All Sessions (2)",
+                    "warns" : false
+                  },
+                  {
+                    "text" : "–",
+                    "warns" : false
+                  },
+                  {
+                    "text" : "All Sessions (2)",
+                    "warns" : false
+                  },
+                  {
+                    "text" : "All Sessions (1)",
+                    "warns" : false
+                  }
+                ],
+                "isExcluded" : false,
+                "title" : "28 Mar 2026"
+              },
+              {
+                "cells" : [
+                  {
+                    "text" : "All Sessions (2)",
+                    "warns" : false
+                  },
+                  {
+                    "text" : "All Sessions (2)",
+                    "warns" : true
+                  },
+                  {
+                    "text" : "–",
+                    "warns" : false
+                  },
+                  {
+                    "text" : "All Sessions (1)",
+                    "warns" : false
+                  }
+                ],
+                "isExcluded" : false,
+                "title" : "No Date"
+              }
+            ],
+            "warnings" : [
+
+            ]
+          },
+          "createdLine" : "Created 12 Apr 2026 at 15:20",
+          "field" : {
+            "line" : "Field: 05h35m17.4s  −05°23′28″ · 2.7° × 1.8° · 3.2″/px · Mirrored",
+            "objectsLine" : "Main objects: Orion Nebula, Running Man Nebula",
+            "sourceLine" : "Solved from the reference frame Light_M42_0.fits · Mosaic of 2 tiles"
+          },
+          "footnotes" : [
+
+          ],
+          "headings" : {
+            "bias" : "Bias",
+            "darks" : "Darks",
+            "exposure" : "Exp.",
+            "exposureTotal" : "Exposure",
+            "file" : "File",
+            "filter" : "Filter",
+            "flats" : "Flats",
+            "fwhm" : "FWHM",
+            "gain" : "Gain",
+            "lightGroup" : "Lights",
+            "lights" : "Lights",
+            "local" : "Local",
+            "night" : "Night",
+            "reference" : "Reference",
+            "score" : "Score",
+            "session" : "Session",
+            "stars" : "Stars",
+            "status" : "Status",
+            "temperature" : "Temp.",
+            "tile" : "Tile",
+            "utc" : "UTC",
+            "weight" : "Weight"
+          },
+          "languageCode" : "en",
+          "mosaicTiles" : [
+            {
+              "exposure" : "15 min",
+              "lights" : "5",
+              "reference" : "Light, \"M 42\" 0.fits",
+              "title" : "Tile 1",
+              "weight" : "62.5 %"
+            },
+            {
+              "exposure" : "6 min",
+              "lights" : "3",
+              "reference" : "IMG_0001.CR2",
+              "title" : "=Tile, 2",
+              "weight" : "37.5 %"
+            }
+          ],
+          "nights" : [
+            {
+              "bias" : "–",
+              "darks" : "2",
+              "flats" : "–",
+              "id" : "2026-03-19",
+              "leftOut" : null,
+              "lights" : [
+
+              ],
+              "title" : "19 Mar 2026"
+            },
+            {
+              "bias" : "1",
+              "darks" : "–",
+              "flats" : "–",
+              "id" : "2026-03-20",
+              "leftOut" : null,
+              "lights" : [
+
+              ],
+              "title" : "20 Mar 2026"
+            },
+            {
+              "bias" : "–",
+              "darks" : "–",
+              "flats" : "1",
+              "id" : "2026-03-28",
+              "leftOut" : null,
+              "lights" : [
+                "Ha, 7nm 4 × 180 s"
+              ],
+              "title" : "28 Mar 2026"
+            },
+            {
+              "bias" : "–",
+              "darks" : "–",
+              "flats" : "1",
+              "id" : "2026-03-29",
+              "leftOut" : null,
+              "lights" : [
+
+              ],
+              "title" : "29 Mar 2026"
+            },
+            {
+              "bias" : "–",
+              "darks" : "–",
+              "flats" : "–",
+              "id" : "nodate",
+              "leftOut" : "1 left out",
+              "lights" : [
+
+              ],
+              "title" : "No Date"
+            }
+          ],
+          "resultLine" : "Result NGC281-20260421-120000.fits",
+          "sections" : [
+
+          ],
+          "sectionTitles" : {
+            "calibration" : "Calibration",
+            "calibrationPerGroup" : "Calibration per group of lights",
+            "files" : "Files",
+            "nights" : "Nights",
+            "tiles" : "Tiles"
+          },
+          "spanLine" : "28 Mar 2026 · 12 min exposure in the stack",
+          "tiles" : [
+            {
+              "label" : "Lights",
+              "note" : "1 left out",
+              "value" : "4"
+            },
+            {
+              "label" : "Flats",
+              "note" : null,
+              "value" : "2"
+            },
+            {
+              "label" : "Darks",
+              "note" : null,
+              "value" : "2"
+            },
+            {
+              "label" : "Bias",
+              "note" : null,
+              "value" : "1"
+            },
+            {
+              "label" : "Night",
+              "note" : null,
+              "value" : "1"
+            }
+          ],
+          "title" : "NGC 281"
+        },
+        "name" : "mosaic"
+      },
+      {
+        "level" : "detailed",
+        "model" : {
+          "assignments" : [
+            {
+              "bias" : "Built from 1 frame",
+              "dark" : "Built from 2 frames · Bias: Built from 1 frame",
+              "flat" : "Built from 2 frames · Bias: Built from 1 frame",
+              "lights" : "Ha, 7nm · 60 s · 1 light",
+              "session" : "No Date"
+            },
+            {
+              "bias" : "Built from 1 frame",
+              "dark" : "Built from 2 frames · Bias: Built from 1 frame",
+              "flat" : "Built from 2 frames · Bias: Built from 1 frame",
+              "lights" : "Ha, 7nm · 180 s · 4 lights",
+              "session" : "28 Mar 2026"
+            }
+          ],
+          "calibration" : {
+            "columns" : [
+              "Flat Ha, 7nm",
+              "Dark 60 s",
+              "Dark 180 s",
+              "Bias"
+            ],
+            "rows" : [
+              {
+                "cells" : [
+                  {
+                    "text" : "All Sessions (2)",
+                    "warns" : false
+                  },
+                  {
+                    "text" : "–",
+                    "warns" : false
+                  },
+                  {
+                    "text" : "All Sessions (2)",
+                    "warns" : false
+                  },
+                  {
+                    "text" : "All Sessions (1)",
+                    "warns" : false
+                  }
+                ],
+                "isExcluded" : false,
+                "title" : "28 Mar 2026"
+              },
+              {
+                "cells" : [
+                  {
+                    "text" : "All Sessions (2)",
+                    "warns" : false
+                  },
+                  {
+                    "text" : "All Sessions (2)",
+                    "warns" : true
+                  },
+                  {
+                    "text" : "–",
+                    "warns" : false
+                  },
+                  {
+                    "text" : "All Sessions (1)",
+                    "warns" : false
+                  }
+                ],
+                "isExcluded" : false,
+                "title" : "No Date"
+              }
+            ],
+            "warnings" : [
+
+            ]
+          },
+          "createdLine" : "Created 12 Apr 2026 at 15:20",
+          "field" : {
+            "line" : "Field: 05h35m17.4s  −05°23′28″ · 2.7° × 1.8° · 3.2″/px · Mirrored",
+            "objectsLine" : "Main objects: Orion Nebula, Running Man Nebula",
+            "sourceLine" : "Solved from the reference frame Light_M42_0.fits · Mosaic of 2 tiles"
+          },
+          "footnotes" : [
+            "+1d and −1d: the capture is on a later or earlier calendar day than the evening that names the night.",
+            "Local times are in the time zone Europe/Berlin."
+          ],
+          "headings" : {
+            "bias" : "Bias",
+            "darks" : "Darks",
+            "exposure" : "Exp.",
+            "exposureTotal" : "Exposure",
+            "file" : "File",
+            "filter" : "Filter",
+            "flats" : "Flats",
+            "fwhm" : "FWHM",
+            "gain" : "Gain",
+            "lightGroup" : "Lights",
+            "lights" : "Lights",
+            "local" : "Local",
+            "night" : "Night",
+            "reference" : "Reference",
+            "score" : "Score",
+            "session" : "Session",
+            "stars" : "Stars",
+            "status" : "Status",
+            "temperature" : "Temp.",
+            "tile" : "Tile",
+            "utc" : "UTC",
+            "weight" : "Weight"
+          },
+          "languageCode" : "en",
+          "mosaicTiles" : [
+            {
+              "exposure" : "15 min",
+              "lights" : "5",
+              "reference" : "Light, \"M 42\" 0.fits",
+              "title" : "Tile 1",
+              "weight" : "62.5 %"
+            },
+            {
+              "exposure" : "6 min",
+              "lights" : "3",
+              "reference" : "IMG_0001.CR2",
+              "title" : "=Tile, 2",
+              "weight" : "37.5 %"
+            }
+          ],
+          "nights" : [
+            {
+              "bias" : "–",
+              "darks" : "2",
+              "flats" : "–",
+              "id" : "2026-03-19",
+              "leftOut" : null,
+              "lights" : [
+
+              ],
+              "title" : "19 Mar 2026"
+            },
+            {
+              "bias" : "1",
+              "darks" : "–",
+              "flats" : "–",
+              "id" : "2026-03-20",
+              "leftOut" : null,
+              "lights" : [
+
+              ],
+              "title" : "20 Mar 2026"
+            },
+            {
+              "bias" : "–",
+              "darks" : "–",
+              "flats" : "1",
+              "id" : "2026-03-28",
+              "leftOut" : null,
+              "lights" : [
+                "Ha, 7nm 4 × 180 s"
+              ],
+              "title" : "28 Mar 2026"
+            },
+            {
+              "bias" : "–",
+              "darks" : "–",
+              "flats" : "1",
+              "id" : "2026-03-29",
+              "leftOut" : null,
+              "lights" : [
+
+              ],
+              "title" : "29 Mar 2026"
+            },
+            {
+              "bias" : "–",
+              "darks" : "–",
+              "flats" : "–",
+              "id" : "nodate",
+              "leftOut" : "1 left out",
+              "lights" : [
+
+              ],
+              "title" : "No Date"
+            }
+          ],
+          "resultLine" : "Result NGC281-20260421-120000.fits",
+          "sections" : [
+            {
+              "blocks" : [
+                {
+                  "rows" : [
+                    {
+                      "exposure" : "180 s",
+                      "filter" : "–",
+                      "fwhm" : "–",
+                      "gain" : "–",
+                      "local" : "11:00:00 +1d",
+                      "name" : "dark0.fits",
+                      "note" : null,
+                      "score" : "–",
+                      "stars" : "–",
+                      "status" : "Used",
+                      "statusKind" : "used",
+                      "temperature" : "–",
+                      "tile" : "–",
+                      "usesCameraClock" : false,
+                      "utc" : "10:00:00 +1d"
+                    },
+                    {
+                      "exposure" : "180 s",
+                      "filter" : "–",
+                      "fwhm" : "–",
+                      "gain" : "–",
+                      "local" : "11:05:00 +1d",
+                      "name" : "dark1.fits",
+                      "note" : null,
+                      "score" : "–",
+                      "stars" : "–",
+                      "status" : "Used",
+                      "statusKind" : "used",
+                      "temperature" : "–",
+                      "tile" : "–",
+                      "usesCameraClock" : false,
+                      "utc" : "10:05:00 +1d"
+                    }
+                  ],
+                  "title" : "Darks (2) · All Sessions"
+                }
+              ],
+              "title" : "19 Mar 2026"
+            },
+            {
+              "blocks" : [
+                {
+                  "rows" : [
+                    {
+                      "exposure" : "0 s",
+                      "filter" : "–",
+                      "fwhm" : "–",
+                      "gain" : "–",
+                      "local" : "13:00:00",
+                      "name" : "bias0.fits",
+                      "note" : null,
+                      "score" : "–",
+                      "stars" : "–",
+                      "status" : "Used",
+                      "statusKind" : "used",
+                      "temperature" : "–",
+                      "tile" : "–",
+                      "usesCameraClock" : false,
+                      "utc" : "12:00:00"
+                    }
+                  ],
+                  "title" : "Bias (1) · All Sessions"
+                }
+              ],
+              "title" : "20 Mar 2026"
+            },
+            {
+              "blocks" : [
+                {
+                  "rows" : [
+                    {
+                      "exposure" : "180 s",
+                      "filter" : "Ha, 7nm",
+                      "fwhm" : "–",
+                      "gain" : "–",
+                      "local" : "21:15:30",
+                      "name" : "Light, \"M 42\" 0.fits",
+                      "note" : null,
+                      "score" : "–",
+                      "stars" : "–",
+                      "status" : "Used",
+                      "statusKind" : "used",
+                      "temperature" : "–",
+                      "tile" : "Tile 1",
+                      "usesCameraClock" : false,
+                      "utc" : "20:15:30"
+                    },
+                    {
+                      "exposure" : "180 s",
+                      "filter" : "Ha, 7nm",
+                      "fwhm" : "–",
+                      "gain" : "–",
+                      "local" : "22:15:30",
+                      "name" : "Light, \"M 42\" 1.fits",
+                      "note" : null,
+                      "score" : "–",
+                      "stars" : "–",
+                      "status" : "Used",
+                      "statusKind" : "used",
+                      "temperature" : "–",
+                      "tile" : "Tile 1",
+                      "usesCameraClock" : false,
+                      "utc" : "21:15:30"
+                    },
+                    {
+                      "exposure" : "180 s",
+                      "filter" : "Ha, 7nm",
+                      "fwhm" : "–",
+                      "gain" : "–",
+                      "local" : "04:30:10 +1d",
+                      "name" : "Light, \"M 42\" 2.fits",
+                      "note" : null,
+                      "score" : "–",
+                      "stars" : "–",
+                      "status" : "Used",
+                      "statusKind" : "used",
+                      "temperature" : "–",
+                      "tile" : "=Tile, 2",
+                      "usesCameraClock" : false,
+                      "utc" : "02:30:10 +1d"
+                    },
+                    {
+                      "exposure" : "180 s",
+                      "filter" : "Ha, 7nm",
+                      "fwhm" : "–",
+                      "gain" : "–",
+                      "local" : "06:59:59 +1d",
+                      "name" : "Light, \"M 42\" 3.fits",
+                      "note" : null,
+                      "score" : "–",
+                      "stars" : "–",
+                      "status" : "Used",
+                      "statusKind" : "used",
+                      "temperature" : "–",
+                      "tile" : "Tile 1",
+                      "usesCameraClock" : false,
+                      "utc" : "04:59:59 +1d"
+                    }
+                  ],
+                  "title" : "Lights (4)"
+                },
+                {
+                  "rows" : [
+                    {
+                      "exposure" : "1 s",
+                      "filter" : "Ha, 7nm",
+                      "fwhm" : "–",
+                      "gain" : "–",
+                      "local" : "18:00:00",
+                      "name" : "flat0.fits",
+                      "note" : null,
+                      "score" : "–",
+                      "stars" : "–",
+                      "status" : "Used",
+                      "statusKind" : "used",
+                      "temperature" : "–",
+                      "tile" : "–",
+                      "usesCameraClock" : false,
+                      "utc" : "17:00:00"
+                    }
+                  ],
+                  "title" : "Flats (1) · All Sessions"
+                }
+              ],
+              "title" : "28 Mar 2026"
+            },
+            {
+              "blocks" : [
+                {
+                  "rows" : [
+                    {
+                      "exposure" : "1 s",
+                      "filter" : "Ha, 7nm",
+                      "fwhm" : "–",
+                      "gain" : "–",
+                      "local" : "19:00:00",
+                      "name" : "flat1.fits",
+                      "note" : null,
+                      "score" : "–",
+                      "stars" : "–",
+                      "status" : "Used",
+                      "statusKind" : "used",
+                      "temperature" : "–",
+                      "tile" : "–",
+                      "usesCameraClock" : false,
+                      "utc" : "17:00:00"
+                    }
+                  ],
+                  "title" : "Flats (1) · All Sessions"
+                }
+              ],
+              "title" : "29 Mar 2026"
+            },
+            {
+              "blocks" : [
+                {
+                  "rows" : [
+                    {
+                      "exposure" : "60 s",
+                      "filter" : "Ha, 7nm",
+                      "fwhm" : "–",
+                      "gain" : "100.5",
+                      "local" : "–",
+                      "name" : "nodate.fits",
+                      "note" : "No date",
+                      "score" : "–",
+                      "stars" : "–",
+                      "status" : "Skipped",
+                      "statusKind" : "skipped",
+                      "temperature" : "–",
+                      "tile" : "Tile 1",
+                      "usesCameraClock" : false,
+                      "utc" : "–"
+                    }
+                  ],
+                  "title" : "Lights (1)"
+                }
+              ],
+              "title" : "No Date"
+            }
+          ],
+          "sectionTitles" : {
+            "calibration" : "Calibration",
+            "calibrationPerGroup" : "Calibration per group of lights",
+            "files" : "Files",
+            "nights" : "Nights",
+            "tiles" : "Tiles"
+          },
+          "spanLine" : "28 Mar 2026 · 12 min exposure in the stack",
+          "tiles" : [
+            {
+              "label" : "Lights",
+              "note" : "1 left out",
+              "value" : "4"
+            },
+            {
+              "label" : "Flats",
+              "note" : null,
+              "value" : "2"
+            },
+            {
+              "label" : "Darks",
+              "note" : null,
+              "value" : "2"
+            },
+            {
+              "label" : "Bias",
+              "note" : null,
+              "value" : "1"
+            },
+            {
+              "label" : "Night",
+              "note" : null,
+              "value" : "1"
+            }
+          ],
+          "title" : "NGC 281"
+        },
+        "name" : "mosaic"
+      }
+    ]
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "frames" : [
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/la-1.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/la-2.fits",
+      "session" : "night-2026-04-21"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/la-3.fits"
+    },
+    {
+      "group" : "lights",
+      "keep" : true,
+      "path" : "@CASE@/frames/lb-1.fits"
+    },
+    {
+      "excluded" : true,
+      "group" : "lights",
+      "path" : "@CASE@/frames/lb-2.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/lc-1.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/lc-2.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/l-nodate.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/lm-1.fits",
+      "session" : "manual-remote"
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-60-1.fits",
+      "sessions" : [
+        "manual-remote",
+        "night-2026-04-20"
+      ]
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-60-2.fits",
+      "sessions" : [
+        "manual-remote",
+        "night-2026-04-20"
+      ]
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-120-1.fits",
+      "session" : "night-2026-04-21"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/flat-L-1.fits",
+      "session" : "night-2026-04-20"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/flat-L-2.fits",
+      "sessions" : [
+        "night-2026-04-21",
+        "night-2026-04-22"
+      ]
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/flat-Ha-1.fits"
+    },
+    {
+      "group" : "bias",
+      "path" : "@CASE@/frames/bias-1.fits"
+    }
+  ],
+  "masterChoices" : [
+    {
+      "kind" : "bias",
+      "master" : "library-bias"
+    },
+    {
+      "kind" : "dark",
+      "master" : "project:master-dark",
+      "set" : "60"
+    },
+    {
+      "kind" : "dark",
+      "set" : "120"
+    },
+    {
+      "kind" : "flat",
+      "master" : "flat-ha",
+      "set" : "Ha"
+    },
+    {
+      "kind" : "flat",
+      "master" : "flat-l-a",
+      "session" : "night-2026-04-20",
+      "set" : "L"
+    },
+    {
+      "kind" : "flat",
+      "session" : "night-2026-04-21+night-2026-04-22",
+      "set" : "L"
+    },
+    {
+      "kind" : "mystery",
+      "master" : "y",
+      "set" : "x"
+    }
+  ],
+  "name" : "Choices",
+  "sessions" : [
+    {
+      "id" : "manual-remote",
+      "name" : "Remote run"
+    },
+    {
+      "id" : "night-2026-04-20",
+      "name" : "Orion night",
+      "night" : "2026-04-20"
+    },
+    {
+      "excluded" : true,
+      "id" : "night-2026-04-22",
+      "night" : "2026-04-22",
+      "notes" : "Haze after 02:00"
+    },
+    {
+      "id" : "night-2026-04-21",
+      "night" : "2026-04-21",
+      "notes" : "Dew on the corrector"
+    }
+  ],
+  "timeZone" : "Europe/Berlin",
+  "version" : 1
+}

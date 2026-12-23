@@ -1,0 +1,114 @@
+{
+  "format" : 1,
+  "id" : "session.canvas.session-file",
+  "inputs" : [
+
+  ],
+  "note" : "A session written by CanvasSessionFile.write; Rust reads the folder and must give this view.",
+  "operation" : "session.canvas.session-file",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+    "folder" : "data/session.canvas/written.sidereasession"
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "session" : {
+      "activeDesktop" : 1,
+      "activeID" : 3,
+      "activeStep" : "stack",
+      "desktopCount" : 5,
+      "desktopNames" : [
+        "Lights",
+        "",
+        "Spare",
+        "Ünïcode",
+        ""
+      ],
+      "placements" : [
+        {
+          "desktop" : 0,
+          "folder" : "windows/G-0.sidereaedit",
+          "frame" : {
+            "height" : 240,
+            "width" : 320,
+            "x" : 0,
+            "y" : 0
+          },
+          "id" : 1,
+          "isMinimized" : false,
+          "state" : "normal",
+          "title" : null,
+          "view" : {
+            "centerX" : 0.25,
+            "centerY" : 0.75,
+            "isFit" : true,
+            "magnification" : 0.25
+          }
+        },
+        {
+          "desktop" : 0,
+          "folder" : "windows/G-1.sidereaedit",
+          "frame" : {
+            "height" : 480,
+            "width" : 640,
+            "x" : 10.5,
+            "y" : 11.25
+          },
+          "id" : 2,
+          "isMinimized" : true,
+          "state" : "rolledUp",
+          "title" : null,
+          "view" : {
+            "centerX" : 0.25,
+            "centerY" : 0.75,
+            "isFit" : false,
+            "magnification" : 0.5
+          }
+        },
+        {
+          "desktop" : 1,
+          "folder" : "windows/G-2.sidereaedit",
+          "frame" : {
+            "height" : 600,
+            "width" : 800,
+            "x" : 20,
+            "y" : 21
+          },
+          "id" : 3,
+          "isMinimized" : false,
+          "state" : "maximized",
+          "title" : "Stack 1",
+          "view" : {
+            "centerX" : 0.25,
+            "centerY" : 0.75,
+            "isFit" : false,
+            "magnification" : 0.75
+          }
+        },
+        {
+          "desktop" : 3,
+          "folder" : "windows/G-3.sidereaedit",
+          "frame" : {
+            "height" : 300,
+            "width" : 400,
+            "x" : 30,
+            "y" : 31
+          },
+          "id" : 4,
+          "isMinimized" : false,
+          "state" : "normal",
+          "title" : null,
+          "view" : {
+            "centerX" : 0.25,
+            "centerY" : 0.75,
+            "isFit" : false,
+            "magnification" : 1
+          }
+        }
+      ]
+    }
+  },
+  "values_tolerance" : "exact"
+}

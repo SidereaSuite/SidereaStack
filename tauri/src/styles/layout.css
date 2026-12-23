@@ -1,0 +1,24 @@
+/* Lengths of the frame around the image that the tokens of the design do not name (Swift: `Theme.Metrics`). The ones that are text-bound
+   scale with the Text Size setting (`logic/scale.ts` lists them); radii, hairlines and spaces do not. */
+:root {
+  /* Step bar */
+  --step-pill-h: 24px;
+  --step-circle: 16px;
+  --step-pill-pad: 8px;
+  --step-gap: 6px;
+  --step-connector: 10px;
+  /* The Swift app compacts below 1240; this toolbar also holds the window buttons and the zoom readout, so all seven names fit from about 1500. */
+  --step-compact-below: 1500px;
+  /* Tool panel: square tiles */
+  --tile-max: 96px;
+  --tile-icon: 30px;
+  --tile-icon-small: 18px;
+  --tile-border: 1.5px;
+  /* Image area */
+  --history-h: 44px;
+}
+
+/* The window buttons of macOS sit in the title bar (overlay title bar): the toolbar keeps clear of them. */
+:root[data-platform="macos"] {
+  --traffic-lights: 78px;
+}

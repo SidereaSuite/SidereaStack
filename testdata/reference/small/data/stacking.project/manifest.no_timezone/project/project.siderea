@@ -1,0 +1,6 @@
+{"version": 1, "name": "No zone", 
+ "frames": [
+  {"path": "@CASE@/frames/light-1.fits", "group": "lights"},
+  {"path": "@CASE@/frames/light-2.fits", "group": "lights"},
+  {"path": "@CASE@/frames/flat-1.fits", "group": "flats", "session": "night-2026-04-19"},
+  {"path": "@CASE@/frames/dark-1.fits", "group": "darks", "sessions": ["night-2026-04-19", "night-2026-04-20", "night-2030-01-01"]}]}

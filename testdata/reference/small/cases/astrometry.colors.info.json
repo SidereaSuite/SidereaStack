@@ -1,0 +1,21 @@
+{
+  "format" : 1,
+  "id" : "astrometry.colors.info",
+  "inputs" : [
+
+  ],
+  "operation" : "StarColorCatalog.info",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "checksum" : 342992503,
+    "colorName" : "BT-VT",
+    "count" : 945104,
+    "epoch" : 2000
+  }
+}

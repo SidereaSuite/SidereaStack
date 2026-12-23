@@ -1,0 +1,19 @@
+[package]
+name = "stack-libraw"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Safe wrapper over the vendored LibRaw (SIDEREA-241): the only crate of the workspace that contains unsafe code"
+
+[build-dependencies]
+# Compiles the vendored LibRaw sources; MIT/Apache, no code of it ends up in the binary.
+cc = "1"
+
+# The one crate exempt from `unsafe_code = "forbid"` of the workspace: it calls a C++ library through a flat C shim.
+# Every `unsafe` block carries a SAFETY comment; the rest of the workspace stays free of unsafe code.
+[lints.rust]
+unsafe_code = "allow"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

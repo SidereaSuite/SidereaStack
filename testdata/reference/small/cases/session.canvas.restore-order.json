@@ -1,0 +1,202 @@
+{
+  "format" : 1,
+  "id" : "session.canvas.restore-order",
+  "inputs" : [
+
+  ],
+  "note" : "SessionRestoreOrder.order.",
+  "operation" : "session.canvas.restore-order",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+    "scenarios" : [
+      [
+
+      ],
+      [
+        {
+          "path" : "/a.fits",
+          "references" : [
+
+          ],
+          "title" : "a"
+        },
+        {
+          "path" : "/b.fits",
+          "references" : [
+
+          ],
+          "title" : "b"
+        }
+      ],
+      [
+        {
+          "path" : "/a.fits",
+          "references" : [
+            {
+              "path" : "/b.fits",
+              "title" : "b"
+            }
+          ],
+          "title" : "a"
+        },
+        {
+          "path" : "/b.fits",
+          "references" : [
+
+          ],
+          "title" : "b"
+        }
+      ],
+      [
+        {
+          "path" : "/a.fits",
+          "references" : [
+            {
+              "path" : null,
+              "title" : "b"
+            }
+          ],
+          "title" : "a"
+        },
+        {
+          "path" : "/b.fits",
+          "references" : [
+            {
+              "path" : "/c.fits",
+              "title" : "c"
+            }
+          ],
+          "title" : "b"
+        },
+        {
+          "path" : null,
+          "references" : [
+
+          ],
+          "title" : "c"
+        }
+      ],
+      [
+        {
+          "path" : "/a.fits",
+          "references" : [
+            {
+              "path" : "/b.fits",
+              "title" : "b"
+            }
+          ],
+          "title" : "a"
+        },
+        {
+          "path" : "/b.fits",
+          "references" : [
+            {
+              "path" : "/a.fits",
+              "title" : "a"
+            }
+          ],
+          "title" : "b"
+        },
+        {
+          "path" : null,
+          "references" : [
+
+          ],
+          "title" : "c"
+        }
+      ],
+      [
+        {
+          "path" : "/p/x.fits",
+          "references" : [
+            {
+              "path" : "/p/x.fits",
+              "title" : "x"
+            }
+          ],
+          "title" : "x"
+        },
+        {
+          "path" : "/q/x.fits",
+          "references" : [
+            {
+              "path" : null,
+              "title" : "x"
+            }
+          ],
+          "title" : "x"
+        }
+      ],
+      [
+        {
+          "path" : null,
+          "references" : [
+            {
+              "path" : null,
+              "title" : "t"
+            }
+          ],
+          "title" : "s"
+        },
+        {
+          "path" : null,
+          "references" : [
+            {
+              "path" : "/nowhere.fits",
+              "title" : "missing"
+            }
+          ],
+          "title" : "t"
+        },
+        {
+          "path" : "/u.fits",
+          "references" : [
+            {
+              "path" : null,
+              "title" : "s"
+            }
+          ],
+          "title" : null
+        }
+      ]
+    ]
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "orders" : [
+      [
+
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        2
+      ]
+    ]
+  },
+  "values_tolerance" : "exact"
+}

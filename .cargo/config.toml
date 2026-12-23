@@ -1,0 +1,7 @@
+# Link the C runtime into the executable so Windows needs no Visual C++ Redistributable to run the app.
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = ["-C", "target-feature=+crt-static"]
+
+# No incremental compilation: its cache in target/debug/incremental grew to many gigabytes and filled the disk.
+[build]
+incremental = false

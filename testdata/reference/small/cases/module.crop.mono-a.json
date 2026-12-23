@@ -1,0 +1,39 @@
+{
+  "format" : 1,
+  "id" : "module.crop.mono-a",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/mono.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "mono",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.crop",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/module.crop.mono-a.result.f32",
+      "height" : 41,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 42
+    }
+  ],
+  "parameters" : {
+    "aspect" : "1:1",
+    "bottom" : 5,
+    "left" : 4,
+    "right" : 2,
+    "top" : 2
+  },
+  "tolerance" : "exact"
+}

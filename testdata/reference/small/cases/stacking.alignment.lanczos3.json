@@ -1,0 +1,65 @@
+{
+  "format" : 1,
+  "id" : "stacking.alignment.lanczos3",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/alignment-reference.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "alignment-reference",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/alignment-frame.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "alignment-frame",
+      "width" : 64
+    }
+  ],
+  "operation" : "StarMatcher.transform + resampled",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/stacking.alignment.lanczos3.aligned.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "aligned",
+      "width" : 64
+    }
+  ],
+  "parameters" : {
+    "detector_max_stars" : 1500,
+    "interpolation" : "lanczos3",
+    "true_transform" : {
+      "rotation" : 0.010471975511965976,
+      "scale" : 1,
+      "tx" : 2.3999999999999999,
+      "ty" : -1.3
+    }
+  },
+  "tolerance" : "interpolation",
+  "values" : {
+    "frame_stars" : 14,
+    "matches" : 14,
+    "reference_stars" : 14,
+    "transform" : {
+      "rotation" : 0.010187561207017535,
+      "scale" : 0.99998891035167636,
+      "tx" : 2.3989601256557904,
+      "ty" : -1.2866452741659486
+    }
+  },
+  "values_tolerance" : "measured"
+}

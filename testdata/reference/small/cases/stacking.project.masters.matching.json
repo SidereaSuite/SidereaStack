@@ -1,0 +1,3163 @@
+{
+  "format" : 1,
+  "id" : "stacking.project.masters.matching",
+  "inputs" : [
+
+  ],
+  "note" : "Masters of the library against references: tolerances, scaling a bias-subtracted dark, ISO, camera, filter, size, validity nights, decisions of the project; and the suggestions of a project",
+  "operation" : "MasterMatcher.suggestion",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+    "library" : "masters",
+    "locale" : "en_GB",
+    "projects" : [
+      {
+        "fallback_time_zone" : "Europe/Berlin",
+        "manifest" : "project/project.siderea",
+        "name" : "main"
+      }
+    ],
+    "references" : {
+      "bias_ok" : {
+        "choice" : null,
+        "hasBias" : true,
+        "reference" : {
+          "camera" : "ASI294",
+          "channelCount" : 1,
+          "exposureTime" : null,
+          "filter" : null,
+          "gain" : 100,
+          "height" : 4,
+          "iso" : null,
+          "nights" : [
+
+          ],
+          "temperature" : -10,
+          "timeZone" : "Europe/Berlin",
+          "width" : 4
+        },
+        "slot" : {
+          "kind" : "bias",
+          "label" : null,
+          "session" : null
+        }
+      },
+      "bias_size_differs" : {
+        "choice" : null,
+        "hasBias" : true,
+        "reference" : {
+          "camera" : "ASI294",
+          "channelCount" : 1,
+          "exposureTime" : null,
+          "filter" : null,
+          "gain" : 100,
+          "height" : 4,
+          "iso" : null,
+          "nights" : [
+
+          ],
+          "temperature" : -10,
+          "timeZone" : "Europe/Berlin",
+          "width" : 6
+        },
+        "slot" : {
+          "kind" : "bias",
+          "label" : null,
+          "session" : null
+        }
+      },
+      "choice_accepted" : {
+        "choice" : {
+          "accepted" : "master-dark-120"
+        },
+        "hasBias" : true,
+        "reference" : {
+          "camera" : "ASI294",
+          "channelCount" : 1,
+          "exposureTime" : 120,
+          "filter" : null,
+          "gain" : 100,
+          "height" : 4,
+          "iso" : null,
+          "nights" : [
+
+          ],
+          "temperature" : -10,
+          "timeZone" : "Europe/Berlin",
+          "width" : 4
+        },
+        "slot" : {
+          "kind" : "dark",
+          "label" : "120",
+          "session" : null
+        }
+      },
+      "choice_declined" : {
+        "choice" : "declined",
+        "hasBias" : true,
+        "reference" : {
+          "camera" : "ASI294",
+          "channelCount" : 1,
+          "exposureTime" : 120,
+          "filter" : null,
+          "gain" : 100,
+          "height" : 4,
+          "iso" : null,
+          "nights" : [
+
+          ],
+          "temperature" : -10,
+          "timeZone" : "Europe/Berlin",
+          "width" : 4
+        },
+        "slot" : {
+          "kind" : "dark",
+          "label" : "120",
+          "session" : null
+        }
+      },
+      "choice_gone" : {
+        "choice" : {
+          "accepted" : "deleted-master"
+        },
+        "hasBias" : true,
+        "reference" : {
+          "camera" : "ASI294",
+          "channelCount" : 1,
+          "exposureTime" : 120,
+          "filter" : null,
+          "gain" : 100,
+          "height" : 4,
+          "iso" : null,
+          "nights" : [
+
+          ],
+          "temperature" : -10,
+          "timeZone" : "Europe/Berlin",
+          "width" : 4
+        },
+        "slot" : {
+          "kind" : "dark",
+          "label" : "120",
+          "session" : null
+        }
+      },
+      "dark_exact" : {
+        "choice" : null,
+        "hasBias" : true,
+        "reference" : {
+          "camera" : "ASI294",
+          "channelCount" : 1,
+          "exposureTime" : 60,
+          "filter" : null,
+          "gain" : 100,
+          "height" : 4,
+          "iso" : null,
+          "nights" : [
+
+          ],
+          "temperature" : -10,
+          "timeZone" : "Europe/Berlin",
+          "width" : 4
+        },
+        "slot" : {
+          "kind" : "dark",
+          "label" : "60",
+          "session" : null
+        }
+      },
+      "dark_exposure_on_the_limit" : {
+        "choice" : null,
+        "hasBias" : true,
+        "reference" : {
+          "camera" : "ASI294",
+          "channelCount" : 1,
+          "exposureTime" : 121.2,
+          "filter" : null,
+          "gain" : 100,
+          "height" : 4,
+          "iso" : null,
+          "nights" : [
+
+          ],
+          "temperature" : -10,
+          "timeZone" : "Europe/Berlin",
+          "width" : 4
+        },
+        "slot" : {
+          "kind" : "dark",
+          "label" : "120",
+          "session" : null
+        }
+      },
+      "dark_iso_camera" : {
+        "choice" : null,
+        "hasBias" : true,
+        "reference" : {
+          "camera" : null,
+          "channelCount" : 1,
+          "exposureTime" : 60,
+          "filter" : null,
+          "gain" : null,
+          "height" : 4,
+          "iso" : 800,
+          "nights" : [
+
+          ],
+          "temperature" : 20,
+          "timeZone" : "Europe/Berlin",
+          "width" : 4
+        },
+        "slot" : {
+          "kind" : "dark",
+          "label" : "60",
+          "session" : null
+        }
+      },
+      "dark_nothing_known" : {
+        "choice" : null,
+        "hasBias" : true,
+        "reference" : {
+          "camera" : null,
+          "channelCount" : 1,
+          "exposureTime" : null,
+          "filter" : null,
+          "gain" : null,
+          "height" : 4,
+          "iso" : null,
+          "nights" : [
+
+          ],
+          "temperature" : null,
+          "timeZone" : "Europe/Berlin",
+          "width" : 4
+        },
+        "slot" : {
+          "kind" : "dark",
+          "label" : null,
+          "session" : null
+        }
+      },
+      "dark_other_camera_and_gain" : {
+        "choice" : null,
+        "hasBias" : true,
+        "reference" : {
+          "camera" : "Other",
+          "channelCount" : 1,
+          "exposureTime" : 60,
+          "filter" : null,
+          "gain" : 50,
+          "height" : 4,
+          "iso" : null,
+          "nights" : [
+
+          ],
+          "temperature" : -10,
+          "timeZone" : "Europe/Berlin",
+          "width" : 4
+        },
+        "slot" : {
+          "kind" : "dark",
+          "label" : "60",
+          "session" : null
+        }
+      },
+      "dark_scaled_with_bias" : {
+        "choice" : null,
+        "hasBias" : true,
+        "reference" : {
+          "camera" : "ASI294",
+          "channelCount" : 1,
+          "exposureTime" : 45,
+          "filter" : null,
+          "gain" : 100,
+          "height" : 4,
+          "iso" : null,
+          "nights" : [
+
+          ],
+          "temperature" : -10,
+          "timeZone" : "Europe/Berlin",
+          "width" : 4
+        },
+        "slot" : {
+          "kind" : "dark",
+          "label" : "45",
+          "session" : null
+        }
+      },
+      "dark_scaled_without_bias" : {
+        "choice" : null,
+        "hasBias" : false,
+        "reference" : {
+          "camera" : "ASI294",
+          "channelCount" : 1,
+          "exposureTime" : 45,
+          "filter" : null,
+          "gain" : 100,
+          "height" : 4,
+          "iso" : null,
+          "nights" : [
+
+          ],
+          "temperature" : -10,
+          "timeZone" : "Europe/Berlin",
+          "width" : 4
+        },
+        "slot" : {
+          "kind" : "dark",
+          "label" : "45",
+          "session" : null
+        }
+      },
+      "dark_temperature_beyond" : {
+        "choice" : null,
+        "hasBias" : true,
+        "reference" : {
+          "camera" : "ASI294",
+          "channelCount" : 1,
+          "exposureTime" : 60,
+          "filter" : null,
+          "gain" : 100,
+          "height" : 4,
+          "iso" : null,
+          "nights" : [
+
+          ],
+          "temperature" : -7.9000000000000004,
+          "timeZone" : "Europe/Berlin",
+          "width" : 4
+        },
+        "slot" : {
+          "kind" : "dark",
+          "label" : "60",
+          "session" : null
+        }
+      },
+      "dark_temperature_on_the_limit" : {
+        "choice" : null,
+        "hasBias" : true,
+        "reference" : {
+          "camera" : "ASI294",
+          "channelCount" : 1,
+          "exposureTime" : 60,
+          "filter" : null,
+          "gain" : 100,
+          "height" : 4,
+          "iso" : null,
+          "nights" : [
+
+          ],
+          "temperature" : -8,
+          "timeZone" : "Europe/Berlin",
+          "width" : 4
+        },
+        "slot" : {
+          "kind" : "dark",
+          "label" : "60",
+          "session" : null
+        }
+      },
+      "flat_before_its_night" : {
+        "choice" : null,
+        "hasBias" : true,
+        "reference" : {
+          "camera" : "ASI294",
+          "channelCount" : 1,
+          "exposureTime" : null,
+          "filter" : "L",
+          "gain" : 100,
+          "height" : 4,
+          "iso" : null,
+          "nights" : [
+            "2026-04-19",
+            "2026-04-20"
+          ],
+          "temperature" : -10,
+          "timeZone" : "Europe/Berlin",
+          "width" : 4
+        },
+        "slot" : {
+          "kind" : "flat",
+          "label" : "L",
+          "session" : null
+        }
+      },
+      "flat_filter_case_and_validity_ok" : {
+        "choice" : null,
+        "hasBias" : true,
+        "reference" : {
+          "camera" : "ASI294",
+          "channelCount" : 1,
+          "exposureTime" : null,
+          "filter" : "l",
+          "gain" : 100,
+          "height" : 4,
+          "iso" : null,
+          "nights" : [
+            "2026-04-20",
+            "2026-04-22"
+          ],
+          "temperature" : -10,
+          "timeZone" : "Europe/Berlin",
+          "width" : 4
+        },
+        "slot" : {
+          "kind" : "flat",
+          "label" : "l",
+          "session" : null
+        }
+      },
+      "flat_in_utc_zone" : {
+        "choice" : null,
+        "hasBias" : true,
+        "reference" : {
+          "camera" : "ASI294",
+          "channelCount" : 1,
+          "exposureTime" : null,
+          "filter" : "L",
+          "gain" : 100,
+          "height" : 4,
+          "iso" : null,
+          "nights" : [
+            "2026-04-20"
+          ],
+          "temperature" : -10,
+          "timeZone" : "UTC",
+          "width" : 4
+        },
+        "slot" : {
+          "kind" : "flat",
+          "label" : "L",
+          "session" : null
+        }
+      },
+      "flat_other_size" : {
+        "choice" : null,
+        "hasBias" : true,
+        "reference" : {
+          "camera" : "ASI294",
+          "channelCount" : 1,
+          "exposureTime" : null,
+          "filter" : "L",
+          "gain" : 100,
+          "height" : 8,
+          "iso" : null,
+          "nights" : [
+
+          ],
+          "temperature" : -10,
+          "timeZone" : "Europe/Berlin",
+          "width" : 8
+        },
+        "slot" : {
+          "kind" : "flat",
+          "label" : "L",
+          "session" : null
+        }
+      },
+      "flat_validity_many_nights_outside" : {
+        "choice" : null,
+        "hasBias" : true,
+        "reference" : {
+          "camera" : "ASI294",
+          "channelCount" : 1,
+          "exposureTime" : null,
+          "filter" : "Ha",
+          "gain" : 100,
+          "height" : 4,
+          "iso" : null,
+          "nights" : [
+            "2026-04-21",
+            "2026-04-24",
+            "2026-04-25",
+            "2026-04-26",
+            "2026-04-27"
+          ],
+          "temperature" : -10,
+          "timeZone" : "Europe/Berlin",
+          "width" : 4
+        },
+        "slot" : {
+          "kind" : "flat",
+          "label" : "Ha",
+          "session" : null
+        }
+      }
+    },
+    "root" : "data/stacking.project/masters.matching",
+    "time_zone" : "Europe/Berlin"
+  },
+  "tolerance" : "pointwise",
+  "values" : {
+    "direct" : {
+      "bias_ok" : {
+        "assigned" : null,
+        "choice" : null,
+        "choiceMaster" : null,
+        "hasBias" : true,
+        "matches" : [
+          {
+            "distance" : 0,
+            "fits" : true,
+            "id" : "master-bias",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "proposal" : "master-bias",
+        "rejected" : [
+
+        ],
+        "slot" : {
+          "kind" : "bias",
+          "label" : null,
+          "session" : null
+        }
+      },
+      "bias_size_differs" : {
+        "assigned" : null,
+        "choice" : null,
+        "choiceMaster" : null,
+        "hasBias" : true,
+        "matches" : [
+
+        ],
+        "proposal" : null,
+        "rejected" : [
+          {
+            "distance" : 1,
+            "fits" : false,
+            "id" : "master-bias",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, the lights are 6×4, Mono",
+                "outcome" : "differs"
+              }
+            ]
+          }
+        ],
+        "slot" : {
+          "kind" : "bias",
+          "label" : null,
+          "session" : null
+        }
+      },
+      "choice_accepted" : {
+        "assigned" : {
+          "distance" : 0,
+          "fits" : true,
+          "id" : "master-dark-120",
+          "reasons" : [
+            {
+              "criterion" : "camera",
+              "message" : "Same camera: ASI294",
+              "outcome" : "fits"
+            },
+            {
+              "criterion" : "gain",
+              "message" : "Gain 100, like the lights",
+              "outcome" : "fits"
+            },
+            {
+              "criterion" : "temperature",
+              "message" : "−10 °C, the lights −10 °C (within 2 °C)",
+              "outcome" : "fits"
+            },
+            {
+              "criterion" : "exposureTime",
+              "message" : "120 s, the lights 120 s",
+              "outcome" : "fits"
+            },
+            {
+              "criterion" : "size",
+              "message" : "4×4, Mono, like the lights",
+              "outcome" : "fits"
+            }
+          ]
+        },
+        "choice" : "accepted",
+        "choiceMaster" : "master-dark-120",
+        "hasBias" : true,
+        "matches" : [
+          {
+            "distance" : 0,
+            "fits" : true,
+            "id" : "master-dark-120",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "−10 °C, the lights −10 °C (within 2 °C)",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "120 s, the lights 120 s",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          },
+          {
+            "distance" : 1.5,
+            "fits" : true,
+            "id" : "master-dark-60",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "−10 °C, the lights −10 °C (within 2 °C)",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "60 s, the lights 120 s. The dark has its bias removed and is scaled.",
+                "outcome" : "scaled"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "bias",
+                "message" : "The dark has its bias removed; the bias is subtracted separately",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "proposal" : null,
+        "rejected" : [
+          {
+            "distance" : 18.5,
+            "fits" : false,
+            "id" : "master-dark-iso",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Camera was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "20 °C, the lights −10 °C (more than 2 °C apart)",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "60 s, the lights 120 s. A dark that still holds the bias cannot be scaled.",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "slot" : {
+          "kind" : "dark",
+          "label" : "120",
+          "session" : null
+        }
+      },
+      "choice_declined" : {
+        "assigned" : null,
+        "choice" : "declined",
+        "choiceMaster" : null,
+        "hasBias" : true,
+        "matches" : [
+          {
+            "distance" : 0,
+            "fits" : true,
+            "id" : "master-dark-120",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "−10 °C, the lights −10 °C (within 2 °C)",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "120 s, the lights 120 s",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          },
+          {
+            "distance" : 1.5,
+            "fits" : true,
+            "id" : "master-dark-60",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "−10 °C, the lights −10 °C (within 2 °C)",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "60 s, the lights 120 s. The dark has its bias removed and is scaled.",
+                "outcome" : "scaled"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "bias",
+                "message" : "The dark has its bias removed; the bias is subtracted separately",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "proposal" : null,
+        "rejected" : [
+          {
+            "distance" : 18.5,
+            "fits" : false,
+            "id" : "master-dark-iso",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Camera was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "20 °C, the lights −10 °C (more than 2 °C apart)",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "60 s, the lights 120 s. A dark that still holds the bias cannot be scaled.",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "slot" : {
+          "kind" : "dark",
+          "label" : "120",
+          "session" : null
+        }
+      },
+      "choice_gone" : {
+        "assigned" : null,
+        "choice" : null,
+        "choiceMaster" : null,
+        "hasBias" : true,
+        "matches" : [
+          {
+            "distance" : 0,
+            "fits" : true,
+            "id" : "master-dark-120",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "−10 °C, the lights −10 °C (within 2 °C)",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "120 s, the lights 120 s",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          },
+          {
+            "distance" : 1.5,
+            "fits" : true,
+            "id" : "master-dark-60",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "−10 °C, the lights −10 °C (within 2 °C)",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "60 s, the lights 120 s. The dark has its bias removed and is scaled.",
+                "outcome" : "scaled"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "bias",
+                "message" : "The dark has its bias removed; the bias is subtracted separately",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "proposal" : "master-dark-120",
+        "rejected" : [
+          {
+            "distance" : 18.5,
+            "fits" : false,
+            "id" : "master-dark-iso",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Camera was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "20 °C, the lights −10 °C (more than 2 °C apart)",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "60 s, the lights 120 s. A dark that still holds the bias cannot be scaled.",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "slot" : {
+          "kind" : "dark",
+          "label" : "120",
+          "session" : null
+        }
+      },
+      "dark_exact" : {
+        "assigned" : null,
+        "choice" : null,
+        "choiceMaster" : null,
+        "hasBias" : true,
+        "matches" : [
+          {
+            "distance" : 0,
+            "fits" : true,
+            "id" : "master-dark-60",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "−10 °C, the lights −10 °C (within 2 °C)",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "60 s, the lights 60 s",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "bias",
+                "message" : "The dark has its bias removed; the bias is subtracted separately",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "proposal" : "master-dark-60",
+        "rejected" : [
+          {
+            "distance" : 2,
+            "fits" : false,
+            "id" : "master-dark-120",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "−10 °C, the lights −10 °C (within 2 °C)",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "120 s, the lights 60 s. A dark that still holds the bias cannot be scaled.",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          },
+          {
+            "distance" : 17,
+            "fits" : false,
+            "id" : "master-dark-iso",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Camera was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "20 °C, the lights −10 °C (more than 2 °C apart)",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "60 s, the lights 60 s",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "slot" : {
+          "kind" : "dark",
+          "label" : "60",
+          "session" : null
+        }
+      },
+      "dark_exposure_on_the_limit" : {
+        "assigned" : null,
+        "choice" : null,
+        "choiceMaster" : null,
+        "hasBias" : true,
+        "matches" : [
+          {
+            "distance" : 0.99009900990099231,
+            "fits" : true,
+            "id" : "master-dark-120",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "−10 °C, the lights −10 °C (within 2 °C)",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "120 s, the lights 121 s",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          },
+          {
+            "distance" : 1.504950495049505,
+            "fits" : true,
+            "id" : "master-dark-60",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "−10 °C, the lights −10 °C (within 2 °C)",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "60 s, the lights 121 s. The dark has its bias removed and is scaled.",
+                "outcome" : "scaled"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "bias",
+                "message" : "The dark has its bias removed; the bias is subtracted separately",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "proposal" : "master-dark-120",
+        "rejected" : [
+          {
+            "distance" : 18.504950495049506,
+            "fits" : false,
+            "id" : "master-dark-iso",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Camera was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "20 °C, the lights −10 °C (more than 2 °C apart)",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "60 s, the lights 121 s. A dark that still holds the bias cannot be scaled.",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "slot" : {
+          "kind" : "dark",
+          "label" : "120",
+          "session" : null
+        }
+      },
+      "dark_iso_camera" : {
+        "assigned" : null,
+        "choice" : null,
+        "choiceMaster" : null,
+        "hasBias" : true,
+        "matches" : [
+          {
+            "distance" : 0,
+            "fits" : true,
+            "id" : "master-dark-iso",
+            "reasons" : [
+              {
+                "criterion" : "iso",
+                "message" : "ISO 800, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "20 °C, the lights 20 °C (within 2 °C)",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "60 s, the lights 60 s",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "proposal" : "master-dark-iso",
+        "rejected" : [
+          {
+            "distance" : 16,
+            "fits" : false,
+            "id" : "master-dark-60",
+            "reasons" : [
+              {
+                "criterion" : "gain",
+                "message" : "Gain was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "−10 °C, the lights 20 °C (more than 2 °C apart)",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "60 s, the lights 60 s",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "bias",
+                "message" : "The dark has its bias removed; the bias is subtracted separately",
+                "outcome" : "fits"
+              }
+            ]
+          },
+          {
+            "distance" : 18,
+            "fits" : false,
+            "id" : "master-dark-120",
+            "reasons" : [
+              {
+                "criterion" : "gain",
+                "message" : "Gain was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "−10 °C, the lights 20 °C (more than 2 °C apart)",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "120 s, the lights 60 s. A dark that still holds the bias cannot be scaled.",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "slot" : {
+          "kind" : "dark",
+          "label" : "60",
+          "session" : null
+        }
+      },
+      "dark_nothing_known" : {
+        "assigned" : null,
+        "choice" : null,
+        "choiceMaster" : null,
+        "hasBias" : true,
+        "matches" : [
+          {
+            "distance" : 3,
+            "fits" : true,
+            "id" : "master-dark-120",
+            "reasons" : [
+              {
+                "criterion" : "gain",
+                "message" : "Gain was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "Temperature was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "Exposure time was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          },
+          {
+            "distance" : 3,
+            "fits" : true,
+            "id" : "master-dark-60",
+            "reasons" : [
+              {
+                "criterion" : "gain",
+                "message" : "Gain was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "Temperature was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "Exposure time was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "bias",
+                "message" : "The dark has its bias removed; the bias is subtracted separately",
+                "outcome" : "fits"
+              }
+            ]
+          },
+          {
+            "distance" : 3,
+            "fits" : true,
+            "id" : "master-dark-iso",
+            "reasons" : [
+              {
+                "criterion" : "gain",
+                "message" : "Gain was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "Temperature was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "Exposure time was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "proposal" : "master-dark-120",
+        "rejected" : [
+
+        ],
+        "slot" : {
+          "kind" : "dark",
+          "label" : null,
+          "session" : null
+        }
+      },
+      "dark_other_camera_and_gain" : {
+        "assigned" : null,
+        "choice" : null,
+        "choiceMaster" : null,
+        "hasBias" : true,
+        "matches" : [
+
+        ],
+        "proposal" : null,
+        "rejected" : [
+          {
+            "distance" : 17,
+            "fits" : false,
+            "id" : "master-dark-iso",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Camera was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "20 °C, the lights −10 °C (more than 2 °C apart)",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "60 s, the lights 60 s",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          },
+          {
+            "distance" : 2,
+            "fits" : false,
+            "id" : "master-dark-60",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Taken with ASI294, the lights with Other",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, the lights were taken at gain 50",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "−10 °C, the lights −10 °C (within 2 °C)",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "60 s, the lights 60 s",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "bias",
+                "message" : "The dark has its bias removed; the bias is subtracted separately",
+                "outcome" : "fits"
+              }
+            ]
+          },
+          {
+            "distance" : 4,
+            "fits" : false,
+            "id" : "master-dark-120",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Taken with ASI294, the lights with Other",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, the lights were taken at gain 50",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "−10 °C, the lights −10 °C (within 2 °C)",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "120 s, the lights 60 s. A dark that still holds the bias cannot be scaled.",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "slot" : {
+          "kind" : "dark",
+          "label" : "60",
+          "session" : null
+        }
+      },
+      "dark_scaled_with_bias" : {
+        "assigned" : null,
+        "choice" : null,
+        "choiceMaster" : null,
+        "hasBias" : true,
+        "matches" : [
+          {
+            "distance" : 1.3333333333333333,
+            "fits" : true,
+            "id" : "master-dark-60",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "−10 °C, the lights −10 °C (within 2 °C)",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "60 s, the lights 45 s. The dark has its bias removed and is scaled.",
+                "outcome" : "scaled"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "bias",
+                "message" : "The dark has its bias removed; the bias is subtracted separately",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "proposal" : "master-dark-60",
+        "rejected" : [
+          {
+            "distance" : 2.666666666666667,
+            "fits" : false,
+            "id" : "master-dark-120",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "−10 °C, the lights −10 °C (within 2 °C)",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "120 s, the lights 45 s. A dark that still holds the bias cannot be scaled.",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          },
+          {
+            "distance" : 18.333333333333332,
+            "fits" : false,
+            "id" : "master-dark-iso",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Camera was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "20 °C, the lights −10 °C (more than 2 °C apart)",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "60 s, the lights 45 s. A dark that still holds the bias cannot be scaled.",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "slot" : {
+          "kind" : "dark",
+          "label" : "45",
+          "session" : null
+        }
+      },
+      "dark_scaled_without_bias" : {
+        "assigned" : null,
+        "choice" : null,
+        "choiceMaster" : null,
+        "hasBias" : false,
+        "matches" : [
+
+        ],
+        "proposal" : null,
+        "rejected" : [
+          {
+            "distance" : 2.333333333333333,
+            "fits" : false,
+            "id" : "master-dark-60",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "−10 °C, the lights −10 °C (within 2 °C)",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "60 s, the lights 45 s. The dark has its bias removed and is scaled.",
+                "outcome" : "scaled"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "bias",
+                "message" : "The dark has its bias removed and needs bias frames in the project or an assigned master bias",
+                "outcome" : "differs"
+              }
+            ]
+          },
+          {
+            "distance" : 2.666666666666667,
+            "fits" : false,
+            "id" : "master-dark-120",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "−10 °C, the lights −10 °C (within 2 °C)",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "120 s, the lights 45 s. A dark that still holds the bias cannot be scaled.",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          },
+          {
+            "distance" : 18.333333333333332,
+            "fits" : false,
+            "id" : "master-dark-iso",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Camera was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "20 °C, the lights −10 °C (more than 2 °C apart)",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "60 s, the lights 45 s. A dark that still holds the bias cannot be scaled.",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "slot" : {
+          "kind" : "dark",
+          "label" : "45",
+          "session" : null
+        }
+      },
+      "dark_temperature_beyond" : {
+        "assigned" : null,
+        "choice" : null,
+        "choiceMaster" : null,
+        "hasBias" : true,
+        "matches" : [
+
+        ],
+        "proposal" : null,
+        "rejected" : [
+          {
+            "distance" : 1.0499999999999998,
+            "fits" : false,
+            "id" : "master-dark-60",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "−10 °C, the lights −7.9 °C (more than 2 °C apart)",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "60 s, the lights 60 s",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "bias",
+                "message" : "The dark has its bias removed; the bias is subtracted separately",
+                "outcome" : "fits"
+              }
+            ]
+          },
+          {
+            "distance" : 15.949999999999999,
+            "fits" : false,
+            "id" : "master-dark-iso",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Camera was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "20 °C, the lights −7.9 °C (more than 2 °C apart)",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "60 s, the lights 60 s",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          },
+          {
+            "distance" : 3.0499999999999998,
+            "fits" : false,
+            "id" : "master-dark-120",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "−10 °C, the lights −7.9 °C (more than 2 °C apart)",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "120 s, the lights 60 s. A dark that still holds the bias cannot be scaled.",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "slot" : {
+          "kind" : "dark",
+          "label" : "60",
+          "session" : null
+        }
+      },
+      "dark_temperature_on_the_limit" : {
+        "assigned" : null,
+        "choice" : null,
+        "choiceMaster" : null,
+        "hasBias" : true,
+        "matches" : [
+          {
+            "distance" : 1,
+            "fits" : true,
+            "id" : "master-dark-60",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "−10 °C, the lights −8 °C (within 2 °C)",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "60 s, the lights 60 s",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "bias",
+                "message" : "The dark has its bias removed; the bias is subtracted separately",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "proposal" : "master-dark-60",
+        "rejected" : [
+          {
+            "distance" : 3,
+            "fits" : false,
+            "id" : "master-dark-120",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "−10 °C, the lights −8 °C (within 2 °C)",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "120 s, the lights 60 s. A dark that still holds the bias cannot be scaled.",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          },
+          {
+            "distance" : 16,
+            "fits" : false,
+            "id" : "master-dark-iso",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Camera was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "20 °C, the lights −8 °C (more than 2 °C apart)",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "60 s, the lights 60 s",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "slot" : {
+          "kind" : "dark",
+          "label" : "60",
+          "session" : null
+        }
+      },
+      "flat_before_its_night" : {
+        "assigned" : null,
+        "choice" : null,
+        "choiceMaster" : null,
+        "hasBias" : true,
+        "matches" : [
+
+        ],
+        "proposal" : null,
+        "rejected" : [
+          {
+            "distance" : 1,
+            "fits" : false,
+            "id" : "master-flat-L",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter L, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "validity",
+                "message" : "Valid from 20 Apr 2026, the lights are from the night of 19 Apr 2026",
+                "outcome" : "differs"
+              }
+            ]
+          },
+          {
+            "distance" : 2,
+            "fits" : false,
+            "id" : "master-flat-Ha",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter Ha, the lights L",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "validity",
+                "message" : "Valid from 21 Apr 2026 until 23 Apr 2026, the lights are from the night of 19 Apr 2026, 20 Apr 2026",
+                "outcome" : "differs"
+              }
+            ]
+          },
+          {
+            "distance" : 3,
+            "fits" : false,
+            "id" : "master-flat-raw",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Taken with Canon, the lights with ASI294",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter L, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "validity",
+                "message" : "Valid from 22 Apr 2026, the lights are from the night of 19 Apr 2026, 20 Apr 2026",
+                "outcome" : "differs"
+              }
+            ]
+          },
+          {
+            "distance" : 3,
+            "fits" : false,
+            "id" : "master-flat-wide",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Taken with Other Cam, the lights with ASI294",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter L, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "8×8, Mono, the lights are 4×4, Mono",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "validity",
+                "message" : "Valid from 20 Apr 2026 until 25 Apr 2026, the lights are from the night of 19 Apr 2026",
+                "outcome" : "differs"
+              }
+            ]
+          }
+        ],
+        "slot" : {
+          "kind" : "flat",
+          "label" : "L",
+          "session" : null
+        }
+      },
+      "flat_filter_case_and_validity_ok" : {
+        "assigned" : null,
+        "choice" : null,
+        "choiceMaster" : null,
+        "hasBias" : true,
+        "matches" : [
+          {
+            "distance" : 0,
+            "fits" : true,
+            "id" : "master-flat-L",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter L, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "validity",
+                "message" : "Valid from 20 Apr 2026",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "proposal" : "master-flat-L",
+        "rejected" : [
+          {
+            "distance" : 2,
+            "fits" : false,
+            "id" : "master-flat-Ha",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter Ha, the lights l",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "validity",
+                "message" : "Valid from 21 Apr 2026 until 23 Apr 2026, the lights are from the night of 20 Apr 2026",
+                "outcome" : "differs"
+              }
+            ]
+          },
+          {
+            "distance" : 2,
+            "fits" : false,
+            "id" : "master-flat-wide",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Taken with Other Cam, the lights with ASI294",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter L, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "8×8, Mono, the lights are 4×4, Mono",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "validity",
+                "message" : "Valid from 20 Apr 2026 until 25 Apr 2026",
+                "outcome" : "fits"
+              }
+            ]
+          },
+          {
+            "distance" : 3,
+            "fits" : false,
+            "id" : "master-flat-raw",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Taken with Canon, the lights with ASI294",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter L, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "validity",
+                "message" : "Valid from 22 Apr 2026, the lights are from the night of 20 Apr 2026",
+                "outcome" : "differs"
+              }
+            ]
+          }
+        ],
+        "slot" : {
+          "kind" : "flat",
+          "label" : "l",
+          "session" : null
+        }
+      },
+      "flat_in_utc_zone" : {
+        "assigned" : null,
+        "choice" : null,
+        "choiceMaster" : null,
+        "hasBias" : true,
+        "matches" : [
+          {
+            "distance" : 0,
+            "fits" : true,
+            "id" : "master-flat-L",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter L, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "validity",
+                "message" : "Valid from 20 Apr 2026",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "proposal" : "master-flat-L",
+        "rejected" : [
+          {
+            "distance" : 2,
+            "fits" : false,
+            "id" : "master-flat-Ha",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter Ha, the lights L",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "validity",
+                "message" : "Valid from 21 Apr 2026 until 23 Apr 2026, the lights are from the night of 20 Apr 2026",
+                "outcome" : "differs"
+              }
+            ]
+          },
+          {
+            "distance" : 2,
+            "fits" : false,
+            "id" : "master-flat-wide",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Taken with Other Cam, the lights with ASI294",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter L, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "8×8, Mono, the lights are 4×4, Mono",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "validity",
+                "message" : "Valid from 20 Apr 2026 until 25 Apr 2026",
+                "outcome" : "fits"
+              }
+            ]
+          },
+          {
+            "distance" : 3,
+            "fits" : false,
+            "id" : "master-flat-raw",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Taken with Canon, the lights with ASI294",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter L, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "validity",
+                "message" : "Valid from 22 Apr 2026, the lights are from the night of 20 Apr 2026",
+                "outcome" : "differs"
+              }
+            ]
+          }
+        ],
+        "slot" : {
+          "kind" : "flat",
+          "label" : "L",
+          "session" : null
+        }
+      },
+      "flat_other_size" : {
+        "assigned" : null,
+        "choice" : null,
+        "choiceMaster" : null,
+        "hasBias" : true,
+        "matches" : [
+
+        ],
+        "proposal" : null,
+        "rejected" : [
+          {
+            "distance" : 1,
+            "fits" : false,
+            "id" : "master-flat-L",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter L, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, the lights are 8×8, Mono",
+                "outcome" : "differs"
+              }
+            ]
+          },
+          {
+            "distance" : 1,
+            "fits" : false,
+            "id" : "master-flat-wide",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Taken with Other Cam, the lights with ASI294",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter L, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "8×8, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          },
+          {
+            "distance" : 2,
+            "fits" : false,
+            "id" : "master-flat-Ha",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter Ha, the lights L",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, the lights are 8×8, Mono",
+                "outcome" : "differs"
+              }
+            ]
+          },
+          {
+            "distance" : 3,
+            "fits" : false,
+            "id" : "master-flat-raw",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Taken with Canon, the lights with ASI294",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter L, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, the lights are 8×8, Mono",
+                "outcome" : "differs"
+              }
+            ]
+          }
+        ],
+        "slot" : {
+          "kind" : "flat",
+          "label" : "L",
+          "session" : null
+        }
+      },
+      "flat_validity_many_nights_outside" : {
+        "assigned" : null,
+        "choice" : null,
+        "choiceMaster" : null,
+        "hasBias" : true,
+        "matches" : [
+
+        ],
+        "proposal" : null,
+        "rejected" : [
+          {
+            "distance" : 1,
+            "fits" : false,
+            "id" : "master-flat-Ha",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter Ha, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "validity",
+                "message" : "Valid from 21 Apr 2026 until 23 Apr 2026, the lights are from the night of 24 Apr 2026, 25 Apr 2026, 26 Apr 2026, …",
+                "outcome" : "differs"
+              }
+            ]
+          },
+          {
+            "distance" : 1,
+            "fits" : false,
+            "id" : "master-flat-L",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter L, the lights Ha",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "validity",
+                "message" : "Valid from 20 Apr 2026",
+                "outcome" : "fits"
+              }
+            ]
+          },
+          {
+            "distance" : 4,
+            "fits" : false,
+            "id" : "master-flat-raw",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Taken with Canon, the lights with ASI294",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter L, the lights Ha",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "validity",
+                "message" : "Valid from 22 Apr 2026, the lights are from the night of 21 Apr 2026",
+                "outcome" : "differs"
+              }
+            ]
+          },
+          {
+            "distance" : 4,
+            "fits" : false,
+            "id" : "master-flat-wide",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Taken with Other Cam, the lights with ASI294",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter L, the lights Ha",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "size",
+                "message" : "8×8, Mono, the lights are 4×4, Mono",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "validity",
+                "message" : "Valid from 20 Apr 2026 until 25 Apr 2026, the lights are from the night of 26 Apr 2026, 27 Apr 2026",
+                "outcome" : "differs"
+              }
+            ]
+          }
+        ],
+        "slot" : {
+          "kind" : "flat",
+          "label" : "Ha",
+          "session" : null
+        }
+      }
+    },
+    "project" : [
+      {
+        "assigned" : null,
+        "choice" : null,
+        "choiceMaster" : null,
+        "matches" : [
+          {
+            "distance" : 0,
+            "fits" : true,
+            "id" : "master-bias",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "proposal" : "master-bias",
+        "rejected" : [
+
+        ],
+        "slot" : {
+          "kind" : "bias",
+          "label" : null,
+          "session" : null
+        }
+      },
+      {
+        "assigned" : null,
+        "choice" : null,
+        "choiceMaster" : null,
+        "matches" : [
+          {
+            "distance" : 0,
+            "fits" : true,
+            "id" : "master-dark-60",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "−10 °C, the lights −10 °C (within 2 °C)",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "60 s, the lights 60 s",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "bias",
+                "message" : "The dark has its bias removed; the bias is subtracted separately",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "proposal" : "master-dark-60",
+        "rejected" : [
+          {
+            "distance" : 2,
+            "fits" : false,
+            "id" : "master-dark-120",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "−10 °C, the lights −10 °C (within 2 °C)",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "120 s, the lights 60 s. A dark that still holds the bias cannot be scaled.",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          },
+          {
+            "distance" : 17,
+            "fits" : false,
+            "id" : "master-dark-iso",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Camera was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "temperature",
+                "message" : "20 °C, the lights −10 °C (more than 2 °C apart)",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "exposureTime",
+                "message" : "60 s, the lights 60 s",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "slot" : {
+          "kind" : "dark",
+          "label" : "60",
+          "session" : null
+        }
+      },
+      {
+        "assigned" : null,
+        "choice" : null,
+        "choiceMaster" : null,
+        "matches" : [
+
+        ],
+        "proposal" : null,
+        "rejected" : [
+          {
+            "distance" : 1,
+            "fits" : false,
+            "id" : "master-flat-Ha",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter Ha, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "validity",
+                "message" : "Valid from 21 Apr 2026 until 23 Apr 2026, the lights are from the night of 20 Apr 2026",
+                "outcome" : "differs"
+              }
+            ]
+          },
+          {
+            "distance" : 1,
+            "fits" : false,
+            "id" : "master-flat-L",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter L, the lights Ha",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "validity",
+                "message" : "Valid from 20 Apr 2026",
+                "outcome" : "fits"
+              }
+            ]
+          },
+          {
+            "distance" : 3,
+            "fits" : false,
+            "id" : "master-flat-wide",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Taken with Other Cam, the lights with ASI294",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter L, the lights Ha",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "size",
+                "message" : "8×8, Mono, the lights are 4×4, Mono",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "validity",
+                "message" : "Valid from 20 Apr 2026 until 25 Apr 2026",
+                "outcome" : "fits"
+              }
+            ]
+          },
+          {
+            "distance" : 4,
+            "fits" : false,
+            "id" : "master-flat-raw",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Taken with Canon, the lights with ASI294",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter L, the lights Ha",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "validity",
+                "message" : "Valid from 22 Apr 2026, the lights are from the night of 20 Apr 2026, 21 Apr 2026",
+                "outcome" : "differs"
+              }
+            ]
+          }
+        ],
+        "slot" : {
+          "kind" : "flat",
+          "label" : "Ha",
+          "session" : null
+        }
+      },
+      {
+        "assigned" : {
+          "distance" : 0,
+          "fits" : true,
+          "id" : "master-flat-L",
+          "reasons" : [
+            {
+              "criterion" : "camera",
+              "message" : "Same camera: ASI294",
+              "outcome" : "fits"
+            },
+            {
+              "criterion" : "gain",
+              "message" : "Gain 100, like the lights",
+              "outcome" : "fits"
+            },
+            {
+              "criterion" : "filter",
+              "message" : "Filter L, like the lights",
+              "outcome" : "fits"
+            },
+            {
+              "criterion" : "size",
+              "message" : "4×4, Mono, like the lights",
+              "outcome" : "fits"
+            },
+            {
+              "criterion" : "validity",
+              "message" : "Valid from 20 Apr 2026",
+              "outcome" : "fits"
+            }
+          ]
+        },
+        "choice" : "accepted",
+        "choiceMaster" : "master-flat-L",
+        "matches" : [
+          {
+            "distance" : 0,
+            "fits" : true,
+            "id" : "master-flat-L",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter L, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "validity",
+                "message" : "Valid from 20 Apr 2026",
+                "outcome" : "fits"
+              }
+            ]
+          }
+        ],
+        "proposal" : null,
+        "rejected" : [
+          {
+            "distance" : 2,
+            "fits" : false,
+            "id" : "master-flat-Ha",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Same camera: ASI294",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter Ha, the lights L",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "validity",
+                "message" : "Valid from 21 Apr 2026 until 23 Apr 2026, the lights are from the night of 20 Apr 2026",
+                "outcome" : "differs"
+              }
+            ]
+          },
+          {
+            "distance" : 2,
+            "fits" : false,
+            "id" : "master-flat-wide",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Taken with Other Cam, the lights with ASI294",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain 100, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter L, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "8×8, Mono, the lights are 4×4, Mono",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "validity",
+                "message" : "Valid from 20 Apr 2026 until 25 Apr 2026",
+                "outcome" : "fits"
+              }
+            ]
+          },
+          {
+            "distance" : 3,
+            "fits" : false,
+            "id" : "master-flat-raw",
+            "reasons" : [
+              {
+                "criterion" : "camera",
+                "message" : "Taken with Canon, the lights with ASI294",
+                "outcome" : "differs"
+              },
+              {
+                "criterion" : "gain",
+                "message" : "Gain was not compared: the master or the lights do not name it",
+                "outcome" : "notCompared"
+              },
+              {
+                "criterion" : "filter",
+                "message" : "Filter L, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "size",
+                "message" : "4×4, Mono, like the lights",
+                "outcome" : "fits"
+              },
+              {
+                "criterion" : "validity",
+                "message" : "Valid from 22 Apr 2026, the lights are from the night of 20 Apr 2026, 21 Apr 2026",
+                "outcome" : "differs"
+              }
+            ]
+          }
+        ],
+        "slot" : {
+          "kind" : "flat",
+          "label" : "L",
+          "session" : null
+        }
+      }
+    ]
+  },
+  "values_tolerance" : "pointwise"
+}

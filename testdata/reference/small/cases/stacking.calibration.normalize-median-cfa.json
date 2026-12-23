@@ -1,0 +1,39 @@
+{
+  "format" : 1,
+  "id" : "stacking.calibration.normalize-median-cfa",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/calibration-flat.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "exposure_time" : 2,
+        "frame_type" : "flat"
+      },
+      "name" : "calibration-flat",
+      "width" : 64
+    }
+  ],
+  "operation" : "normalizedToMedian",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/stacking.calibration.normalize-median-cfa.result.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "exposure_time" : 2,
+        "frame_type" : "flat"
+      },
+      "name" : "result",
+      "width" : 64
+    }
+  ],
+  "parameters" : {
+
+  },
+  "tolerance" : "pointwise"
+}

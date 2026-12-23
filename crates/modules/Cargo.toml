@@ -1,0 +1,20 @@
+[package]
+name = "stack-modules"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Processing modules of Siderea Stack"
+
+[dependencies]
+stack-core = { path = "../core" }
+# The spectral curve library is a JSON file embedded in the crate.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+# Compares results with the Swift core (SIDEREA-232); a dev-dependency of every crate that has reference cases.
+stack-reference = { path = "../reference" }
+
+[lints]
+workspace = true

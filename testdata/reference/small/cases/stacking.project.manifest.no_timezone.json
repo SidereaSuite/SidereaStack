@@ -1,0 +1,880 @@
+{
+  "format" : 1,
+  "id" : "stacking.project.manifest.no_timezone",
+  "inputs" : [
+
+  ],
+  "note" : "Without a stored zone (or with one this system does not know) the given zone cuts the nights and an assignment to a night without lights is kept; a stored zone wins over the given one",
+  "operation" : "FrameProject.init(decoding:)",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+    "locale" : "en_GB",
+    "projects" : [
+      {
+        "fallback_time_zone" : "Europe/Berlin",
+        "manifest" : "project/project.siderea",
+        "name" : "absent_berlin"
+      },
+      {
+        "fallback_time_zone" : "America/Los_Angeles",
+        "manifest" : "project/project.siderea",
+        "name" : "absent_los_angeles"
+      },
+      {
+        "fallback_time_zone" : "Europe/Berlin",
+        "manifest" : "project-unknown-zone/project.siderea",
+        "name" : "unknown_berlin"
+      },
+      {
+        "fallback_time_zone" : "Europe/Berlin",
+        "manifest" : "project-la/project.siderea",
+        "name" : "stored_los_angeles"
+      }
+    ],
+    "root" : "data/stacking.project/manifest.no_timezone",
+    "time_zone" : "Europe/Berlin"
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "projects" : {
+      "absent_berlin" : {
+        "manifest" : {
+          "captureSessions" : [
+
+          ],
+          "flatOverrides" : [
+
+          ],
+          "frames" : [
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-20T10:30:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-20T10:30:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "lights",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/light-1.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-20",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-20T22:30:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-20T22:30:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "lights",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/light-2.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-20",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : [
+                "night-2026-04-19",
+                "night-2026-04-20",
+                "night-2030-01-01"
+              ],
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-19T10:00:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-19T10:00:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : null,
+              "gain" : 100,
+              "group" : "darks",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/dark-1.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-19+night-2026-04-20+night-2030-01-01",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : [
+                "night-2026-04-19"
+              ],
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-19T17:00:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-19T17:00:00",
+              "excluded" : false,
+              "exposureTime" : 2,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "flats",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/flat-1.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-19",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            }
+          ],
+          "masterChoices" : [
+
+          ],
+          "name" : "No zone",
+          "stackedLightCount" : 2,
+          "stackSettings" : {
+            "addsMastersToLibrary" : false,
+            "bayerOverride" : null,
+            "correctsCosmetics" : true,
+            "highSigma" : 3,
+            "lowSigma" : 4,
+            "makesRejectionMap" : false,
+            "mirrorsResults" : true,
+            "mosaic" : false,
+            "normalizes" : true,
+            "reference" : null,
+            "savesDiskSpace" : false
+          },
+          "tiles" : [
+
+          ],
+          "timeZone" : "Europe/Berlin",
+          "variants" : [
+
+          ]
+        },
+        "sessions" : {
+          "scopeTitles" : [
+            {
+              "key" : "all",
+              "title" : "All Sessions"
+            },
+            {
+              "key" : "night-2026-04-19",
+              "title" : "19 Apr 2026"
+            },
+            {
+              "key" : "night-2026-04-19+night-2026-04-20+night-2030-01-01",
+              "title" : "19 Apr 2026, 20 Apr 2026, 1 Jan 2030"
+            },
+            {
+              "key" : "night-2026-04-20",
+              "title" : "20 Apr 2026"
+            }
+          ],
+          "sessionList" : [
+            {
+              "excluded" : false,
+              "fileLabel" : "2026-04-20",
+              "id" : "night-2026-04-20",
+              "name" : null,
+              "night" : "2026-04-20",
+              "notes" : null,
+              "title" : "20 Apr 2026"
+            }
+          ],
+          "stacked" : {
+            "autoFlatNights" : [
+
+            ],
+            "isEmpty" : false,
+            "labels" : {
+              "night-2026-04-19" : "2026-04-19",
+              "night-2026-04-20" : "2026-04-20",
+              "night-2030-01-01" : "2030-01-01"
+            },
+            "order" : [
+              "night-2026-04-20"
+            ],
+            "scopes" : [
+              {
+                "key" : "night-2026-04-19+night-2026-04-20+night-2030-01-01",
+                "path" : "@CASE@/frames/dark-1.fits"
+              },
+              {
+                "key" : "night-2026-04-19",
+                "path" : "@CASE@/frames/flat-1.fits"
+              },
+              {
+                "key" : "night-2026-04-20",
+                "path" : "@CASE@/frames/light-1.fits"
+              },
+              {
+                "key" : "night-2026-04-20",
+                "path" : "@CASE@/frames/light-2.fits"
+              }
+            ],
+            "titles" : {
+              "night-2026-04-19" : "19 Apr 2026",
+              "night-2026-04-20" : "20 Apr 2026",
+              "night-2030-01-01" : "1 Jan 2030"
+            },
+            "withoutFlat" : [
+
+            ]
+          }
+        }
+      },
+      "absent_los_angeles" : {
+        "manifest" : {
+          "captureSessions" : [
+
+          ],
+          "flatOverrides" : [
+
+          ],
+          "frames" : [
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-20T10:30:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-20T10:30:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "lights",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/light-1.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-19",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-20T22:30:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-20T22:30:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "lights",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/light-2.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-20",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : [
+                "night-2026-04-19",
+                "night-2026-04-20",
+                "night-2030-01-01"
+              ],
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-19T10:00:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-19T10:00:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : null,
+              "gain" : 100,
+              "group" : "darks",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/dark-1.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-19+night-2026-04-20+night-2030-01-01",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : [
+                "night-2026-04-19"
+              ],
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-19T17:00:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-19T17:00:00",
+              "excluded" : false,
+              "exposureTime" : 2,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "flats",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/flat-1.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-19",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            }
+          ],
+          "masterChoices" : [
+
+          ],
+          "name" : "No zone",
+          "stackedLightCount" : 2,
+          "stackSettings" : {
+            "addsMastersToLibrary" : false,
+            "bayerOverride" : null,
+            "correctsCosmetics" : true,
+            "highSigma" : 3,
+            "lowSigma" : 4,
+            "makesRejectionMap" : false,
+            "mirrorsResults" : true,
+            "mosaic" : false,
+            "normalizes" : true,
+            "reference" : null,
+            "savesDiskSpace" : false
+          },
+          "tiles" : [
+
+          ],
+          "timeZone" : "America/Los_Angeles",
+          "variants" : [
+
+          ]
+        },
+        "sessions" : {
+          "scopeTitles" : [
+            {
+              "key" : "all",
+              "title" : "All Sessions"
+            },
+            {
+              "key" : "night-2026-04-19",
+              "title" : "19 Apr 2026"
+            },
+            {
+              "key" : "night-2026-04-19+night-2026-04-20",
+              "title" : "19 Apr 2026, 20 Apr 2026"
+            },
+            {
+              "key" : "night-2026-04-19+night-2026-04-20+night-2030-01-01",
+              "title" : "19 Apr 2026, 20 Apr 2026, 1 Jan 2030"
+            },
+            {
+              "key" : "night-2026-04-20",
+              "title" : "20 Apr 2026"
+            }
+          ],
+          "sessionList" : [
+            {
+              "excluded" : false,
+              "fileLabel" : "2026-04-19",
+              "id" : "night-2026-04-19",
+              "name" : null,
+              "night" : "2026-04-19",
+              "notes" : null,
+              "title" : "19 Apr 2026"
+            },
+            {
+              "excluded" : false,
+              "fileLabel" : "2026-04-20",
+              "id" : "night-2026-04-20",
+              "name" : null,
+              "night" : "2026-04-20",
+              "notes" : null,
+              "title" : "20 Apr 2026"
+            }
+          ],
+          "stacked" : {
+            "autoFlatNights" : [
+
+            ],
+            "isEmpty" : false,
+            "labels" : {
+              "night-2026-04-19" : "2026-04-19",
+              "night-2026-04-20" : "2026-04-20",
+              "night-2030-01-01" : "2030-01-01"
+            },
+            "order" : [
+              "night-2026-04-19",
+              "night-2026-04-20"
+            ],
+            "scopes" : [
+              {
+                "key" : "night-2026-04-19+night-2026-04-20+night-2030-01-01",
+                "path" : "@CASE@/frames/dark-1.fits"
+              },
+              {
+                "key" : "night-2026-04-19",
+                "path" : "@CASE@/frames/flat-1.fits"
+              },
+              {
+                "key" : "night-2026-04-19",
+                "path" : "@CASE@/frames/light-1.fits"
+              },
+              {
+                "key" : "night-2026-04-20",
+                "path" : "@CASE@/frames/light-2.fits"
+              }
+            ],
+            "titles" : {
+              "night-2026-04-19" : "19 Apr 2026",
+              "night-2026-04-20" : "20 Apr 2026",
+              "night-2030-01-01" : "1 Jan 2030"
+            },
+            "withoutFlat" : [
+
+            ]
+          }
+        }
+      },
+      "stored_los_angeles" : {
+        "manifest" : {
+          "captureSessions" : [
+
+          ],
+          "flatOverrides" : [
+
+          ],
+          "frames" : [
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-20T10:30:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-20T10:30:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "lights",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/light-1.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-19",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-20T22:30:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-20T22:30:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "lights",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/light-2.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-20",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : [
+                "night-2026-04-19",
+                "night-2026-04-20"
+              ],
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-19T10:00:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-19T10:00:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : null,
+              "gain" : 100,
+              "group" : "darks",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/dark-1.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-19+night-2026-04-20",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : [
+                "night-2026-04-19"
+              ],
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-19T17:00:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-19T17:00:00",
+              "excluded" : false,
+              "exposureTime" : 2,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "flats",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/flat-1.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-19",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            }
+          ],
+          "masterChoices" : [
+
+          ],
+          "name" : "No zone",
+          "stackedLightCount" : 2,
+          "stackSettings" : {
+            "addsMastersToLibrary" : false,
+            "bayerOverride" : null,
+            "correctsCosmetics" : true,
+            "highSigma" : 3,
+            "lowSigma" : 4,
+            "makesRejectionMap" : false,
+            "mirrorsResults" : true,
+            "mosaic" : false,
+            "normalizes" : true,
+            "reference" : null,
+            "savesDiskSpace" : false
+          },
+          "tiles" : [
+
+          ],
+          "timeZone" : "America/Los_Angeles",
+          "variants" : [
+
+          ]
+        },
+        "sessions" : {
+          "scopeTitles" : [
+            {
+              "key" : "all",
+              "title" : "All Sessions"
+            },
+            {
+              "key" : "night-2026-04-19",
+              "title" : "19 Apr 2026"
+            },
+            {
+              "key" : "night-2026-04-19+night-2026-04-20",
+              "title" : "19 Apr 2026, 20 Apr 2026"
+            },
+            {
+              "key" : "night-2026-04-20",
+              "title" : "20 Apr 2026"
+            }
+          ],
+          "sessionList" : [
+            {
+              "excluded" : false,
+              "fileLabel" : "2026-04-19",
+              "id" : "night-2026-04-19",
+              "name" : null,
+              "night" : "2026-04-19",
+              "notes" : null,
+              "title" : "19 Apr 2026"
+            },
+            {
+              "excluded" : false,
+              "fileLabel" : "2026-04-20",
+              "id" : "night-2026-04-20",
+              "name" : null,
+              "night" : "2026-04-20",
+              "notes" : null,
+              "title" : "20 Apr 2026"
+            }
+          ],
+          "stacked" : {
+            "autoFlatNights" : [
+
+            ],
+            "isEmpty" : false,
+            "labels" : {
+              "night-2026-04-19" : "2026-04-19",
+              "night-2026-04-20" : "2026-04-20"
+            },
+            "order" : [
+              "night-2026-04-19",
+              "night-2026-04-20"
+            ],
+            "scopes" : [
+              {
+                "key" : "night-2026-04-19+night-2026-04-20",
+                "path" : "@CASE@/frames/dark-1.fits"
+              },
+              {
+                "key" : "night-2026-04-19",
+                "path" : "@CASE@/frames/flat-1.fits"
+              },
+              {
+                "key" : "night-2026-04-19",
+                "path" : "@CASE@/frames/light-1.fits"
+              },
+              {
+                "key" : "night-2026-04-20",
+                "path" : "@CASE@/frames/light-2.fits"
+              }
+            ],
+            "titles" : {
+              "night-2026-04-19" : "19 Apr 2026",
+              "night-2026-04-20" : "20 Apr 2026"
+            },
+            "withoutFlat" : [
+
+            ]
+          }
+        }
+      },
+      "unknown_berlin" : {
+        "manifest" : {
+          "captureSessions" : [
+
+          ],
+          "flatOverrides" : [
+
+          ],
+          "frames" : [
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-20T10:30:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-20T10:30:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "lights",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/light-1.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-20",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-20T22:30:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-20T22:30:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "lights",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/light-2.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-20",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : [
+                "night-2026-04-19",
+                "night-2026-04-20",
+                "night-2030-01-01"
+              ],
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-19T10:00:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-19T10:00:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : null,
+              "gain" : 100,
+              "group" : "darks",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/dark-1.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-19+night-2026-04-20+night-2030-01-01",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : [
+                "night-2026-04-19"
+              ],
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-19T17:00:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-19T17:00:00",
+              "excluded" : false,
+              "exposureTime" : 2,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "flats",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/flat-1.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-19",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            }
+          ],
+          "masterChoices" : [
+
+          ],
+          "name" : "No zone",
+          "stackedLightCount" : 2,
+          "stackSettings" : {
+            "addsMastersToLibrary" : false,
+            "bayerOverride" : null,
+            "correctsCosmetics" : true,
+            "highSigma" : 3,
+            "lowSigma" : 4,
+            "makesRejectionMap" : false,
+            "mirrorsResults" : true,
+            "mosaic" : false,
+            "normalizes" : true,
+            "reference" : null,
+            "savesDiskSpace" : false
+          },
+          "tiles" : [
+
+          ],
+          "timeZone" : "Europe/Berlin",
+          "variants" : [
+
+          ]
+        },
+        "sessions" : {
+          "scopeTitles" : [
+            {
+              "key" : "all",
+              "title" : "All Sessions"
+            },
+            {
+              "key" : "night-2026-04-19",
+              "title" : "19 Apr 2026"
+            },
+            {
+              "key" : "night-2026-04-19+night-2026-04-20+night-2030-01-01",
+              "title" : "19 Apr 2026, 20 Apr 2026, 1 Jan 2030"
+            },
+            {
+              "key" : "night-2026-04-20",
+              "title" : "20 Apr 2026"
+            }
+          ],
+          "sessionList" : [
+            {
+              "excluded" : false,
+              "fileLabel" : "2026-04-20",
+              "id" : "night-2026-04-20",
+              "name" : null,
+              "night" : "2026-04-20",
+              "notes" : null,
+              "title" : "20 Apr 2026"
+            }
+          ],
+          "stacked" : {
+            "autoFlatNights" : [
+
+            ],
+            "isEmpty" : false,
+            "labels" : {
+              "night-2026-04-19" : "2026-04-19",
+              "night-2026-04-20" : "2026-04-20",
+              "night-2030-01-01" : "2030-01-01"
+            },
+            "order" : [
+              "night-2026-04-20"
+            ],
+            "scopes" : [
+              {
+                "key" : "night-2026-04-19+night-2026-04-20+night-2030-01-01",
+                "path" : "@CASE@/frames/dark-1.fits"
+              },
+              {
+                "key" : "night-2026-04-19",
+                "path" : "@CASE@/frames/flat-1.fits"
+              },
+              {
+                "key" : "night-2026-04-20",
+                "path" : "@CASE@/frames/light-1.fits"
+              },
+              {
+                "key" : "night-2026-04-20",
+                "path" : "@CASE@/frames/light-2.fits"
+              }
+            ],
+            "titles" : {
+              "night-2026-04-19" : "19 Apr 2026",
+              "night-2026-04-20" : "20 Apr 2026",
+              "night-2030-01-01" : "1 Jan 2030"
+            },
+            "withoutFlat" : [
+
+            ]
+          }
+        }
+      }
+    },
+    "reencoded" : {
+      "absent_berlin" : "{\n  \"frames\" : [\n    {\n      \"group\" : \"lights\",\n      \"path\" : \"@CASE@/frames/light-1.fits\"\n    },\n    {\n      \"group\" : \"lights\",\n      \"path\" : \"@CASE@/frames/light-2.fits\"\n    },\n    {\n      \"group\" : \"darks\",\n      \"path\" : \"@CASE@/frames/dark-1.fits\",\n      \"sessions\" : [\n        \"night-2026-04-19\",\n        \"night-2026-04-20\",\n        \"night-2030-01-01\"\n      ]\n    },\n    {\n      \"group\" : \"flats\",\n      \"path\" : \"@CASE@/frames/flat-1.fits\",\n      \"session\" : \"night-2026-04-19\"\n    }\n  ],\n  \"name\" : \"No zone\",\n  \"timeZone\" : \"Europe/Berlin\",\n  \"version\" : 1\n}",
+      "absent_los_angeles" : "{\n  \"frames\" : [\n    {\n      \"group\" : \"lights\",\n      \"path\" : \"@CASE@/frames/light-1.fits\"\n    },\n    {\n      \"group\" : \"lights\",\n      \"path\" : \"@CASE@/frames/light-2.fits\"\n    },\n    {\n      \"group\" : \"darks\",\n      \"path\" : \"@CASE@/frames/dark-1.fits\",\n      \"sessions\" : [\n        \"night-2026-04-19\",\n        \"night-2026-04-20\",\n        \"night-2030-01-01\"\n      ]\n    },\n    {\n      \"group\" : \"flats\",\n      \"path\" : \"@CASE@/frames/flat-1.fits\",\n      \"session\" : \"night-2026-04-19\"\n    }\n  ],\n  \"name\" : \"No zone\",\n  \"timeZone\" : \"America/Los_Angeles\",\n  \"version\" : 1\n}",
+      "stored_los_angeles" : "{\n  \"frames\" : [\n    {\n      \"group\" : \"lights\",\n      \"path\" : \"@CASE@/frames/light-1.fits\"\n    },\n    {\n      \"group\" : \"lights\",\n      \"path\" : \"@CASE@/frames/light-2.fits\"\n    },\n    {\n      \"group\" : \"darks\",\n      \"path\" : \"@CASE@/frames/dark-1.fits\",\n      \"sessions\" : [\n        \"night-2026-04-19\",\n        \"night-2026-04-20\"\n      ]\n    },\n    {\n      \"group\" : \"flats\",\n      \"path\" : \"@CASE@/frames/flat-1.fits\",\n      \"session\" : \"night-2026-04-19\"\n    }\n  ],\n  \"name\" : \"No zone\",\n  \"timeZone\" : \"America/Los_Angeles\",\n  \"version\" : 1\n}",
+      "unknown_berlin" : "{\n  \"frames\" : [\n    {\n      \"group\" : \"lights\",\n      \"path\" : \"@CASE@/frames/light-1.fits\"\n    },\n    {\n      \"group\" : \"lights\",\n      \"path\" : \"@CASE@/frames/light-2.fits\"\n    },\n    {\n      \"group\" : \"darks\",\n      \"path\" : \"@CASE@/frames/dark-1.fits\",\n      \"sessions\" : [\n        \"night-2026-04-19\",\n        \"night-2026-04-20\",\n        \"night-2030-01-01\"\n      ]\n    },\n    {\n      \"group\" : \"flats\",\n      \"path\" : \"@CASE@/frames/flat-1.fits\",\n      \"session\" : \"night-2026-04-19\"\n    }\n  ],\n  \"name\" : \"No zone\",\n  \"timeZone\" : \"Europe/Berlin\",\n  \"version\" : 1\n}"
+    }
+  },
+  "values_tolerance" : "exact"
+}

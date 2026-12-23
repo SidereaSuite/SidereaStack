@@ -1,0 +1,42 @@
+{
+  "format" : 1,
+  "id" : "module.channel-shift.a",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.channel-shift",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/module.channel-shift.a.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "blueX" : -5,
+    "blueY" : -5,
+    "greenX" : -5,
+    "greenY" : -5,
+    "mode" : "manual",
+    "redX" : -5,
+    "redY" : -5,
+    "reference" : "red"
+  },
+  "tolerance" : "interpolation"
+}

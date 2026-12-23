@@ -1,0 +1,65 @@
+{
+  "format" : 1,
+  "id" : "io.fits.written-rgb-float32",
+  "inputs" : [
+
+  ],
+  "note" : "FITSWriter output, RGB, WCS without SIP",
+  "operation" : "FITSReader.read",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/io.fits.written-rgb-float32.result.f32",
+      "height" : 4,
+      "layout" : "planar",
+      "metadata" : {
+        "exposure_time" : 30,
+        "filter" : "L",
+        "frame_type" : "light",
+        "gain" : 0,
+        "has_wcs" : true,
+        "header_cards" : {
+          "CREATOR" : "'Siderea'"
+        }
+      },
+      "name" : "result",
+      "width" : 6
+    }
+  ],
+  "parameters" : {
+    "fits_file" : "data/io/io.fits.written-rgb-float32.fits"
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "metadata" : {
+      "exposure_time" : 30,
+      "filter" : "L",
+      "frame_type" : "light",
+      "gain" : 0,
+      "header_cards" : {
+        "CREATOR" : "'Siderea'"
+      },
+      "pointing" : {
+        "dec" : 41.25,
+        "ra" : 10.5
+      },
+      "wcs" : {
+        "cd" : [
+          -0.00087299999999999997,
+          4.1e-05,
+          -4.1999999999999998e-05,
+          -0.00087100000000000003
+        ],
+        "crpix" : {
+          "x" : 4.25,
+          "y" : 2.75
+        },
+        "crval" : {
+          "dec" : -5.3899999999999997,
+          "ra" : 83.819999999999993
+        }
+      }
+    }
+  },
+  "values_tolerance" : "exact"
+}

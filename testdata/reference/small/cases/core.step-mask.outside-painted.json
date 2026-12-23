@@ -1,0 +1,42 @@
+{
+  "format" : 1,
+  "id" : "core.step-mask.outside-painted",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb",
+      "width" : 48
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/painted-mask.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "name" : "painted-mask",
+      "width" : 48
+    }
+  ],
+  "operation" : "StepMask.plane",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/core.step-mask.outside-painted.plane.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "name" : "plane",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "growth" : 2,
+    "kind" : "outsidePainted",
+    "softness" : 0.5
+  },
+  "tolerance" : "convolution"
+}

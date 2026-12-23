@@ -1,0 +1,40 @@
+{
+  "format" : 1,
+  "id" : "module.arcsinh-stretch.default",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.arcsinh-stretch",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/module.arcsinh-stretch.default.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "blackPoint" : 0,
+    "blackPoint.blue" : 0,
+    "blackPoint.green" : 0,
+    "blackPoint.red" : 0,
+    "channels" : "linked",
+    "stretch" : 100
+  },
+  "tolerance" : "pointwise"
+}

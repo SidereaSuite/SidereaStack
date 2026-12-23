@@ -1,0 +1,139 @@
+{
+  "format" : 1,
+  "id" : "io.fits.written-mono-float32",
+  "inputs" : [
+
+  ],
+  "note" : "FITSWriter output, mono, odd height, Bayer pattern, WCS with SIP",
+  "operation" : "FITSReader.read",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/io.fits.written-mono-float32.result.f32",
+      "height" : 5,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "grbg",
+        "date_obs" : "2026-10-24T21:13:05.123",
+        "exposure_time" : 120.5,
+        "filter" : "L-eXtreme",
+        "frame_type" : "darkFlat",
+        "gain" : 120,
+        "has_wcs" : true,
+        "header_cards" : {
+          "FOCUSPOS" : "12345",
+          "TELESCOP" : "'RC8'"
+        },
+        "sensor_temperature" : -10.5
+      },
+      "name" : "result",
+      "width" : 7
+    }
+  ],
+  "parameters" : {
+    "fits_file" : "data/io/io.fits.written-mono-float32.fits"
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "metadata" : {
+      "bayer_pattern" : "grbg",
+      "binning" : {
+        "x" : 2,
+        "y" : 1
+      },
+      "date_obs" : "2026-10-24T21:13:05.123",
+      "electron_gain" : 0.25,
+      "exposure_time" : 120.5,
+      "filter" : "L-eXtreme",
+      "focal_length" : 480,
+      "frame_type" : "darkFlat",
+      "gain" : 120,
+      "header_cards" : {
+        "FOCUSPOS" : "12345",
+        "TELESCOP" : "'RC8'"
+      },
+      "iso" : 800,
+      "object_name" : "M 42",
+      "pixel_size" : 3.7599999999999998,
+      "pointing" : {
+        "dec" : -5.391111111111111,
+        "ra" : 83.822083333333325
+      },
+      "sensor_temperature" : -10.5,
+      "wcs" : {
+        "cd" : [
+          -0.00087299999999999997,
+          4.1e-05,
+          -4.1999999999999998e-05,
+          -0.00087100000000000003
+        ],
+        "crpix" : {
+          "x" : 4.25,
+          "y" : 2.75
+        },
+        "crval" : {
+          "dec" : -5.3899999999999997,
+          "ra" : 83.819999999999993
+        },
+        "sip" : {
+          "a" : {
+            "order" : 2,
+            "terms" : [
+              [
+                1,
+                1,
+                -3.1250000000000003e-07
+              ],
+              [
+                2,
+                0,
+                2.4999999999999999e-07
+              ]
+            ]
+          },
+          "ap" : {
+            "order" : 2,
+            "terms" : [
+              [
+                0,
+                2,
+                7.4999999999999997e-08
+              ],
+              [
+                2,
+                0,
+                -2.4999999999999999e-07
+              ]
+            ]
+          },
+          "b" : {
+            "order" : 3,
+            "terms" : [
+              [
+                0,
+                2,
+                1.4999999999999999e-07
+              ],
+              [
+                3,
+                0,
+                -1.2500000000000001e-10
+              ]
+            ]
+          },
+          "bp" : {
+            "order" : 2,
+            "terms" : [
+              [
+                1,
+                1,
+                9.9999999999999995e-08
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  "values_tolerance" : "exact"
+}

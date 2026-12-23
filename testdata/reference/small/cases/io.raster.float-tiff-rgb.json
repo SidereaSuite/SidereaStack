@@ -1,0 +1,35 @@
+{
+  "format" : 1,
+  "id" : "io.raster.float-tiff-rgb",
+  "inputs" : [
+
+  ],
+  "note" : "ImageIOWriter: 32-bit float TIFF tagged linear",
+  "operation" : "ImageIOReader.read",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/io.raster.float-tiff-rgb.result.f32",
+      "height" : 16,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 24
+    }
+  ],
+  "parameters" : {
+    "file" : "data/io/io.raster.float-tiff-rgb.tif",
+    "max_difference" : 1e-06
+  },
+  "tolerance" : "measured",
+  "values" : {
+    "metadata" : {
+      "header_cards" : {
+
+      }
+    }
+  },
+  "values_tolerance" : "exact"
+}

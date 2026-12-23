@@ -1,0 +1,77 @@
+{
+  "format" : 1,
+  "id" : "stacking.trail.diagonal-scaled",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/trail-diagonal-scaled-image.f32",
+      "height" : 240,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "trail-diagonal-scaled-image",
+      "width" : 320
+    }
+  ],
+  "note" : "320 x 240 searched as 160 x 120 (factor 2): a streak along the diagonal and a short one that stops at its ends, refined in the full frame.",
+  "operation" : "TrailDetector.detect + maskedByTrails",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/stacking.trail.diagonal-scaled.masked.f32",
+      "height" : 240,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "masked",
+      "width" : 320
+    }
+  ],
+  "parameters" : {
+    "detector" : {
+      "detection_sigma" : 3,
+      "max_gap" : 3,
+      "max_trails" : 8,
+      "max_working_dimension" : 160,
+      "min_aspect" : 15,
+      "min_fill" : 0.59999999999999998,
+      "min_length_fraction" : 0.10000000000000001,
+      "min_length_pixels" : 32
+    }
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "blanked" : 4595,
+    "trails" : [
+      {
+        "rho" : -0.024658055522152951,
+        "segments" : [
+          [
+            318.90784525663605,
+            239.27653140530077,
+            0.56847388270875887,
+            0.39575242562425483
+          ]
+        ],
+        "theta" : 2.2145512053525751,
+        "width" : 4.7227464913888326
+      },
+      {
+        "rho" : 200.29382454011991,
+        "segments" : [
+          [
+            200.13075456887049,
+            19.207310247699326,
+            175.81683336839629,
+            150.98256324927721
+          ]
+        ],
+        "theta" : 0.18245844837620104,
+        "width" : 3.835091810649061
+      }
+    ]
+  },
+  "values_tolerance" : "measured"
+}

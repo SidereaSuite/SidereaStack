@@ -1,0 +1,57 @@
+{
+  "format" : 1,
+  "id" : "stacking.sigma-clipping.default",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/clipping-stack.f32",
+      "height" : 12,
+      "layout" : "planar",
+      "name" : "clipping-stack",
+      "width" : 64
+    }
+  ],
+  "operation" : "SigmaClipping.clip",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/stacking.sigma-clipping.default.mean.f32",
+      "height" : 1,
+      "layout" : "planar",
+      "name" : "mean",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/stacking.sigma-clipping.default.rejected.f32",
+      "height" : 1,
+      "layout" : "planar",
+      "name" : "rejected",
+      "tolerance" : "exact",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/stacking.sigma-clipping.default.kept-low.f32",
+      "height" : 1,
+      "layout" : "planar",
+      "name" : "kept-low",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/stacking.sigma-clipping.default.kept-high.f32",
+      "height" : 1,
+      "layout" : "planar",
+      "name" : "kept-high",
+      "width" : 64
+    }
+  ],
+  "parameters" : {
+    "high_sigma" : 3,
+    "layout" : "one column per pixel stack, one row per frame",
+    "low_sigma" : 4,
+    "max_iterations" : 10
+  },
+  "tolerance" : "accumulation"
+}

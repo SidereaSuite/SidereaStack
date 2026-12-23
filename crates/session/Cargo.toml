@@ -1,0 +1,29 @@
+[package]
+name = "stack-session"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "History, undo and live preview of Siderea Stack"
+
+[dependencies]
+stack-core = { path = "../core" }
+# The image windows' file formats decide what a dropped file opens (canvas_drop.rs).
+stack-io = { path = "../io" }
+# The state of a session is written as JSON for the UI (SIDEREA-237), edit-project steps are read from it.
+serde = { version = "1", features = ["derive"] }
+# float_roundtrip: the window frames of a session file must read back exactly.
+serde_json = { version = "1", features = ["float_roundtrip"] }
+# Bookmarks of an edit project are base64 text, as the Swift `JSONEncoder` writes `Data` (edit_project.rs).
+base64 = "0.22"
+# Desktop names are cut at user-perceived characters, like Swift's `Character` (canvas_desktops.rs).
+unicode-segmentation = "1"
+# Window ids are UUIDs, as in the session files of the Swift app (canvas_layout.rs).
+uuid = { version = "1", features = ["v4", "serde"] }
+
+[dev-dependencies]
+# Compares results with the Swift core (SIDEREA-232), here the canvas cases of SIDEREA-248.
+stack-reference = { path = "../reference" }
+
+[lints]
+workspace = true

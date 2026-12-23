@@ -1,0 +1,28 @@
+{
+  "format" : 1,
+  "id" : "astrometry.catalog.cone.wide",
+  "inputs" : [
+
+  ],
+  "operation" : "StarCatalog.stars(inConeAround:)",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+    "dec" : 30,
+    "magnitudeLimit" : 7,
+    "ra" : 200,
+    "radius" : 2
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "count" : 1,
+    "stars" : [
+      [
+        200.56283034287489,
+        30.291938781738281,
+        6.8029999999999999
+      ]
+    ]
+  }
+}

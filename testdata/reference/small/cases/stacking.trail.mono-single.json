@@ -1,0 +1,64 @@
+{
+  "format" : 1,
+  "id" : "stacking.trail.mono-single",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/trail-mono-single-image.f32",
+      "height" : 144,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "trail-mono-single-image",
+      "width" : 192
+    }
+  ],
+  "note" : "One streak across the whole frame at 25 degrees, sigma 1.3.",
+  "operation" : "TrailDetector.detect + maskedByTrails",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/stacking.trail.mono-single.masked.f32",
+      "height" : 144,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "masked",
+      "width" : 192
+    }
+  ],
+  "parameters" : {
+    "detector" : {
+      "detection_sigma" : 3,
+      "max_gap" : 3,
+      "max_trails" : 8,
+      "max_working_dimension" : 1024,
+      "min_aspect" : 15,
+      "min_fill" : 0.59999999999999998,
+      "min_length_fraction" : 0.10000000000000001,
+      "min_length_pixels" : 32
+    }
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "blanked" : 1411,
+    "trails" : [
+      {
+        "rho" : 24.713124349309421,
+        "segments" : [
+          [
+            191.09355096319209,
+            116.18550715541517,
+            -0.20318094460981939,
+            27.163483575591641
+          ]
+        ],
+        "theta" : 2.0063507148332675,
+        "width" : 3.1150051539248729
+      }
+    ]
+  },
+  "values_tolerance" : "measured"
+}

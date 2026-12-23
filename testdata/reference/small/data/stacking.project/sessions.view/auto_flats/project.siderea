@@ -1,0 +1,31 @@
+{
+  "frames" : [
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/la-1.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/lb-1.fits"
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-1.fits"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/fa-1.fits"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/fb-1.fits"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/fx-1.fits"
+    }
+  ],
+  "name" : "Flats per night",
+  "timeZone" : "Europe/Berlin",
+  "version" : 1
+}

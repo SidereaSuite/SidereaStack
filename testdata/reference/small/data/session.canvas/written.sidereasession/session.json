@@ -1,0 +1,101 @@
+{
+  "activeDesktop" : 1,
+  "activeID" : "00000000-0000-0000-0000-000000000003",
+  "activeStep" : "stack",
+  "desktopCount" : 5,
+  "desktopNames" : [
+    "Lights",
+    "",
+    "Spare",
+    "Ünïcode",
+    ""
+  ],
+  "version" : 1,
+  "windows" : [
+    {
+      "desktop" : 0,
+      "folder" : "windows\/9029FBFA-975E-4EED-81B2-138934929978-0.sidereaedit",
+      "view" : {
+        "centerX" : 0.25,
+        "centerY" : 0.75,
+        "isFit" : true,
+        "magnification" : 0.25
+      },
+      "window" : {
+        "frame" : {
+          "height" : 240,
+          "width" : 320,
+          "x" : 0,
+          "y" : 0
+        },
+        "id" : "00000000-0000-0000-0000-000000000001",
+        "isMinimized" : false,
+        "state" : "normal"
+      }
+    },
+    {
+      "desktop" : 0,
+      "folder" : "windows\/9029FBFA-975E-4EED-81B2-138934929978-1.sidereaedit",
+      "view" : {
+        "centerX" : 0.25,
+        "centerY" : 0.75,
+        "isFit" : false,
+        "magnification" : 0.5
+      },
+      "window" : {
+        "frame" : {
+          "height" : 480,
+          "width" : 640,
+          "x" : 10.5,
+          "y" : 11.25
+        },
+        "id" : "00000000-0000-0000-0000-000000000002",
+        "isMinimized" : true,
+        "state" : "rolledUp"
+      }
+    },
+    {
+      "desktop" : 1,
+      "folder" : "windows\/9029FBFA-975E-4EED-81B2-138934929978-2.sidereaedit",
+      "title" : "Stack 1",
+      "view" : {
+        "centerX" : 0.25,
+        "centerY" : 0.75,
+        "isFit" : false,
+        "magnification" : 0.75
+      },
+      "window" : {
+        "frame" : {
+          "height" : 600,
+          "width" : 800,
+          "x" : 20,
+          "y" : 21
+        },
+        "id" : "00000000-0000-0000-0000-000000000003",
+        "isMinimized" : false,
+        "state" : "maximized"
+      }
+    },
+    {
+      "desktop" : 3,
+      "folder" : "windows\/9029FBFA-975E-4EED-81B2-138934929978-3.sidereaedit",
+      "view" : {
+        "centerX" : 0.25,
+        "centerY" : 0.75,
+        "isFit" : false,
+        "magnification" : 1
+      },
+      "window" : {
+        "frame" : {
+          "height" : 300,
+          "width" : 400,
+          "x" : 30,
+          "y" : 31
+        },
+        "id" : "00000000-0000-0000-0000-000000000004",
+        "isMinimized" : false,
+        "state" : "normal"
+      }
+    }
+  ]
+}

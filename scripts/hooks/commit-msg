@@ -1,0 +1,22 @@
+#!/bin/bash
+# Warns (without refusing) when a help page changes in one language only (docs/README.md: both in the same commit). The parity
+# lists of the Mac and the Windows app went with the two apps (SIDEREA-260; frozen records in tag v0.9.1).
+# Enable once per clone: git config core.hooksPath scripts/hooks
+set -euo pipefail
+
+# A merge commit brings in commits that already passed this hook one by one; checking the combined diff again would only flag them twice.
+if git rev-parse -q --verify MERGE_HEAD >/dev/null; then
+  exit 0
+fi
+
+# English pages live under docs/, their German twins under docs/de/ with the same path.
+changed_docs="$(git diff --cached --name-only --diff-filter=AM | grep -E '^docs/(de/)?(index\.md|whats-new\.md|(guide|modules)/[^/]+\.md)$' || true)"
+for page in $changed_docs; do
+  case "$page" in
+    docs/de/*) twin="docs/${page#docs/de/}" ;;
+    *) twin="docs/de/${page#docs/}" ;;
+  esac
+  if ! grep -qxF "$twin" <<<"$changed_docs"; then
+    echo "commit-msg: warning — $page changes, but $twin does not. Update both languages in the same commit." >&2
+  fi
+done

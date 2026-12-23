@@ -1,0 +1,43 @@
+{
+  "format" : 1,
+  "id" : "io.xisf.written-rgb",
+  "inputs" : [
+
+  ],
+  "note" : "XISFWriter output, RGB, characters that need escaping in the header",
+  "operation" : "XISFReader.read",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/io.xisf.written-rgb.result.f32",
+      "height" : 12,
+      "layout" : "planar",
+      "metadata" : {
+        "exposure_time" : 30,
+        "filter" : "it's a \"filter\" / & <x>",
+        "frame_type" : "flat",
+        "header_cards" : {
+          "CREATOR" : "'Siderea'"
+        }
+      },
+      "name" : "result",
+      "width" : 20
+    }
+  ],
+  "parameters" : {
+    "file" : "data/io/io.xisf.written-rgb.xisf",
+    "max_difference" : 0
+  },
+  "tolerance" : "measured",
+  "values" : {
+    "metadata" : {
+      "exposure_time" : 30,
+      "filter" : "it's a \"filter\" / & <x>",
+      "frame_type" : "flat",
+      "header_cards" : {
+        "CREATOR" : "'Siderea'"
+      }
+    }
+  },
+  "values_tolerance" : "exact"
+}

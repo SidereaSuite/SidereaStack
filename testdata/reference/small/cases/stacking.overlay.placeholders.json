@@ -1,0 +1,1945 @@
+{
+  "format" : 1,
+  "id" : "stacking.overlay.placeholders",
+  "inputs" : [
+
+  ],
+  "operation" : "OverlayPlaceholder.resolve",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "cases" : [
+      {
+        "context" : "autumn",
+        "english" : [
+          "NGC 7000",
+          "September and November 2025",
+          "220 minutes",
+          "ZWO ASI2600MC Pro · Esprit 100",
+          "Duo-Band, 550 mm",
+          "September 1, 2025"
+        ],
+        "german" : [
+          "NGC 7000",
+          "September und November 2025",
+          "220 Minuten",
+          "ZWO ASI2600MC Pro · Esprit 100",
+          "Duo-Band, 550 mm",
+          "1. September 2025"
+        ],
+        "text" : "{Objekt}\n{Zeitraum}\n{Gesamtzeit}\n{Kamera} · {Teleskop}\n{Filter}, {Brennweite}\n{Datum}"
+      },
+      {
+        "context" : "autumn",
+        "english" : [
+          "NGC 7000 {Foo} {Objekt"
+        ],
+        "german" : [
+          "NGC 7000 {Foo} {Objekt"
+        ],
+        "text" : "{objekt} {Foo} {Objekt"
+      },
+      {
+        "context" : "autumn",
+        "english" : [
+          "© me",
+          "",
+          "NGC 7000 · September and November 2025",
+          "Duo-Band"
+        ],
+        "german" : [
+          "© me",
+          "",
+          "NGC 7000 · September und November 2025",
+          "Duo-Band"
+        ],
+        "text" : "© me\n\n{Objekt} · {Zeitraum}\n{Filter}"
+      },
+      {
+        "context" : "autumn",
+        "english" : [
+          "220 minutes · Duo-Band"
+        ],
+        "german" : [
+          "220 Minuten · Duo-Band"
+        ],
+        "text" : "{Gesamtzeit} · {Filter}"
+      },
+      {
+        "context" : "autumn",
+        "english" : [
+          "NGC 7000 · Duo-Band · ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000 · Duo-Band · ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt} · {Filter} · {Kamera}"
+      },
+      {
+        "context" : "autumn",
+        "english" : [
+          "Duo-Band, NGC 7000"
+        ],
+        "german" : [
+          "Duo-Band, NGC 7000"
+        ],
+        "text" : "{Filter}, {Objekt}"
+      },
+      {
+        "context" : "autumn",
+        "english" : [
+          "ZWO ASI2600MC Pro / Esprit 100 | 550 mm"
+        ],
+        "german" : [
+          "ZWO ASI2600MC Pro / Esprit 100 | 550 mm"
+        ],
+        "text" : "{Kamera} / {Teleskop} | {Brennweite}"
+      },
+      {
+        "context" : "autumn",
+        "english" : [
+          ""
+        ],
+        "german" : [
+          ""
+        ],
+        "text" : ""
+      },
+      {
+        "context" : "autumn",
+        "english" : [
+          "September 1, 2025 – September and November 2025 – 220 minutes"
+        ],
+        "german" : [
+          "1. September 2025 – September und November 2025 – 220 Minuten"
+        ],
+        "text" : "{Datum} – {Zeitraum} – {Gesamtzeit}"
+      },
+      {
+        "context" : "autumn",
+        "english" : [
+          "x ZWO ASI2600MC Pro  ·  · Duo-Band x"
+        ],
+        "german" : [
+          "x ZWO ASI2600MC Pro  ·  · Duo-Band x"
+        ],
+        "text" : "x {Kamera}  ·  · {Filter} x"
+      },
+      {
+        "context" : "autumn",
+        "english" : [
+          "NGC 7000 September and November 2025"
+        ],
+        "german" : [
+          "NGC 7000 September und November 2025"
+        ],
+        "text" : "{OBJEKT} {zeitraum}"
+      },
+      {
+        "context" : "autumn",
+        "english" : [
+          "{ Objekt }"
+        ],
+        "german" : [
+          "{ Objekt }"
+        ],
+        "text" : "{ Objekt }"
+      },
+      {
+        "context" : "autumn",
+        "english" : [
+          "{}"
+        ],
+        "german" : [
+          "{}"
+        ],
+        "text" : "{}"
+      },
+      {
+        "context" : "autumn",
+        "english" : [
+          "«NGC 7000» {Duo-Band}"
+        ],
+        "german" : [
+          "«NGC 7000» {Duo-Band}"
+        ],
+        "text" : "«{Objekt}» {{Filter}}"
+      },
+      {
+        "context" : "autumn",
+        "english" : [
+          "ZWO ASI2600MC Pro | Esprit 100"
+        ],
+        "german" : [
+          "ZWO ASI2600MC Pro | Esprit 100"
+        ],
+        "text" : "{Kamera} | {Teleskop}"
+      },
+      {
+        "context" : "autumn",
+        "english" : [
+          "NGC 7000 • ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000 • ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt} • {Kamera}"
+      },
+      {
+        "context" : "autumn",
+        "english" : [
+          "NGC 7000 — ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000 — ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt} — {Kamera}"
+      },
+      {
+        "context" : "autumn",
+        "english" : [
+          "ZWO ASI2600MC Pro: Esprit 100 ; Duo-Band"
+        ],
+        "german" : [
+          "ZWO ASI2600MC Pro: Esprit 100 ; Duo-Band"
+        ],
+        "text" : "{Kamera}: {Teleskop} ; {Filter}"
+      },
+      {
+        "context" : "autumn",
+        "english" : [
+          "ZWO ASI2600MC Pro/Esprit 100"
+        ],
+        "german" : [
+          "ZWO ASI2600MC Pro/Esprit 100"
+        ],
+        "text" : "{Kamera}/{Teleskop}"
+      },
+      {
+        "context" : "autumn",
+        "english" : [
+          "NGC 7000 – ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000 – ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt} – {Kamera}"
+      },
+      {
+        "context" : "autumn",
+        "english" : [
+          "NGC 7000, ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000, ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt}, {Kamera}"
+      },
+      {
+        "context" : "empty",
+        "english" : [
+
+        ],
+        "german" : [
+
+        ],
+        "text" : "{Objekt}\n{Zeitraum}\n{Gesamtzeit}\n{Kamera} · {Teleskop}\n{Filter}, {Brennweite}\n{Datum}"
+      },
+      {
+        "context" : "empty",
+        "english" : [
+          "{Foo} {Objekt"
+        ],
+        "german" : [
+          "{Foo} {Objekt"
+        ],
+        "text" : "{objekt} {Foo} {Objekt"
+      },
+      {
+        "context" : "empty",
+        "english" : [
+          "© me",
+          ""
+        ],
+        "german" : [
+          "© me",
+          ""
+        ],
+        "text" : "© me\n\n{Objekt} · {Zeitraum}\n{Filter}"
+      },
+      {
+        "context" : "empty",
+        "english" : [
+
+        ],
+        "german" : [
+
+        ],
+        "text" : "{Gesamtzeit} · {Filter}"
+      },
+      {
+        "context" : "empty",
+        "english" : [
+
+        ],
+        "german" : [
+
+        ],
+        "text" : "{Objekt} · {Filter} · {Kamera}"
+      },
+      {
+        "context" : "empty",
+        "english" : [
+
+        ],
+        "german" : [
+
+        ],
+        "text" : "{Filter}, {Objekt}"
+      },
+      {
+        "context" : "empty",
+        "english" : [
+
+        ],
+        "german" : [
+
+        ],
+        "text" : "{Kamera} / {Teleskop} | {Brennweite}"
+      },
+      {
+        "context" : "empty",
+        "english" : [
+          ""
+        ],
+        "german" : [
+          ""
+        ],
+        "text" : ""
+      },
+      {
+        "context" : "empty",
+        "english" : [
+
+        ],
+        "german" : [
+
+        ],
+        "text" : "{Datum} – {Zeitraum} – {Gesamtzeit}"
+      },
+      {
+        "context" : "empty",
+        "english" : [
+          "x   · x"
+        ],
+        "german" : [
+          "x   · x"
+        ],
+        "text" : "x {Kamera}  ·  · {Filter} x"
+      },
+      {
+        "context" : "empty",
+        "english" : [
+
+        ],
+        "german" : [
+
+        ],
+        "text" : "{OBJEKT} {zeitraum}"
+      },
+      {
+        "context" : "empty",
+        "english" : [
+          "{ Objekt }"
+        ],
+        "german" : [
+          "{ Objekt }"
+        ],
+        "text" : "{ Objekt }"
+      },
+      {
+        "context" : "empty",
+        "english" : [
+          "{}"
+        ],
+        "german" : [
+          "{}"
+        ],
+        "text" : "{}"
+      },
+      {
+        "context" : "empty",
+        "english" : [
+
+        ],
+        "german" : [
+
+        ],
+        "text" : "«{Objekt}» {{Filter}}"
+      },
+      {
+        "context" : "empty",
+        "english" : [
+
+        ],
+        "german" : [
+
+        ],
+        "text" : "{Kamera} | {Teleskop}"
+      },
+      {
+        "context" : "empty",
+        "english" : [
+
+        ],
+        "german" : [
+
+        ],
+        "text" : "{Objekt} • {Kamera}"
+      },
+      {
+        "context" : "empty",
+        "english" : [
+
+        ],
+        "german" : [
+
+        ],
+        "text" : "{Objekt} — {Kamera}"
+      },
+      {
+        "context" : "empty",
+        "english" : [
+
+        ],
+        "german" : [
+
+        ],
+        "text" : "{Kamera}: {Teleskop} ; {Filter}"
+      },
+      {
+        "context" : "empty",
+        "english" : [
+
+        ],
+        "german" : [
+
+        ],
+        "text" : "{Kamera}/{Teleskop}"
+      },
+      {
+        "context" : "empty",
+        "english" : [
+
+        ],
+        "german" : [
+
+        ],
+        "text" : "{Objekt} – {Kamera}"
+      },
+      {
+        "context" : "empty",
+        "english" : [
+
+        ],
+        "german" : [
+
+        ],
+        "text" : "{Objekt}, {Kamera}"
+      },
+      {
+        "context" : "full",
+        "english" : [
+          "NGC 7000",
+          "March and April 2025",
+          "220 minutes",
+          "ZWO ASI2600MC Pro · Esprit 100",
+          "Duo-Band, 550 mm",
+          "March 14, 2025"
+        ],
+        "german" : [
+          "NGC 7000",
+          "März und April 2025",
+          "220 Minuten",
+          "ZWO ASI2600MC Pro · Esprit 100",
+          "Duo-Band, 550 mm",
+          "14. März 2025"
+        ],
+        "text" : "{Objekt}\n{Zeitraum}\n{Gesamtzeit}\n{Kamera} · {Teleskop}\n{Filter}, {Brennweite}\n{Datum}"
+      },
+      {
+        "context" : "full",
+        "english" : [
+          "NGC 7000 {Foo} {Objekt"
+        ],
+        "german" : [
+          "NGC 7000 {Foo} {Objekt"
+        ],
+        "text" : "{objekt} {Foo} {Objekt"
+      },
+      {
+        "context" : "full",
+        "english" : [
+          "© me",
+          "",
+          "NGC 7000 · March and April 2025",
+          "Duo-Band"
+        ],
+        "german" : [
+          "© me",
+          "",
+          "NGC 7000 · März und April 2025",
+          "Duo-Band"
+        ],
+        "text" : "© me\n\n{Objekt} · {Zeitraum}\n{Filter}"
+      },
+      {
+        "context" : "full",
+        "english" : [
+          "220 minutes · Duo-Band"
+        ],
+        "german" : [
+          "220 Minuten · Duo-Band"
+        ],
+        "text" : "{Gesamtzeit} · {Filter}"
+      },
+      {
+        "context" : "full",
+        "english" : [
+          "NGC 7000 · Duo-Band · ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000 · Duo-Band · ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt} · {Filter} · {Kamera}"
+      },
+      {
+        "context" : "full",
+        "english" : [
+          "Duo-Band, NGC 7000"
+        ],
+        "german" : [
+          "Duo-Band, NGC 7000"
+        ],
+        "text" : "{Filter}, {Objekt}"
+      },
+      {
+        "context" : "full",
+        "english" : [
+          "ZWO ASI2600MC Pro / Esprit 100 | 550 mm"
+        ],
+        "german" : [
+          "ZWO ASI2600MC Pro / Esprit 100 | 550 mm"
+        ],
+        "text" : "{Kamera} / {Teleskop} | {Brennweite}"
+      },
+      {
+        "context" : "full",
+        "english" : [
+          ""
+        ],
+        "german" : [
+          ""
+        ],
+        "text" : ""
+      },
+      {
+        "context" : "full",
+        "english" : [
+          "March 14, 2025 – March and April 2025 – 220 minutes"
+        ],
+        "german" : [
+          "14. März 2025 – März und April 2025 – 220 Minuten"
+        ],
+        "text" : "{Datum} – {Zeitraum} – {Gesamtzeit}"
+      },
+      {
+        "context" : "full",
+        "english" : [
+          "x ZWO ASI2600MC Pro  ·  · Duo-Band x"
+        ],
+        "german" : [
+          "x ZWO ASI2600MC Pro  ·  · Duo-Band x"
+        ],
+        "text" : "x {Kamera}  ·  · {Filter} x"
+      },
+      {
+        "context" : "full",
+        "english" : [
+          "NGC 7000 March and April 2025"
+        ],
+        "german" : [
+          "NGC 7000 März und April 2025"
+        ],
+        "text" : "{OBJEKT} {zeitraum}"
+      },
+      {
+        "context" : "full",
+        "english" : [
+          "{ Objekt }"
+        ],
+        "german" : [
+          "{ Objekt }"
+        ],
+        "text" : "{ Objekt }"
+      },
+      {
+        "context" : "full",
+        "english" : [
+          "{}"
+        ],
+        "german" : [
+          "{}"
+        ],
+        "text" : "{}"
+      },
+      {
+        "context" : "full",
+        "english" : [
+          "«NGC 7000» {Duo-Band}"
+        ],
+        "german" : [
+          "«NGC 7000» {Duo-Band}"
+        ],
+        "text" : "«{Objekt}» {{Filter}}"
+      },
+      {
+        "context" : "full",
+        "english" : [
+          "ZWO ASI2600MC Pro | Esprit 100"
+        ],
+        "german" : [
+          "ZWO ASI2600MC Pro | Esprit 100"
+        ],
+        "text" : "{Kamera} | {Teleskop}"
+      },
+      {
+        "context" : "full",
+        "english" : [
+          "NGC 7000 • ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000 • ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt} • {Kamera}"
+      },
+      {
+        "context" : "full",
+        "english" : [
+          "NGC 7000 — ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000 — ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt} — {Kamera}"
+      },
+      {
+        "context" : "full",
+        "english" : [
+          "ZWO ASI2600MC Pro: Esprit 100 ; Duo-Band"
+        ],
+        "german" : [
+          "ZWO ASI2600MC Pro: Esprit 100 ; Duo-Band"
+        ],
+        "text" : "{Kamera}: {Teleskop} ; {Filter}"
+      },
+      {
+        "context" : "full",
+        "english" : [
+          "ZWO ASI2600MC Pro/Esprit 100"
+        ],
+        "german" : [
+          "ZWO ASI2600MC Pro/Esprit 100"
+        ],
+        "text" : "{Kamera}/{Teleskop}"
+      },
+      {
+        "context" : "full",
+        "english" : [
+          "NGC 7000 – ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000 – ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt} – {Kamera}"
+      },
+      {
+        "context" : "full",
+        "english" : [
+          "NGC 7000, ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000, ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt}, {Kamera}"
+      },
+      {
+        "context" : "odd",
+        "english" : [
+          "NGC 7000",
+          "March and April 2025",
+          "1 minute",
+          "Esprit 100",
+          "Duo-Band, 550 mm",
+          "March 14, 2025"
+        ],
+        "german" : [
+          "NGC 7000",
+          "März und April 2025",
+          "1 Minute",
+          "Esprit 100",
+          "Duo-Band, 550 mm",
+          "14. März 2025"
+        ],
+        "text" : "{Objekt}\n{Zeitraum}\n{Gesamtzeit}\n{Kamera} · {Teleskop}\n{Filter}, {Brennweite}\n{Datum}"
+      },
+      {
+        "context" : "odd",
+        "english" : [
+          "NGC 7000 {Foo} {Objekt"
+        ],
+        "german" : [
+          "NGC 7000 {Foo} {Objekt"
+        ],
+        "text" : "{objekt} {Foo} {Objekt"
+      },
+      {
+        "context" : "odd",
+        "english" : [
+          "© me",
+          "",
+          "NGC 7000 · March and April 2025",
+          "Duo-Band"
+        ],
+        "german" : [
+          "© me",
+          "",
+          "NGC 7000 · März und April 2025",
+          "Duo-Band"
+        ],
+        "text" : "© me\n\n{Objekt} · {Zeitraum}\n{Filter}"
+      },
+      {
+        "context" : "odd",
+        "english" : [
+          "1 minute · Duo-Band"
+        ],
+        "german" : [
+          "1 Minute · Duo-Band"
+        ],
+        "text" : "{Gesamtzeit} · {Filter}"
+      },
+      {
+        "context" : "odd",
+        "english" : [
+          "NGC 7000 · Duo-Band"
+        ],
+        "german" : [
+          "NGC 7000 · Duo-Band"
+        ],
+        "text" : "{Objekt} · {Filter} · {Kamera}"
+      },
+      {
+        "context" : "odd",
+        "english" : [
+          "Duo-Band, NGC 7000"
+        ],
+        "german" : [
+          "Duo-Band, NGC 7000"
+        ],
+        "text" : "{Filter}, {Objekt}"
+      },
+      {
+        "context" : "odd",
+        "english" : [
+          "Esprit 100 | 550 mm"
+        ],
+        "german" : [
+          "Esprit 100 | 550 mm"
+        ],
+        "text" : "{Kamera} / {Teleskop} | {Brennweite}"
+      },
+      {
+        "context" : "odd",
+        "english" : [
+          ""
+        ],
+        "german" : [
+          ""
+        ],
+        "text" : ""
+      },
+      {
+        "context" : "odd",
+        "english" : [
+          "March 14, 2025 – March and April 2025 – 1 minute"
+        ],
+        "german" : [
+          "14. März 2025 – März und April 2025 – 1 Minute"
+        ],
+        "text" : "{Datum} – {Zeitraum} – {Gesamtzeit}"
+      },
+      {
+        "context" : "odd",
+        "english" : [
+          "x   · Duo-Band x"
+        ],
+        "german" : [
+          "x   · Duo-Band x"
+        ],
+        "text" : "x {Kamera}  ·  · {Filter} x"
+      },
+      {
+        "context" : "odd",
+        "english" : [
+          "NGC 7000 March and April 2025"
+        ],
+        "german" : [
+          "NGC 7000 März und April 2025"
+        ],
+        "text" : "{OBJEKT} {zeitraum}"
+      },
+      {
+        "context" : "odd",
+        "english" : [
+          "{ Objekt }"
+        ],
+        "german" : [
+          "{ Objekt }"
+        ],
+        "text" : "{ Objekt }"
+      },
+      {
+        "context" : "odd",
+        "english" : [
+          "{}"
+        ],
+        "german" : [
+          "{}"
+        ],
+        "text" : "{}"
+      },
+      {
+        "context" : "odd",
+        "english" : [
+          "«NGC 7000» {Duo-Band}"
+        ],
+        "german" : [
+          "«NGC 7000» {Duo-Band}"
+        ],
+        "text" : "«{Objekt}» {{Filter}}"
+      },
+      {
+        "context" : "odd",
+        "english" : [
+          "Esprit 100"
+        ],
+        "german" : [
+          "Esprit 100"
+        ],
+        "text" : "{Kamera} | {Teleskop}"
+      },
+      {
+        "context" : "odd",
+        "english" : [
+          "NGC 7000"
+        ],
+        "german" : [
+          "NGC 7000"
+        ],
+        "text" : "{Objekt} • {Kamera}"
+      },
+      {
+        "context" : "odd",
+        "english" : [
+          "NGC 7000"
+        ],
+        "german" : [
+          "NGC 7000"
+        ],
+        "text" : "{Objekt} — {Kamera}"
+      },
+      {
+        "context" : "odd",
+        "english" : [
+          "Esprit 100 ; Duo-Band"
+        ],
+        "german" : [
+          "Esprit 100 ; Duo-Band"
+        ],
+        "text" : "{Kamera}: {Teleskop} ; {Filter}"
+      },
+      {
+        "context" : "odd",
+        "english" : [
+          "Esprit 100"
+        ],
+        "german" : [
+          "Esprit 100"
+        ],
+        "text" : "{Kamera}/{Teleskop}"
+      },
+      {
+        "context" : "odd",
+        "english" : [
+          "NGC 7000"
+        ],
+        "german" : [
+          "NGC 7000"
+        ],
+        "text" : "{Objekt} – {Kamera}"
+      },
+      {
+        "context" : "odd",
+        "english" : [
+          "NGC 7000"
+        ],
+        "german" : [
+          "NGC 7000"
+        ],
+        "text" : "{Objekt}, {Kamera}"
+      },
+      {
+        "context" : "oneNight",
+        "english" : [
+          "NGC 7000",
+          "March 2025",
+          "220 minutes",
+          "ZWO ASI2600MC Pro · Esprit 100",
+          "Duo-Band, 550 mm",
+          "March 14, 2025"
+        ],
+        "german" : [
+          "NGC 7000",
+          "März 2025",
+          "220 Minuten",
+          "ZWO ASI2600MC Pro · Esprit 100",
+          "Duo-Band, 550 mm",
+          "14. März 2025"
+        ],
+        "text" : "{Objekt}\n{Zeitraum}\n{Gesamtzeit}\n{Kamera} · {Teleskop}\n{Filter}, {Brennweite}\n{Datum}"
+      },
+      {
+        "context" : "oneNight",
+        "english" : [
+          "NGC 7000 {Foo} {Objekt"
+        ],
+        "german" : [
+          "NGC 7000 {Foo} {Objekt"
+        ],
+        "text" : "{objekt} {Foo} {Objekt"
+      },
+      {
+        "context" : "oneNight",
+        "english" : [
+          "© me",
+          "",
+          "NGC 7000 · March 2025",
+          "Duo-Band"
+        ],
+        "german" : [
+          "© me",
+          "",
+          "NGC 7000 · März 2025",
+          "Duo-Band"
+        ],
+        "text" : "© me\n\n{Objekt} · {Zeitraum}\n{Filter}"
+      },
+      {
+        "context" : "oneNight",
+        "english" : [
+          "220 minutes · Duo-Band"
+        ],
+        "german" : [
+          "220 Minuten · Duo-Band"
+        ],
+        "text" : "{Gesamtzeit} · {Filter}"
+      },
+      {
+        "context" : "oneNight",
+        "english" : [
+          "NGC 7000 · Duo-Band · ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000 · Duo-Band · ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt} · {Filter} · {Kamera}"
+      },
+      {
+        "context" : "oneNight",
+        "english" : [
+          "Duo-Band, NGC 7000"
+        ],
+        "german" : [
+          "Duo-Band, NGC 7000"
+        ],
+        "text" : "{Filter}, {Objekt}"
+      },
+      {
+        "context" : "oneNight",
+        "english" : [
+          "ZWO ASI2600MC Pro / Esprit 100 | 550 mm"
+        ],
+        "german" : [
+          "ZWO ASI2600MC Pro / Esprit 100 | 550 mm"
+        ],
+        "text" : "{Kamera} / {Teleskop} | {Brennweite}"
+      },
+      {
+        "context" : "oneNight",
+        "english" : [
+          ""
+        ],
+        "german" : [
+          ""
+        ],
+        "text" : ""
+      },
+      {
+        "context" : "oneNight",
+        "english" : [
+          "March 14, 2025 – March 2025 – 220 minutes"
+        ],
+        "german" : [
+          "14. März 2025 – März 2025 – 220 Minuten"
+        ],
+        "text" : "{Datum} – {Zeitraum} – {Gesamtzeit}"
+      },
+      {
+        "context" : "oneNight",
+        "english" : [
+          "x ZWO ASI2600MC Pro  ·  · Duo-Band x"
+        ],
+        "german" : [
+          "x ZWO ASI2600MC Pro  ·  · Duo-Band x"
+        ],
+        "text" : "x {Kamera}  ·  · {Filter} x"
+      },
+      {
+        "context" : "oneNight",
+        "english" : [
+          "NGC 7000 March 2025"
+        ],
+        "german" : [
+          "NGC 7000 März 2025"
+        ],
+        "text" : "{OBJEKT} {zeitraum}"
+      },
+      {
+        "context" : "oneNight",
+        "english" : [
+          "{ Objekt }"
+        ],
+        "german" : [
+          "{ Objekt }"
+        ],
+        "text" : "{ Objekt }"
+      },
+      {
+        "context" : "oneNight",
+        "english" : [
+          "{}"
+        ],
+        "german" : [
+          "{}"
+        ],
+        "text" : "{}"
+      },
+      {
+        "context" : "oneNight",
+        "english" : [
+          "«NGC 7000» {Duo-Band}"
+        ],
+        "german" : [
+          "«NGC 7000» {Duo-Band}"
+        ],
+        "text" : "«{Objekt}» {{Filter}}"
+      },
+      {
+        "context" : "oneNight",
+        "english" : [
+          "ZWO ASI2600MC Pro | Esprit 100"
+        ],
+        "german" : [
+          "ZWO ASI2600MC Pro | Esprit 100"
+        ],
+        "text" : "{Kamera} | {Teleskop}"
+      },
+      {
+        "context" : "oneNight",
+        "english" : [
+          "NGC 7000 • ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000 • ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt} • {Kamera}"
+      },
+      {
+        "context" : "oneNight",
+        "english" : [
+          "NGC 7000 — ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000 — ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt} — {Kamera}"
+      },
+      {
+        "context" : "oneNight",
+        "english" : [
+          "ZWO ASI2600MC Pro: Esprit 100 ; Duo-Band"
+        ],
+        "german" : [
+          "ZWO ASI2600MC Pro: Esprit 100 ; Duo-Band"
+        ],
+        "text" : "{Kamera}: {Teleskop} ; {Filter}"
+      },
+      {
+        "context" : "oneNight",
+        "english" : [
+          "ZWO ASI2600MC Pro/Esprit 100"
+        ],
+        "german" : [
+          "ZWO ASI2600MC Pro/Esprit 100"
+        ],
+        "text" : "{Kamera}/{Teleskop}"
+      },
+      {
+        "context" : "oneNight",
+        "english" : [
+          "NGC 7000 – ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000 – ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt} – {Kamera}"
+      },
+      {
+        "context" : "oneNight",
+        "english" : [
+          "NGC 7000, ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000, ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt}, {Kamera}"
+      },
+      {
+        "context" : "onlyLast",
+        "english" : [
+          "NGC 7000",
+          "April 2025",
+          "220 minutes",
+          "ZWO ASI2600MC Pro · Esprit 100",
+          "Duo-Band, 550 mm"
+        ],
+        "german" : [
+          "NGC 7000",
+          "April 2025",
+          "220 Minuten",
+          "ZWO ASI2600MC Pro · Esprit 100",
+          "Duo-Band, 550 mm"
+        ],
+        "text" : "{Objekt}\n{Zeitraum}\n{Gesamtzeit}\n{Kamera} · {Teleskop}\n{Filter}, {Brennweite}\n{Datum}"
+      },
+      {
+        "context" : "onlyLast",
+        "english" : [
+          "NGC 7000 {Foo} {Objekt"
+        ],
+        "german" : [
+          "NGC 7000 {Foo} {Objekt"
+        ],
+        "text" : "{objekt} {Foo} {Objekt"
+      },
+      {
+        "context" : "onlyLast",
+        "english" : [
+          "© me",
+          "",
+          "NGC 7000 · April 2025",
+          "Duo-Band"
+        ],
+        "german" : [
+          "© me",
+          "",
+          "NGC 7000 · April 2025",
+          "Duo-Band"
+        ],
+        "text" : "© me\n\n{Objekt} · {Zeitraum}\n{Filter}"
+      },
+      {
+        "context" : "onlyLast",
+        "english" : [
+          "220 minutes · Duo-Band"
+        ],
+        "german" : [
+          "220 Minuten · Duo-Band"
+        ],
+        "text" : "{Gesamtzeit} · {Filter}"
+      },
+      {
+        "context" : "onlyLast",
+        "english" : [
+          "NGC 7000 · Duo-Band · ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000 · Duo-Band · ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt} · {Filter} · {Kamera}"
+      },
+      {
+        "context" : "onlyLast",
+        "english" : [
+          "Duo-Band, NGC 7000"
+        ],
+        "german" : [
+          "Duo-Band, NGC 7000"
+        ],
+        "text" : "{Filter}, {Objekt}"
+      },
+      {
+        "context" : "onlyLast",
+        "english" : [
+          "ZWO ASI2600MC Pro / Esprit 100 | 550 mm"
+        ],
+        "german" : [
+          "ZWO ASI2600MC Pro / Esprit 100 | 550 mm"
+        ],
+        "text" : "{Kamera} / {Teleskop} | {Brennweite}"
+      },
+      {
+        "context" : "onlyLast",
+        "english" : [
+          ""
+        ],
+        "german" : [
+          ""
+        ],
+        "text" : ""
+      },
+      {
+        "context" : "onlyLast",
+        "english" : [
+          "April 2025 – 220 minutes"
+        ],
+        "german" : [
+          "April 2025 – 220 Minuten"
+        ],
+        "text" : "{Datum} – {Zeitraum} – {Gesamtzeit}"
+      },
+      {
+        "context" : "onlyLast",
+        "english" : [
+          "x ZWO ASI2600MC Pro  ·  · Duo-Band x"
+        ],
+        "german" : [
+          "x ZWO ASI2600MC Pro  ·  · Duo-Band x"
+        ],
+        "text" : "x {Kamera}  ·  · {Filter} x"
+      },
+      {
+        "context" : "onlyLast",
+        "english" : [
+          "NGC 7000 April 2025"
+        ],
+        "german" : [
+          "NGC 7000 April 2025"
+        ],
+        "text" : "{OBJEKT} {zeitraum}"
+      },
+      {
+        "context" : "onlyLast",
+        "english" : [
+          "{ Objekt }"
+        ],
+        "german" : [
+          "{ Objekt }"
+        ],
+        "text" : "{ Objekt }"
+      },
+      {
+        "context" : "onlyLast",
+        "english" : [
+          "{}"
+        ],
+        "german" : [
+          "{}"
+        ],
+        "text" : "{}"
+      },
+      {
+        "context" : "onlyLast",
+        "english" : [
+          "«NGC 7000» {Duo-Band}"
+        ],
+        "german" : [
+          "«NGC 7000» {Duo-Band}"
+        ],
+        "text" : "«{Objekt}» {{Filter}}"
+      },
+      {
+        "context" : "onlyLast",
+        "english" : [
+          "ZWO ASI2600MC Pro | Esprit 100"
+        ],
+        "german" : [
+          "ZWO ASI2600MC Pro | Esprit 100"
+        ],
+        "text" : "{Kamera} | {Teleskop}"
+      },
+      {
+        "context" : "onlyLast",
+        "english" : [
+          "NGC 7000 • ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000 • ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt} • {Kamera}"
+      },
+      {
+        "context" : "onlyLast",
+        "english" : [
+          "NGC 7000 — ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000 — ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt} — {Kamera}"
+      },
+      {
+        "context" : "onlyLast",
+        "english" : [
+          "ZWO ASI2600MC Pro: Esprit 100 ; Duo-Band"
+        ],
+        "german" : [
+          "ZWO ASI2600MC Pro: Esprit 100 ; Duo-Band"
+        ],
+        "text" : "{Kamera}: {Teleskop} ; {Filter}"
+      },
+      {
+        "context" : "onlyLast",
+        "english" : [
+          "ZWO ASI2600MC Pro/Esprit 100"
+        ],
+        "german" : [
+          "ZWO ASI2600MC Pro/Esprit 100"
+        ],
+        "text" : "{Kamera}/{Teleskop}"
+      },
+      {
+        "context" : "onlyLast",
+        "english" : [
+          "NGC 7000 – ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000 – ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt} – {Kamera}"
+      },
+      {
+        "context" : "onlyLast",
+        "english" : [
+          "NGC 7000, ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000, ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt}, {Kamera}"
+      },
+      {
+        "context" : "swapped",
+        "english" : [
+          "NGC 7000",
+          "March and April 2025",
+          "220 minutes",
+          "ZWO ASI2600MC Pro · Esprit 100",
+          "Duo-Band, 550 mm",
+          "April 2, 2025"
+        ],
+        "german" : [
+          "NGC 7000",
+          "März und April 2025",
+          "220 Minuten",
+          "ZWO ASI2600MC Pro · Esprit 100",
+          "Duo-Band, 550 mm",
+          "2. April 2025"
+        ],
+        "text" : "{Objekt}\n{Zeitraum}\n{Gesamtzeit}\n{Kamera} · {Teleskop}\n{Filter}, {Brennweite}\n{Datum}"
+      },
+      {
+        "context" : "swapped",
+        "english" : [
+          "NGC 7000 {Foo} {Objekt"
+        ],
+        "german" : [
+          "NGC 7000 {Foo} {Objekt"
+        ],
+        "text" : "{objekt} {Foo} {Objekt"
+      },
+      {
+        "context" : "swapped",
+        "english" : [
+          "© me",
+          "",
+          "NGC 7000 · March and April 2025",
+          "Duo-Band"
+        ],
+        "german" : [
+          "© me",
+          "",
+          "NGC 7000 · März und April 2025",
+          "Duo-Band"
+        ],
+        "text" : "© me\n\n{Objekt} · {Zeitraum}\n{Filter}"
+      },
+      {
+        "context" : "swapped",
+        "english" : [
+          "220 minutes · Duo-Band"
+        ],
+        "german" : [
+          "220 Minuten · Duo-Band"
+        ],
+        "text" : "{Gesamtzeit} · {Filter}"
+      },
+      {
+        "context" : "swapped",
+        "english" : [
+          "NGC 7000 · Duo-Band · ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000 · Duo-Band · ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt} · {Filter} · {Kamera}"
+      },
+      {
+        "context" : "swapped",
+        "english" : [
+          "Duo-Band, NGC 7000"
+        ],
+        "german" : [
+          "Duo-Band, NGC 7000"
+        ],
+        "text" : "{Filter}, {Objekt}"
+      },
+      {
+        "context" : "swapped",
+        "english" : [
+          "ZWO ASI2600MC Pro / Esprit 100 | 550 mm"
+        ],
+        "german" : [
+          "ZWO ASI2600MC Pro / Esprit 100 | 550 mm"
+        ],
+        "text" : "{Kamera} / {Teleskop} | {Brennweite}"
+      },
+      {
+        "context" : "swapped",
+        "english" : [
+          ""
+        ],
+        "german" : [
+          ""
+        ],
+        "text" : ""
+      },
+      {
+        "context" : "swapped",
+        "english" : [
+          "April 2, 2025 – March and April 2025 – 220 minutes"
+        ],
+        "german" : [
+          "2. April 2025 – März und April 2025 – 220 Minuten"
+        ],
+        "text" : "{Datum} – {Zeitraum} – {Gesamtzeit}"
+      },
+      {
+        "context" : "swapped",
+        "english" : [
+          "x ZWO ASI2600MC Pro  ·  · Duo-Band x"
+        ],
+        "german" : [
+          "x ZWO ASI2600MC Pro  ·  · Duo-Band x"
+        ],
+        "text" : "x {Kamera}  ·  · {Filter} x"
+      },
+      {
+        "context" : "swapped",
+        "english" : [
+          "NGC 7000 March and April 2025"
+        ],
+        "german" : [
+          "NGC 7000 März und April 2025"
+        ],
+        "text" : "{OBJEKT} {zeitraum}"
+      },
+      {
+        "context" : "swapped",
+        "english" : [
+          "{ Objekt }"
+        ],
+        "german" : [
+          "{ Objekt }"
+        ],
+        "text" : "{ Objekt }"
+      },
+      {
+        "context" : "swapped",
+        "english" : [
+          "{}"
+        ],
+        "german" : [
+          "{}"
+        ],
+        "text" : "{}"
+      },
+      {
+        "context" : "swapped",
+        "english" : [
+          "«NGC 7000» {Duo-Band}"
+        ],
+        "german" : [
+          "«NGC 7000» {Duo-Band}"
+        ],
+        "text" : "«{Objekt}» {{Filter}}"
+      },
+      {
+        "context" : "swapped",
+        "english" : [
+          "ZWO ASI2600MC Pro | Esprit 100"
+        ],
+        "german" : [
+          "ZWO ASI2600MC Pro | Esprit 100"
+        ],
+        "text" : "{Kamera} | {Teleskop}"
+      },
+      {
+        "context" : "swapped",
+        "english" : [
+          "NGC 7000 • ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000 • ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt} • {Kamera}"
+      },
+      {
+        "context" : "swapped",
+        "english" : [
+          "NGC 7000 — ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000 — ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt} — {Kamera}"
+      },
+      {
+        "context" : "swapped",
+        "english" : [
+          "ZWO ASI2600MC Pro: Esprit 100 ; Duo-Band"
+        ],
+        "german" : [
+          "ZWO ASI2600MC Pro: Esprit 100 ; Duo-Band"
+        ],
+        "text" : "{Kamera}: {Teleskop} ; {Filter}"
+      },
+      {
+        "context" : "swapped",
+        "english" : [
+          "ZWO ASI2600MC Pro/Esprit 100"
+        ],
+        "german" : [
+          "ZWO ASI2600MC Pro/Esprit 100"
+        ],
+        "text" : "{Kamera}/{Teleskop}"
+      },
+      {
+        "context" : "swapped",
+        "english" : [
+          "NGC 7000 – ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000 – ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt} – {Kamera}"
+      },
+      {
+        "context" : "swapped",
+        "english" : [
+          "NGC 7000, ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000, ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt}, {Kamera}"
+      },
+      {
+        "context" : "winter",
+        "english" : [
+          "NGC 7000",
+          "December 2024 and January 2025",
+          "220 minutes",
+          "ZWO ASI2600MC Pro · Esprit 100",
+          "Duo-Band, 550 mm",
+          "December 30, 2024"
+        ],
+        "german" : [
+          "NGC 7000",
+          "Dezember 2024 und Januar 2025",
+          "220 Minuten",
+          "ZWO ASI2600MC Pro · Esprit 100",
+          "Duo-Band, 550 mm",
+          "30. Dezember 2024"
+        ],
+        "text" : "{Objekt}\n{Zeitraum}\n{Gesamtzeit}\n{Kamera} · {Teleskop}\n{Filter}, {Brennweite}\n{Datum}"
+      },
+      {
+        "context" : "winter",
+        "english" : [
+          "NGC 7000 {Foo} {Objekt"
+        ],
+        "german" : [
+          "NGC 7000 {Foo} {Objekt"
+        ],
+        "text" : "{objekt} {Foo} {Objekt"
+      },
+      {
+        "context" : "winter",
+        "english" : [
+          "© me",
+          "",
+          "NGC 7000 · December 2024 and January 2025",
+          "Duo-Band"
+        ],
+        "german" : [
+          "© me",
+          "",
+          "NGC 7000 · Dezember 2024 und Januar 2025",
+          "Duo-Band"
+        ],
+        "text" : "© me\n\n{Objekt} · {Zeitraum}\n{Filter}"
+      },
+      {
+        "context" : "winter",
+        "english" : [
+          "220 minutes · Duo-Band"
+        ],
+        "german" : [
+          "220 Minuten · Duo-Band"
+        ],
+        "text" : "{Gesamtzeit} · {Filter}"
+      },
+      {
+        "context" : "winter",
+        "english" : [
+          "NGC 7000 · Duo-Band · ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000 · Duo-Band · ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt} · {Filter} · {Kamera}"
+      },
+      {
+        "context" : "winter",
+        "english" : [
+          "Duo-Band, NGC 7000"
+        ],
+        "german" : [
+          "Duo-Band, NGC 7000"
+        ],
+        "text" : "{Filter}, {Objekt}"
+      },
+      {
+        "context" : "winter",
+        "english" : [
+          "ZWO ASI2600MC Pro / Esprit 100 | 550 mm"
+        ],
+        "german" : [
+          "ZWO ASI2600MC Pro / Esprit 100 | 550 mm"
+        ],
+        "text" : "{Kamera} / {Teleskop} | {Brennweite}"
+      },
+      {
+        "context" : "winter",
+        "english" : [
+          ""
+        ],
+        "german" : [
+          ""
+        ],
+        "text" : ""
+      },
+      {
+        "context" : "winter",
+        "english" : [
+          "December 30, 2024 – December 2024 and January 2025 – 220 minutes"
+        ],
+        "german" : [
+          "30. Dezember 2024 – Dezember 2024 und Januar 2025 – 220 Minuten"
+        ],
+        "text" : "{Datum} – {Zeitraum} – {Gesamtzeit}"
+      },
+      {
+        "context" : "winter",
+        "english" : [
+          "x ZWO ASI2600MC Pro  ·  · Duo-Band x"
+        ],
+        "german" : [
+          "x ZWO ASI2600MC Pro  ·  · Duo-Band x"
+        ],
+        "text" : "x {Kamera}  ·  · {Filter} x"
+      },
+      {
+        "context" : "winter",
+        "english" : [
+          "NGC 7000 December 2024 and January 2025"
+        ],
+        "german" : [
+          "NGC 7000 Dezember 2024 und Januar 2025"
+        ],
+        "text" : "{OBJEKT} {zeitraum}"
+      },
+      {
+        "context" : "winter",
+        "english" : [
+          "{ Objekt }"
+        ],
+        "german" : [
+          "{ Objekt }"
+        ],
+        "text" : "{ Objekt }"
+      },
+      {
+        "context" : "winter",
+        "english" : [
+          "{}"
+        ],
+        "german" : [
+          "{}"
+        ],
+        "text" : "{}"
+      },
+      {
+        "context" : "winter",
+        "english" : [
+          "«NGC 7000» {Duo-Band}"
+        ],
+        "german" : [
+          "«NGC 7000» {Duo-Band}"
+        ],
+        "text" : "«{Objekt}» {{Filter}}"
+      },
+      {
+        "context" : "winter",
+        "english" : [
+          "ZWO ASI2600MC Pro | Esprit 100"
+        ],
+        "german" : [
+          "ZWO ASI2600MC Pro | Esprit 100"
+        ],
+        "text" : "{Kamera} | {Teleskop}"
+      },
+      {
+        "context" : "winter",
+        "english" : [
+          "NGC 7000 • ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000 • ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt} • {Kamera}"
+      },
+      {
+        "context" : "winter",
+        "english" : [
+          "NGC 7000 — ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000 — ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt} — {Kamera}"
+      },
+      {
+        "context" : "winter",
+        "english" : [
+          "ZWO ASI2600MC Pro: Esprit 100 ; Duo-Band"
+        ],
+        "german" : [
+          "ZWO ASI2600MC Pro: Esprit 100 ; Duo-Band"
+        ],
+        "text" : "{Kamera}: {Teleskop} ; {Filter}"
+      },
+      {
+        "context" : "winter",
+        "english" : [
+          "ZWO ASI2600MC Pro/Esprit 100"
+        ],
+        "german" : [
+          "ZWO ASI2600MC Pro/Esprit 100"
+        ],
+        "text" : "{Kamera}/{Teleskop}"
+      },
+      {
+        "context" : "winter",
+        "english" : [
+          "NGC 7000 – ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000 – ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt} – {Kamera}"
+      },
+      {
+        "context" : "winter",
+        "english" : [
+          "NGC 7000, ZWO ASI2600MC Pro"
+        ],
+        "german" : [
+          "NGC 7000, ZWO ASI2600MC Pro"
+        ],
+        "text" : "{Objekt}, {Kamera}"
+      }
+    ],
+    "contexts" : {
+      "autumn" : {
+        "camera" : "ZWO ASI2600MC Pro",
+        "filter" : "Duo-Band",
+        "firstDay" : {
+          "day" : 1,
+          "month" : 9,
+          "year" : 2025
+        },
+        "focalLength" : 550,
+        "lastDay" : {
+          "day" : 30,
+          "month" : 11,
+          "year" : 2025
+        },
+        "objectName" : "NGC 7000",
+        "telescope" : "Esprit 100",
+        "totalExposure" : 13200
+      },
+      "empty" : {
+        "camera" : null,
+        "filter" : null,
+        "firstDay" : null,
+        "focalLength" : null,
+        "lastDay" : null,
+        "objectName" : null,
+        "telescope" : null,
+        "totalExposure" : null
+      },
+      "full" : {
+        "camera" : "ZWO ASI2600MC Pro",
+        "filter" : "Duo-Band",
+        "firstDay" : {
+          "day" : 14,
+          "month" : 3,
+          "year" : 2025
+        },
+        "focalLength" : 550,
+        "lastDay" : {
+          "day" : 2,
+          "month" : 4,
+          "year" : 2025
+        },
+        "objectName" : "NGC 7000",
+        "telescope" : "Esprit 100",
+        "totalExposure" : 13200
+      },
+      "odd" : {
+        "camera" : null,
+        "filter" : "Duo-Band",
+        "firstDay" : {
+          "day" : 14,
+          "month" : 3,
+          "year" : 2025
+        },
+        "focalLength" : 549.5,
+        "lastDay" : {
+          "day" : 2,
+          "month" : 4,
+          "year" : 2025
+        },
+        "objectName" : "NGC 7000",
+        "telescope" : "Esprit 100",
+        "totalExposure" : 59
+      },
+      "oneNight" : {
+        "camera" : "ZWO ASI2600MC Pro",
+        "filter" : "Duo-Band",
+        "firstDay" : {
+          "day" : 14,
+          "month" : 3,
+          "year" : 2025
+        },
+        "focalLength" : 550,
+        "lastDay" : {
+          "day" : 14,
+          "month" : 3,
+          "year" : 2025
+        },
+        "objectName" : "NGC 7000",
+        "telescope" : "Esprit 100",
+        "totalExposure" : 13200
+      },
+      "onlyLast" : {
+        "camera" : "ZWO ASI2600MC Pro",
+        "filter" : "Duo-Band",
+        "firstDay" : null,
+        "focalLength" : 550,
+        "lastDay" : {
+          "day" : 2,
+          "month" : 4,
+          "year" : 2025
+        },
+        "objectName" : "NGC 7000",
+        "telescope" : "Esprit 100",
+        "totalExposure" : 13200
+      },
+      "swapped" : {
+        "camera" : "ZWO ASI2600MC Pro",
+        "filter" : "Duo-Band",
+        "firstDay" : {
+          "day" : 2,
+          "month" : 4,
+          "year" : 2025
+        },
+        "focalLength" : 550,
+        "lastDay" : {
+          "day" : 14,
+          "month" : 3,
+          "year" : 2025
+        },
+        "objectName" : "NGC 7000",
+        "telescope" : "Esprit 100",
+        "totalExposure" : 13200
+      },
+      "winter" : {
+        "camera" : "ZWO ASI2600MC Pro",
+        "filter" : "Duo-Band",
+        "firstDay" : {
+          "day" : 30,
+          "month" : 12,
+          "year" : 2024
+        },
+        "focalLength" : 550,
+        "lastDay" : {
+          "day" : 2,
+          "month" : 1,
+          "year" : 2025
+        },
+        "objectName" : "NGC 7000",
+        "telescope" : "Esprit 100",
+        "totalExposure" : 13200
+      }
+    }
+  }
+}

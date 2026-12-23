@@ -1,0 +1,35 @@
+{
+  "format" : 1,
+  "id" : "io.xisf.uint16-mono",
+  "inputs" : [
+
+  ],
+  "note" : "hand-built, UInt16, planar, little-endian",
+  "operation" : "XISFReader.read",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/io.xisf.uint16-mono.result.f32",
+      "height" : 3,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 4
+    }
+  ],
+  "parameters" : {
+    "file" : "data/io/io.xisf.uint16-mono.xisf",
+    "max_difference" : 0
+  },
+  "tolerance" : "measured",
+  "values" : {
+    "metadata" : {
+      "header_cards" : {
+
+      }
+    }
+  },
+  "values_tolerance" : "exact"
+}

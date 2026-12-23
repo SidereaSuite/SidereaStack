@@ -1,0 +1,52 @@
+[package]
+name = "stack-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Siderea Stack: the Tauri app of the Rust rewrite (SIDEREA-238)"
+
+[lib]
+# The `_lib` suffix keeps the lib name unique next to the bin name (Windows linker issue).
+name = "stack_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+stack-core = { path = "../../crates/core" }
+stack-io = { path = "../../crates/io" }
+stack-modules = { path = "../../crates/modules" }
+stack-session = { path = "../../crates/session" }
+# Recent projects and the project folder with its manifest (SIDEREA-250).
+stack-stacking = { path = "../../crates/stacking" }
+# The sky catalogs: plate solving of the reference frame and the object overlay of the Analyze step (SIDEREA-259).
+stack-astrometry = { path = "../../crates/astrometry" }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }
+# Rows of a tile are sampled in parallel, like the pixel math of stack-core.
+rayon = "1.12.0"
+# Reads the preferences file of the Swift app on the first start on a Mac, read only (swift_import.rs).
+plist = "1"
+# The system time zone, the zone of a project whose manifest names none (SIDEREA-257); the core makes no system calls.
+iana-time-zone = "0.1"
+# CPU, memory and disk of the usage readout and the free space a stack run is checked against (SIDEREA-259); only what those need.
+sysinfo = { version = "0.40", default-features = false, features = ["system", "disk"] }
+
+# A running stack keeps the Mac from napping the app: the run works inside `NSProcessInfo.performActivity` (SIDEREA-259).
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSProcessInfo", "NSString", "block2"] }
+block2 = "0.6"
+
+[dev-dependencies]
+# Compares the narrow path with the results of the Swift core (SIDEREA-232, SIDEREA-239).
+stack-reference = { path = "../../crates/reference" }
+# Reads the accelerators of the menu the way the menu does (SIDEREA-251); the version of the one Tauri uses.
+muda = { version = "0.22", default-features = false }
+
+[lints]
+workspace = true

@@ -1,0 +1,924 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Projects": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Projekte"
+          }
+        }
+      },
+      "comment": "Title of the project list"
+    },
+    "Red Light": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotlicht"
+          }
+        }
+      },
+      "comment": "Toolbar switch of the project list: shows the app in red on near black for the night at the telescope"
+    },
+    "results.field": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Field"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feld"
+          }
+        }
+      },
+      "comment": "Viewer: the entry at the top of a project's results that shows the reference frame with its sky objects drawn in"
+    },
+    "iCloud Drive Is Not Available": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive ist nicht verfügbar"
+          }
+        }
+      },
+      "comment": "Empty state title: iCloud is off"
+    },
+    "Sign in to iCloud and turn on iCloud Drive for Siderea Viewer in Settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melde dich bei iCloud an und schalte iCloud Drive für Siderea Viewer in den Einstellungen ein."
+          }
+        }
+      },
+      "comment": "Empty state text: iCloud is off"
+    },
+    "Try Again": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut versuchen"
+          }
+        }
+      },
+      "comment": "Button after a failure"
+    },
+    "No Projects Yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Projekte"
+          }
+        }
+      },
+      "comment": "Empty state title: nothing mirrored"
+    },
+    "Mirror results from Siderea Stack on the Mac. They appear here once iCloud has delivered them.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spiegle Ergebnisse in Siderea Stack auf dem Mac. Sie erscheinen hier, sobald iCloud sie geliefert hat."
+          }
+        }
+      },
+      "comment": "Empty state text: nothing mirrored"
+    },
+    "Downloading from iCloud…": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird aus iCloud geladen …"
+          }
+        }
+      },
+      "comment": "Project row while its project file is downloaded"
+    },
+    "No Results": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Ergebnisse"
+          }
+        }
+      },
+      "comment": "Empty state title: project without results"
+    },
+    "This project has no mirrored results yet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Projekt hat noch keine gespiegelten Ergebnisse."
+          }
+        }
+      },
+      "comment": "Empty state text: project without results"
+    },
+    "Select a Project": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Projekt auswählen"
+          }
+        }
+      },
+      "comment": "Empty state title of the detail column"
+    },
+    "Choose a project from the list.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle ein Projekt aus der Liste."
+          }
+        }
+      },
+      "comment": "Empty state text of the detail column"
+    },
+    "No Preview": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Vorschau"
+          }
+        }
+      },
+      "comment": "Empty state title: result without a preview"
+    },
+    "Load the full resolution to see this result.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lade die volle Auflösung, um dieses Ergebnis zu sehen."
+          }
+        }
+      },
+      "comment": "Empty state text: result without a preview"
+    },
+    "Image": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bild"
+          }
+        }
+      },
+      "comment": "Accessibility label of the picture, and section title in the info panel"
+    },
+    "Zoom In": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergrößern"
+          }
+        }
+      },
+      "comment": "Accessibility action"
+    },
+    "Zoom Out": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verkleinern"
+          }
+        }
+      },
+      "comment": "Accessibility action"
+    },
+    "Fit to Screen": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einpassen"
+          }
+        }
+      },
+      "comment": "Accessibility action"
+    },
+    "Histogram": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Histogramm"
+          }
+        }
+      },
+      "comment": "Accessibility label and toolbar button"
+    },
+    "Auto-Stretch": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto-Stretch"
+          }
+        }
+      },
+      "comment": "Toolbar switch: display stretch from the image statistics"
+    },
+    "Info": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Info"
+          }
+        }
+      },
+      "comment": "Toolbar button and title of the info panel"
+    },
+    "Frame Report": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frame-Bericht"
+          }
+        }
+      },
+      "comment": "Toolbar button and title of the report"
+    },
+    "Full Screen": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vollbild"
+          }
+        }
+      },
+      "comment": "Toolbar button"
+    },
+    "Close": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließen"
+          }
+        }
+      },
+      "comment": "Button that leaves the full-screen view"
+    },
+    "Done": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fertig"
+          }
+        }
+      },
+      "comment": "Button that closes a panel"
+    },
+    "Load Full Resolution": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volle Auflösung laden"
+          }
+        }
+      },
+      "comment": "Button below the preview"
+    },
+    "Load Full Resolution (%@)": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volle Auflösung laden (%@)"
+          }
+        }
+      },
+      "comment": "Button below the preview; argument is the file size"
+    },
+    "Downloading %lld %%": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lade %lld %%"
+          }
+        }
+      },
+      "comment": "Download progress in percent"
+    },
+    "Downloading…": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird geladen …"
+          }
+        }
+      },
+      "comment": "Status while iCloud delivers a file"
+    },
+    "Opening…": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird geöffnet …"
+          }
+        }
+      },
+      "comment": "Status while the FITS file is read"
+    },
+    "Project": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Projekt"
+          }
+        }
+      },
+      "comment": "Info panel section"
+    },
+    "Name": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      },
+      "comment": "Info panel row"
+    },
+    "Date": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datum"
+          }
+        }
+      },
+      "comment": "Info panel row"
+    },
+    "Total Exposure": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesamtbelichtung"
+          }
+        }
+      },
+      "comment": "Info panel row"
+    },
+    "Frames": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frames"
+          }
+        }
+      },
+      "comment": "Info panel row: number of stacked frames"
+    },
+    "Result": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ergebnis"
+          }
+        }
+      },
+      "comment": "Info panel section"
+    },
+    "Filter": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filter"
+          }
+        }
+      },
+      "comment": "Info panel row"
+    },
+    "Created": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstellt"
+          }
+        }
+      },
+      "comment": "Info panel row: when the result was made"
+    },
+    "File Size": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateigröße"
+          }
+        }
+      },
+      "comment": "Info panel row"
+    },
+    "Load the full resolution to see the capture details.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lade die volle Auflösung, um die Aufnahmedaten zu sehen."
+          }
+        }
+      },
+      "comment": "Info panel hint"
+    },
+    "Size": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Größe"
+          }
+        }
+      },
+      "comment": "Info panel row: image size in pixels"
+    },
+    "%lld × %lld px": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld × %lld px"
+          }
+        }
+      },
+      "comment": "Info panel value: image size"
+    },
+    "Channels": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanäle"
+          }
+        }
+      },
+      "comment": "Info panel row"
+    },
+    "Mono": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mono"
+          }
+        }
+      },
+      "comment": "Info panel value"
+    },
+    "RGB": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RGB"
+          }
+        }
+      },
+      "comment": "Info panel value"
+    },
+    "Object": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objekt"
+          }
+        }
+      },
+      "comment": "Info panel row"
+    },
+    "Exposure": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belichtung"
+          }
+        }
+      },
+      "comment": "Info panel row: exposure per frame"
+    },
+    "Gain": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gain"
+          }
+        }
+      },
+      "comment": "Info panel row"
+    },
+    "ISO": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ISO"
+          }
+        }
+      },
+      "comment": "Info panel row"
+    },
+    "Sensor Temperature": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensortemperatur"
+          }
+        }
+      },
+      "comment": "Info panel row"
+    },
+    "Captured": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufgenommen"
+          }
+        }
+      },
+      "comment": "Info panel row: capture time"
+    },
+    "Field": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Himmelsfeld"
+          }
+        }
+      },
+      "comment": "Info panel section: plate-solved field"
+    },
+    "Pixel Scale": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pixelmaßstab"
+          }
+        }
+      },
+      "comment": "Info panel row"
+    },
+    "%@ arcsec/px": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Bogensek./px"
+          }
+        }
+      },
+      "comment": "Info panel value: pixel scale"
+    },
+    "Field of View": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildfeld"
+          }
+        }
+      },
+      "comment": "Info panel row"
+    },
+    "%@ × %@ arcmin": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ × %@ Bogenmin."
+          }
+        }
+      },
+      "comment": "Info panel value: field of view"
+    },
+    "Center": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitte"
+          }
+        }
+      },
+      "comment": "Info panel row: sky position of the image center"
+    },
+    "Report Not Available": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bericht nicht verfügbar"
+          }
+        }
+      },
+      "comment": "Empty state title: report not delivered"
+    },
+    "iCloud could not deliver the report. Try again later.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud konnte den Bericht nicht liefern. Versuche es später erneut."
+          }
+        }
+      },
+      "comment": "Empty state text: report not delivered"
+    },
+    "No Frame Report": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Frame-Bericht"
+          }
+        }
+      },
+      "comment": "Empty state title: result without a report"
+    },
+    "This result has no frame report.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Ergebnis hat keinen Frame-Bericht."
+          }
+        }
+      },
+      "comment": "Empty state text: result without a report"
+    },
+    "%lld frames": {
+      "extractionState": "manual",
+      "comment": "Project row: number of stacked frames",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld frame"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld frames"
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Frame"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Frames"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Sessions": {
+      "extractionState": "manual",
+      "comment": "Info panel section: the capture sessions of the result",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sessions"
+          }
+        }
+      }
+    },
+    "%lld sessions": {
+      "extractionState": "manual",
+      "comment": "Result summary: number of capture sessions",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld session"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sessions"
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Session"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Sessions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Delete": {
+      "extractionState": "manual",
+      "comment": "Swipe action and menu item: delete a result",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Löschen"
+          }
+        }
+      }
+    },
+    "Delete “%@”?": {
+      "extractionState": "manual",
+      "comment": "Confirmation title for deleting a result, argument is its title",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ löschen?"
+          }
+        }
+      }
+    },
+    "The result leaves the iCloud folder on all your devices. The Mac keeps it and does not copy it again.": {
+      "extractionState": "manual",
+      "comment": "Confirmation text for deleting a result",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Ergebnis verschwindet auf all deinen Geräten aus dem iCloud-Ordner. Der Mac behält es und kopiert es nicht erneut."
+          }
+        }
+      }
+    },
+    "The Result Could Not Be Deleted": {
+      "extractionState": "manual",
+      "comment": "Alert title",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Ergebnis konnte nicht gelöscht werden"
+          }
+        }
+      }
+    },
+    "OK": {
+      "extractionState": "manual",
+      "comment": "Alert button",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "extractionState": "manual",
+      "comment": "Cancel button",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbrechen"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

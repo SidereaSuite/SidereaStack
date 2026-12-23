@@ -1,0 +1,52 @@
+{
+  "format" : 1,
+  "id" : "stacking.calibration.subtract-scaled",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/calibration-light.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "exposure_time" : 60,
+        "frame_type" : "light"
+      },
+      "name" : "calibration-light",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/calibration-dark.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "exposure_time" : 120,
+        "frame_type" : "dark"
+      },
+      "name" : "calibration-dark",
+      "width" : 64
+    }
+  ],
+  "operation" : "subtracting(_:scaledBy:)",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/stacking.calibration.subtract-scaled.result.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "exposure_time" : 60,
+        "frame_type" : "light"
+      },
+      "name" : "result",
+      "width" : 64
+    }
+  ],
+  "parameters" : {
+    "factor" : 0.5
+  },
+  "tolerance" : "pointwise"
+}

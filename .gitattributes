@@ -1,0 +1,6 @@
+# Scripts that run under bash on Windows too: a CRLF checkout would break them (for the hook: every commit)
+scripts/hooks/* text eol=lf
+# Shell scripts must keep LF endings even when a Windows checkout converts text files to CRLF
+*.sh text eol=lf
+# Reference data of the Swift core (binary Float32 arrays)
+*.f32 binary

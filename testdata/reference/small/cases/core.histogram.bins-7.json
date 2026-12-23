@@ -1,0 +1,56 @@
+{
+  "format" : 1,
+  "id" : "core.histogram.bins-7",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/edge.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "edge",
+      "width" : 48
+    }
+  ],
+  "operation" : "histogram",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+    "bin_count" : 7
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "counts" : [
+      [
+        2081,
+        170,
+        39,
+        7,
+        3,
+        0,
+        3
+      ],
+      [
+        2065,
+        172,
+        50,
+        9,
+        4,
+        0,
+        3
+      ],
+      [
+        2117,
+        148,
+        29,
+        5,
+        1,
+        0,
+        3
+      ]
+    ]
+  }
+}

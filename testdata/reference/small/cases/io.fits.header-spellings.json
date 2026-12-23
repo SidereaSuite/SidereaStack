@@ -1,0 +1,61 @@
+{
+  "format" : 1,
+  "id" : "io.fits.header-spellings",
+  "inputs" : [
+
+  ],
+  "note" : "negative exposure, Fortran exponent, text in numeric fields, quotes, duplicate keyword, unreadable pointing falling back",
+  "operation" : "FITSReader.read",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/io.fits.header-spellings.result.f32",
+      "height" : 2,
+      "layout" : "planar",
+      "metadata" : {
+        "exposure_time" : 180,
+        "filter" : "it's / here",
+        "header_cards" : {
+          "BAYERPAT" : "'XTRANS  '",
+          "FOCALLEN" : "-5",
+          "GAIN" : "'high'",
+          "OBJECT" : "''",
+          "TELESCOP" : "'RC8'",
+          "XBAYROFF" : "1"
+        }
+      },
+      "name" : "result",
+      "width" : 3
+    }
+  ],
+  "parameters" : {
+    "fits_file" : "data/io/io.fits.header-spellings.fits"
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "metadata" : {
+      "binning" : {
+        "x" : 3,
+        "y" : 3
+      },
+      "electron_gain" : 0.25,
+      "exposure_time" : 180,
+      "filter" : "it's / here",
+      "header_cards" : {
+        "BAYERPAT" : "'XTRANS  '",
+        "FOCALLEN" : "-5",
+        "GAIN" : "'high'",
+        "OBJECT" : "''",
+        "TELESCOP" : "'RC8'",
+        "XBAYROFF" : "1"
+      },
+      "iso" : 1600,
+      "pixel_size" : 5.9000000000000004,
+      "pointing" : {
+        "dec" : -5.3911111111111119,
+        "ra" : 83.820833333333326
+      }
+    }
+  },
+  "values_tolerance" : "exact"
+}

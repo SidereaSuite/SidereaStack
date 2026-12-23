@@ -1,0 +1,1596 @@
+{
+  "format" : 1,
+  "id" : "stacking.project.checks.warnings",
+  "inputs" : [
+
+  ],
+  "note" : "The checks of header data: nothing to stack, unsorted frames, masters only, calibration frames that do not fit the lights (size, channels, gain, exposure, temperature, filter), sessions and the calibration of each",
+  "operation" : "FrameProject.warnings",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+    "locale" : "en_GB",
+    "projects" : [
+      {
+        "fallback_time_zone" : "Europe/Berlin",
+        "manifest" : "empty/project.siderea",
+        "name" : "empty"
+      },
+      {
+        "fallback_time_zone" : "Europe/Berlin",
+        "manifest" : "unsorted_only/project.siderea",
+        "name" : "unsorted_only"
+      },
+      {
+        "fallback_time_zone" : "Europe/Berlin",
+        "manifest" : "masters_only/project.siderea",
+        "name" : "masters_only"
+      },
+      {
+        "fallback_time_zone" : "Europe/Berlin",
+        "manifest" : "mismatch/project.siderea",
+        "name" : "mismatch"
+      },
+      {
+        "fallback_time_zone" : "Europe/Berlin",
+        "manifest" : "two_nights/project.siderea",
+        "name" : "two_nights"
+      }
+    ],
+    "root" : "data/stacking.project/checks.warnings",
+    "time_zone" : "Europe/Berlin",
+    "variants" : [
+      "warnings: warnings()",
+      "warnings_not_keeping: warnings(keepsBuiltMasters: false)",
+      "warnings_bayer_rggb: warnings(bayerOverride: .rggb)"
+    ]
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "projects" : {
+      "empty" : {
+        "manifest" : {
+          "captureSessions" : [
+
+          ],
+          "flatOverrides" : [
+
+          ],
+          "frames" : [
+
+          ],
+          "masterChoices" : [
+
+          ],
+          "name" : "empty",
+          "stackedLightCount" : 0,
+          "stackSettings" : {
+            "addsMastersToLibrary" : false,
+            "bayerOverride" : null,
+            "correctsCosmetics" : true,
+            "highSigma" : 3,
+            "lowSigma" : 4,
+            "makesRejectionMap" : false,
+            "mirrorsResults" : true,
+            "mosaic" : false,
+            "normalizes" : true,
+            "reference" : null,
+            "savesDiskSpace" : false
+          },
+          "tiles" : [
+
+          ],
+          "timeZone" : "Europe/Berlin",
+          "variants" : [
+
+          ]
+        },
+        "warnings" : [
+          {
+            "calibration" : null,
+            "frames" : [
+
+            ],
+            "lights" : [
+
+            ],
+            "message" : "There are no light frames to stack",
+            "severity" : "warning"
+          }
+        ],
+        "warnings_bayer_rggb" : [
+          {
+            "calibration" : null,
+            "frames" : [
+
+            ],
+            "lights" : [
+
+            ],
+            "message" : "There are no light frames to stack",
+            "severity" : "warning"
+          }
+        ],
+        "warnings_not_keeping" : [
+          {
+            "calibration" : null,
+            "frames" : [
+
+            ],
+            "lights" : [
+
+            ],
+            "message" : "There are no light frames to stack",
+            "severity" : "warning"
+          }
+        ]
+      },
+      "masters_only" : {
+        "manifest" : {
+          "captureSessions" : [
+
+          ],
+          "flatOverrides" : [
+
+          ],
+          "frames" : [
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-19T10:00:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-19T10:00:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : null,
+              "gain" : 100,
+              "group" : "darks",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/dark-60.fits",
+              "pointing" : null,
+              "scope" : "all",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-19T10:04:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-19T10:04:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : null,
+              "gain" : 100,
+              "group" : "darks",
+              "height" : 8,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/dark-wide.fits",
+              "pointing" : null,
+              "scope" : "all",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 8
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-20T17:00:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-20T17:00:00",
+              "excluded" : false,
+              "exposureTime" : 2,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "flats",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/flat-L.fits",
+              "pointing" : null,
+              "scope" : "all",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : null,
+              "capturedAt" : "2026-04-20T17:20:00Z",
+              "channelCount" : 3,
+              "dateObs" : "2026-04-20T17:20:00",
+              "excluded" : false,
+              "exposureTime" : 2,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "flats",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/flat-rgb.fits",
+              "pointing" : null,
+              "scope" : "all",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-19T10:30:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-19T10:30:00",
+              "excluded" : false,
+              "exposureTime" : 0,
+              "filter" : null,
+              "gain" : 100,
+              "group" : "bias",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/bias-1.fits",
+              "pointing" : null,
+              "scope" : "all",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            }
+          ],
+          "masterChoices" : [
+
+          ],
+          "name" : "masters_only",
+          "stackedLightCount" : 0,
+          "stackSettings" : {
+            "addsMastersToLibrary" : false,
+            "bayerOverride" : null,
+            "correctsCosmetics" : true,
+            "highSigma" : 3,
+            "lowSigma" : 4,
+            "makesRejectionMap" : false,
+            "mirrorsResults" : true,
+            "mosaic" : false,
+            "normalizes" : true,
+            "reference" : null,
+            "savesDiskSpace" : false
+          },
+          "tiles" : [
+
+          ],
+          "timeZone" : "Europe/Berlin",
+          "variants" : [
+
+          ]
+        },
+        "warnings" : [
+          {
+            "calibration" : null,
+            "frames" : [
+
+            ],
+            "lights" : [
+
+            ],
+            "message" : "No lights in the project: this run only builds master frames.",
+            "severity" : "info"
+          },
+          {
+            "calibration" : null,
+            "frames" : [
+              "@CASE@/frames/dark-wide.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Darks (1) are 8×8, Mono, the first frame of the Bias is 4×4, Mono. They will be skipped.",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : null,
+            "frames" : [
+              "@CASE@/frames/flat-rgb.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Flats (1) are 4×4, RGB, the first frame of the Bias is 4×4, Mono. They will be skipped.",
+            "severity" : "warning"
+          }
+        ],
+        "warnings_bayer_rggb" : [
+          {
+            "calibration" : null,
+            "frames" : [
+
+            ],
+            "lights" : [
+
+            ],
+            "message" : "No lights in the project: this run only builds master frames.",
+            "severity" : "info"
+          },
+          {
+            "calibration" : null,
+            "frames" : [
+              "@CASE@/frames/dark-wide.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Darks (1) are 8×8, Mono, the first frame of the Bias is 4×4, Mono. They will be skipped.",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : null,
+            "frames" : [
+              "@CASE@/frames/flat-rgb.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Flats (1) are 4×4, RGB, the first frame of the Bias is 4×4, Mono. They will be skipped.",
+            "severity" : "warning"
+          }
+        ],
+        "warnings_not_keeping" : [
+          {
+            "calibration" : null,
+            "frames" : [
+
+            ],
+            "lights" : [
+
+            ],
+            "message" : "No lights in the project: this run only builds master frames.",
+            "severity" : "info"
+          },
+          {
+            "calibration" : null,
+            "frames" : [
+
+            ],
+            "lights" : [
+
+            ],
+            "message" : "The masters are neither saved nor added to the library, so the run keeps nothing.",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : null,
+            "frames" : [
+              "@CASE@/frames/dark-wide.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Darks (1) are 8×8, Mono, the first frame of the Bias is 4×4, Mono. They will be skipped.",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : null,
+            "frames" : [
+              "@CASE@/frames/flat-rgb.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Flats (1) are 4×4, RGB, the first frame of the Bias is 4×4, Mono. They will be skipped.",
+            "severity" : "warning"
+          }
+        ]
+      },
+      "mismatch" : {
+        "manifest" : {
+          "captureSessions" : [
+
+          ],
+          "flatOverrides" : [
+
+          ],
+          "frames" : [
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-20T22:00:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-20T22:00:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "lights",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/la-1.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-20",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-20T22:01:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-20T22:01:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "lights",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/la-2.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-20",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-20T22:02:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-20T22:02:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "lights",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/l-big.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-20",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 6
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-20T22:03:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-20T22:03:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : "L",
+              "gain" : 200,
+              "group" : "lights",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/l-gain200.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-20",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : null,
+              "capturedAt" : "2026-04-20T22:04:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-20T22:04:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "lights",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/l-mono.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-20",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-19T10:00:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-19T10:00:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : null,
+              "gain" : 100,
+              "group" : "darks",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/dark-60.fits",
+              "pointing" : null,
+              "scope" : "all",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-19T10:01:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-19T10:01:00",
+              "excluded" : false,
+              "exposureTime" : 30,
+              "filter" : null,
+              "gain" : 100,
+              "group" : "darks",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/dark-30.fits",
+              "pointing" : null,
+              "scope" : "all",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-19T10:02:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-19T10:02:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : null,
+              "gain" : 100,
+              "group" : "darks",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/dark-warm.fits",
+              "pointing" : null,
+              "scope" : "all",
+              "sensorTemperature" : 5,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-19T10:03:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-19T10:03:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : null,
+              "gain" : 50,
+              "group" : "darks",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/dark-gain50.fits",
+              "pointing" : null,
+              "scope" : "all",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-19T10:04:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-19T10:04:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : null,
+              "gain" : 100,
+              "group" : "darks",
+              "height" : 8,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/dark-wide.fits",
+              "pointing" : null,
+              "scope" : "all",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 8
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-20T17:00:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-20T17:00:00",
+              "excluded" : false,
+              "exposureTime" : 2,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "flats",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/flat-L.fits",
+              "pointing" : null,
+              "scope" : "all",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-20T17:10:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-20T17:10:00",
+              "excluded" : false,
+              "exposureTime" : 2,
+              "filter" : "Ha",
+              "gain" : 100,
+              "group" : "flats",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/flat-Ha.fits",
+              "pointing" : null,
+              "scope" : "all",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : null,
+              "capturedAt" : "2026-04-20T17:20:00Z",
+              "channelCount" : 3,
+              "dateObs" : "2026-04-20T17:20:00",
+              "excluded" : false,
+              "exposureTime" : 2,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "flats",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/flat-rgb.fits",
+              "pointing" : null,
+              "scope" : "all",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-19T10:30:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-19T10:30:00",
+              "excluded" : false,
+              "exposureTime" : 0,
+              "filter" : null,
+              "gain" : 100,
+              "group" : "bias",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/bias-1.fits",
+              "pointing" : null,
+              "scope" : "all",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : null,
+              "channelCount" : 1,
+              "dateObs" : null,
+              "excluded" : false,
+              "exposureTime" : 5,
+              "filter" : null,
+              "gain" : null,
+              "group" : "unsorted",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/unknown-1.fits",
+              "pointing" : null,
+              "scope" : "nodate",
+              "sensorTemperature" : null,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            }
+          ],
+          "masterChoices" : [
+
+          ],
+          "name" : "mismatch",
+          "stackedLightCount" : 5,
+          "stackSettings" : {
+            "addsMastersToLibrary" : false,
+            "bayerOverride" : null,
+            "correctsCosmetics" : true,
+            "highSigma" : 3,
+            "lowSigma" : 4,
+            "makesRejectionMap" : false,
+            "mirrorsResults" : true,
+            "mosaic" : false,
+            "normalizes" : true,
+            "reference" : null,
+            "savesDiskSpace" : false
+          },
+          "tiles" : [
+
+          ],
+          "timeZone" : "Europe/Berlin",
+          "variants" : [
+
+          ]
+        },
+        "warnings" : [
+          {
+            "calibration" : "dark",
+            "frames" : [
+              "@CASE@/frames/dark-30.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Darks (1) were exposed 30 s, no light frame has this exposure. They are not used.",
+            "severity" : "info"
+          },
+          {
+            "calibration" : "dark",
+            "frames" : [
+              "@CASE@/frames/dark-60.fits",
+              "@CASE@/frames/dark-warm.fits",
+              "@CASE@/frames/dark-gain50.fits"
+            ],
+            "lights" : [
+              "@CASE@/frames/la-1.fits",
+              "@CASE@/frames/la-2.fits",
+              "@CASE@/frames/l-big.fits",
+              "@CASE@/frames/l-gain200.fits",
+              "@CASE@/frames/l-mono.fits"
+            ],
+            "message" : "Darks were taken at −5 °C, the lights at −10 °C",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : "flat",
+            "frames" : [
+              "@CASE@/frames/flat-Ha.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Flats (1) are for filter Ha, which no light frame has. They are not used.",
+            "severity" : "info"
+          },
+          {
+            "calibration" : "dark",
+            "frames" : [
+              "@CASE@/frames/dark-gain50.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Darks (1) were taken at gain 50, the lights at gain 100",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : null,
+            "frames" : [
+              "@CASE@/frames/l-big.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Lights (1) are 6×4, Mono, the first light is 4×4, Mono. They will be skipped.",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : "dark",
+            "frames" : [
+              "@CASE@/frames/dark-wide.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Darks (1) are 8×8, Mono, the first light is 4×4, Mono. They will be skipped.",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : "flat",
+            "frames" : [
+              "@CASE@/frames/flat-rgb.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Flats (1) are 4×4, RGB, the first light is 4×4, Mono. They will be skipped.",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : null,
+            "frames" : [
+              "@CASE@/frames/l-mono.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Lights (1) name no Bayer pattern and none is chosen, so the result stays mono",
+            "severity" : "info"
+          },
+          {
+            "calibration" : null,
+            "frames" : [
+              "@CASE@/frames/unknown-1.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Unsorted (1) are not stacked. Move them to a group first.",
+            "severity" : "info"
+          }
+        ],
+        "warnings_bayer_rggb" : [
+          {
+            "calibration" : "dark",
+            "frames" : [
+              "@CASE@/frames/dark-30.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Darks (1) were exposed 30 s, no light frame has this exposure. They are not used.",
+            "severity" : "info"
+          },
+          {
+            "calibration" : "dark",
+            "frames" : [
+              "@CASE@/frames/dark-60.fits",
+              "@CASE@/frames/dark-warm.fits",
+              "@CASE@/frames/dark-gain50.fits"
+            ],
+            "lights" : [
+              "@CASE@/frames/la-1.fits",
+              "@CASE@/frames/la-2.fits",
+              "@CASE@/frames/l-big.fits",
+              "@CASE@/frames/l-gain200.fits",
+              "@CASE@/frames/l-mono.fits"
+            ],
+            "message" : "Darks were taken at −5 °C, the lights at −10 °C",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : "flat",
+            "frames" : [
+              "@CASE@/frames/flat-Ha.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Flats (1) are for filter Ha, which no light frame has. They are not used.",
+            "severity" : "info"
+          },
+          {
+            "calibration" : "dark",
+            "frames" : [
+              "@CASE@/frames/dark-gain50.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Darks (1) were taken at gain 50, the lights at gain 100",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : null,
+            "frames" : [
+              "@CASE@/frames/l-big.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Lights (1) are 6×4, Mono, the first light is 4×4, Mono. They will be skipped.",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : "dark",
+            "frames" : [
+              "@CASE@/frames/dark-wide.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Darks (1) are 8×8, Mono, the first light is 4×4, Mono. They will be skipped.",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : "flat",
+            "frames" : [
+              "@CASE@/frames/flat-rgb.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Flats (1) are 4×4, RGB, the first light is 4×4, Mono. They will be skipped.",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : null,
+            "frames" : [
+              "@CASE@/frames/unknown-1.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Unsorted (1) are not stacked. Move them to a group first.",
+            "severity" : "info"
+          }
+        ],
+        "warnings_not_keeping" : [
+          {
+            "calibration" : "dark",
+            "frames" : [
+              "@CASE@/frames/dark-30.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Darks (1) were exposed 30 s, no light frame has this exposure. They are not used.",
+            "severity" : "info"
+          },
+          {
+            "calibration" : "dark",
+            "frames" : [
+              "@CASE@/frames/dark-60.fits",
+              "@CASE@/frames/dark-warm.fits",
+              "@CASE@/frames/dark-gain50.fits"
+            ],
+            "lights" : [
+              "@CASE@/frames/la-1.fits",
+              "@CASE@/frames/la-2.fits",
+              "@CASE@/frames/l-big.fits",
+              "@CASE@/frames/l-gain200.fits",
+              "@CASE@/frames/l-mono.fits"
+            ],
+            "message" : "Darks were taken at −5 °C, the lights at −10 °C",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : "flat",
+            "frames" : [
+              "@CASE@/frames/flat-Ha.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Flats (1) are for filter Ha, which no light frame has. They are not used.",
+            "severity" : "info"
+          },
+          {
+            "calibration" : "dark",
+            "frames" : [
+              "@CASE@/frames/dark-gain50.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Darks (1) were taken at gain 50, the lights at gain 100",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : null,
+            "frames" : [
+              "@CASE@/frames/l-big.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Lights (1) are 6×4, Mono, the first light is 4×4, Mono. They will be skipped.",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : "dark",
+            "frames" : [
+              "@CASE@/frames/dark-wide.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Darks (1) are 8×8, Mono, the first light is 4×4, Mono. They will be skipped.",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : "flat",
+            "frames" : [
+              "@CASE@/frames/flat-rgb.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Flats (1) are 4×4, RGB, the first light is 4×4, Mono. They will be skipped.",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : null,
+            "frames" : [
+              "@CASE@/frames/l-mono.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Lights (1) name no Bayer pattern and none is chosen, so the result stays mono",
+            "severity" : "info"
+          },
+          {
+            "calibration" : null,
+            "frames" : [
+              "@CASE@/frames/unknown-1.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Unsorted (1) are not stacked. Move them to a group first.",
+            "severity" : "info"
+          }
+        ]
+      },
+      "two_nights" : {
+        "manifest" : {
+          "captureSessions" : [
+            {
+              "excluded" : false,
+              "id" : "manual-unused",
+              "name" : "Unused",
+              "night" : null,
+              "notes" : null
+            }
+          ],
+          "flatOverrides" : [
+
+          ],
+          "frames" : [
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-20T22:00:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-20T22:00:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "lights",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/la-1.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-20",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-20T22:01:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-20T22:01:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "lights",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/la-2.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-20",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-21T22:00:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-21T22:00:00",
+              "excluded" : false,
+              "exposureTime" : 120,
+              "filter" : "Ha",
+              "gain" : 100,
+              "group" : "lights",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/lb-1.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-21",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-21T22:05:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-21T22:05:00",
+              "excluded" : false,
+              "exposureTime" : 120,
+              "filter" : "Ha",
+              "gain" : 100,
+              "group" : "lights",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/lb-2.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-21",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-19T10:00:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-19T10:00:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : null,
+              "gain" : 100,
+              "group" : "darks",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/dark-60.fits",
+              "pointing" : null,
+              "scope" : "all",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : [
+                "night-2026-04-21"
+              ],
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-19T10:10:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-19T10:10:00",
+              "excluded" : false,
+              "exposureTime" : 90,
+              "filter" : null,
+              "gain" : 100,
+              "group" : "darks",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/dark-90.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-21",
+              "sensorTemperature" : -5,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-20T17:00:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-20T17:00:00",
+              "excluded" : false,
+              "exposureTime" : 2,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "flats",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/fa-1.fits",
+              "pointing" : null,
+              "scope" : "all",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-21T17:00:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-21T17:00:00",
+              "excluded" : false,
+              "exposureTime" : 2,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "flats",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/fb-1.fits",
+              "pointing" : null,
+              "scope" : "all",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : [
+                "manual-unused",
+                "night-2026-04-20"
+              ],
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-19T10:30:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-19T10:30:00",
+              "excluded" : false,
+              "exposureTime" : 0,
+              "filter" : null,
+              "gain" : 100,
+              "group" : "bias",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/bias-1.fits",
+              "pointing" : null,
+              "scope" : "manual-unused+night-2026-04-20",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            }
+          ],
+          "masterChoices" : [
+
+          ],
+          "name" : "two_nights",
+          "stackedLightCount" : 4,
+          "stackSettings" : {
+            "addsMastersToLibrary" : false,
+            "bayerOverride" : null,
+            "correctsCosmetics" : true,
+            "highSigma" : 3,
+            "lowSigma" : 4,
+            "makesRejectionMap" : false,
+            "mirrorsResults" : true,
+            "mosaic" : false,
+            "normalizes" : true,
+            "reference" : null,
+            "savesDiskSpace" : false
+          },
+          "tiles" : [
+
+          ],
+          "timeZone" : "Europe/Berlin",
+          "variants" : [
+
+          ]
+        },
+        "warnings" : [
+          {
+            "calibration" : "dark",
+            "frames" : [
+              "@CASE@/frames/dark-90.fits"
+            ],
+            "lights" : [
+              "@CASE@/frames/lb-1.fits",
+              "@CASE@/frames/lb-2.fits"
+            ],
+            "message" : "Darks (1) were exposed 90 s, the lights of 21 Apr 2026 120 s. Without bias frames it cannot be scaled, so it is subtracted as it is.",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : "dark",
+            "frames" : [
+              "@CASE@/frames/dark-90.fits"
+            ],
+            "lights" : [
+              "@CASE@/frames/lb-1.fits",
+              "@CASE@/frames/lb-2.fits"
+            ],
+            "message" : "Darks were taken at −5 °C, the lights of 21 Apr 2026 at −10 °C",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : "flat",
+            "frames" : [
+              "@CASE@/frames/lb-1.fits",
+              "@CASE@/frames/lb-2.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Lights (2) of 21 Apr 2026 with filter Ha have no flats. They are calibrated without a flat.",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : "flat",
+            "frames" : [
+              "@CASE@/frames/fb-1.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Flats (1) of 21 Apr 2026 are for filter L, which no light frame of that session has. They are not used.",
+            "severity" : "info"
+          }
+        ],
+        "warnings_bayer_rggb" : [
+          {
+            "calibration" : "dark",
+            "frames" : [
+              "@CASE@/frames/dark-90.fits"
+            ],
+            "lights" : [
+              "@CASE@/frames/lb-1.fits",
+              "@CASE@/frames/lb-2.fits"
+            ],
+            "message" : "Darks (1) were exposed 90 s, the lights of 21 Apr 2026 120 s. Without bias frames it cannot be scaled, so it is subtracted as it is.",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : "dark",
+            "frames" : [
+              "@CASE@/frames/dark-90.fits"
+            ],
+            "lights" : [
+              "@CASE@/frames/lb-1.fits",
+              "@CASE@/frames/lb-2.fits"
+            ],
+            "message" : "Darks were taken at −5 °C, the lights of 21 Apr 2026 at −10 °C",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : "flat",
+            "frames" : [
+              "@CASE@/frames/lb-1.fits",
+              "@CASE@/frames/lb-2.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Lights (2) of 21 Apr 2026 with filter Ha have no flats. They are calibrated without a flat.",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : "flat",
+            "frames" : [
+              "@CASE@/frames/fb-1.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Flats (1) of 21 Apr 2026 are for filter L, which no light frame of that session has. They are not used.",
+            "severity" : "info"
+          }
+        ],
+        "warnings_not_keeping" : [
+          {
+            "calibration" : "dark",
+            "frames" : [
+              "@CASE@/frames/dark-90.fits"
+            ],
+            "lights" : [
+              "@CASE@/frames/lb-1.fits",
+              "@CASE@/frames/lb-2.fits"
+            ],
+            "message" : "Darks (1) were exposed 90 s, the lights of 21 Apr 2026 120 s. Without bias frames it cannot be scaled, so it is subtracted as it is.",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : "dark",
+            "frames" : [
+              "@CASE@/frames/dark-90.fits"
+            ],
+            "lights" : [
+              "@CASE@/frames/lb-1.fits",
+              "@CASE@/frames/lb-2.fits"
+            ],
+            "message" : "Darks were taken at −5 °C, the lights of 21 Apr 2026 at −10 °C",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : "flat",
+            "frames" : [
+              "@CASE@/frames/lb-1.fits",
+              "@CASE@/frames/lb-2.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Lights (2) of 21 Apr 2026 with filter Ha have no flats. They are calibrated without a flat.",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : "flat",
+            "frames" : [
+              "@CASE@/frames/fb-1.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Flats (1) of 21 Apr 2026 are for filter L, which no light frame of that session has. They are not used.",
+            "severity" : "info"
+          }
+        ]
+      },
+      "unsorted_only" : {
+        "manifest" : {
+          "captureSessions" : [
+
+          ],
+          "flatOverrides" : [
+
+          ],
+          "frames" : [
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : null,
+              "channelCount" : 1,
+              "dateObs" : null,
+              "excluded" : false,
+              "exposureTime" : 5,
+              "filter" : null,
+              "gain" : null,
+              "group" : "unsorted",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/unknown-1.fits",
+              "pointing" : null,
+              "scope" : "nodate",
+              "sensorTemperature" : null,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            }
+          ],
+          "masterChoices" : [
+
+          ],
+          "name" : "unsorted_only",
+          "stackedLightCount" : 0,
+          "stackSettings" : {
+            "addsMastersToLibrary" : false,
+            "bayerOverride" : null,
+            "correctsCosmetics" : true,
+            "highSigma" : 3,
+            "lowSigma" : 4,
+            "makesRejectionMap" : false,
+            "mirrorsResults" : true,
+            "mosaic" : false,
+            "normalizes" : true,
+            "reference" : null,
+            "savesDiskSpace" : false
+          },
+          "tiles" : [
+
+          ],
+          "timeZone" : "Europe/Berlin",
+          "variants" : [
+
+          ]
+        },
+        "warnings" : [
+          {
+            "calibration" : null,
+            "frames" : [
+
+            ],
+            "lights" : [
+
+            ],
+            "message" : "There are no light frames to stack",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : null,
+            "frames" : [
+              "@CASE@/frames/unknown-1.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Unsorted (1) are not stacked. Move them to a group first.",
+            "severity" : "info"
+          }
+        ],
+        "warnings_bayer_rggb" : [
+          {
+            "calibration" : null,
+            "frames" : [
+
+            ],
+            "lights" : [
+
+            ],
+            "message" : "There are no light frames to stack",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : null,
+            "frames" : [
+              "@CASE@/frames/unknown-1.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Unsorted (1) are not stacked. Move them to a group first.",
+            "severity" : "info"
+          }
+        ],
+        "warnings_not_keeping" : [
+          {
+            "calibration" : null,
+            "frames" : [
+
+            ],
+            "lights" : [
+
+            ],
+            "message" : "There are no light frames to stack",
+            "severity" : "warning"
+          },
+          {
+            "calibration" : null,
+            "frames" : [
+              "@CASE@/frames/unknown-1.fits"
+            ],
+            "lights" : [
+
+            ],
+            "message" : "Unsorted (1) are not stacked. Move them to a group first.",
+            "severity" : "info"
+          }
+        ]
+      }
+    }
+  },
+  "values_tolerance" : "exact"
+}

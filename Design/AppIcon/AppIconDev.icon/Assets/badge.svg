@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Dev build badge: a pill in the accent color (dark appearance) with DEV drawn as strokes, so no font is needed. -->
+  <rect x="302" y="745" width="420" height="150" rx="75" fill="#F0963C"/>
+  <g fill="none" stroke="#121110" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M384 790 H408 Q440 790 440 820 Q440 850 408 850 H384 Z"/>
+    <path d="M540 790 H484 V850 H540 M484 820 H530"/>
+    <path d="M584 790 L612 850 L640 790"/>
+  </g>
+</svg>

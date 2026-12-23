@@ -1,0 +1,35 @@
+{
+  "format" : 1,
+  "id" : "io.raster.linear-png-rgb",
+  "inputs" : [
+
+  ],
+  "note" : "ImageIOWriter: PNG from a float image (16 bit, linear profile)",
+  "operation" : "ImageIOReader.read",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/io.raster.linear-png-rgb.result.f32",
+      "height" : 16,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 24
+    }
+  ],
+  "parameters" : {
+    "file" : "data/io/io.raster.linear-png-rgb.png",
+    "max_difference" : 3.0000000000000001e-05
+  },
+  "tolerance" : "measured",
+  "values" : {
+    "metadata" : {
+      "header_cards" : {
+
+      }
+    }
+  },
+  "values_tolerance" : "exact"
+}

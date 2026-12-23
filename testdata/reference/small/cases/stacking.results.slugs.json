@@ -1,0 +1,171 @@
+{
+  "format" : 1,
+  "id" : "stacking.results.slugs",
+  "inputs" : [
+
+  ],
+  "note" : "The tag of a variant's steps and the name as a part of a file name",
+  "operation" : "StackVariantInfo.fileSlug",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "names" : [
+      {
+        "id" : "1A2B3C4D-0000-4000-8000-000000000001",
+        "name" : "Flats of 21 Apr",
+        "slug" : "Flats-of-21-Apr",
+        "tag" : "v1a2b3c4d"
+      },
+      {
+        "id" : "FEDCBA98-7654-4321-8000-ABCDEF012345",
+        "name" : "Flats of 21 Apr / night",
+        "slug" : "Flats-of-21-Apr-night",
+        "tag" : "vfedcba98"
+      },
+      {
+        "id" : "0F0F0F0F-0000-4000-8000-000000000000",
+        "name" : "///",
+        "slug" : "v0f0f0f0f",
+        "tag" : "v0f0f0f0f"
+      },
+      {
+        "id" : "1A2B3C4D-0000-4000-8000-000000000001",
+        "name" : "  a  -  b\tc ",
+        "slug" : "a-b-c",
+        "tag" : "v1a2b3c4d"
+      },
+      {
+        "id" : "FEDCBA98-7654-4321-8000-ABCDEF012345",
+        "name" : "Dunkel: Fläche*3?",
+        "slug" : "Dunkel-Fläche-3",
+        "tag" : "vfedcba98"
+      },
+      {
+        "id" : "0F0F0F0F-0000-4000-8000-000000000000",
+        "name" : ".hidden",
+        "slug" : "hidden",
+        "tag" : "v0f0f0f0f"
+      },
+      {
+        "id" : "1A2B3C4D-0000-4000-8000-000000000001",
+        "name" : "..",
+        "slug" : "v1a2b3c4d",
+        "tag" : "v1a2b3c4d"
+      },
+      {
+        "id" : "FEDCBA98-7654-4321-8000-ABCDEF012345",
+        "name" : "Café Ünïcode ☕️ night",
+        "slug" : "Café-Ünïcode-☕️-night",
+        "tag" : "vfedcba98"
+      },
+      {
+        "id" : "0F0F0F0F-0000-4000-8000-000000000000",
+        "name" : "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "slug" : "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "tag" : "v0f0f0f0f"
+      },
+      {
+        "id" : "1A2B3C4D-0000-4000-8000-000000000001",
+        "name" : "éééééééééééééééééééééééééééééé",
+        "slug" : "éééééééééééééééééééé",
+        "tag" : "v1a2b3c4d"
+      },
+      {
+        "id" : "FEDCBA98-7654-4321-8000-ABCDEF012345",
+        "name" : "日本語の名前 test",
+        "slug" : "日本語の名前-test",
+        "tag" : "vfedcba98"
+      },
+      {
+        "id" : "0F0F0F0F-0000-4000-8000-000000000000",
+        "name" : "a b",
+        "slug" : "a-b",
+        "tag" : "v0f0f0f0f"
+      },
+      {
+        "id" : "1A2B3C4D-0000-4000-8000-000000000001",
+        "name" : "a b",
+        "slug" : "a-b",
+        "tag" : "v1a2b3c4d"
+      },
+      {
+        "id" : "FEDCBA98-7654-4321-8000-ABCDEF012345",
+        "name" : "-",
+        "slug" : "vfedcba98",
+        "tag" : "vfedcba98"
+      },
+      {
+        "id" : "0F0F0F0F-0000-4000-8000-000000000000",
+        "name" : "—",
+        "slug" : "—",
+        "tag" : "v0f0f0f0f"
+      },
+      {
+        "id" : "1A2B3C4D-0000-4000-8000-000000000001",
+        "name" : "a - b - c",
+        "slug" : "a-b-c",
+        "tag" : "v1a2b3c4d"
+      },
+      {
+        "id" : "FEDCBA98-7654-4321-8000-ABCDEF012345",
+        "name" : "emoji 👨‍👩‍👧 family end",
+        "slug" : "emoji-👨‍👩‍👧-family-end",
+        "tag" : "vfedcba98"
+      },
+      {
+        "id" : "0F0F0F0F-0000-4000-8000-000000000000",
+        "name" : "line\nbreak",
+        "slug" : "line-break",
+        "tag" : "v0f0f0f0f"
+      },
+      {
+        "id" : "1A2B3C4D-0000-4000-8000-000000000001",
+        "name" : "tab\there",
+        "slug" : "tab-here",
+        "tag" : "v1a2b3c4d"
+      },
+      {
+        "id" : "FEDCBA98-7654-4321-8000-ABCDEF012345",
+        "name" : "",
+        "slug" : "vfedcba98",
+        "tag" : "vfedcba98"
+      },
+      {
+        "id" : "0F0F0F0F-0000-4000-8000-000000000000",
+        "name" : "   ",
+        "slug" : "v0f0f0f0f",
+        "tag" : "v0f0f0f0f"
+      },
+      {
+        "id" : "1A2B3C4D-0000-4000-8000-000000000001",
+        "name" : "Night B flats",
+        "slug" : "Night-B-flats",
+        "tag" : "v1a2b3c4d"
+      },
+      {
+        "id" : "FEDCBA98-7654-4321-8000-ABCDEF012345",
+        "name" : "x y z - ",
+        "slug" : "x-y-z",
+        "tag" : "vfedcba98"
+      },
+      {
+        "id" : "0F0F0F0F-0000-4000-8000-000000000000",
+        "name" : "CON",
+        "slug" : "CON",
+        "tag" : "v0f0f0f0f"
+      },
+      {
+        "id" : "1A2B3C4D-0000-4000-8000-000000000001",
+        "name" : "a|b<c>d\"e",
+        "slug" : "a-b-c-d-e",
+        "tag" : "v1a2b3c4d"
+      }
+    ]
+  },
+  "values_tolerance" : "exact"
+}

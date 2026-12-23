@@ -1,0 +1,35 @@
+{
+  "format" : 1,
+  "id" : "core.debayer.bggr",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/mosaic-bggr.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "bggr"
+      },
+      "name" : "mosaic-bggr",
+      "width" : 48
+    }
+  ],
+  "operation" : "debayered",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/core.debayer.bggr.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "pattern" : "bggr"
+  },
+  "tolerance" : "convolution"
+}

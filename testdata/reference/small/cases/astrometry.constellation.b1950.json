@@ -1,0 +1,61 @@
+{
+  "format" : 1,
+  "id" : "astrometry.constellation.b1950",
+  "inputs" : [
+
+  ],
+  "operation" : "ConstellationCatalog.constellation(containing:equinoxJulianDay:)",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+    "equinoxJulianDay" : 2433282.4235,
+    "points" : [
+      [
+        135,
+        65
+      ],
+      [
+        352.5,
+        -20
+      ],
+      [
+        76.799999999999997,
+        9.1199999999999992
+      ],
+      [
+        141.83250000000001,
+        -19.899999999999999
+      ],
+      [
+        193.33199999999999,
+        22
+      ],
+      [
+        235.03,
+        -12.1234
+      ],
+      [
+        285,
+        -40
+      ],
+      [
+        93.332999999999998,
+        -81.123400000000004
+      ]
+    ]
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "abbreviations" : [
+      "UMa",
+      "Aqr",
+      "Ori",
+      "Hya",
+      "Com",
+      "Lib",
+      "CrA",
+      "Men"
+    ]
+  }
+}

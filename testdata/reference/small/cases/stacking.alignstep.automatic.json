@@ -1,0 +1,168 @@
+{
+  "format" : 1,
+  "id" : "stacking.alignstep.automatic",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/alignstep-automatic-frame-00.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "alignstep-automatic-frame-00",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/alignstep-automatic-frame-01.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "alignstep-automatic-frame-01",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/alignstep-automatic-frame-02.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "alignstep-automatic-frame-02",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/alignstep-automatic-frame-03.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "alignstep-automatic-frame-03",
+      "width" : 64
+    }
+  ],
+  "operation" : "AlignmentStep.run",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/stacking.alignstep.automatic.aligned-00.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "aligned-00",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/stacking.alignstep.automatic.aligned-01.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "aligned-01",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/stacking.alignstep.automatic.aligned-02.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "aligned-02",
+      "width" : 64
+    }
+  ],
+  "parameters" : {
+    "interpolation" : "lanczos3",
+    "reference" : null
+  },
+  "tolerance" : "interpolation",
+  "values" : {
+    "frames" : [
+      {
+        "geometry" : null,
+        "index" : 0,
+        "matched" : null,
+        "stars" : 14,
+        "status" : "reference"
+      },
+      {
+        "geometry" : {
+          "rotation" : -0.62564685661585584,
+          "scale" : 0.9998822268582187,
+          "shift_x" : -2.0505202736028885,
+          "shift_y" : 0.98579007483051839
+        },
+        "index" : 1,
+        "matched" : 14,
+        "stars" : 14,
+        "status" : "aligned"
+      },
+      {
+        "geometry" : {
+          "rotation" : -1.6092000017662202,
+          "scale" : 1.0019074313717498,
+          "shift_x" : -4.552105762705267,
+          "shift_y" : 2.7131882294335412
+        },
+        "index" : 2,
+        "matched" : 14,
+        "stars" : 14,
+        "status" : "aligned"
+      },
+      {
+        "geometry" : null,
+        "index" : 3,
+        "matched" : 0,
+        "stars" : 0,
+        "status" : "notMatched"
+      }
+    ],
+    "outputs" : [
+      0,
+      1,
+      2
+    ],
+    "reference" : {
+      "fwhm" : 3.5141689777374268,
+      "index" : 0,
+      "stars" : 14
+    },
+    "skipped" : [
+      {
+        "index" : 3,
+        "reason" : "Not enough matching stars to align the frame (0 found). Exclude this frame, or choose a reference frame with more stars."
+      }
+    ],
+    "stars_detected" : [
+      {
+        "index" : 0,
+        "stars" : 14
+      },
+      {
+        "index" : 1,
+        "stars" : 14
+      },
+      {
+        "index" : 2,
+        "stars" : 14
+      },
+      {
+        "index" : 3,
+        "stars" : 0
+      }
+    ]
+  },
+  "values_tolerance" : "measured"
+}

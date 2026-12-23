@@ -1,0 +1,209 @@
+{
+  "format" : 1,
+  "id" : "stacking.project.manifest.passthrough",
+  "inputs" : [
+
+  ],
+  "note" : "Tiles (first of a repeated id wins, sorted by number), tile overrides into unknown tiles dropped, variants (duplicate and unreadable ids dropped); the export overlay is not in the view",
+  "operation" : "FrameProject.init(decoding:)",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+    "locale" : "en_GB",
+    "projects" : [
+      {
+        "fallback_time_zone" : "Europe/Berlin",
+        "manifest" : "project/project.siderea",
+        "name" : "main"
+      }
+    ],
+    "root" : "data/stacking.project/manifest.passthrough",
+    "time_zone" : "Europe/Berlin"
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "projects" : {
+      "main" : {
+        "manifest" : {
+          "captureSessions" : [
+
+          ],
+          "flatOverrides" : [
+
+          ],
+          "frames" : [
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-20T22:00:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-20T22:00:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "lights",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/light-1.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-20",
+              "sensorTemperature" : -10,
+              "tile" : "tile-b",
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-20T22:01:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-20T22:01:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "lights",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/light-2.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-20",
+              "sensorTemperature" : -10,
+              "tile" : null,
+              "usesCameraClock" : false,
+              "width" : 4
+            },
+            {
+              "assigned" : null,
+              "bayerPattern" : "rggb",
+              "capturedAt" : "2026-04-20T22:02:00Z",
+              "channelCount" : 1,
+              "dateObs" : "2026-04-20T22:02:00",
+              "excluded" : false,
+              "exposureTime" : 60,
+              "filter" : "L",
+              "gain" : 100,
+              "group" : "lights",
+              "height" : 4,
+              "kept" : false,
+              "missing" : false,
+              "path" : "@CASE@/frames/light-3.fits",
+              "pointing" : null,
+              "scope" : "night-2026-04-20",
+              "sensorTemperature" : -10,
+              "tile" : "tile-a",
+              "usesCameraClock" : false,
+              "width" : 4
+            }
+          ],
+          "masterChoices" : [
+
+          ],
+          "name" : "Passthrough",
+          "stackedLightCount" : 3,
+          "stackSettings" : {
+            "addsMastersToLibrary" : false,
+            "bayerOverride" : null,
+            "correctsCosmetics" : true,
+            "highSigma" : 3,
+            "lowSigma" : 4,
+            "makesRejectionMap" : false,
+            "mirrorsResults" : true,
+            "mosaic" : false,
+            "normalizes" : true,
+            "reference" : null,
+            "savesDiskSpace" : false
+          },
+          "tiles" : [
+            {
+              "dec" : -5,
+              "id" : "tile-a",
+              "lastReference" : null,
+              "name" : null,
+              "number" : 1,
+              "ra" : 84.099999999999994
+            },
+            {
+              "dec" : -5.4000000000000004,
+              "id" : "tile-b",
+              "lastReference" : "@CASE@/frames/light-1.fits",
+              "name" : "Sword",
+              "number" : 2,
+              "ra" : 83.799999999999997
+            }
+          ],
+          "timeZone" : "Europe/Berlin",
+          "variants" : [
+            {
+              "id" : "6E8D2B3A-4C1F-4E57-9A0B-1F2E3D4C5B6A",
+              "lightSessions" : [
+                "night-2026-04-20",
+                "night-2026-04-21"
+              ],
+              "name" : "Without flats",
+              "stacks" : true
+            },
+            {
+              "id" : "0A1B2C3D-0000-4000-8000-000000000001",
+              "lightSessions" : null,
+              "name" : "Plain",
+              "stacks" : false
+            }
+          ]
+        },
+        "sessions" : {
+          "scopeTitles" : [
+            {
+              "key" : "all",
+              "title" : "All Sessions"
+            },
+            {
+              "key" : "night-2026-04-20",
+              "title" : "20 Apr 2026"
+            }
+          ],
+          "sessionList" : [
+            {
+              "excluded" : false,
+              "fileLabel" : "2026-04-20",
+              "id" : "night-2026-04-20",
+              "name" : null,
+              "night" : "2026-04-20",
+              "notes" : null,
+              "title" : "20 Apr 2026"
+            }
+          ],
+          "stacked" : {
+            "autoFlatNights" : [
+
+            ],
+            "isEmpty" : true,
+            "labels" : {
+
+            },
+            "order" : [
+
+            ],
+            "scopes" : [
+
+            ],
+            "titles" : {
+
+            },
+            "withoutFlat" : [
+
+            ]
+          }
+        }
+      }
+    },
+    "reencoded" : {
+      "main" : "{\n  \"frames\" : [\n    {\n      \"group\" : \"lights\",\n      \"path\" : \"@CASE@/frames/light-1.fits\",\n      \"tile\" : \"tile-b\"\n    },\n    {\n      \"group\" : \"lights\",\n      \"path\" : \"@CASE@/frames/light-2.fits\"\n    },\n    {\n      \"group\" : \"lights\",\n      \"path\" : \"@CASE@/frames/light-3.fits\",\n      \"tile\" : \"tile-a\"\n    }\n  ],\n  \"name\" : \"Passthrough\",\n  \"tiles\" : [\n    {\n      \"dec\" : -5,\n      \"id\" : \"tile-a\",\n      \"number\" : 1,\n      \"ra\" : 84.1\n    },\n    {\n      \"dec\" : -5.4,\n      \"id\" : \"tile-b\",\n      \"lastReference\" : \"@CASE@/frames/light-1.fits\",\n      \"name\" : \"Sword\",\n      \"number\" : 2,\n      \"ra\" : 83.8\n    }\n  ],\n  \"timeZone\" : \"Europe/Berlin\",\n  \"variants\" : [\n    {\n      \"choices\" : [\n        {\n          \"kind\" : \"flat\",\n          \"set\" : \"L\",\n          \"source\" : \"none\"\n        }\n      ],\n      \"id\" : \"6E8D2B3A-4C1F-4E57-9A0B-1F2E3D4C5B6A\",\n      \"lightSessions\" : [\n        \"night-2026-04-20\",\n        \"night-2026-04-21\"\n      ],\n      \"name\" : \"Without flats\",\n      \"stacks\" : true\n    },\n    {\n      \"id\" : \"0A1B2C3D-0000-4000-8000-000000000001\",\n      \"name\" : \"Plain\"\n    }\n  ],\n  \"version\" : 1\n}"
+    }
+  },
+  "values_tolerance" : "exact"
+}

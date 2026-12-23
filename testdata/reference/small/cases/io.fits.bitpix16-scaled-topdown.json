@@ -1,0 +1,52 @@
+{
+  "format" : 1,
+  "id" : "io.fits.bitpix16-scaled-topdown",
+  "inputs" : [
+
+  ],
+  "note" : "BITPIX 16 with BSCALE and BZERO, ROWORDER TOP-DOWN, Bayer offset, WCS from CDELT and CROTA2",
+  "operation" : "FITSReader.read",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/io.fits.bitpix16-scaled-topdown.result.f32",
+      "height" : 4,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "gbrg",
+        "has_wcs" : true
+      },
+      "name" : "result",
+      "width" : 5
+    }
+  ],
+  "parameters" : {
+    "fits_file" : "data/io/io.fits.bitpix16-scaled-topdown.fits"
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "metadata" : {
+      "bayer_pattern" : "gbrg",
+      "header_cards" : {
+
+      },
+      "wcs" : {
+        "cd" : [
+          -0.00084572335870731759,
+          -0.00030781812899310186,
+          -0.00030781812899310186,
+          0.00084572335870731759
+        ],
+        "crpix" : {
+          "x" : 2,
+          "y" : 1
+        },
+        "crval" : {
+          "dec" : 2.2000000000000002,
+          "ra" : 150.09999999999999
+        }
+      }
+    }
+  },
+  "values_tolerance" : "exact"
+}

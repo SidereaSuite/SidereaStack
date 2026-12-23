@@ -1,0 +1,126 @@
+{
+  "format" : 1,
+  "id" : "module.curves.default",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.curves",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/module.curves.default.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "curve" : {
+      "blue" : [
+        [
+          0,
+          0
+        ],
+        [
+          0.125,
+          0.10625
+        ],
+        [
+          0.25,
+          0.25
+        ],
+        [
+          0.625,
+          0.68125000000000002
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "green" : [
+        [
+          0,
+          0
+        ],
+        [
+          0.125,
+          0.10625
+        ],
+        [
+          0.25,
+          0.25
+        ],
+        [
+          0.625,
+          0.68125000000000002
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "master" : [
+        [
+          0,
+          0
+        ],
+        [
+          0.125,
+          0.10625
+        ],
+        [
+          0.25,
+          0.25
+        ],
+        [
+          0.625,
+          0.68125000000000002
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "pivot" : 0.25,
+      "red" : [
+        [
+          0,
+          0
+        ],
+        [
+          0.125,
+          0.10625
+        ],
+        [
+          0.25,
+          0.25
+        ],
+        [
+          0.625,
+          0.68125000000000002
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "effect" : "brightness"
+  },
+  "tolerance" : "pointwise"
+}

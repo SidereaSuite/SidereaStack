@@ -1,0 +1,190 @@
+{
+  "format" : 1,
+  "id" : "stacking.alignstep.manual",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/alignstep-manual-frame-00.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "alignstep-manual-frame-00",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/alignstep-manual-frame-01.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "alignstep-manual-frame-01",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/alignstep-manual-frame-02.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "alignstep-manual-frame-02",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/alignstep-manual-frame-03.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "alignstep-manual-frame-03",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/alignstep-manual-frame-04.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "alignstep-manual-frame-04",
+      "width" : 48
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/alignstep-manual-frame-05.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "alignstep-manual-frame-05",
+      "width" : 64
+    }
+  ],
+  "operation" : "AlignmentStep.run",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/stacking.alignstep.manual.aligned-00.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "aligned-00",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/stacking.alignstep.manual.aligned-01.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "aligned-01",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/stacking.alignstep.manual.aligned-02.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "aligned-02",
+      "width" : 64
+    }
+  ],
+  "parameters" : {
+    "interpolation" : "bilinear",
+    "reference" : 1
+  },
+  "tolerance" : "interpolation",
+  "values" : {
+    "frames" : [
+      {
+        "geometry" : {
+          "rotation" : 0.59310827157866375,
+          "scale" : 1.000975459749428,
+          "shift_x" : 2.08486561513525,
+          "shift_y" : -0.95499117259172905
+        },
+        "index" : 0,
+        "matched" : 14,
+        "stars" : 14,
+        "status" : "aligned"
+      },
+      {
+        "geometry" : null,
+        "index" : 1,
+        "matched" : null,
+        "stars" : 14,
+        "status" : "reference"
+      },
+      {
+        "geometry" : {
+          "rotation" : -0.99659025644314403,
+          "scale" : 1.0011133544114268,
+          "shift_x" : -2.499704043309066,
+          "shift_y" : 1.6849561154825778
+        },
+        "index" : 2,
+        "matched" : 14,
+        "stars" : 14,
+        "status" : "aligned"
+      },
+      {
+        "geometry" : null,
+        "index" : 3,
+        "matched" : 0,
+        "stars" : 0,
+        "status" : "notMatched"
+      },
+      {
+        "geometry" : null,
+        "index" : 5,
+        "matched" : 5,
+        "stars" : 14,
+        "status" : "notMatched"
+      }
+    ],
+    "outputs" : [
+      0,
+      1,
+      2
+    ],
+    "reference" : {
+      "fwhm" : 3.507166862487793,
+      "index" : 1,
+      "stars" : 14
+    },
+    "skipped" : [
+      {
+        "index" : 3,
+        "reason" : "Not enough matching stars to align the frame (0 found). Exclude this frame, or choose a reference frame with more stars."
+      },
+      {
+        "index" : 4,
+        "reason" : "Size or channel count differs from the reference frame (expected 64×64, 1 channels). Exclude frames of another size in the Frames step."
+      },
+      {
+        "index" : 5,
+        "reason" : "Not enough matching stars to align the frame (5 found). Exclude this frame, or choose a reference frame with more stars."
+      }
+    ],
+    "stars_detected" : [
+
+    ]
+  },
+  "values_tolerance" : "measured"
+}

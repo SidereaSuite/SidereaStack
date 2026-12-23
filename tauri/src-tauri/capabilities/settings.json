@@ -1,0 +1,14 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "settings",
+  "description": "What the settings window uses: events (the answer to a change), the app name and version, its title and the folder and file chooser for the program and folders it asks for",
+  "windows": [
+    "settings"
+  ],
+  "permissions": [
+    "core:event:default",
+    "core:app:default",
+    "core:window:allow-set-title",
+    "dialog:allow-open"
+  ]
+}

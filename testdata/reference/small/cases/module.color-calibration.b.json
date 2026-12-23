@@ -1,0 +1,41 @@
+{
+  "format" : 1,
+  "id" : "module.color-calibration.b",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb-wide.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb-wide",
+      "width" : 64
+    }
+  ],
+  "operation" : "builtin.color-calibration",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/module.color-calibration.b.result.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 64
+    }
+  ],
+  "parameters" : {
+    "blue" : 0.69999999999999996,
+    "camera" : "osc-nominal",
+    "filter" : "tri-ha-oiii-sii-3nm-nominal",
+    "green" : 1,
+    "mode" : "manual",
+    "ownCurve" : null,
+    "red" : 1.3999999999999999
+  },
+  "tolerance" : "accumulation"
+}

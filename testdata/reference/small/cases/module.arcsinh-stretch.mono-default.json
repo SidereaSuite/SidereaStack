@@ -1,0 +1,40 @@
+{
+  "format" : 1,
+  "id" : "module.arcsinh-stretch.mono-default",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/mono.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "mono",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.arcsinh-stretch",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/module.arcsinh-stretch.mono-default.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "blackPoint" : 0,
+    "blackPoint.blue" : 0,
+    "blackPoint.green" : 0,
+    "blackPoint.red" : 0,
+    "channels" : "linked",
+    "stretch" : 100
+  },
+  "tolerance" : "pointwise"
+}

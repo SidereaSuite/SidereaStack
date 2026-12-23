@@ -1,0 +1,132 @@
+{
+  "format" : 1,
+  "id" : "astrometry.catalog.namedstars",
+  "inputs" : [
+
+  ],
+  "operation" : "NamedStarCatalog.stars(inConeAround:)",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+    "dec" : 0,
+    "ra" : 84,
+    "radius" : 12
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "starCount" : 449,
+    "stars" : [
+      {
+        "constellation" : "Ori",
+        "de" : "Alnilam",
+        "dec" : -1.201919,
+        "designation" : "ε Ori",
+        "en" : "Alnilam",
+        "german" : null,
+        "magnitude" : 1.6899999999999999,
+        "name" : "Alnilam",
+        "ra" : 84.053388999999996
+      },
+      {
+        "constellation" : "Ori",
+        "de" : "Alnitak",
+        "dec" : -1.942574,
+        "designation" : "ζ Ori",
+        "en" : "Alnitak",
+        "german" : null,
+        "magnitude" : 1.74,
+        "name" : "Alnitak",
+        "ra" : 85.189694000000003
+      },
+      {
+        "constellation" : "Ori",
+        "de" : "Bellatrix",
+        "dec" : 6.3497029999999999,
+        "designation" : "γ Ori",
+        "en" : "Bellatrix",
+        "german" : null,
+        "magnitude" : 1.6399999999999999,
+        "name" : "Bellatrix",
+        "ra" : 81.282764
+      },
+      {
+        "constellation" : "Ori",
+        "de" : "Betelgeuse",
+        "dec" : 7.4070640000000001,
+        "designation" : "α Ori",
+        "en" : "Betelgeuse",
+        "german" : null,
+        "magnitude" : 0.45000000000000001,
+        "name" : "Betelgeuse",
+        "ra" : 88.792939000000004
+      },
+      {
+        "constellation" : "Eri",
+        "de" : "Cursa",
+        "dec" : -5.0864459999999996,
+        "designation" : "β Eri",
+        "en" : "Cursa",
+        "german" : null,
+        "magnitude" : 2.7799999999999998,
+        "name" : "Cursa",
+        "ra" : 76.962440000000001
+      },
+      {
+        "constellation" : "Ori",
+        "de" : "Hatysa",
+        "dec" : -5.9099009999999996,
+        "designation" : "ι Ori",
+        "en" : "Hatysa",
+        "german" : null,
+        "magnitude" : 2.7999999999999998,
+        "name" : "Hatysa",
+        "ra" : 83.858258000000006
+      },
+      {
+        "constellation" : "Ori",
+        "de" : "Meissa",
+        "dec" : 9.9341559999999998,
+        "designation" : "λ Ori",
+        "en" : "Meissa",
+        "german" : null,
+        "magnitude" : 3.3900000000000001,
+        "name" : "Meissa",
+        "ra" : 83.784486000000001
+      },
+      {
+        "constellation" : "Ori",
+        "de" : "Mintaka",
+        "dec" : -0.299095,
+        "designation" : "δ Ori",
+        "en" : "Mintaka",
+        "german" : null,
+        "magnitude" : 2.25,
+        "name" : "Mintaka",
+        "ra" : 83.001666999999998
+      },
+      {
+        "constellation" : "Ori",
+        "de" : "Rigel",
+        "dec" : -8.2016380000000009,
+        "designation" : "β Ori",
+        "en" : "Rigel",
+        "german" : null,
+        "magnitude" : 0.17999999999999999,
+        "name" : "Rigel",
+        "ra" : 78.634467000000001
+      },
+      {
+        "constellation" : "Ori",
+        "de" : "Saiph",
+        "dec" : -9.6696050000000007,
+        "designation" : "κ Ori",
+        "en" : "Saiph",
+        "german" : null,
+        "magnitude" : 2.0699999999999998,
+        "name" : "Saiph",
+        "ra" : 86.939120000000003
+      }
+    ]
+  }
+}

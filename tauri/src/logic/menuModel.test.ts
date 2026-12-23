@@ -1,0 +1,308 @@
+import { describe, expect, it } from "vitest";
+import { COMMANDS } from "./commands";
+import { NO_CONTEXT, buildMenuBar, commandIdsOf, type Menu, type MenuContext, type MenuNode } from "./menuModel";
+
+const WORKING: MenuContext = {
+  hasImage: true, hasProject: true, recents: [{ title: "~/M31", available: true }, { title: "Andromeda — /Volumes/Sky/M31", available: false }],
+  viewerAvailable: true, waitingForGraxpert: false, step: "stretch", canApply: true, canCopySteps: true, canPasteSteps: true, canPaint: true, paintMode: true, erasing: false, showMask: true, showsImage: true, crosshair: false,
+  windows: [
+    { id: "a", title: "m31.fits", active: true, minimized: false },
+    { id: "b", title: "m42.fits", active: false, minimized: false },
+  ],
+  canArrange: true,
+  desktops: { labels: ["Desktop 1", "2 · Lights", "Desktop 3"], activeIndex: 1, canAdd: true },
+  compared: false, linked: false, blinking: false,
+  frame: { available: true, playing: false, excluded: false },
+  display: { autoStretch: true, linkedChannels: true, colorImage: true },
+  undo: { target: "image", enabled: true, title: "Undo" }, redo: { target: "image", enabled: false, title: "Redo" },
+};
+
+const find = (menus: Menu[], id: string): Extract<MenuNode, { kind: "command" }> => {
+  const found = (nodes: MenuNode[]): Extract<MenuNode, { kind: "command" }> | undefined => {
+    for (const node of nodes) {
+      if (node.kind === "command" && node.id === id) return node;
+      if (node.kind === "submenu") {
+        const inner = found(node.items);
+        if (inner) return inner;
+      }
+    }
+    return undefined;
+  };
+  for (const menu of menus) {
+    const hit = found(menu.items);
+    if (hit) return hit;
+  }
+  throw new Error(`no item ${id}`);
+};
+const titles = (menus: Menu[]): string[] => menus.map((menu) => menu.title);
+
+describe("the menu bar", () => {
+  it("has the menus of the Swift app on the Mac, the app menu first", () => {
+    expect(titles(buildMenuBar(NO_CONTEXT, "mac"))).toEqual(["Siderea Stack", "File", "Edit", "View", "Image", "Frame", "Window", "Help"]);
+  });
+  it("has the same menus without the app menu on Windows and Linux", () => {
+    expect(titles(buildMenuBar(NO_CONTEXT, "windows"))).toEqual(["File", "Edit", "View", "Image", "Frame", "Window", "Help"]);
+    expect(titles(buildMenuBar(NO_CONTEXT, "linux"))).toEqual(["File", "Edit", "View", "Image", "Frame", "Window", "Help"]);
+  });
+  it("puts About, Settings and Quit in the app menu of the Mac and in File, Edit and Help elsewhere", () => {
+    const mac = buildMenuBar(NO_CONTEXT, "mac")[0]!;
+    expect(mac.items.filter((node) => node.kind === "predefined").map((node) => (node.kind === "predefined" ? node.item : ""))).toEqual(
+      ["services", "hide", "hideOthers", "showAll"],
+    );
+    // The About window is ours (it shows the catalog credits and the licences), not the system's panel.
+    expect(find([mac], "app.about").title).toBe("About Siderea Stack");
+    // Not the system's Quit item: it ends the app without asking about unsaved edits.
+    expect(find([mac], "app.quit")).toMatchObject({ title: "Quit Siderea Stack", accelerator: "CmdOrCtrl+Q", enabled: true });
+    expect(find([mac], "app.settings").accelerator).toBe("CmdOrCtrl+Comma");
+    const windows = buildMenuBar(NO_CONTEXT, "windows");
+    expect(find(windows, "app.quit").shortcut).toBe("Ctrl+Q");
+    expect(find(windows, "app.about").title).toBe("About Siderea Stack");
+    expect(find(windows, "app.settings").shortcut).toBe("Ctrl+,");
+  });
+  it("gives the Window and Help menus their role on the Mac", () => {
+    const menus = buildMenuBar(NO_CONTEXT, "mac");
+    expect(menus.find((menu) => menu.title === "Window")?.role).toBe("window");
+    expect(menus.find((menu) => menu.title === "Help")?.role).toBe("help");
+  });
+  it("has system items (Cut, Copy, Paste) only on the Mac", () => {
+    const flat = (menus: Menu[]): string[] => menus.flatMap((menu) => menu.items.map((node) => (node.kind === "predefined" ? node.item : "")));
+    expect(flat(buildMenuBar(NO_CONTEXT, "mac"))).toContain("paste");
+    expect(flat(buildMenuBar(NO_CONTEXT, "windows"))).not.toContain("paste");
+  });
+  it("shows every command of the table in the menu of at least one system", () => {
+    const shown = new Set([...commandIdsOf(buildMenuBar(WORKING, "mac")), ...commandIdsOf(buildMenuBar(WORKING, "windows"))]);
+    // Nine desktops exist only when nine desktops exist: the rest of them are in the table for their key.
+    const missing = COMMANDS.map((command) => command.id).filter((id) => !shown.has(id) && !/^desktop\.show\.[4-9]$/.test(id));
+    expect(missing).toEqual([]);
+  });
+  it("shows one desktop item per desktop with its name, the shown one checked", () => {
+    const menus = buildMenuBar(WORKING, "mac");
+    expect(find(menus, "desktop.show.2")).toMatchObject({ title: "2 · Lights", checked: true, accelerator: "Control+Alt+2" });
+    expect(find(menus, "desktop.show.1").checked).toBe(false);
+    expect(() => find(menus, "desktop.show.4")).toThrow();
+  });
+  it("lists the images of the desktop by name and checks the active one", () => {
+    const menus = buildMenuBar(WORKING, "mac");
+    expect(find(menus, "window.show.a")).toMatchObject({ title: "m31.fits", checked: true });
+    expect(find(menus, "window.show.b").checked).toBe(false);
+  });
+  it("offers to move the image to every other desktop and to a new one", () => {
+    const menus = buildMenuBar(WORKING, "mac");
+    expect(commandIdsOf(menus).filter((id) => id.startsWith("window.moveToDesktop."))).toEqual(["window.moveToDesktop.0", "window.moveToDesktop.2"]);
+    expect(find(menus, "window.moveToNewDesktop").enabled).toBe(true);
+    expect(find(buildMenuBar({ ...WORKING, desktops: { ...WORKING.desktops, canAdd: false } }, "mac"), "window.moveToNewDesktop").enabled).toBe(false);
+  });
+});
+
+describe("what is enabled", () => {
+  it("always enables the commands that need nothing open", () => {
+    for (const id of ["app.settings", "file.newProject", "file.openProject", "help.help"]) expect(find(buildMenuBar(NO_CONTEXT, "mac"), id).enabled).toBe(true);
+  });
+  it("saves, copies (Save Project As…) and switches a project only while one is open", () => {
+    for (const id of ["file.saveProject", "file.saveProjectAs", "file.switchProject"]) {
+      expect(find(buildMenuBar(NO_CONTEXT, "mac"), id).enabled, id).toBe(false);
+      expect(find(buildMenuBar(WORKING, "mac"), id).enabled, id).toBe(true);
+    }
+  });
+  it("lists the recent projects, the ones that are gone disabled, and nothing to open without any", () => {
+    const menus = buildMenuBar(WORKING, "mac");
+    expect(find(menus, "file.openRecent.0")).toMatchObject({ title: "~/M31", enabled: true });
+    expect(find(menus, "file.openRecent.1")).toMatchObject({ title: "Andromeda — /Volumes/Sky/M31", enabled: false });
+    const file = buildMenuBar(NO_CONTEXT, "mac").find((menu) => menu.title === "File");
+    expect(file?.items.find((node) => node.kind === "submenu" && node.title === "Open Recent Project")).toMatchObject({ enabled: false, items: [] });
+  });
+  it("needs an image for snapshots, edit projects and GraXpert, and a waiting image to stop waiting", () => {
+    for (const id of ["file.saveSnapshot", "file.saveSnapshotAs", "file.saveEditProject", "image.openInGraxpert"]) {
+      expect(find(buildMenuBar(NO_CONTEXT, "mac"), id).enabled, id).toBe(false);
+      expect(find(buildMenuBar(WORKING, "mac"), id).enabled, id).toBe(true);
+    }
+    expect(find(buildMenuBar(NO_CONTEXT, "mac"), "file.openEditProject").enabled).toBe(true);
+    expect(find(buildMenuBar(WORKING, "mac"), "image.stopGraxpert").enabled).toBe(false);
+    expect(find(buildMenuBar({ ...WORKING, waitingForGraxpert: true }, "mac"), "image.stopGraxpert").enabled).toBe(true);
+  });
+  it("offers Siderea Viewer on the Mac only, and only when iCloud Drive is there", () => {
+    expect(find(buildMenuBar(WORKING, "mac"), "file.sendToViewer").enabled).toBe(true);
+    expect(find(buildMenuBar({ ...WORKING, viewerAvailable: false }, "mac"), "file.sendToViewer").enabled).toBe(false);
+    expect(commandIdsOf(buildMenuBar(WORKING, "windows"))).not.toContain("file.sendToViewer");
+    expect(commandIdsOf(buildMenuBar(WORKING, "linux"))).not.toContain("file.sendToViewer");
+  });
+  it("needs an image for closing, saving, exporting and zooming", () => {
+    const empty = buildMenuBar(NO_CONTEXT, "mac");
+    for (const id of ["file.closeImage", "file.saveSession", "file.exportTiff", "file.showHeader", "view.fit", "view.zoomIn"]) expect(find(empty, id).enabled).toBe(false);
+    const working = buildMenuBar(WORKING, "mac");
+    for (const id of ["file.closeImage", "file.saveSession", "file.exportTiff", "file.showHeader", "view.fit", "view.zoomIn"]) expect(find(working, id).enabled).toBe(true);
+    expect(find(empty, "file.openImage").enabled).toBe(true);
+    expect(find(empty, "file.openSession").enabled).toBe(true);
+  });
+  it("has Open Raw Sensor Data right after Open Image, without a key and usable without an image (SIDEREA-265)", () => {
+    for (const platform of ["mac", "windows"] as const) {
+      const menus = buildMenuBar(NO_CONTEXT, platform);
+      const file = menus.find((menu) => menu.title === "File");
+      const ids = (file?.items ?? []).map((node) => (node.kind === "command" ? node.id : ""));
+      expect(ids.indexOf("file.openRawSensor")).toBe(ids.indexOf("file.openImage") + 1);
+      expect(find(menus, "file.openRawSensor")).toMatchObject({ title: "Open Raw Sensor Data…", enabled: true });
+      expect(find(menus, "file.openRawSensor").accelerator).toBeUndefined();
+    }
+  });
+  it("keeps Undo and Redo usable while a text field has the focus, so they can undo typing in it", () => {
+    const typing = { target: "text", enabled: true, title: "Undo" } as const;
+    const menus = buildMenuBar({ ...NO_CONTEXT, undo: typing, redo: { ...typing, title: "Redo" } }, "mac");
+    expect(find(menus, "edit.undo").enabled).toBe(true);
+    expect(find(menus, "edit.redo").enabled).toBe(true);
+  });
+  it("follows the steps and the clipboard", () => {
+    const menus = buildMenuBar({ ...WORKING, canCopySteps: false, canPasteSteps: false, canApply: false }, "mac");
+    expect(find(menus, "edit.copySteps").enabled).toBe(false);
+    expect(find(menus, "edit.pasteSteps").enabled).toBe(false);
+    expect(find(menus, "image.applyModule").enabled).toBe(false);
+    expect(find(buildMenuBar(WORKING, "mac"), "image.applyModule").enabled).toBe(true);
+  });
+  it("needs two visible windows for the neighbours and for comparing", () => {
+    const one = { ...WORKING, windows: [{ id: "a", title: "m31.fits", active: true, minimized: false }] };
+    expect(find(buildMenuBar(one, "mac"), "window.next").enabled).toBe(false);
+    expect(find(buildMenuBar(one, "mac"), "window.compare").enabled).toBe(false);
+    expect(find(buildMenuBar(WORKING, "mac"), "window.next").enabled).toBe(true);
+    expect(find(buildMenuBar(WORKING, "mac"), "window.compare").enabled).toBe(true);
+    const minimized = { ...WORKING, windows: WORKING.windows.map((window) => ({ ...window, minimized: window.id === "b" })) };
+    expect(find(buildMenuBar(minimized, "mac"), "window.next").enabled).toBe(false);
+  });
+  it("moves and resizes only a window that may be arranged", () => {
+    expect(find(buildMenuBar(WORKING, "mac"), "window.move.left").enabled).toBe(true);
+    const locked = buildMenuBar({ ...WORKING, canArrange: false }, "mac");
+    expect(find(locked, "window.move.left").enabled).toBe(false);
+    expect(find(locked, "window.resize.wider").enabled).toBe(false);
+  });
+  it("lets the toggles say what they do and check the ones that are on", () => {
+    const compared = buildMenuBar({ ...WORKING, compared: true, linked: true, blinking: true }, "mac");
+    expect(find(compared, "window.compare").title).toBe("Stop Comparing");
+    expect(find(compared, "window.link").title).toBe("Unlink Compared Windows");
+    expect(find(compared, "window.blink").title).toBe("Stop Blinking");
+    expect(find(compared, "window.link").enabled).toBe(true);
+    const plain = buildMenuBar(WORKING, "mac");
+    expect(find(plain, "window.link").enabled).toBe(false);
+    expect(find(plain, "window.blink").enabled).toBe(false);
+    expect(find(plain, "window.blink").title).toBe("Blink Compared Images");
+  });
+  it("checks the open step, the mask and the eraser", () => {
+    const menus = buildMenuBar({ ...WORKING, erasing: true, showMask: false }, "mac");
+    expect(find(menus, "step.stretch").checked).toBe(true);
+    expect(find(menus, "step.linear").checked).toBe(false);
+    expect(find(menus, "view.showMask").checked).toBe(false);
+    expect(find(menus, "view.paintMask").checked).toBe(true);
+    expect(find(menus, "view.eraser").checked).toBe(true);
+    expect(find(buildMenuBar({ ...WORKING, paintMode: false }, "mac"), "view.eraser").enabled).toBe(false);
+  });
+});
+
+describe("the pixel crosshair item", () => {
+  it("sits in the View menu after Actual Size and is checked while the crosshair is shown", () => {
+    const view = buildMenuBar(WORKING, "mac").find((menu) => menu.title === "View")!;
+    const ids = commandIdsOf([view]);
+    expect(ids.indexOf("view.pixelCrosshair")).toBe(ids.indexOf("view.actualSize") + 1);
+    expect(find(buildMenuBar(WORKING, "mac"), "view.pixelCrosshair").checked).toBe(false);
+    expect(find(buildMenuBar({ ...WORKING, crosshair: true }, "mac"), "view.pixelCrosshair").checked).toBe(true);
+    expect(find(buildMenuBar(WORKING, "mac"), "view.pixelCrosshair").shortcut).toBe("⌥⌘P");
+    expect(find(buildMenuBar(WORKING, "windows"), "view.pixelCrosshair").shortcut).toBe("Ctrl+Alt+P");
+  });
+  it("needs an image on screen: a page of its own in place of the windows disables it", () => {
+    expect(find(buildMenuBar(WORKING, "mac"), "view.pixelCrosshair").enabled).toBe(true);
+    expect(find(buildMenuBar({ ...WORKING, showsImage: false }, "mac"), "view.pixelCrosshair").enabled).toBe(false);
+    expect(find(buildMenuBar({ ...WORKING, hasImage: false }, "mac"), "view.pixelCrosshair").enabled).toBe(false);
+  });
+});
+
+describe("the display items of the View menu (SIDEREA-268)", () => {
+  it("come after the mask items behind a line, Auto-Stretch first, with ⇧⌘A for it", () => {
+    const view = buildMenuBar(WORKING, "mac").find((menu) => menu.title === "View")!;
+    const ids = commandIdsOf([view]);
+    expect(ids).toEqual(expect.arrayContaining(["view.autoStretch", "view.linkedChannels"]));
+    expect(ids.indexOf("view.linkedChannels")).toBe(ids.indexOf("view.autoStretch") + 1);
+    expect(ids.indexOf("view.autoStretch")).toBeGreaterThan(ids.indexOf("view.eraser"));
+    expect(find(buildMenuBar(WORKING, "mac"), "view.autoStretch").shortcut).toBe("⇧⌘A");
+    expect(find(buildMenuBar(WORKING, "mac"), "view.autoStretch").accelerator).toBe("CmdOrCtrl+Shift+A");
+    expect(find(buildMenuBar(WORKING, "windows"), "view.autoStretch").shortcut).toBe("Ctrl+Shift+A");
+    expect(find(buildMenuBar(WORKING, "mac"), "view.linkedChannels").shortcut).toBeUndefined();
+  });
+  it("are checked as the active window shows its image", () => {
+    const off = { autoStretch: false, linkedChannels: false, colorImage: true };
+    expect(find(buildMenuBar(WORKING, "mac"), "view.autoStretch").checked).toBe(true);
+    expect(find(buildMenuBar(WORKING, "mac"), "view.linkedChannels").checked).toBe(true);
+    expect(find(buildMenuBar({ ...WORKING, display: off }, "mac"), "view.autoStretch").checked).toBe(false);
+    expect(find(buildMenuBar({ ...WORKING, display: off }, "mac"), "view.linkedChannels").checked).toBe(false);
+  });
+  it("need an image on screen; Linked Channels also a color image with the stretch on", () => {
+    const enabled = (context: MenuContext, id: string): boolean => find(buildMenuBar(context, "mac"), id).enabled;
+    expect(enabled(WORKING, "view.autoStretch")).toBe(true);
+    expect(enabled(WORKING, "view.linkedChannels")).toBe(true);
+    expect(enabled({ ...WORKING, hasImage: false }, "view.autoStretch")).toBe(false);
+    expect(enabled({ ...WORKING, showsImage: false }, "view.autoStretch")).toBe(false);
+    expect(enabled({ ...WORKING, showsImage: false }, "view.linkedChannels")).toBe(false);
+    expect(enabled({ ...WORKING, display: { autoStretch: true, linkedChannels: true, colorImage: false } }, "view.linkedChannels")).toBe(false);
+    expect(enabled({ ...WORKING, display: { autoStretch: false, linkedChannels: true, colorImage: true } }, "view.autoStretch")).toBe(true);
+    expect(enabled({ ...WORKING, display: { autoStretch: false, linkedChannels: true, colorImage: true } }, "view.linkedChannels")).toBe(false);
+  });
+});
+
+describe("the Frame menu of the Analyze step", () => {
+  const ids = ["frame.previous", "frame.next", "frame.play", "frame.exclude"];
+  const frameMenu = (menus: Menu[]): Menu | undefined => menus.find((menu) => menu.title === "Frame");
+  it("has Previous, Next, Play and Exclude in the order of the Swift app, Exclude after a line", () => {
+    const items = frameMenu(buildMenuBar(WORKING, "mac"))?.items ?? [];
+    expect(items.map((node) => (node.kind === "command" ? node.id : node.kind))).toEqual(["frame.previous", "frame.next", "frame.play", "separator", "frame.exclude"]);
+  });
+  it("has the keys of the Swift app", () => {
+    const menus = buildMenuBar(WORKING, "mac");
+    expect(commandIdsOf(menus)).toEqual(expect.arrayContaining(ids));
+    expect(ids.map((id) => find(menus, id).shortcut)).toEqual(["⌘[", "⌘]", "⇧⌘P", "⌘E"]);
+    expect(ids.map((id) => find(menus, id).accelerator)).toEqual(["CmdOrCtrl+BracketLeft", "CmdOrCtrl+BracketRight", "CmdOrCtrl+Shift+P", "CmdOrCtrl+E"]);
+    expect(find(buildMenuBar(WORKING, "windows"), "frame.play").shortcut).toBe("Ctrl+Shift+P");
+  });
+  it("is usable while the Analyze step shows frames and disabled otherwise", () => {
+    expect(commandIdsOf(buildMenuBar(NO_CONTEXT, "mac"))).toEqual(expect.arrayContaining(ids));
+    for (const id of ids) {
+      expect(find(buildMenuBar(NO_CONTEXT, "mac"), id).enabled, id).toBe(false);
+      expect(find(buildMenuBar(WORKING, "mac"), id).enabled, id).toBe(true);
+    }
+  });
+  it("says what Play and Exclude would do now", () => {
+    const plain = buildMenuBar(WORKING, "mac");
+    expect(find(plain, "frame.play").title).toBe("Play");
+    expect(find(plain, "frame.exclude").title).toBe("Exclude from Stack");
+    const running = buildMenuBar({ ...WORKING, frame: { available: true, playing: true, excluded: true } }, "mac");
+    expect(find(running, "frame.play").title).toBe("Pause");
+    expect(find(running, "frame.exclude").title).toBe("Include in Stack");
+  });
+});
+
+describe("shortcuts in the menu", () => {
+  it("writes them for the system: glyphs on the Mac, Ctrl elsewhere", () => {
+    expect(find(buildMenuBar(WORKING, "mac"), "file.openImage").shortcut).toBe("⌘O");
+    expect(find(buildMenuBar(WORKING, "windows"), "file.openImage").shortcut).toBe("Ctrl+O");
+    expect(find(buildMenuBar(WORKING, "linux"), "view.paintMask").shortcut).toBe("Ctrl+Alt+B");
+  });
+  it("hands the native menu the accelerator", () => {
+    expect(find(buildMenuBar(WORKING, "mac"), "edit.redo").accelerator).toBe("CmdOrCtrl+Shift+Z");
+    expect(find(buildMenuBar(WORKING, "mac"), "window.move.left").accelerator).toBe("CmdOrCtrl+Control+Left");
+  });
+  it("has none for the items without a key", () => {
+    expect(find(buildMenuBar(WORKING, "mac"), "window.tile").accelerator).toBeUndefined();
+    expect(find(buildMenuBar(WORKING, "mac"), "window.show.a").shortcut).toBeUndefined();
+  });
+});
+
+describe("Undo and Redo in the menu", () => {
+  it("show the title and the state the target gives", () => {
+    const menus = buildMenuBar({
+      ...WORKING,
+      undo: { target: "project", enabled: true, title: "Undo Exclude Frames" },
+      redo: { target: "project", enabled: false, title: "Redo" },
+    }, "mac");
+    expect(find(menus, "edit.undo")).toMatchObject({ title: "Undo Exclude Frames", enabled: true });
+    expect(find(menus, "edit.redo")).toMatchObject({ title: "Redo", enabled: false });
+  });
+  it("are disabled with nothing to undo", () => {
+    const menus = buildMenuBar(NO_CONTEXT, "windows");
+    expect(find(menus, "edit.undo").enabled).toBe(false);
+    expect(find(menus, "edit.redo").enabled).toBe(false);
+  });
+});

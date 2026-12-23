@@ -1,0 +1,83 @@
+name: SidereaStack
+options:
+  bundleIdPrefix: de.kuhlmay
+  # The app is written in English and localized into German through the String Catalogs.
+  developmentLanguage: en
+  knownRegions: [en, de]
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+packages:
+  # SIDEREA-233: the viewer's own small package (a copy of the parts it needs), so it does not depend on SidereaKit.
+  SidereaViewerKit:
+    path: Packages/SidereaViewerKit
+targets:
+  # SIDEREA-138: the viewer for iPhone and iPad. It reads the results the Mac mirrors into iCloud Drive/Siderea and shows them;
+  # no processing, so it links only SidereaViewerKit (SIDEREA-233, not SidereaKit): it opens FITS with the package's reader and
+  # makes its images with CoreGraphics and ImageIO directly.
+  SidereaViewer:
+    type: application
+    platform: iOS
+    sources:
+      - AppMobile
+      - path: Design/AppIcon/AppIcon.icon
+        type: file
+        buildPhase: resources
+    dependencies:
+      - package: SidereaViewerKit
+        product: SidereaViewerKit
+    info:
+      path: Config/SidereaViewer-Info.plist
+      properties:
+        # The same container as the Mac app: iCloud Drive/Siderea.
+        NSUbiquitousContainers:
+          iCloud.de.kuhlmay.siderea:
+            NSUbiquitousContainerIsDocumentScopePublic: true
+            NSUbiquitousContainerName: Siderea
+            NSUbiquitousContainerSupportedFolderLevels: Any
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    entitlements:
+      path: Config/SidereaViewer.entitlements
+      properties:
+        com.apple.developer.icloud-container-identifiers: [iCloud.de.kuhlmay.siderea]
+        com.apple.developer.icloud-services: [CloudDocuments]
+        com.apple.developer.ubiquity-container-identifiers: [iCloud.de.kuhlmay.siderea]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.kuhlmay.siderea.viewer
+        MARKETING_VERSION: 0.9.1
+        CURRENT_PROJECT_VERSION: 1
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Siderea Viewer
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.photography
+        # Dark is the default: the viewer is used at night and the image is the brightest thing on screen.
+        INFOPLIST_KEY_UIUserInterfaceStyle: Dark
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_EMIT_LOC_STRINGS: YES
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+schemes:
+  SidereaViewer:
+    build:
+      targets:
+        SidereaViewer: all
+    run:
+      config: Debug
+    archive:
+      config: Release

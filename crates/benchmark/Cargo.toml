@@ -1,0 +1,22 @@
+[package]
+name = "stack-benchmark"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Times the Rust core against the Swift core on the same synthetic 24 MP data (SIDEREA-256)"
+
+[[bin]]
+name = "stack-benchmark"
+path = "src/main.rs"
+
+[dependencies]
+stack-core = { path = "../core" }
+stack-io = { path = "../io" }
+stack-modules = { path = "../modules" }
+stack-stacking = { path = "../stacking" }
+# The results as JSON (`--json`).
+serde_json = "1"
+
+[lints]
+workspace = true

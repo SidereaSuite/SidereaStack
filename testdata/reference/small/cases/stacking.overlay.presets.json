@@ -1,0 +1,237 @@
+{
+  "format" : 1,
+  "id" : "stacking.overlay.presets",
+  "inputs" : [
+
+  ],
+  "operation" : "OverlayPresets",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "bundledNames" : [
+      "Starter",
+      "Starter"
+    ],
+    "de" : {
+      "file" : {
+        "format" : "siderea-overlay-preset",
+        "name" : "Starter",
+        "overlay" : {
+          "blocks" : [
+            {
+              "content" : {
+                "text" : {
+                  "_0" : {
+                    "alignment" : "leading",
+                    "color" : {
+                      "alpha" : 1,
+                      "blue" : 1,
+                      "green" : 1,
+                      "red" : 1
+                    },
+                    "fontFamily" : "Helvetica Neue",
+                    "fontStyle" : "Regular",
+                    "lineSpacing" : 1.3,
+                    "text" : "© Dein Name\n{Objekt} · {Zeitraum}\n{Teleskop} · {Kamera}\n{Gesamtzeit} · {Filter}"
+                  }
+                }
+              },
+              "id" : "C4E1A7D2-3B58-4F90-8E6A-12D7B5C93F04",
+              "placement" : {
+                "anchor" : "bottomLeading",
+                "marginX" : 2,
+                "marginY" : 0.90000000000000002,
+                "reference" : "canvas",
+                "size" : 1.6000000000000001
+              }
+            }
+          ],
+          "border" : {
+            "bottom" : 10,
+            "color" : {
+              "alpha" : 1,
+              "blue" : 0,
+              "green" : 0,
+              "red" : 0
+            },
+            "leading" : 2,
+            "top" : 2,
+            "trailing" : 2
+          },
+          "version" : 1
+        },
+        "version" : 1
+      },
+      "id" : "5D3A8B1E-6C0F-4E27-9A41-7B2C9D4F1A60",
+      "name" : "Starter",
+      "overlay" : {
+        "blocks" : [
+          {
+            "content" : {
+              "text" : {
+                "_0" : {
+                  "alignment" : "leading",
+                  "color" : {
+                    "alpha" : 1,
+                    "blue" : 1,
+                    "green" : 1,
+                    "red" : 1
+                  },
+                  "fontFamily" : "Helvetica Neue",
+                  "fontStyle" : "Regular",
+                  "lineSpacing" : 1.3,
+                  "text" : "© Dein Name\n{Objekt} · {Zeitraum}\n{Teleskop} · {Kamera}\n{Gesamtzeit} · {Filter}"
+                }
+              }
+            },
+            "id" : "C4E1A7D2-3B58-4F90-8E6A-12D7B5C93F04",
+            "placement" : {
+              "anchor" : "bottomLeading",
+              "marginX" : 2,
+              "marginY" : 0.90000000000000002,
+              "reference" : "canvas",
+              "size" : 1.6000000000000001
+            }
+          }
+        ],
+        "border" : {
+          "bottom" : 10,
+          "color" : {
+            "alpha" : 1,
+            "blue" : 0,
+            "green" : 0,
+            "red" : 0
+          },
+          "leading" : 2,
+          "top" : 2,
+          "trailing" : 2
+        },
+        "version" : 1
+      }
+    },
+    "en" : {
+      "file" : {
+        "format" : "siderea-overlay-preset",
+        "name" : "Starter",
+        "overlay" : {
+          "blocks" : [
+            {
+              "content" : {
+                "text" : {
+                  "_0" : {
+                    "alignment" : "leading",
+                    "color" : {
+                      "alpha" : 1,
+                      "blue" : 1,
+                      "green" : 1,
+                      "red" : 1
+                    },
+                    "fontFamily" : "Helvetica Neue",
+                    "fontStyle" : "Regular",
+                    "lineSpacing" : 1.3,
+                    "text" : "© Your Name\n{Objekt} · {Zeitraum}\n{Teleskop} · {Kamera}\n{Gesamtzeit} · {Filter}"
+                  }
+                }
+              },
+              "id" : "C4E1A7D2-3B58-4F90-8E6A-12D7B5C93F04",
+              "placement" : {
+                "anchor" : "bottomLeading",
+                "marginX" : 2,
+                "marginY" : 0.90000000000000002,
+                "reference" : "canvas",
+                "size" : 1.6000000000000001
+              }
+            }
+          ],
+          "border" : {
+            "bottom" : 10,
+            "color" : {
+              "alpha" : 1,
+              "blue" : 0,
+              "green" : 0,
+              "red" : 0
+            },
+            "leading" : 2,
+            "top" : 2,
+            "trailing" : 2
+          },
+          "version" : 1
+        },
+        "version" : 1
+      },
+      "id" : "5D3A8B1E-6C0F-4E27-9A41-7B2C9D4F1A60",
+      "name" : "Starter",
+      "overlay" : {
+        "blocks" : [
+          {
+            "content" : {
+              "text" : {
+                "_0" : {
+                  "alignment" : "leading",
+                  "color" : {
+                    "alpha" : 1,
+                    "blue" : 1,
+                    "green" : 1,
+                    "red" : 1
+                  },
+                  "fontFamily" : "Helvetica Neue",
+                  "fontStyle" : "Regular",
+                  "lineSpacing" : 1.3,
+                  "text" : "© Your Name\n{Objekt} · {Zeitraum}\n{Teleskop} · {Kamera}\n{Gesamtzeit} · {Filter}"
+                }
+              }
+            },
+            "id" : "C4E1A7D2-3B58-4F90-8E6A-12D7B5C93F04",
+            "placement" : {
+              "anchor" : "bottomLeading",
+              "marginX" : 2,
+              "marginY" : 0.90000000000000002,
+              "reference" : "canvas",
+              "size" : 1.6000000000000001
+            }
+          }
+        ],
+        "border" : {
+          "bottom" : 10,
+          "color" : {
+            "alpha" : 1,
+            "blue" : 0,
+            "green" : 0,
+            "red" : 0
+          },
+          "leading" : 2,
+          "top" : 2,
+          "trailing" : 2
+        },
+        "version" : 1
+      }
+    },
+    "unchanged" : [
+      {
+        "overlay" : "en",
+        "preset" : "en",
+        "result" : true
+      },
+      {
+        "overlay" : "en",
+        "preset" : "de",
+        "result" : true
+      },
+      {
+        "overlay" : "de",
+        "preset" : "en",
+        "result" : true
+      },
+      {
+        "overlay" : "de",
+        "preset" : "de",
+        "result" : true
+      }
+    ]
+  }
+}

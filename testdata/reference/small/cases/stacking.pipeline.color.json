@@ -1,0 +1,259 @@
+{
+  "format" : 1,
+  "id" : "stacking.pipeline.color",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/pipeline-color-light-00.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "date_obs" : "2026-04-20T22:00:00",
+        "exposure_time" : 60,
+        "frame_type" : "light"
+      },
+      "name" : "pipeline-color-light-00",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/pipeline-color-light-01.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "date_obs" : "2026-04-20T22:01:00",
+        "exposure_time" : 60,
+        "frame_type" : "light"
+      },
+      "name" : "pipeline-color-light-01",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/pipeline-color-light-02.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "date_obs" : "2026-04-20T22:02:00",
+        "exposure_time" : 60,
+        "frame_type" : "light"
+      },
+      "name" : "pipeline-color-light-02",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/pipeline-color-light-03.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "date_obs" : "2026-04-20T22:03:00",
+        "exposure_time" : 60,
+        "frame_type" : "light"
+      },
+      "name" : "pipeline-color-light-03",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/pipeline-color-dark-00.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "date_obs" : "2026-04-20T22:00:00",
+        "exposure_time" : 60,
+        "frame_type" : "dark"
+      },
+      "name" : "pipeline-color-dark-00",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/pipeline-color-dark-01.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "date_obs" : "2026-04-20T22:01:00",
+        "exposure_time" : 60,
+        "frame_type" : "dark"
+      },
+      "name" : "pipeline-color-dark-01",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/pipeline-color-dark-02.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "date_obs" : "2026-04-20T22:02:00",
+        "exposure_time" : 60,
+        "frame_type" : "dark"
+      },
+      "name" : "pipeline-color-dark-02",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/pipeline-color-flat-00.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "date_obs" : "2026-04-20T22:00:00",
+        "exposure_time" : 2,
+        "frame_type" : "flat"
+      },
+      "name" : "pipeline-color-flat-00",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/pipeline-color-flat-01.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "date_obs" : "2026-04-20T22:01:00",
+        "exposure_time" : 2,
+        "frame_type" : "flat"
+      },
+      "name" : "pipeline-color-flat-01",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/pipeline-color-flat-02.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "date_obs" : "2026-04-20T22:02:00",
+        "exposure_time" : 2,
+        "frame_type" : "flat"
+      },
+      "name" : "pipeline-color-flat-02",
+      "width" : 64
+    }
+  ],
+  "operation" : "StackingPipeline.run",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/stacking.pipeline.color.stack.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "date_obs" : "2026-04-20T22:00:00",
+        "exposure_time" : 60,
+        "frame_type" : "light",
+        "header_cards" : {
+          "NCOMBINE" : "4"
+        }
+      },
+      "name" : "stack",
+      "width" : 64
+    }
+  ],
+  "parameters" : {
+    "bayer" : "rggb",
+    "darks" : 3,
+    "flats" : 3,
+    "lights" : 4
+  },
+  "tolerance" : "interpolation",
+  "values" : {
+    "frames" : [
+      {
+        "geometry" : null,
+        "index" : 0,
+        "matched" : null,
+        "stars" : 10,
+        "status" : "reference"
+      },
+      {
+        "geometry" : {
+          "rotation" : 0.39087845930788373,
+          "scale" : 1.0001457656660451,
+          "shift_x" : 2.1786903302682106,
+          "shift_y" : -1.072264858598583
+        },
+        "index" : 1,
+        "matched" : 10,
+        "stars" : 12,
+        "status" : "aligned"
+      },
+      {
+        "geometry" : {
+          "rotation" : -0.83228361014306762,
+          "scale" : 1.0009655146851753,
+          "shift_x" : -2.6283608982032156,
+          "shift_y" : 1.7909543029983439
+        },
+        "index" : 2,
+        "matched" : 8,
+        "stars" : 8,
+        "status" : "aligned"
+      },
+      {
+        "geometry" : {
+          "rotation" : 0.1929662841830915,
+          "scale" : 1.0004039458802731,
+          "shift_x" : 1.0884805747248762,
+          "shift_y" : 3.6145354399276641
+        },
+        "index" : 3,
+        "matched" : 10,
+        "stars" : 12,
+        "status" : "aligned"
+      }
+    ],
+    "ncombine" : 4,
+    "reference" : {
+      "fwhm" : 3.8292484283447266,
+      "index" : 0,
+      "stars" : 10
+    },
+    "rejections" : [
+      {
+        "high" : 0,
+        "index" : 0,
+        "low" : 0
+      },
+      {
+        "high" : 0,
+        "index" : 1,
+        "low" : 0
+      },
+      {
+        "high" : 0,
+        "index" : 2,
+        "low" : 0
+      },
+      {
+        "high" : 0,
+        "index" : 3,
+        "low" : 0
+      }
+    ],
+    "skipped" : [
+
+    ],
+    "steps" : [
+      "Master Dark",
+      "Master Flat",
+      "Calibrate Lights",
+      "Debayer",
+      "Align",
+      "Integrate"
+    ]
+  },
+  "values_tolerance" : "measured"
+}

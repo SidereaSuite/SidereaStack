@@ -1,0 +1,101 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Siderea Stack",
+  "version": "../package.json",
+  "identifier": "de.kuhlmay.siderea.stack",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1440",
+    "beforeBuildCommand": "pnpm --dir ../docs install --frozen-lockfile --config.confirmModulesPurge=false && pnpm --dir ../docs build && pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "create": false,
+        "title": "Siderea Stack",
+        "width": 1200,
+        "height": 700,
+        "minWidth": 900,
+        "minHeight": 560,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src ipc: http://ipc.localhost",
+      "devCsp": "default-src 'self' http://localhost:1440; script-src 'self' 'unsafe-inline' http://localhost:1440; style-src 'self' 'unsafe-inline' http://localhost:1440; img-src 'self' data: blob: http://localhost:1440; connect-src ipc: http://ipc.localhost ws://localhost:1440 http://localhost:1440"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "license": "GPL-3.0-or-later",
+    "macOS": {
+      "entitlements": "Entitlements.plist"
+    },
+    "resources": {
+      "../../crates/astrometry/catalogs/*": "catalogs/",
+      "../../docs/.vitepress/dist": "help"
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "fileAssociations": [
+      {
+        "ext": [
+          "sidereaedit"
+        ],
+        "name": "Siderea Stack Edit Project",
+        "description": "Siderea Stack Edit Project",
+        "role": "Editor",
+        "rank": "Owner",
+        "exportedType": {
+          "identifier": "de.kuhlmay.siderea.edit-project",
+          "conformsTo": [
+            "com.apple.package"
+          ]
+        }
+      },
+      {
+        "ext": [
+          "sidereasession"
+        ],
+        "name": "Siderea Stack Session",
+        "description": "Siderea Stack Session",
+        "role": "Editor",
+        "rank": "Owner",
+        "exportedType": {
+          "identifier": "de.kuhlmay.siderea.session",
+          "conformsTo": [
+            "com.apple.package"
+          ]
+        }
+      },
+      {
+        "ext": [
+          "fits",
+          "fit",
+          "fts"
+        ],
+        "name": "FITS Image",
+        "description": "FITS Image",
+        "role": "Viewer",
+        "rank": "Alternate"
+      },
+      {
+        "ext": [
+          "xisf"
+        ],
+        "name": "XISF Image",
+        "description": "XISF Image",
+        "role": "Viewer",
+        "rank": "Alternate"
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format" : 1,
+  "id" : "core.channel-statistics.mono",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/mono.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "mono",
+      "width" : 48
+    }
+  ],
+  "operation" : "channelStatistics",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+
+  },
+  "tolerance" : "accumulation",
+  "values" : {
+    "channels" : [
+      {
+        "mad" : 0.0074268728494644165,
+        "median" : 0.092857994139194489
+      }
+    ]
+  }
+}

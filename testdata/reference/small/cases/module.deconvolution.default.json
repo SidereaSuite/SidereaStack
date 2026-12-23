@@ -1,0 +1,42 @@
+{
+  "format" : 1,
+  "id" : "module.deconvolution.default",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.deconvolution",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/module.deconvolution.default.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "angle" : 0,
+    "effect" : "brightness",
+    "ellipticity" : 1,
+    "fwhm" : 3,
+    "manualPSF" : false,
+    "noiseDamping" : 0.5,
+    "starProtection" : 0.84999999999999998,
+    "strength" : 0.5
+  },
+  "tolerance" : "iterative"
+}

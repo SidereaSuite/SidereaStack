@@ -1,0 +1,37 @@
+[package]
+name = "stack-io"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "File formats of Siderea Stack"
+
+[dependencies]
+stack-core = { path = "../core" }
+# Camera RAW through the vendored LibRaw (SIDEREA-241); the only crate with unsafe code, see crates/io/RAW-SPIKE.md.
+stack-libraw = { path = "../libraw" }
+# XISF header (SIDEREA-240). The header is XML; quick-xml reads it without resolving entities.
+quick-xml = "0.42.0"
+# TIFF, PNG and JPEG (SIDEREA-240, Swift: ImageIO). TIFF is written by hand (a few tags) and read by `tiff`.
+tiff = { version = "0.11.3", default-features = false, features = ["deflate", "lzw"] }
+png = "0.18.1"
+zune-jpeg = "0.5.15"
+zune-core = "0.5.4"
+# The JPEG encoder of `image` (its own code, MIT/Apache); `jpeg-encoder` is licensed with IJG, which `deny.toml` does not allow.
+image = { version = "0.25.10", default-features = false, features = ["jpeg"] }
+
+# Export overlay (SIDEREA-254; Swift: `Overlay*` with Core Text): the model is JSON compatible with the Swift app, text is shaped by
+# harfrust (kerning, ligatures like Core Text) and drawn by the coverage rasterizer of ab_glyph, in the bundled IBM Plex Sans (OFL).
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+uuid = { version = "1", features = ["v4", "serde"] }
+harfrust = "0.16.2"
+ab_glyph_rasterizer = "0.1"
+
+[dev-dependencies]
+# Compares results with the Swift core (SIDEREA-232); a dev-dependency of every crate that has reference cases.
+stack-reference = { path = "../reference" }
+
+[lints]
+workspace = true

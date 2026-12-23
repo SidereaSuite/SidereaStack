@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- The release build (scripts/package-tauri.sh): Developer ID signed with the "Mac Team Direct" provisioning profile of
+	     de.kuhlmay.siderea.stack, which authorizes the restricted keys below. The viewer mirror lives in the iCloud container shared
+	     with Siderea Viewer. The same keys the Swift app was signed with (Config/SidereaStack.entitlements), but not sandboxed.
+	     scripts/install-tauri.sh signs ad hoc and leaves this file out: a restricted key without a profile stops the app from starting. -->
+	<key>com.apple.application-identifier</key>
+	<string>75QWYYP7DB.de.kuhlmay.siderea.stack</string>
+	<key>com.apple.developer.team-identifier</key>
+	<string>75QWYYP7DB</string>
+	<key>com.apple.developer.icloud-container-identifiers</key>
+	<array>
+		<string>iCloud.de.kuhlmay.siderea</string>
+	</array>
+	<key>com.apple.developer.icloud-services</key>
+	<array>
+		<string>CloudDocuments</string>
+	</array>
+	<key>com.apple.developer.ubiquity-container-identifiers</key>
+	<array>
+		<string>iCloud.de.kuhlmay.siderea</string>
+	</array>
+</dict>
+</plist>

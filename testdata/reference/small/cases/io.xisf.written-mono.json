@@ -1,0 +1,65 @@
+{
+  "format" : 1,
+  "id" : "io.xisf.written-mono",
+  "inputs" : [
+
+  ],
+  "note" : "XISFWriter output, mono, Bayer pattern, NaN and values outside 0...1, metadata",
+  "operation" : "XISFReader.read",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/io.xisf.written-mono.result.f32",
+      "height" : 16,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "date_obs" : "2026-10-24T21:13:05.123",
+        "exposure_time" : 120.5,
+        "filter" : "L-eXtreme",
+        "frame_type" : "light",
+        "gain" : 120,
+        "header_cards" : {
+          "FOCUSPOS" : "12345",
+          "TELESCOP" : "'RC8'"
+        },
+        "sensor_temperature" : -10.5
+      },
+      "name" : "result",
+      "width" : 24
+    }
+  ],
+  "parameters" : {
+    "file" : "data/io/io.xisf.written-mono.xisf",
+    "max_difference" : 0
+  },
+  "tolerance" : "measured",
+  "values" : {
+    "metadata" : {
+      "bayer_pattern" : "rggb",
+      "binning" : {
+        "x" : 2,
+        "y" : 1
+      },
+      "date_obs" : "2026-10-24T21:13:05.123",
+      "electron_gain" : 0.25,
+      "exposure_time" : 120.5,
+      "filter" : "L-eXtreme",
+      "focal_length" : 480,
+      "frame_type" : "light",
+      "gain" : 120,
+      "header_cards" : {
+        "FOCUSPOS" : "12345",
+        "TELESCOP" : "'RC8'"
+      },
+      "object_name" : "M 42",
+      "pixel_size" : 3.7599999999999998,
+      "pointing" : {
+        "dec" : -5.391111111111111,
+        "ra" : 83.822083333333325
+      },
+      "sensor_temperature" : -10.5
+    }
+  },
+  "values_tolerance" : "exact"
+}

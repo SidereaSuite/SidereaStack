@@ -1,0 +1,50 @@
+{
+  "format" : 1,
+  "id" : "module.star-recombine.a",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb",
+      "width" : 48
+    },
+    {
+      "channels" : 3,
+      "file" : "data/inputs/second.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "second",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.star-recombine",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/module.star-recombine.a.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "blend" : "add",
+    "image" : {
+      "image" : "second"
+    },
+    "strength" : 0.25
+  },
+  "tolerance" : "pointwise"
+}

@@ -1,0 +1,35 @@
+{
+  "format" : 1,
+  "id" : "module.rotate.default",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.rotate",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/module.rotate.default.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "operation" : "rotate-cw"
+  },
+  "tolerance" : "interpolation"
+}

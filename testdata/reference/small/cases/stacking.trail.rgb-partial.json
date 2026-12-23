@@ -1,0 +1,64 @@
+{
+  "format" : 1,
+  "id" : "stacking.trail.rgb-partial",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/trail-rgb-partial-image.f32",
+      "height" : 120,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "trail-rgb-partial-image",
+      "width" : 160
+    }
+  ],
+  "note" : "RGB: detected on the mean of the channels, blanked in all of them; the streak stops at its ends.",
+  "operation" : "TrailDetector.detect + maskedByTrails",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/stacking.trail.rgb-partial.masked.f32",
+      "height" : 120,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "masked",
+      "width" : 160
+    }
+  ],
+  "parameters" : {
+    "detector" : {
+      "detection_sigma" : 3,
+      "max_gap" : 3,
+      "max_trails" : 8,
+      "max_working_dimension" : 1024,
+      "min_aspect" : 15,
+      "min_fill" : 0.59999999999999998,
+      "min_length_fraction" : 0.10000000000000001,
+      "min_length_pixels" : 32
+    }
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "blanked" : 1047,
+    "trails" : [
+      {
+        "rho" : 97.283760439336461,
+        "segments" : [
+          [
+            140.52960286025558,
+            34.590245135214488,
+            20.908265295958277,
+            99.294105412800434
+          ]
+        ],
+        "theta" : 1.0749621253198358,
+        "width" : 3.5471225811442206
+      }
+    ]
+  },
+  "values_tolerance" : "measured"
+}

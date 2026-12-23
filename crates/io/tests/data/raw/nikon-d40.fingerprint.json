@@ -1,0 +1,60 @@
+{
+  "channels" : 1,
+  "height" : 2014,
+  "info_metadata" : {
+    "bayer_pattern" : "bggr",
+    "date_obs" : "2019-12-25T11:50:21",
+    "exposure_time" : 0.012500000000000001,
+    "focal_length" : 30,
+    "header_cards" : {
+      "INSTRUME" : "'Nikon D40'"
+    },
+    "iso" : 200
+  },
+  "metadata" : {
+    "bayer_pattern" : "bggr",
+    "date_obs" : "2019-12-25T11:50:21",
+    "exposure_time" : 0.012500000000000001,
+    "focal_length" : 30,
+    "header_cards" : {
+      "BLACKLVL" : "0",
+      "INSTRUME" : "'Nikon D40'",
+      "WHITELVL" : "4095"
+    },
+    "iso" : 200
+  },
+  "pixel_hash" : "45e070ab0ed8784b",
+  "samples" : [
+    [
+      0,
+      0,
+      1054764519
+    ],
+    [
+      0,
+      1,
+      1057392745
+    ],
+    [
+      1,
+      0,
+      1057527946
+    ],
+    [
+      1,
+      1,
+      1047154341
+    ],
+    [
+      1007,
+      1519,
+      1010830337
+    ],
+    [
+      2013,
+      3038,
+      1021578817
+    ]
+  ],
+  "width" : 3039
+}

@@ -1,0 +1,162 @@
+{
+  "format" : 1,
+  "id" : "stacking.results.variants",
+  "inputs" : [
+
+  ],
+  "note" : "A project with stack variants as Swift writes the manifest, and what Swift reads back from it",
+  "operation" : "FrameProject.encoded",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "manifest" : "{\n  \"frames\" : [\n\n  ],\n  \"name\" : \"Variants\",\n  \"timeZone\" : \"Europe/Berlin\",\n  \"variants\" : [\n    {\n      \"choices\" : [\n        {\n          \"kind\" : \"bias\",\n          \"master\" : \"lib-3\",\n          \"source\" : \"master\"\n        },\n        {\n          \"kind\" : \"bias\",\n          \"session\" : \"night-2026-04-20\",\n          \"source\" : \"none\"\n        },\n        {\n          \"kind\" : \"dark\",\n          \"master\" : \"project:master-dark\",\n          \"set\" : \"10.5\",\n          \"source\" : \"master\"\n        },\n        {\n          \"kind\" : \"dark\",\n          \"set\" : \"60\",\n          \"source\" : \"none\"\n        },\n        {\n          \"kind\" : \"dark\",\n          \"session\" : \"night-2026-04-20\",\n          \"set\" : \"60\",\n          \"source\" : \"none\"\n        },\n        {\n          \"from\" : \"night-2026-04-22\",\n          \"fromSet\" : \"60\",\n          \"kind\" : \"dark\",\n          \"set\" : \"300\",\n          \"source\" : \"frames\"\n        },\n        {\n          \"kind\" : \"flat\",\n          \"master\" : \"lib-flat\",\n          \"source\" : \"master\"\n        },\n        {\n          \"from\" : \"night-2026-04-21\",\n          \"kind\" : \"flat\",\n          \"session\" : \"night-2026-04-20\",\n          \"set\" : \"CL\",\n          \"source\" : \"frames\"\n        },\n        {\n          \"from\" : \"all\",\n          \"fromSet\" : \"OIII\",\n          \"kind\" : \"flat\",\n          \"set\" : \"Ha\",\n          \"source\" : \"frames\"\n        },\n        {\n          \"kind\" : \"flat\",\n          \"session\" : \"night-2026-04-21\",\n          \"set\" : \"Ha\",\n          \"source\" : \"none\"\n        }\n      ],\n      \"id\" : \"6E8D2B3A-4C1F-4E57-9A0B-1F2E3D4C5B6A\",\n      \"lightSessions\" : [\n        \"night-2026-04-20\",\n        \"night-2026-04-21\"\n      ],\n      \"name\" : \"Everything\",\n      \"stacks\" : true\n    },\n    {\n      \"id\" : \"0A1B2C3D-0000-4000-8000-000000000002\",\n      \"name\" : \"Off\"\n    },\n    {\n      \"id\" : \"0A1B2C3D-0000-4000-8000-000000000003\",\n      \"lightSessions\" : [\n\n      ],\n      \"name\" : \"No lights\"\n    },\n    {\n      \"choices\" : [\n        {\n          \"kind\" : \"flat\",\n          \"master\" : \"lib-9\",\n          \"session\" : \"night-2026-04-21\",\n          \"set\" : \"L\",\n          \"source\" : \"master\"\n        }\n      ],\n      \"id\" : \"0A1B2C3D-0000-4000-8000-000000000004\",\n      \"lightSessions\" : [\n        \"night-2026-04-21\"\n      ],\n      \"name\" : \"Only B\",\n      \"stacks\" : true\n    }\n  ],\n  \"version\" : 1\n}",
+    "variants" : [
+      {
+        "choices" : [
+          {
+            "choice" : "master",
+            "fromLabel" : null,
+            "fromSession" : null,
+            "kind" : "bias",
+            "label" : null,
+            "master" : "lib-3",
+            "session" : null
+          },
+          {
+            "choice" : "none",
+            "fromLabel" : null,
+            "fromSession" : null,
+            "kind" : "bias",
+            "label" : null,
+            "master" : null,
+            "session" : "night-2026-04-20"
+          },
+          {
+            "choice" : "master",
+            "fromLabel" : null,
+            "fromSession" : null,
+            "kind" : "dark",
+            "label" : "10.5",
+            "master" : "project:master-dark",
+            "session" : null
+          },
+          {
+            "choice" : "none",
+            "fromLabel" : null,
+            "fromSession" : null,
+            "kind" : "dark",
+            "label" : "60",
+            "master" : null,
+            "session" : null
+          },
+          {
+            "choice" : "none",
+            "fromLabel" : null,
+            "fromSession" : null,
+            "kind" : "dark",
+            "label" : "60",
+            "master" : null,
+            "session" : "night-2026-04-20"
+          },
+          {
+            "choice" : "frames",
+            "fromLabel" : "60",
+            "fromSession" : "night-2026-04-22",
+            "kind" : "dark",
+            "label" : "300",
+            "master" : null,
+            "session" : null
+          },
+          {
+            "choice" : "master",
+            "fromLabel" : null,
+            "fromSession" : null,
+            "kind" : "flat",
+            "label" : null,
+            "master" : "lib-flat",
+            "session" : null
+          },
+          {
+            "choice" : "frames",
+            "fromLabel" : null,
+            "fromSession" : "night-2026-04-21",
+            "kind" : "flat",
+            "label" : "CL",
+            "master" : null,
+            "session" : "night-2026-04-20"
+          },
+          {
+            "choice" : "frames",
+            "fromLabel" : "OIII",
+            "fromSession" : null,
+            "kind" : "flat",
+            "label" : "Ha",
+            "master" : null,
+            "session" : null
+          },
+          {
+            "choice" : "none",
+            "fromLabel" : null,
+            "fromSession" : null,
+            "kind" : "flat",
+            "label" : "Ha",
+            "master" : null,
+            "session" : "night-2026-04-21"
+          }
+        ],
+        "id" : "6E8D2B3A-4C1F-4E57-9A0B-1F2E3D4C5B6A",
+        "lightSessions" : [
+          "night-2026-04-20",
+          "night-2026-04-21"
+        ],
+        "name" : "Everything",
+        "stacks" : true
+      },
+      {
+        "choices" : [
+
+        ],
+        "id" : "0A1B2C3D-0000-4000-8000-000000000002",
+        "lightSessions" : null,
+        "name" : "Off",
+        "stacks" : false
+      },
+      {
+        "choices" : [
+
+        ],
+        "id" : "0A1B2C3D-0000-4000-8000-000000000003",
+        "lightSessions" : [
+
+        ],
+        "name" : "No lights",
+        "stacks" : false
+      },
+      {
+        "choices" : [
+          {
+            "choice" : "master",
+            "fromLabel" : null,
+            "fromSession" : null,
+            "kind" : "flat",
+            "label" : "L",
+            "master" : "lib-9",
+            "session" : "night-2026-04-21"
+          }
+        ],
+        "id" : "0A1B2C3D-0000-4000-8000-000000000004",
+        "lightSessions" : [
+          "night-2026-04-21"
+        ],
+        "name" : "Only B",
+        "stacks" : true
+      }
+    ]
+  },
+  "values_tolerance" : "exact"
+}

@@ -1,0 +1,54 @@
+{
+  "format" : 1,
+  "id" : "core.display-stretch.linked",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/edge.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "edge",
+      "width" : 48
+    }
+  ],
+  "operation" : "DisplayStretch.auto + displayComponents",
+  "outputs" : [
+    {
+      "channels" : 4,
+      "file" : "data/core.display-stretch.linked.components.f32",
+      "height" : 48,
+      "layout" : "interleaved",
+      "name" : "components",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "linked" : true,
+    "shadows_clipping" : -3,
+    "target_background" : 0.25
+  },
+  "tolerance" : "pointwise",
+  "values" : {
+    "stretch" : [
+      {
+        "highlights" : 1,
+        "midtones" : 0.10013461112976074,
+        "shadows" : 0.057848293334245682
+      },
+      {
+        "highlights" : 1,
+        "midtones" : 0.10013461112976074,
+        "shadows" : 0.057848293334245682
+      },
+      {
+        "highlights" : 1,
+        "midtones" : 0.10013461112976074,
+        "shadows" : 0.057848293334245682
+      }
+    ]
+  },
+  "values_tolerance" : "accumulation"
+}

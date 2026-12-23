@@ -1,0 +1,11 @@
+{
+  "frames" : [
+    {
+      "group" : "unsorted",
+      "path" : "@CASE@/frames/unknown-1.fits"
+    }
+  ],
+  "name" : "unsorted_only",
+  "timeZone" : "Europe/Berlin",
+  "version" : 1
+}

@@ -1,0 +1,32 @@
+{
+  "format" : 1,
+  "id" : "core.mask-overlay.red",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/painted-mask.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "name" : "painted-mask",
+      "width" : 48
+    }
+  ],
+  "operation" : "MaskOverlay",
+  "outputs" : [
+    {
+      "channels" : 4,
+      "file" : "data/core.mask-overlay.red.rgba.f32",
+      "height" : 48,
+      "layout" : "interleaved",
+      "name" : "rgba",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "blue" : 0.10000000000000001,
+    "green" : 0.20000000000000001,
+    "opacity" : 0.5,
+    "red" : 1
+  },
+  "tolerance" : "exact"
+}

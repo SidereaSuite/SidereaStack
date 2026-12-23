@@ -1,0 +1,35 @@
+{
+  "format" : 1,
+  "id" : "io.raster.tiff16-rgb",
+  "inputs" : [
+
+  ],
+  "note" : "ExportWriter tiff16: sRGB-encoded samples tagged sRGB",
+  "operation" : "ImageIOReader.read",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/io.raster.tiff16-rgb.result.f32",
+      "height" : 16,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 24
+    }
+  ],
+  "parameters" : {
+    "file" : "data/io/io.raster.tiff16-rgb.tif",
+    "max_difference" : 2.0000000000000002e-05
+  },
+  "tolerance" : "measured",
+  "values" : {
+    "metadata" : {
+      "header_cards" : {
+
+      }
+    }
+  },
+  "values_tolerance" : "exact"
+}

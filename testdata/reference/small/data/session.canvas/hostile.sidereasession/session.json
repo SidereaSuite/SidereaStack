@@ -1,0 +1,10 @@
+{"version": 1, "activeID": "00000000-0000-0000-0000-000000000004", "desktopCount": 99, "activeDesktop": 50,
+ "desktopNames": ["One", "", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven"], "activeStep": "stack", "windows": [
+  {"window": {"id": "00000000-0000-0000-0000-000000000001", "frame": {"x": 1e9, "y": -1e9, "width": 5, "height": 1e12}, "state": "maximized", "isMinimized": false},
+   "view": {"magnification": 5000, "isFit": false, "centerX": 3, "centerY": -2}, "folder": "windows/ok-0.sidereaedit", "desktop": 2},
+  {"window": {"id": "00000000-0000-0000-0000-000000000002", "frame": {"x": 0, "y": 0, "width": 300, "height": 200}, "state": "normal", "isMinimized": false},
+   "view": {"magnification": -1, "isFit": false, "centerX": 0.5, "centerY": 0.5}, "folder": "../escape.sidereaedit", "desktop": 1},
+  {"window": {"id": "00000000-0000-0000-0000-000000000003", "frame": {"x": 0, "y": 0, "width": 300, "height": 200}, "state": "normal", "isMinimized": false},
+   "view": {"magnification": 0, "isFit": false, "centerX": 0.5, "centerY": 0.5}, "folder": "/etc/passwd", "desktop": -2},
+  {"window": {"id": "00000000-0000-0000-0000-000000000004", "frame": {"x": -5, "y": 7, "width": 300, "height": 200}, "state": "normal", "isMinimized": false},
+   "view": {"magnification": 1000.5, "isFit": false, "centerX": 0.5, "centerY": 0.5}, "title": "Late", "folder": "windows/ok-3.sidereaedit", "desktop": 12}]}

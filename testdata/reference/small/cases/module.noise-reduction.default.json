@@ -1,0 +1,37 @@
+{
+  "format" : 1,
+  "id" : "module.noise-reduction.default",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.noise-reduction",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/module.noise-reduction.default.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "layers" : 4,
+    "strength" : 0.5,
+    "target" : "all"
+  },
+  "tolerance" : "convolution"
+}

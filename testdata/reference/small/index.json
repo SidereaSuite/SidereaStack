@@ -1,0 +1,1336 @@
+{
+  "cases" : [
+    {
+      "file" : "cases/app.export.histogram-stretch.a.json",
+      "id" : "app.export.histogram-stretch.a",
+      "operation" : "builtin.histogram-stretch"
+    },
+    {
+      "file" : "cases/app.export.histogram-stretch.b.json",
+      "id" : "app.export.histogram-stretch.b",
+      "operation" : "builtin.histogram-stretch"
+    },
+    {
+      "file" : "cases/astrometry.catalog.cone.orion.json",
+      "id" : "astrometry.catalog.cone.orion",
+      "operation" : "StarCatalog.stars(inConeAround:)"
+    },
+    {
+      "file" : "cases/astrometry.catalog.cone.pole.json",
+      "id" : "astrometry.catalog.cone.pole",
+      "operation" : "StarCatalog.stars(inConeAround:)"
+    },
+    {
+      "file" : "cases/astrometry.catalog.cone.ra-zero.json",
+      "id" : "astrometry.catalog.cone.ra-zero",
+      "operation" : "StarCatalog.stars(inConeAround:)"
+    },
+    {
+      "file" : "cases/astrometry.catalog.cone.south.json",
+      "id" : "astrometry.catalog.cone.south",
+      "operation" : "StarCatalog.stars(inConeAround:)"
+    },
+    {
+      "file" : "cases/astrometry.catalog.cone.wide.json",
+      "id" : "astrometry.catalog.cone.wide",
+      "operation" : "StarCatalog.stars(inConeAround:)"
+    },
+    {
+      "file" : "cases/astrometry.catalog.deepsky.json",
+      "id" : "astrometry.catalog.deepsky",
+      "operation" : "DeepSkyCatalog.objects(inConeAround:)"
+    },
+    {
+      "file" : "cases/astrometry.catalog.info.json",
+      "id" : "astrometry.catalog.info",
+      "operation" : "StarCatalog.info"
+    },
+    {
+      "file" : "cases/astrometry.catalog.namedstars.json",
+      "id" : "astrometry.catalog.namedstars",
+      "operation" : "NamedStarCatalog.stars(inConeAround:)"
+    },
+    {
+      "file" : "cases/astrometry.colors.cone.orion.json",
+      "id" : "astrometry.colors.cone.orion",
+      "operation" : "StarColorCatalog.stars(inConeAround:)"
+    },
+    {
+      "file" : "cases/astrometry.colors.cone.ra-zero.json",
+      "id" : "astrometry.colors.cone.ra-zero",
+      "operation" : "StarColorCatalog.stars(inConeAround:)"
+    },
+    {
+      "file" : "cases/astrometry.colors.info.json",
+      "id" : "astrometry.colors.info",
+      "operation" : "StarColorCatalog.info"
+    },
+    {
+      "file" : "cases/astrometry.colors.temperature.json",
+      "id" : "astrometry.colors.temperature",
+      "operation" : "TychoColorTemperature.kelvin"
+    },
+    {
+      "file" : "cases/astrometry.constellation.b1950.json",
+      "id" : "astrometry.constellation.b1950",
+      "operation" : "ConstellationCatalog.constellation(containing:equinoxJulianDay:)"
+    },
+    {
+      "file" : "cases/astrometry.constellation.lookup.json",
+      "id" : "astrometry.constellation.lookup",
+      "operation" : "ConstellationCatalog.constellation(containing:)"
+    },
+    {
+      "file" : "cases/astrometry.overlay.andromeda.json",
+      "id" : "astrometry.overlay.andromeda",
+      "operation" : "SkyOverlay.make"
+    },
+    {
+      "file" : "cases/astrometry.overlay.orion.json",
+      "id" : "astrometry.overlay.orion",
+      "operation" : "SkyOverlay.make"
+    },
+    {
+      "file" : "cases/astrometry.overlay.orion-mirrored-de.json",
+      "id" : "astrometry.overlay.orion-mirrored-de",
+      "operation" : "SkyOverlay.make"
+    },
+    {
+      "file" : "cases/astrometry.overlay.pole.json",
+      "id" : "astrometry.overlay.pole",
+      "operation" : "SkyOverlay.make"
+    },
+    {
+      "file" : "cases/astrometry.solve.no-hints.json",
+      "id" : "astrometry.solve.no-hints",
+      "operation" : "PlateSolver.solve"
+    },
+    {
+      "file" : "cases/astrometry.solve.one-degree.json",
+      "id" : "astrometry.solve.one-degree",
+      "operation" : "PlateSolver.solve"
+    },
+    {
+      "file" : "cases/astrometry.solve.orion-blind-scale.json",
+      "id" : "astrometry.solve.orion-blind-scale",
+      "operation" : "PlateSolver.solve"
+    },
+    {
+      "file" : "cases/astrometry.solve.orion-hinted.json",
+      "id" : "astrometry.solve.orion-hinted",
+      "operation" : "PlateSolver.solve"
+    },
+    {
+      "file" : "cases/astrometry.solve.orion-mirrored.json",
+      "id" : "astrometry.solve.orion-mirrored",
+      "operation" : "PlateSolver.solve"
+    },
+    {
+      "file" : "cases/astrometry.solve.pole.json",
+      "id" : "astrometry.solve.pole",
+      "operation" : "PlateSolver.solve"
+    },
+    {
+      "file" : "cases/astrometry.solve.ra-zero.json",
+      "id" : "astrometry.solve.ra-zero",
+      "operation" : "PlateSolver.solve"
+    },
+    {
+      "file" : "cases/astrometry.solve.sip.json",
+      "id" : "astrometry.solve.sip",
+      "operation" : "PlateSolver.solve"
+    },
+    {
+      "file" : "cases/astrometry.solve.sip-off.json",
+      "id" : "astrometry.solve.sip-off",
+      "operation" : "PlateSolver.solve"
+    },
+    {
+      "file" : "cases/astrometry.solve.wide-field.json",
+      "id" : "astrometry.solve.wide-field",
+      "operation" : "PlateSolver.solve"
+    },
+    {
+      "file" : "cases/astrometry.solve.wrong-pointing.json",
+      "id" : "astrometry.solve.wrong-pointing",
+      "operation" : "PlateSolver.solve"
+    },
+    {
+      "file" : "cases/astrometry.solve.wrong-pointing-no-fallback.json",
+      "id" : "astrometry.solve.wrong-pointing-no-fallback",
+      "operation" : "PlateSolver.solve"
+    },
+    {
+      "file" : "cases/astrometry.unsolvable.five-stars.json",
+      "id" : "astrometry.unsolvable.five-stars",
+      "operation" : "PlateSolver.solve"
+    },
+    {
+      "file" : "cases/astrometry.unsolvable.half-degree.json",
+      "id" : "astrometry.unsolvable.half-degree",
+      "operation" : "PlateSolver.solve"
+    },
+    {
+      "file" : "cases/astrometry.unsolvable.noise.json",
+      "id" : "astrometry.unsolvable.noise",
+      "operation" : "PlateSolver.solve"
+    },
+    {
+      "file" : "cases/core.channel-statistics.edge.json",
+      "id" : "core.channel-statistics.edge",
+      "operation" : "channelStatistics"
+    },
+    {
+      "file" : "cases/core.channel-statistics.mono.json",
+      "id" : "core.channel-statistics.mono",
+      "operation" : "channelStatistics"
+    },
+    {
+      "file" : "cases/core.debayer.bggr.json",
+      "id" : "core.debayer.bggr",
+      "operation" : "debayered"
+    },
+    {
+      "file" : "cases/core.debayer.gbrg.json",
+      "id" : "core.debayer.gbrg",
+      "operation" : "debayered"
+    },
+    {
+      "file" : "cases/core.debayer.grbg.json",
+      "id" : "core.debayer.grbg",
+      "operation" : "debayered"
+    },
+    {
+      "file" : "cases/core.debayer.rggb.json",
+      "id" : "core.debayer.rggb",
+      "operation" : "debayered"
+    },
+    {
+      "file" : "cases/core.display-components.unstretched.json",
+      "id" : "core.display-components.unstretched",
+      "operation" : "displayComponents"
+    },
+    {
+      "file" : "cases/core.display-stretch.linked.json",
+      "id" : "core.display-stretch.linked",
+      "operation" : "DisplayStretch.auto + displayComponents"
+    },
+    {
+      "file" : "cases/core.display-stretch.unlinked.json",
+      "id" : "core.display-stretch.unlinked",
+      "operation" : "DisplayStretch.auto + displayComponents"
+    },
+    {
+      "file" : "cases/core.distance-transform.cap-100.json",
+      "id" : "core.distance-transform.cap-100",
+      "operation" : "DistanceTransform.edgeDistance"
+    },
+    {
+      "file" : "cases/core.distance-transform.cap-6.json",
+      "id" : "core.distance-transform.cap-6",
+      "operation" : "DistanceTransform.edgeDistance"
+    },
+    {
+      "file" : "cases/core.gaussian-blur.sigma-0.8.json",
+      "id" : "core.gaussian-blur.sigma-0.8",
+      "operation" : "gaussianBlurred"
+    },
+    {
+      "file" : "cases/core.gaussian-blur.sigma-2.0.json",
+      "id" : "core.gaussian-blur.sigma-2.0",
+      "operation" : "gaussianBlurred"
+    },
+    {
+      "file" : "cases/core.gaussian-blur.sigma-5.0.json",
+      "id" : "core.gaussian-blur.sigma-5.0",
+      "operation" : "gaussianBlurred"
+    },
+    {
+      "file" : "cases/core.histogram.bins-1024.json",
+      "id" : "core.histogram.bins-1024",
+      "operation" : "histogram"
+    },
+    {
+      "file" : "cases/core.histogram.bins-256.json",
+      "id" : "core.histogram.bins-256",
+      "operation" : "histogram"
+    },
+    {
+      "file" : "cases/core.histogram.bins-7.json",
+      "id" : "core.histogram.bins-7",
+      "operation" : "histogram"
+    },
+    {
+      "file" : "cases/core.mask-overlay.red.json",
+      "id" : "core.mask-overlay.red",
+      "operation" : "MaskOverlay"
+    },
+    {
+      "file" : "cases/core.paint-stroke.paint-and-erase.json",
+      "id" : "core.paint-stroke.paint-and-erase",
+      "operation" : "PaintStroke.add"
+    },
+    {
+      "file" : "cases/core.painted-mask.resampled-down.json",
+      "id" : "core.painted-mask.resampled-down",
+      "operation" : "PaintedMask.resampled"
+    },
+    {
+      "file" : "cases/core.painted-mask.resampled-up.json",
+      "id" : "core.painted-mask.resampled-up",
+      "operation" : "PaintedMask.resampled"
+    },
+    {
+      "file" : "cases/core.resample.bilinear.json",
+      "id" : "core.resample.bilinear",
+      "operation" : "resampled"
+    },
+    {
+      "file" : "cases/core.resample.integer-shift.json",
+      "id" : "core.resample.integer-shift",
+      "operation" : "resampled"
+    },
+    {
+      "file" : "cases/core.resample.lanczos3.json",
+      "id" : "core.resample.lanczos3",
+      "operation" : "resampled"
+    },
+    {
+      "file" : "cases/core.resample.upscale-clamped.json",
+      "id" : "core.resample.upscale-clamped",
+      "operation" : "resampled"
+    },
+    {
+      "file" : "cases/core.star-detection.default.json",
+      "id" : "core.star-detection.default",
+      "operation" : "StarDetector.detect"
+    },
+    {
+      "file" : "cases/core.star-detection.rgb.json",
+      "id" : "core.star-detection.rgb",
+      "operation" : "StarDetector.detect"
+    },
+    {
+      "file" : "cases/core.star-detection.sensitive.json",
+      "id" : "core.star-detection.sensitive",
+      "operation" : "StarDetector.detect"
+    },
+    {
+      "file" : "cases/core.step-mask.outside-painted.json",
+      "id" : "core.step-mask.outside-painted",
+      "operation" : "StepMask.plane"
+    },
+    {
+      "file" : "cases/core.step-mask.outside-stars.json",
+      "id" : "core.step-mask.outside-stars",
+      "operation" : "StepMask.plane"
+    },
+    {
+      "file" : "cases/core.step-mask.painted.json",
+      "id" : "core.step-mask.painted",
+      "operation" : "StepMask.plane"
+    },
+    {
+      "file" : "cases/core.step-mask.stars.json",
+      "id" : "core.step-mask.stars",
+      "operation" : "StepMask.plane"
+    },
+    {
+      "file" : "cases/core.step-mask.stars-wide.json",
+      "id" : "core.step-mask.stars-wide",
+      "operation" : "StepMask.plane"
+    },
+    {
+      "file" : "cases/io.fits.bitpix-64-rgb.json",
+      "id" : "io.fits.bitpix-64-rgb",
+      "operation" : "FITSReader.read"
+    },
+    {
+      "file" : "cases/io.fits.bitpix16-scaled-topdown.json",
+      "id" : "io.fits.bitpix16-scaled-topdown",
+      "operation" : "FITSReader.read"
+    },
+    {
+      "file" : "cases/io.fits.bitpix16-unsigned-rgb.json",
+      "id" : "io.fits.bitpix16-unsigned-rgb",
+      "operation" : "FITSReader.read"
+    },
+    {
+      "file" : "cases/io.fits.bitpix32-unsigned-mono.json",
+      "id" : "io.fits.bitpix32-unsigned-mono",
+      "operation" : "FITSReader.read"
+    },
+    {
+      "file" : "cases/io.fits.bitpix8-mono.json",
+      "id" : "io.fits.bitpix8-mono",
+      "operation" : "FITSReader.read"
+    },
+    {
+      "file" : "cases/io.fits.header-spellings.json",
+      "id" : "io.fits.header-spellings",
+      "operation" : "FITSReader.read"
+    },
+    {
+      "file" : "cases/io.fits.written-mono-float32.json",
+      "id" : "io.fits.written-mono-float32",
+      "operation" : "FITSReader.read"
+    },
+    {
+      "file" : "cases/io.fits.written-rgb-float32.json",
+      "id" : "io.fits.written-rgb-float32",
+      "operation" : "FITSReader.read"
+    },
+    {
+      "file" : "cases/io.painted-mask.blank.json",
+      "id" : "io.painted-mask.blank",
+      "operation" : "PaintedMaskCodec"
+    },
+    {
+      "file" : "cases/io.painted-mask.long-runs.json",
+      "id" : "io.painted-mask.long-runs",
+      "operation" : "PaintedMaskCodec"
+    },
+    {
+      "file" : "cases/io.painted-mask.painted.json",
+      "id" : "io.painted-mask.painted",
+      "operation" : "PaintedMaskCodec"
+    },
+    {
+      "file" : "cases/io.raster.float-tiff-mono.json",
+      "id" : "io.raster.float-tiff-mono",
+      "operation" : "ImageIOReader.read"
+    },
+    {
+      "file" : "cases/io.raster.float-tiff-rgb.json",
+      "id" : "io.raster.float-tiff-rgb",
+      "operation" : "ImageIOReader.read"
+    },
+    {
+      "file" : "cases/io.raster.jpeg8-mono.json",
+      "id" : "io.raster.jpeg8-mono",
+      "operation" : "ImageIOReader.read"
+    },
+    {
+      "file" : "cases/io.raster.jpeg8-rgb.json",
+      "id" : "io.raster.jpeg8-rgb",
+      "operation" : "ImageIOReader.read"
+    },
+    {
+      "file" : "cases/io.raster.linear-png-mono.json",
+      "id" : "io.raster.linear-png-mono",
+      "operation" : "ImageIOReader.read"
+    },
+    {
+      "file" : "cases/io.raster.linear-png-rgb.json",
+      "id" : "io.raster.linear-png-rgb",
+      "operation" : "ImageIOReader.read"
+    },
+    {
+      "file" : "cases/io.raster.png16-mono.json",
+      "id" : "io.raster.png16-mono",
+      "operation" : "ImageIOReader.read"
+    },
+    {
+      "file" : "cases/io.raster.png16-rgb.json",
+      "id" : "io.raster.png16-rgb",
+      "operation" : "ImageIOReader.read"
+    },
+    {
+      "file" : "cases/io.raster.tiff16-mono.json",
+      "id" : "io.raster.tiff16-mono",
+      "operation" : "ImageIOReader.read"
+    },
+    {
+      "file" : "cases/io.raster.tiff16-rgb.json",
+      "id" : "io.raster.tiff16-rgb",
+      "operation" : "ImageIOReader.read"
+    },
+    {
+      "file" : "cases/io.xisf.uint16-mono.json",
+      "id" : "io.xisf.uint16-mono",
+      "operation" : "XISFReader.read"
+    },
+    {
+      "file" : "cases/io.xisf.uint8-rgb.json",
+      "id" : "io.xisf.uint8-rgb",
+      "operation" : "XISFReader.read"
+    },
+    {
+      "file" : "cases/io.xisf.written-mono.json",
+      "id" : "io.xisf.written-mono",
+      "operation" : "XISFReader.read"
+    },
+    {
+      "file" : "cases/io.xisf.written-rgb.json",
+      "id" : "io.xisf.written-rgb",
+      "operation" : "XISFReader.read"
+    },
+    {
+      "file" : "cases/module.arcsinh-stretch.a.json",
+      "id" : "module.arcsinh-stretch.a",
+      "operation" : "builtin.arcsinh-stretch"
+    },
+    {
+      "file" : "cases/module.arcsinh-stretch.b.json",
+      "id" : "module.arcsinh-stretch.b",
+      "operation" : "builtin.arcsinh-stretch"
+    },
+    {
+      "file" : "cases/module.arcsinh-stretch.default.json",
+      "id" : "module.arcsinh-stretch.default",
+      "operation" : "builtin.arcsinh-stretch"
+    },
+    {
+      "file" : "cases/module.arcsinh-stretch.mono-a.json",
+      "id" : "module.arcsinh-stretch.mono-a",
+      "operation" : "builtin.arcsinh-stretch"
+    },
+    {
+      "file" : "cases/module.arcsinh-stretch.mono-b.json",
+      "id" : "module.arcsinh-stretch.mono-b",
+      "operation" : "builtin.arcsinh-stretch"
+    },
+    {
+      "file" : "cases/module.arcsinh-stretch.mono-default.json",
+      "id" : "module.arcsinh-stretch.mono-default",
+      "operation" : "builtin.arcsinh-stretch"
+    },
+    {
+      "file" : "cases/module.background-neutralization.a.json",
+      "id" : "module.background-neutralization.a",
+      "operation" : "builtin.background-neutralization"
+    },
+    {
+      "file" : "cases/module.background-neutralization.b.json",
+      "id" : "module.background-neutralization.b",
+      "operation" : "builtin.background-neutralization"
+    },
+    {
+      "file" : "cases/module.background-neutralization.default.json",
+      "id" : "module.background-neutralization.default",
+      "operation" : "builtin.background-neutralization"
+    },
+    {
+      "file" : "cases/module.channel-shift.a.json",
+      "id" : "module.channel-shift.a",
+      "operation" : "builtin.channel-shift"
+    },
+    {
+      "file" : "cases/module.channel-shift.b.json",
+      "id" : "module.channel-shift.b",
+      "operation" : "builtin.channel-shift"
+    },
+    {
+      "file" : "cases/module.channel-shift.default.json",
+      "id" : "module.channel-shift.default",
+      "operation" : "builtin.channel-shift"
+    },
+    {
+      "file" : "cases/module.color-calibration.a.json",
+      "id" : "module.color-calibration.a",
+      "operation" : "builtin.color-calibration"
+    },
+    {
+      "file" : "cases/module.color-calibration.b.json",
+      "id" : "module.color-calibration.b",
+      "operation" : "builtin.color-calibration"
+    },
+    {
+      "file" : "cases/module.color-calibration.catalog.json",
+      "id" : "module.color-calibration.catalog",
+      "operation" : "builtin.color-calibration"
+    },
+    {
+      "file" : "cases/module.color-calibration.catalog-automatic.json",
+      "id" : "module.color-calibration.catalog-automatic",
+      "operation" : "builtin.color-calibration"
+    },
+    {
+      "file" : "cases/module.color-calibration.default.json",
+      "id" : "module.color-calibration.default",
+      "operation" : "builtin.color-calibration"
+    },
+    {
+      "file" : "cases/module.crop.a.json",
+      "id" : "module.crop.a",
+      "operation" : "builtin.crop"
+    },
+    {
+      "file" : "cases/module.crop.b.json",
+      "id" : "module.crop.b",
+      "operation" : "builtin.crop"
+    },
+    {
+      "file" : "cases/module.crop.default.json",
+      "id" : "module.crop.default",
+      "operation" : "builtin.crop"
+    },
+    {
+      "file" : "cases/module.crop.mono-a.json",
+      "id" : "module.crop.mono-a",
+      "operation" : "builtin.crop"
+    },
+    {
+      "file" : "cases/module.crop.mono-b.json",
+      "id" : "module.crop.mono-b",
+      "operation" : "builtin.crop"
+    },
+    {
+      "file" : "cases/module.crop.mono-default.json",
+      "id" : "module.crop.mono-default",
+      "operation" : "builtin.crop"
+    },
+    {
+      "file" : "cases/module.curves.a.json",
+      "id" : "module.curves.a",
+      "operation" : "builtin.curves"
+    },
+    {
+      "file" : "cases/module.curves.b.json",
+      "id" : "module.curves.b",
+      "operation" : "builtin.curves"
+    },
+    {
+      "file" : "cases/module.curves.default.json",
+      "id" : "module.curves.default",
+      "operation" : "builtin.curves"
+    },
+    {
+      "file" : "cases/module.curves.mono-a.json",
+      "id" : "module.curves.mono-a",
+      "operation" : "builtin.curves"
+    },
+    {
+      "file" : "cases/module.curves.mono-b.json",
+      "id" : "module.curves.mono-b",
+      "operation" : "builtin.curves"
+    },
+    {
+      "file" : "cases/module.curves.mono-default.json",
+      "id" : "module.curves.mono-default",
+      "operation" : "builtin.curves"
+    },
+    {
+      "file" : "cases/module.debayer.a.json",
+      "id" : "module.debayer.a",
+      "operation" : "builtin.debayer"
+    },
+    {
+      "file" : "cases/module.debayer.b.json",
+      "id" : "module.debayer.b",
+      "operation" : "builtin.debayer"
+    },
+    {
+      "file" : "cases/module.debayer.default.json",
+      "id" : "module.debayer.default",
+      "operation" : "builtin.debayer"
+    },
+    {
+      "file" : "cases/module.deconvolution.a.json",
+      "id" : "module.deconvolution.a",
+      "operation" : "builtin.deconvolution"
+    },
+    {
+      "file" : "cases/module.deconvolution.b.json",
+      "id" : "module.deconvolution.b",
+      "operation" : "builtin.deconvolution"
+    },
+    {
+      "file" : "cases/module.deconvolution.default.json",
+      "id" : "module.deconvolution.default",
+      "operation" : "builtin.deconvolution"
+    },
+    {
+      "file" : "cases/module.deconvolution.mono-a.json",
+      "id" : "module.deconvolution.mono-a",
+      "operation" : "builtin.deconvolution"
+    },
+    {
+      "file" : "cases/module.deconvolution.mono-b.json",
+      "id" : "module.deconvolution.mono-b",
+      "operation" : "builtin.deconvolution"
+    },
+    {
+      "file" : "cases/module.deconvolution.mono-default.json",
+      "id" : "module.deconvolution.mono-default",
+      "operation" : "builtin.deconvolution"
+    },
+    {
+      "file" : "cases/module.gradient-removal.a.json",
+      "id" : "module.gradient-removal.a",
+      "operation" : "builtin.gradient-removal"
+    },
+    {
+      "file" : "cases/module.gradient-removal.b.json",
+      "id" : "module.gradient-removal.b",
+      "operation" : "builtin.gradient-removal"
+    },
+    {
+      "file" : "cases/module.gradient-removal.default.json",
+      "id" : "module.gradient-removal.default",
+      "operation" : "builtin.gradient-removal"
+    },
+    {
+      "file" : "cases/module.gradient-removal.mono-a.json",
+      "id" : "module.gradient-removal.mono-a",
+      "operation" : "builtin.gradient-removal"
+    },
+    {
+      "file" : "cases/module.gradient-removal.mono-b.json",
+      "id" : "module.gradient-removal.mono-b",
+      "operation" : "builtin.gradient-removal"
+    },
+    {
+      "file" : "cases/module.gradient-removal.mono-default.json",
+      "id" : "module.gradient-removal.mono-default",
+      "operation" : "builtin.gradient-removal"
+    },
+    {
+      "file" : "cases/module.green-removal.a.json",
+      "id" : "module.green-removal.a",
+      "operation" : "builtin.green-removal"
+    },
+    {
+      "file" : "cases/module.green-removal.b.json",
+      "id" : "module.green-removal.b",
+      "operation" : "builtin.green-removal"
+    },
+    {
+      "file" : "cases/module.green-removal.default.json",
+      "id" : "module.green-removal.default",
+      "operation" : "builtin.green-removal"
+    },
+    {
+      "file" : "cases/module.histogram-stretch.a.json",
+      "id" : "module.histogram-stretch.a",
+      "operation" : "builtin.histogram-stretch"
+    },
+    {
+      "file" : "cases/module.histogram-stretch.b.json",
+      "id" : "module.histogram-stretch.b",
+      "operation" : "builtin.histogram-stretch"
+    },
+    {
+      "file" : "cases/module.histogram-stretch.default.json",
+      "id" : "module.histogram-stretch.default",
+      "operation" : "builtin.histogram-stretch"
+    },
+    {
+      "file" : "cases/module.invert.default.json",
+      "id" : "module.invert.default",
+      "operation" : "builtin.invert"
+    },
+    {
+      "file" : "cases/module.invert.mono-default.json",
+      "id" : "module.invert.mono-default",
+      "operation" : "builtin.invert"
+    },
+    {
+      "file" : "cases/module.luminance-combine.a.json",
+      "id" : "module.luminance-combine.a",
+      "operation" : "builtin.luminance-combine"
+    },
+    {
+      "file" : "cases/module.luminance-combine.b.json",
+      "id" : "module.luminance-combine.b",
+      "operation" : "builtin.luminance-combine"
+    },
+    {
+      "file" : "cases/module.luminance-combine.default.json",
+      "id" : "module.luminance-combine.default",
+      "operation" : "builtin.luminance-combine"
+    },
+    {
+      "file" : "cases/module.luminance-combine.mono-a.json",
+      "id" : "module.luminance-combine.mono-a",
+      "operation" : "builtin.luminance-combine"
+    },
+    {
+      "file" : "cases/module.luminance-combine.mono-b.json",
+      "id" : "module.luminance-combine.mono-b",
+      "operation" : "builtin.luminance-combine"
+    },
+    {
+      "file" : "cases/module.noise-reduction.a.json",
+      "id" : "module.noise-reduction.a",
+      "operation" : "builtin.noise-reduction"
+    },
+    {
+      "file" : "cases/module.noise-reduction.b.json",
+      "id" : "module.noise-reduction.b",
+      "operation" : "builtin.noise-reduction"
+    },
+    {
+      "file" : "cases/module.noise-reduction.default.json",
+      "id" : "module.noise-reduction.default",
+      "operation" : "builtin.noise-reduction"
+    },
+    {
+      "file" : "cases/module.noise-reduction.mono-a.json",
+      "id" : "module.noise-reduction.mono-a",
+      "operation" : "builtin.noise-reduction"
+    },
+    {
+      "file" : "cases/module.noise-reduction.mono-default.json",
+      "id" : "module.noise-reduction.mono-default",
+      "operation" : "builtin.noise-reduction"
+    },
+    {
+      "file" : "cases/module.remove-stars.a.json",
+      "id" : "module.remove-stars.a",
+      "operation" : "builtin.remove-stars"
+    },
+    {
+      "file" : "cases/module.remove-stars.b.json",
+      "id" : "module.remove-stars.b",
+      "operation" : "builtin.remove-stars"
+    },
+    {
+      "file" : "cases/module.remove-stars.default.json",
+      "id" : "module.remove-stars.default",
+      "operation" : "builtin.remove-stars"
+    },
+    {
+      "file" : "cases/module.remove-stars.mono-a.json",
+      "id" : "module.remove-stars.mono-a",
+      "operation" : "builtin.remove-stars"
+    },
+    {
+      "file" : "cases/module.remove-stars.mono-b.json",
+      "id" : "module.remove-stars.mono-b",
+      "operation" : "builtin.remove-stars"
+    },
+    {
+      "file" : "cases/module.remove-stars.mono-default.json",
+      "id" : "module.remove-stars.mono-default",
+      "operation" : "builtin.remove-stars"
+    },
+    {
+      "file" : "cases/module.resample.a.json",
+      "id" : "module.resample.a",
+      "operation" : "builtin.resample"
+    },
+    {
+      "file" : "cases/module.resample.b.json",
+      "id" : "module.resample.b",
+      "operation" : "builtin.resample"
+    },
+    {
+      "file" : "cases/module.resample.default.json",
+      "id" : "module.resample.default",
+      "operation" : "builtin.resample"
+    },
+    {
+      "file" : "cases/module.resample.mono-a.json",
+      "id" : "module.resample.mono-a",
+      "operation" : "builtin.resample"
+    },
+    {
+      "file" : "cases/module.resample.mono-b.json",
+      "id" : "module.resample.mono-b",
+      "operation" : "builtin.resample"
+    },
+    {
+      "file" : "cases/module.resample.mono-default.json",
+      "id" : "module.resample.mono-default",
+      "operation" : "builtin.resample"
+    },
+    {
+      "file" : "cases/module.rotate.a.json",
+      "id" : "module.rotate.a",
+      "operation" : "builtin.rotate"
+    },
+    {
+      "file" : "cases/module.rotate.b.json",
+      "id" : "module.rotate.b",
+      "operation" : "builtin.rotate"
+    },
+    {
+      "file" : "cases/module.rotate.default.json",
+      "id" : "module.rotate.default",
+      "operation" : "builtin.rotate"
+    },
+    {
+      "file" : "cases/module.rotate.mono-a.json",
+      "id" : "module.rotate.mono-a",
+      "operation" : "builtin.rotate"
+    },
+    {
+      "file" : "cases/module.rotate.mono-b.json",
+      "id" : "module.rotate.mono-b",
+      "operation" : "builtin.rotate"
+    },
+    {
+      "file" : "cases/module.rotate.mono-default.json",
+      "id" : "module.rotate.mono-default",
+      "operation" : "builtin.rotate"
+    },
+    {
+      "file" : "cases/module.saturation.a.json",
+      "id" : "module.saturation.a",
+      "operation" : "builtin.saturation"
+    },
+    {
+      "file" : "cases/module.saturation.b.json",
+      "id" : "module.saturation.b",
+      "operation" : "builtin.saturation"
+    },
+    {
+      "file" : "cases/module.saturation.default.json",
+      "id" : "module.saturation.default",
+      "operation" : "builtin.saturation"
+    },
+    {
+      "file" : "cases/module.star-recombine.a.json",
+      "id" : "module.star-recombine.a",
+      "operation" : "builtin.star-recombine"
+    },
+    {
+      "file" : "cases/module.star-recombine.b.json",
+      "id" : "module.star-recombine.b",
+      "operation" : "builtin.star-recombine"
+    },
+    {
+      "file" : "cases/module.star-recombine.default.json",
+      "id" : "module.star-recombine.default",
+      "operation" : "builtin.star-recombine"
+    },
+    {
+      "file" : "cases/module.star-recombine.mono-a.json",
+      "id" : "module.star-recombine.mono-a",
+      "operation" : "builtin.star-recombine"
+    },
+    {
+      "file" : "cases/module.star-recombine.mono-b.json",
+      "id" : "module.star-recombine.mono-b",
+      "operation" : "builtin.star-recombine"
+    },
+    {
+      "file" : "cases/module.star-recombine.mono-default.json",
+      "id" : "module.star-recombine.mono-default",
+      "operation" : "builtin.star-recombine"
+    },
+    {
+      "file" : "cases/module.star-reduction.a.json",
+      "id" : "module.star-reduction.a",
+      "operation" : "builtin.star-reduction"
+    },
+    {
+      "file" : "cases/module.star-reduction.b.json",
+      "id" : "module.star-reduction.b",
+      "operation" : "builtin.star-reduction"
+    },
+    {
+      "file" : "cases/module.star-reduction.default.json",
+      "id" : "module.star-reduction.default",
+      "operation" : "builtin.star-reduction"
+    },
+    {
+      "file" : "cases/module.star-reduction.mono-a.json",
+      "id" : "module.star-reduction.mono-a",
+      "operation" : "builtin.star-reduction"
+    },
+    {
+      "file" : "cases/module.star-reduction.mono-b.json",
+      "id" : "module.star-reduction.mono-b",
+      "operation" : "builtin.star-reduction"
+    },
+    {
+      "file" : "cases/module.star-reduction.mono-default.json",
+      "id" : "module.star-reduction.mono-default",
+      "operation" : "builtin.star-reduction"
+    },
+    {
+      "file" : "cases/module.unsharp-mask.a.json",
+      "id" : "module.unsharp-mask.a",
+      "operation" : "builtin.unsharp-mask"
+    },
+    {
+      "file" : "cases/module.unsharp-mask.b.json",
+      "id" : "module.unsharp-mask.b",
+      "operation" : "builtin.unsharp-mask"
+    },
+    {
+      "file" : "cases/module.unsharp-mask.default.json",
+      "id" : "module.unsharp-mask.default",
+      "operation" : "builtin.unsharp-mask"
+    },
+    {
+      "file" : "cases/module.unsharp-mask.mono-a.json",
+      "id" : "module.unsharp-mask.mono-a",
+      "operation" : "builtin.unsharp-mask"
+    },
+    {
+      "file" : "cases/module.unsharp-mask.mono-b.json",
+      "id" : "module.unsharp-mask.mono-b",
+      "operation" : "builtin.unsharp-mask"
+    },
+    {
+      "file" : "cases/module.unsharp-mask.mono-default.json",
+      "id" : "module.unsharp-mask.mono-default",
+      "operation" : "builtin.unsharp-mask"
+    },
+    {
+      "file" : "cases/module.unsharp-mask.step-mask-outside-stars.json",
+      "id" : "module.unsharp-mask.step-mask-outside-stars",
+      "operation" : "apply(mask)"
+    },
+    {
+      "file" : "cases/module.unsharp-mask.step-mask-stars.json",
+      "id" : "module.unsharp-mask.step-mask-stars",
+      "operation" : "apply(mask)"
+    },
+    {
+      "file" : "cases/session.canvas.desktops.json",
+      "id" : "session.canvas.desktops",
+      "operation" : "session.canvas.desktops"
+    },
+    {
+      "file" : "cases/session.canvas.layout.json",
+      "id" : "session.canvas.layout",
+      "operation" : "session.canvas.layout"
+    },
+    {
+      "file" : "cases/session.canvas.restore-order.json",
+      "id" : "session.canvas.restore-order",
+      "operation" : "session.canvas.restore-order"
+    },
+    {
+      "file" : "cases/session.canvas.session-file.json",
+      "id" : "session.canvas.session-file",
+      "operation" : "session.canvas.session-file"
+    },
+    {
+      "file" : "cases/session.canvas.session-file-edge.json",
+      "id" : "session.canvas.session-file-edge",
+      "operation" : "session.canvas.session-file-edge"
+    },
+    {
+      "file" : "cases/session.edit.files.json",
+      "id" : "session.edit.files",
+      "operation" : "session.edit.files"
+    },
+    {
+      "file" : "cases/session.edit.replay.json",
+      "id" : "session.edit.replay",
+      "operation" : "session.edit.replay"
+    },
+    {
+      "file" : "cases/stacking.alignment.bilinear.json",
+      "id" : "stacking.alignment.bilinear",
+      "operation" : "StarMatcher.transform + resampled"
+    },
+    {
+      "file" : "cases/stacking.alignment.lanczos3.json",
+      "id" : "stacking.alignment.lanczos3",
+      "operation" : "StarMatcher.transform + resampled"
+    },
+    {
+      "file" : "cases/stacking.alignstep.automatic.json",
+      "id" : "stacking.alignstep.automatic",
+      "operation" : "AlignmentStep.run"
+    },
+    {
+      "file" : "cases/stacking.alignstep.manual.json",
+      "id" : "stacking.alignstep.manual",
+      "operation" : "AlignmentStep.run"
+    },
+    {
+      "file" : "cases/stacking.analysis.measure.json",
+      "id" : "stacking.analysis.measure",
+      "operation" : "FrameAnalysis.measure"
+    },
+    {
+      "file" : "cases/stacking.analysis.stores.json",
+      "id" : "stacking.analysis.stores",
+      "operation" : "FrameAnalysisStore.save"
+    },
+    {
+      "file" : "cases/stacking.calibration.calibrate-bias-subtracted-dark.json",
+      "id" : "stacking.calibration.calibrate-bias-subtracted-dark",
+      "operation" : "CalibrationStep.calibrate"
+    },
+    {
+      "file" : "cases/stacking.calibration.calibrate-dark-with-bias.json",
+      "id" : "stacking.calibration.calibrate-dark-with-bias",
+      "operation" : "CalibrationStep.calibrate"
+    },
+    {
+      "file" : "cases/stacking.calibration.correct-outliers-cfa.json",
+      "id" : "stacking.calibration.correct-outliers-cfa",
+      "operation" : "correctingOutliers(sigma:)"
+    },
+    {
+      "file" : "cases/stacking.calibration.correct-outliers-mono.json",
+      "id" : "stacking.calibration.correct-outliers-mono",
+      "operation" : "correctingOutliers(sigma:)"
+    },
+    {
+      "file" : "cases/stacking.calibration.divide-flat.json",
+      "id" : "stacking.calibration.divide-flat",
+      "operation" : "dividing(byFlat:)"
+    },
+    {
+      "file" : "cases/stacking.calibration.normalize-median-cfa.json",
+      "id" : "stacking.calibration.normalize-median-cfa",
+      "operation" : "normalizedToMedian"
+    },
+    {
+      "file" : "cases/stacking.calibration.normalize-median-mono.json",
+      "id" : "stacking.calibration.normalize-median-mono",
+      "operation" : "normalizedToMedian"
+    },
+    {
+      "file" : "cases/stacking.calibration.subtract-scaled.json",
+      "id" : "stacking.calibration.subtract-scaled",
+      "operation" : "subtracting(_:scaledBy:)"
+    },
+    {
+      "file" : "cases/stacking.integration.normalized.json",
+      "id" : "stacking.integration.normalized",
+      "operation" : "IntegrationStep.run"
+    },
+    {
+      "file" : "cases/stacking.integration.not-normalized-tight.json",
+      "id" : "stacking.integration.not-normalized-tight",
+      "operation" : "IntegrationStep.run"
+    },
+    {
+      "file" : "cases/stacking.mosaic.blend.json",
+      "id" : "stacking.mosaic.blend",
+      "operation" : "MosaicBlend.weights/accumulate"
+    },
+    {
+      "file" : "cases/stacking.mosaic.compose.json",
+      "id" : "stacking.mosaic.compose",
+      "operation" : "MosaicComposer.compose"
+    },
+    {
+      "file" : "cases/stacking.mosaic.grid.json",
+      "id" : "stacking.mosaic.grid",
+      "operation" : "MosaicGrid.make"
+    },
+    {
+      "file" : "cases/stacking.overlay.coding.json",
+      "id" : "stacking.overlay.coding",
+      "operation" : "Overlay.encoded"
+    },
+    {
+      "file" : "cases/stacking.overlay.compositor.json",
+      "id" : "stacking.overlay.compositor",
+      "operation" : "OverlayCompositor.apply"
+    },
+    {
+      "file" : "cases/stacking.overlay.layout.json",
+      "id" : "stacking.overlay.layout",
+      "operation" : "OverlayLayout"
+    },
+    {
+      "file" : "cases/stacking.overlay.placeholders.json",
+      "id" : "stacking.overlay.placeholders",
+      "operation" : "OverlayPlaceholder.resolve"
+    },
+    {
+      "file" : "cases/stacking.overlay.presets.json",
+      "id" : "stacking.overlay.presets",
+      "operation" : "OverlayPresets"
+    },
+    {
+      "file" : "cases/stacking.pipeline.color.json",
+      "id" : "stacking.pipeline.color",
+      "operation" : "StackingPipeline.run"
+    },
+    {
+      "file" : "cases/stacking.pipeline.mono.json",
+      "id" : "stacking.pipeline.mono",
+      "operation" : "StackingPipeline.run"
+    },
+    {
+      "file" : "cases/stacking.project.calibration.matrix.json",
+      "id" : "stacking.project.calibration.matrix",
+      "operation" : "FrameProject"
+    },
+    {
+      "file" : "cases/stacking.project.checks.blockers.json",
+      "id" : "stacking.project.checks.blockers",
+      "operation" : "StackStartBlocker.reason"
+    },
+    {
+      "file" : "cases/stacking.project.checks.warnings.json",
+      "id" : "stacking.project.checks.warnings",
+      "operation" : "FrameProject.warnings"
+    },
+    {
+      "file" : "cases/stacking.project.import.folder.json",
+      "id" : "stacking.project.import.folder",
+      "operation" : "StackingSession.scan"
+    },
+    {
+      "file" : "cases/stacking.project.listing.tree.json",
+      "id" : "stacking.project.listing.tree",
+      "operation" : "FrameProject"
+    },
+    {
+      "file" : "cases/stacking.project.manifest.basic.json",
+      "id" : "stacking.project.manifest.basic",
+      "operation" : "FrameProject.init(decoding:)"
+    },
+    {
+      "file" : "cases/stacking.project.manifest.errors.json",
+      "id" : "stacking.project.manifest.errors",
+      "operation" : "FrameProject.init(decoding:)"
+    },
+    {
+      "file" : "cases/stacking.project.manifest.flatoverrides.json",
+      "id" : "stacking.project.manifest.flatoverrides",
+      "operation" : "FrameProject.init(decoding:)"
+    },
+    {
+      "file" : "cases/stacking.project.manifest.legacy_v1_flat_sources.json",
+      "id" : "stacking.project.manifest.legacy_v1_flat_sources",
+      "operation" : "FrameProject.init(decoding:)"
+    },
+    {
+      "file" : "cases/stacking.project.manifest.masterchoices.json",
+      "id" : "stacking.project.manifest.masterchoices",
+      "operation" : "FrameProject.init(decoding:)"
+    },
+    {
+      "file" : "cases/stacking.project.manifest.missing.json",
+      "id" : "stacking.project.manifest.missing",
+      "operation" : "FrameProject.init(decoding:)"
+    },
+    {
+      "file" : "cases/stacking.project.manifest.no_timezone.json",
+      "id" : "stacking.project.manifest.no_timezone",
+      "operation" : "FrameProject.init(decoding:)"
+    },
+    {
+      "file" : "cases/stacking.project.manifest.passthrough.json",
+      "id" : "stacking.project.manifest.passthrough",
+      "operation" : "FrameProject.init(decoding:)"
+    },
+    {
+      "file" : "cases/stacking.project.manifest.sessions.json",
+      "id" : "stacking.project.manifest.sessions",
+      "operation" : "FrameProject.init(decoding:)"
+    },
+    {
+      "file" : "cases/stacking.project.manifest.stacksettings.json",
+      "id" : "stacking.project.manifest.stacksettings",
+      "operation" : "FrameProject.init(decoding:)"
+    },
+    {
+      "file" : "cases/stacking.project.manifest.stacksettings_partial.json",
+      "id" : "stacking.project.manifest.stacksettings_partial",
+      "operation" : "FrameProject.init(decoding:)"
+    },
+    {
+      "file" : "cases/stacking.project.masters.library.json",
+      "id" : "stacking.project.masters.library",
+      "operation" : "MasterLibrary.masters"
+    },
+    {
+      "file" : "cases/stacking.project.masters.matching.json",
+      "id" : "stacking.project.masters.matching",
+      "operation" : "MasterMatcher.suggestion"
+    },
+    {
+      "file" : "cases/stacking.project.sessions.view.json",
+      "id" : "stacking.project.sessions.view",
+      "operation" : "FrameProject"
+    },
+    {
+      "file" : "cases/stacking.project.space.estimate.json",
+      "id" : "stacking.project.space.estimate",
+      "operation" : "StackingSpace.check"
+    },
+    {
+      "file" : "cases/stacking.queue.file.json",
+      "id" : "stacking.queue.file",
+      "operation" : "StackQueueFile.encode"
+    },
+    {
+      "file" : "cases/stacking.report.csv.json",
+      "id" : "stacking.report.csv",
+      "operation" : "FrameReport.csvData"
+    },
+    {
+      "file" : "cases/stacking.report.model.json",
+      "id" : "stacking.report.model",
+      "operation" : "FrameReport.init"
+    },
+    {
+      "file" : "cases/stacking.report.record.json",
+      "id" : "stacking.report.record",
+      "operation" : "FrameReportRecord.encoded"
+    },
+    {
+      "file" : "cases/stacking.results.names.json",
+      "id" : "stacking.results.names",
+      "operation" : "ProjectResults.save"
+    },
+    {
+      "file" : "cases/stacking.results.slugs.json",
+      "id" : "stacking.results.slugs",
+      "operation" : "StackVariantInfo.fileSlug"
+    },
+    {
+      "file" : "cases/stacking.results.variants.json",
+      "id" : "stacking.results.variants",
+      "operation" : "FrameProject.encoded"
+    },
+    {
+      "file" : "cases/stacking.sigma-clipping.default.json",
+      "id" : "stacking.sigma-clipping.default",
+      "operation" : "SigmaClipping.clip"
+    },
+    {
+      "file" : "cases/stacking.sigma-clipping.tight.json",
+      "id" : "stacking.sigma-clipping.tight",
+      "operation" : "SigmaClipping.clip"
+    },
+    {
+      "file" : "cases/stacking.trail.diagonal-scaled.json",
+      "id" : "stacking.trail.diagonal-scaled",
+      "operation" : "TrailDetector.detect + maskedByTrails"
+    },
+    {
+      "file" : "cases/stacking.trail.mono-crossing.json",
+      "id" : "stacking.trail.mono-crossing",
+      "operation" : "TrailDetector.detect + maskedByTrails"
+    },
+    {
+      "file" : "cases/stacking.trail.mono-single.json",
+      "id" : "stacking.trail.mono-single",
+      "operation" : "TrailDetector.detect + maskedByTrails"
+    },
+    {
+      "file" : "cases/stacking.trail.nan-borders.json",
+      "id" : "stacking.trail.nan-borders",
+      "operation" : "TrailDetector.detect + maskedByTrails"
+    },
+    {
+      "file" : "cases/stacking.trail.rgb-partial.json",
+      "id" : "stacking.trail.rgb-partial",
+      "operation" : "TrailDetector.detect + maskedByTrails"
+    },
+    {
+      "file" : "cases/stacking.trail.star-field.json",
+      "id" : "stacking.trail.star-field",
+      "operation" : "TrailDetector.detect + maskedByTrails"
+    },
+    {
+      "file" : "cases/stacking.variant.plans.json",
+      "id" : "stacking.variant.plans",
+      "operation" : "StackingPipeline.stackBases(variant:)"
+    }
+  ],
+  "format" : 1,
+  "height" : 48,
+  "preset" : "small",
+  "skipped" : [
+
+  ],
+  "width" : 48
+}

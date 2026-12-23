@@ -1,0 +1,134 @@
+{
+  "format" : 1,
+  "id" : "session.canvas.session-file-edge",
+  "inputs" : [
+
+  ],
+  "note" : "Hand-written session files: an old one without desktops, one with absurd numbers and escaping folder names, damaged ones.",
+  "operation" : "session.canvas.session-file-edge",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+    "folder" : "data/session.canvas"
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "errors" : {
+      "broken" : "notASession",
+      "empty" : "notASession",
+      "newer" : "unsupportedVersion 2"
+    },
+    "hostile" : {
+      "activeDesktop" : 8,
+      "activeID" : 4,
+      "activeStep" : "stack",
+      "desktopCount" : 9,
+      "desktopNames" : [
+        "One",
+        "",
+        "Three",
+        "Four",
+        "Five",
+        "Six",
+        "Seven",
+        "Eight",
+        "Nine"
+      ],
+      "placements" : [
+        {
+          "desktop" : 2,
+          "folder" : "windows/G-0.sidereaedit",
+          "frame" : {
+            "height" : 100000,
+            "width" : 200,
+            "x" : 100000,
+            "y" : -100000
+          },
+          "id" : 1,
+          "isMinimized" : false,
+          "state" : "maximized",
+          "title" : null,
+          "view" : {
+            "centerX" : 1,
+            "centerY" : 0,
+            "isFit" : false,
+            "magnification" : 1000
+          }
+        },
+        {
+          "desktop" : 8,
+          "folder" : "windows/G-3.sidereaedit",
+          "frame" : {
+            "height" : 200,
+            "width" : 300,
+            "x" : -5,
+            "y" : 7
+          },
+          "id" : 4,
+          "isMinimized" : false,
+          "state" : "normal",
+          "title" : "Late",
+          "view" : {
+            "centerX" : 0.5,
+            "centerY" : 0.5,
+            "isFit" : false,
+            "magnification" : 1000
+          }
+        }
+      ]
+    },
+    "legacy" : {
+      "activeDesktop" : 0,
+      "activeID" : 2,
+      "activeStep" : null,
+      "desktopCount" : 1,
+      "desktopNames" : [
+        ""
+      ],
+      "placements" : [
+        {
+          "desktop" : 0,
+          "folder" : "windows/Ga.sidereaedit",
+          "frame" : {
+            "height" : 480,
+            "width" : 640,
+            "x" : 10,
+            "y" : 20
+          },
+          "id" : 1,
+          "isMinimized" : false,
+          "state" : "normal",
+          "title" : null,
+          "view" : {
+            "centerX" : 0.5,
+            "centerY" : 0.5,
+            "isFit" : true,
+            "magnification" : 1
+          }
+        },
+        {
+          "desktop" : 0,
+          "folder" : "windows/Gb.sidereaedit",
+          "frame" : {
+            "height" : 240,
+            "width" : 320,
+            "x" : 50,
+            "y" : 60
+          },
+          "id" : 2,
+          "isMinimized" : true,
+          "state" : "rolledUp",
+          "title" : "Stack 1",
+          "view" : {
+            "centerX" : 0.10000000000000001,
+            "centerY" : 0.90000000000000002,
+            "isFit" : false,
+            "magnification" : 2.5
+          }
+        }
+      ]
+    }
+  },
+  "values_tolerance" : "exact"
+}

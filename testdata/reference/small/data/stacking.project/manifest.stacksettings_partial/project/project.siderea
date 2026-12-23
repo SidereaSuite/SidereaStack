@@ -1,0 +1,3 @@
+{"version": 1, "name": "Partial", "timeZone": "UTC",
+ "frames": [{"path": "@CASE@/frames/light-1.fits", "group": "lights"}],
+ "stackSettings": {"lowSigma": 1.5, "mosaic": true, "bayerOverride": "bggr"}}

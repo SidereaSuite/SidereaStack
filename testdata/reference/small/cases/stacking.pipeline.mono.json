@@ -1,0 +1,248 @@
+{
+  "format" : 1,
+  "id" : "stacking.pipeline.mono",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/pipeline-mono-light-00.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "date_obs" : "2026-04-20T22:00:00",
+        "exposure_time" : 60,
+        "frame_type" : "light"
+      },
+      "name" : "pipeline-mono-light-00",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/pipeline-mono-light-01.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "date_obs" : "2026-04-20T22:01:00",
+        "exposure_time" : 60,
+        "frame_type" : "light"
+      },
+      "name" : "pipeline-mono-light-01",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/pipeline-mono-light-02.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "date_obs" : "2026-04-20T22:02:00",
+        "exposure_time" : 60,
+        "frame_type" : "light"
+      },
+      "name" : "pipeline-mono-light-02",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/pipeline-mono-light-03.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "date_obs" : "2026-04-20T22:03:00",
+        "exposure_time" : 60,
+        "frame_type" : "light"
+      },
+      "name" : "pipeline-mono-light-03",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/pipeline-mono-dark-00.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "date_obs" : "2026-04-20T22:00:00",
+        "exposure_time" : 60,
+        "frame_type" : "dark"
+      },
+      "name" : "pipeline-mono-dark-00",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/pipeline-mono-dark-01.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "date_obs" : "2026-04-20T22:01:00",
+        "exposure_time" : 60,
+        "frame_type" : "dark"
+      },
+      "name" : "pipeline-mono-dark-01",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/pipeline-mono-dark-02.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "date_obs" : "2026-04-20T22:02:00",
+        "exposure_time" : 60,
+        "frame_type" : "dark"
+      },
+      "name" : "pipeline-mono-dark-02",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/pipeline-mono-flat-00.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "date_obs" : "2026-04-20T22:00:00",
+        "exposure_time" : 2,
+        "frame_type" : "flat"
+      },
+      "name" : "pipeline-mono-flat-00",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/pipeline-mono-flat-01.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "date_obs" : "2026-04-20T22:01:00",
+        "exposure_time" : 2,
+        "frame_type" : "flat"
+      },
+      "name" : "pipeline-mono-flat-01",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/pipeline-mono-flat-02.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "date_obs" : "2026-04-20T22:02:00",
+        "exposure_time" : 2,
+        "frame_type" : "flat"
+      },
+      "name" : "pipeline-mono-flat-02",
+      "width" : 64
+    }
+  ],
+  "operation" : "StackingPipeline.run",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/stacking.pipeline.mono.stack.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "date_obs" : "2026-04-20T22:00:00",
+        "exposure_time" : 60,
+        "frame_type" : "light",
+        "header_cards" : {
+          "NCOMBINE" : "4"
+        }
+      },
+      "name" : "stack",
+      "width" : 64
+    }
+  ],
+  "parameters" : {
+    "bayer" : null,
+    "darks" : 3,
+    "flats" : 3,
+    "lights" : 4
+  },
+  "tolerance" : "interpolation",
+  "values" : {
+    "frames" : [
+      {
+        "geometry" : {
+          "rotation" : -0.3910893627970457,
+          "scale" : 0.99985409264938252,
+          "shift_x" : -2.1621405280389538,
+          "shift_y" : 1.0933973071892353
+        },
+        "index" : 0,
+        "matched" : 14,
+        "stars" : 14,
+        "status" : "aligned"
+      },
+      {
+        "geometry" : null,
+        "index" : 1,
+        "matched" : null,
+        "stars" : 14,
+        "status" : "reference"
+      },
+      {
+        "geometry" : {
+          "rotation" : -1.2332825847008764,
+          "scale" : 1.0016032731544253,
+          "shift_x" : -4.774573272351887,
+          "shift_y" : 2.9283463581020754
+        },
+        "index" : 2,
+        "matched" : 14,
+        "stars" : 14,
+        "status" : "aligned"
+      },
+      {
+        "geometry" : {
+          "rotation" : -0.21967523057655869,
+          "scale" : 0.99972874026038705,
+          "shift_x" : -1.0931801978226758,
+          "shift_y" : 4.6918571608340471
+        },
+        "index" : 3,
+        "matched" : 14,
+        "stars" : 14,
+        "status" : "aligned"
+      }
+    ],
+    "ncombine" : 4,
+    "reference" : {
+      "fwhm" : 3.5078516006469727,
+      "index" : 1,
+      "stars" : 14
+    },
+    "rejections" : [
+      {
+        "high" : 0,
+        "index" : 0,
+        "low" : 0
+      },
+      {
+        "high" : 0,
+        "index" : 1,
+        "low" : 0
+      },
+      {
+        "high" : 0,
+        "index" : 2,
+        "low" : 0
+      },
+      {
+        "high" : 0,
+        "index" : 3,
+        "low" : 0
+      }
+    ],
+    "skipped" : [
+
+    ],
+    "steps" : [
+      "Master Dark",
+      "Master Flat",
+      "Calibrate Lights",
+      "Align",
+      "Integrate"
+    ]
+  },
+  "values_tolerance" : "measured"
+}

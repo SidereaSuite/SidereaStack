@@ -1,0 +1,44 @@
+[workspace]
+resolver = "3"
+# SIDEREA-229: the Rust rewrite. `tauri/src-tauri` is the Tauri app (SIDEREA-238).
+members = ["crates/*", "tauri/src-tauri"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+publish = false
+license = "GPL-3.0-or-later"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+# The debug build of the app will run the pixel math; unoptimized it is far too slow to judge by.
+[profile.dev.package."*"]
+opt-level = 3
+[profile.dev.package.stack-core]
+opt-level = 3
+[profile.dev.package.stack-io]
+opt-level = 3
+[profile.dev.package.stack-modules]
+opt-level = 3
+[profile.dev.package.stack-astrometry]
+opt-level = 3
+[profile.dev.package.stack-session]
+opt-level = 3
+[profile.dev.package.stack-stacking]
+opt-level = 3
+[profile.dev.package.stack-reference]
+opt-level = 3
+# The region renderer of the app (`tauri/src-tauri/src/view.rs`) runs the pixel math of every zoom and pan step.
+[profile.dev.package.stack-app]
+opt-level = 3
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

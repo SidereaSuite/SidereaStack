@@ -1,0 +1,37 @@
+{
+  "format" : 1,
+  "id" : "module.remove-stars.default",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.remove-stars",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/module.remove-stars.default.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "includeLarge" : false,
+    "maskGrowth" : 3,
+    "strength" : 1
+  },
+  "tolerance" : "accumulation"
+}

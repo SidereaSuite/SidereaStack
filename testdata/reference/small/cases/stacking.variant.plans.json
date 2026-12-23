@@ -1,0 +1,4909 @@
+{
+  "format" : 1,
+  "id" : "stacking.variant.plans",
+  "inputs" : [
+
+  ],
+  "note" : "The calibration a variant gives each light group, its effect and steps, and what adopting it makes of the project (SIDEREA-159, 225)",
+  "operation" : "StackingPipeline.stackBases(variant:)",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "scenarios" : [
+      {
+        "adoption" : {
+          "excluded" : [
+
+          ],
+          "excludedSessions" : [
+
+          ],
+          "flatOverrides" : [
+
+          ],
+          "masterChoices" : [
+
+          ],
+          "plan" : [
+            {
+              "filter" : "CL",
+              "groups" : [
+                {
+                  "bias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "da0.fits",
+                      "da1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "fbCL0.fits",
+                      "fbCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : "night-2026-04-20+night-2026-04-21"
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "lights" : [
+                    "laCL0.fits",
+                    "laCL1.fits",
+                    "laCL2.fits"
+                  ],
+                  "session" : "night-2026-04-20"
+                },
+                {
+                  "bias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "db0.fits",
+                      "db1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "fbCL0.fits",
+                      "fbCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : "night-2026-04-20+night-2026-04-21"
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "lights" : [
+                    "lbCL0.fits",
+                    "lbCL1.fits",
+                    "lbCL2.fits"
+                  ],
+                  "session" : "night-2026-04-21"
+                }
+              ],
+              "onlyFilter" : true
+            }
+          ],
+          "unadopted" : [
+
+          ],
+          "unadoptedSessions" : [
+
+          ],
+          "variantsStack" : [
+            false
+          ]
+        },
+        "bases" : [
+          {
+            "filter" : "CL",
+            "groups" : [
+              {
+                "bias" : {
+                  "files" : [
+                    "ba0.fits",
+                    "ba1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "dark" : {
+                  "files" : [
+                    "da0.fits",
+                    "da1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "dark",
+                    "label" : "60",
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "darkBias" : {
+                  "files" : [
+                    "ba0.fits",
+                    "ba1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "exposure" : "60",
+                "filter" : "CL",
+                "flat" : {
+                  "files" : [
+                    "fbCL0.fits",
+                    "fbCL1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "flat",
+                    "label" : "CL",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "flatBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "lights" : [
+                  "laCL0.fits",
+                  "laCL1.fits",
+                  "laCL2.fits"
+                ],
+                "session" : "night-2026-04-20"
+              },
+              {
+                "bias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "dark" : {
+                  "files" : [
+                    "db0.fits",
+                    "db1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "dark",
+                    "label" : "60",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "darkBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "exposure" : "60",
+                "filter" : "CL",
+                "flat" : {
+                  "files" : [
+                    "fbCL0.fits",
+                    "fbCL1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "flat",
+                    "label" : "CL",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "flatBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "lights" : [
+                  "lbCL0.fits",
+                  "lbCL1.fits",
+                  "lbCL2.fits"
+                ],
+                "session" : "night-2026-04-21"
+              }
+            ],
+            "onlyFilter" : true
+          }
+        ],
+        "effect" : {
+          "changes" : true,
+          "filters" : [
+            "CL"
+          ],
+          "unmet" : [
+
+          ],
+          "withoutLights" : [
+
+          ]
+        },
+        "name" : "flat-from-b",
+        "steps" : [
+          "Master Bias · 20 Apr 2026",
+          "Master Bias · 21 Apr 2026",
+          "Master Dark 60 s · 20 Apr 2026",
+          "Master Dark 60 s · 21 Apr 2026",
+          "Master Flat CL · 20 Apr 2026",
+          "Master Flat CL · 21 Apr 2026",
+          "Calibrate Lights · 20 Apr 2026",
+          "Calibrate Lights · 21 Apr 2026",
+          "Debayer",
+          "Align",
+          "Remove Trails",
+          "Integrate",
+          "Calibrate Lights · 20 Apr 2026 · Other night",
+          "Debayer · Other night",
+          "Align · Other night",
+          "Remove Trails · Other night",
+          "Integrate · Other night"
+        ]
+      },
+      {
+        "adoption" : {
+          "excluded" : [
+
+          ],
+          "excludedSessions" : [
+
+          ],
+          "flatOverrides" : [
+
+          ],
+          "masterChoices" : [
+
+          ],
+          "plan" : [
+            {
+              "filter" : "CL",
+              "groups" : [
+                {
+                  "bias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20+night-2026-04-21"
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "db0.fits",
+                      "db1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : "night-2026-04-20+night-2026-04-21"
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20+night-2026-04-21"
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "faCL0.fits",
+                      "faCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20+night-2026-04-21"
+                    }
+                  },
+                  "lights" : [
+                    "laCL0.fits",
+                    "laCL1.fits",
+                    "laCL2.fits"
+                  ],
+                  "session" : "night-2026-04-20"
+                },
+                {
+                  "bias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20+night-2026-04-21"
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "db0.fits",
+                      "db1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : "night-2026-04-20+night-2026-04-21"
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20+night-2026-04-21"
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "fbCL0.fits",
+                      "fbCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20+night-2026-04-21"
+                    }
+                  },
+                  "lights" : [
+                    "lbCL0.fits",
+                    "lbCL1.fits",
+                    "lbCL2.fits"
+                  ],
+                  "session" : "night-2026-04-21"
+                }
+              ],
+              "onlyFilter" : true
+            }
+          ],
+          "unadopted" : [
+
+          ],
+          "unadoptedSessions" : [
+
+          ],
+          "variantsStack" : [
+            false
+          ]
+        },
+        "bases" : [
+          {
+            "filter" : "CL",
+            "groups" : [
+              {
+                "bias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "dark" : {
+                  "files" : [
+                    "db0.fits",
+                    "db1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "dark",
+                    "label" : "60",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "darkBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "exposure" : "60",
+                "filter" : "CL",
+                "flat" : {
+                  "files" : [
+                    "faCL0.fits",
+                    "faCL1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "flat",
+                    "label" : "CL",
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "flatBias" : {
+                  "files" : [
+                    "ba0.fits",
+                    "ba1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "lights" : [
+                  "laCL0.fits",
+                  "laCL1.fits",
+                  "laCL2.fits"
+                ],
+                "session" : "night-2026-04-20"
+              },
+              {
+                "bias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "dark" : {
+                  "files" : [
+                    "db0.fits",
+                    "db1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "dark",
+                    "label" : "60",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "darkBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "exposure" : "60",
+                "filter" : "CL",
+                "flat" : {
+                  "files" : [
+                    "fbCL0.fits",
+                    "fbCL1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "flat",
+                    "label" : "CL",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "flatBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "lights" : [
+                  "lbCL0.fits",
+                  "lbCL1.fits",
+                  "lbCL2.fits"
+                ],
+                "session" : "night-2026-04-21"
+              }
+            ],
+            "onlyFilter" : true
+          }
+        ],
+        "effect" : {
+          "changes" : true,
+          "filters" : [
+            "CL"
+          ],
+          "unmet" : [
+
+          ],
+          "withoutLights" : [
+
+          ]
+        },
+        "name" : "dark-and-bias-from-b",
+        "steps" : [
+          "Master Bias · 20 Apr 2026",
+          "Master Bias · 21 Apr 2026",
+          "Master Dark 60 s · 20 Apr 2026",
+          "Master Dark 60 s · 21 Apr 2026",
+          "Master Flat CL · 20 Apr 2026",
+          "Master Flat CL · 21 Apr 2026",
+          "Calibrate Lights · 20 Apr 2026",
+          "Calibrate Lights · 21 Apr 2026",
+          "Debayer",
+          "Align",
+          "Remove Trails",
+          "Integrate",
+          "Calibrate Lights · 20 Apr 2026 · Other night",
+          "Debayer · Other night",
+          "Align · Other night",
+          "Remove Trails · Other night",
+          "Integrate · Other night"
+        ]
+      },
+      {
+        "adoption" : {
+          "excluded" : [
+
+          ],
+          "excludedSessions" : [
+
+          ],
+          "flatOverrides" : [
+            {
+              "filter" : "cl",
+              "session" : "night-2026-04-20"
+            }
+          ],
+          "masterChoices" : [
+
+          ],
+          "plan" : [
+            {
+              "filter" : "CL",
+              "groups" : [
+                {
+                  "bias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "da0.fits",
+                      "da1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : "none",
+                  "flatBias" : "none",
+                  "lights" : [
+                    "laCL0.fits",
+                    "laCL1.fits",
+                    "laCL2.fits"
+                  ],
+                  "session" : "night-2026-04-20"
+                },
+                {
+                  "bias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "db0.fits",
+                      "db1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "fbCL0.fits",
+                      "fbCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "lights" : [
+                    "lbCL0.fits",
+                    "lbCL1.fits",
+                    "lbCL2.fits"
+                  ],
+                  "session" : "night-2026-04-21"
+                }
+              ],
+              "onlyFilter" : true
+            }
+          ],
+          "unadopted" : [
+            {
+              "kind" : "bias",
+              "label" : null,
+              "session" : "night-2026-04-20"
+            },
+            {
+              "kind" : "dark",
+              "label" : "60",
+              "session" : "night-2026-04-20"
+            }
+          ],
+          "unadoptedSessions" : [
+
+          ],
+          "variantsStack" : [
+            false
+          ]
+        },
+        "bases" : [
+          {
+            "filter" : "CL",
+            "groups" : [
+              {
+                "bias" : "none",
+                "dark" : "none",
+                "darkBias" : "none",
+                "exposure" : "60",
+                "filter" : "CL",
+                "flat" : "none",
+                "flatBias" : "none",
+                "lights" : [
+                  "laCL0.fits",
+                  "laCL1.fits",
+                  "laCL2.fits"
+                ],
+                "session" : "night-2026-04-20"
+              },
+              {
+                "bias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "dark" : {
+                  "files" : [
+                    "db0.fits",
+                    "db1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "dark",
+                    "label" : "60",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "darkBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "exposure" : "60",
+                "filter" : "CL",
+                "flat" : {
+                  "files" : [
+                    "fbCL0.fits",
+                    "fbCL1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "flat",
+                    "label" : "CL",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "flatBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "lights" : [
+                  "lbCL0.fits",
+                  "lbCL1.fits",
+                  "lbCL2.fits"
+                ],
+                "session" : "night-2026-04-21"
+              }
+            ],
+            "onlyFilter" : true
+          }
+        ],
+        "effect" : {
+          "changes" : true,
+          "filters" : [
+            "CL"
+          ],
+          "unmet" : [
+
+          ],
+          "withoutLights" : [
+
+          ]
+        },
+        "name" : "bare",
+        "steps" : [
+          "Master Bias · 20 Apr 2026",
+          "Master Bias · 21 Apr 2026",
+          "Master Dark 60 s · 20 Apr 2026",
+          "Master Dark 60 s · 21 Apr 2026",
+          "Master Flat CL · 20 Apr 2026",
+          "Master Flat CL · 21 Apr 2026",
+          "Calibrate Lights · 20 Apr 2026",
+          "Calibrate Lights · 21 Apr 2026",
+          "Debayer",
+          "Align",
+          "Remove Trails",
+          "Integrate",
+          "Calibrate Lights · 20 Apr 2026 · Other night",
+          "Debayer · Other night",
+          "Align · Other night",
+          "Remove Trails · Other night",
+          "Integrate · Other night"
+        ]
+      },
+      {
+        "adoption" : {
+          "excluded" : [
+
+          ],
+          "excludedSessions" : [
+
+          ],
+          "flatOverrides" : [
+
+          ],
+          "masterChoices" : [
+            {
+              "choice" : "accepted:lib-1",
+              "slot" : {
+                "kind" : "flat",
+                "label" : "CL",
+                "session" : "night-2026-04-20"
+              }
+            }
+          ],
+          "plan" : [
+            {
+              "filter" : "CL",
+              "groups" : [
+                {
+                  "bias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "da0.fits",
+                      "da1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "file" : "lib-1.fits",
+                    "premade" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "flatBias" : "none",
+                  "lights" : [
+                    "laCL0.fits",
+                    "laCL1.fits",
+                    "laCL2.fits"
+                  ],
+                  "session" : "night-2026-04-20"
+                },
+                {
+                  "bias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "db0.fits",
+                      "db1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "fbCL0.fits",
+                      "fbCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "lights" : [
+                    "lbCL0.fits",
+                    "lbCL1.fits",
+                    "lbCL2.fits"
+                  ],
+                  "session" : "night-2026-04-21"
+                }
+              ],
+              "onlyFilter" : true
+            }
+          ],
+          "unadopted" : [
+
+          ],
+          "unadoptedSessions" : [
+
+          ],
+          "variantsStack" : [
+            false
+          ]
+        },
+        "bases" : [
+          {
+            "filter" : "CL",
+            "groups" : [
+              {
+                "bias" : {
+                  "files" : [
+                    "ba0.fits",
+                    "ba1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "dark" : {
+                  "files" : [
+                    "da0.fits",
+                    "da1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "dark",
+                    "label" : "60",
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "darkBias" : {
+                  "files" : [
+                    "ba0.fits",
+                    "ba1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "exposure" : "60",
+                "filter" : "CL",
+                "flat" : {
+                  "file" : "flat-cl.fits",
+                  "premade" : {
+                    "kind" : "flat",
+                    "label" : "CL",
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "flatBias" : "none",
+                "lights" : [
+                  "laCL0.fits",
+                  "laCL1.fits",
+                  "laCL2.fits"
+                ],
+                "session" : "night-2026-04-20"
+              },
+              {
+                "bias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "dark" : {
+                  "files" : [
+                    "db0.fits",
+                    "db1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "dark",
+                    "label" : "60",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "darkBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "exposure" : "60",
+                "filter" : "CL",
+                "flat" : {
+                  "files" : [
+                    "fbCL0.fits",
+                    "fbCL1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "flat",
+                    "label" : "CL",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "flatBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "lights" : [
+                  "lbCL0.fits",
+                  "lbCL1.fits",
+                  "lbCL2.fits"
+                ],
+                "session" : "night-2026-04-21"
+              }
+            ],
+            "onlyFilter" : true
+          }
+        ],
+        "effect" : {
+          "changes" : true,
+          "filters" : [
+            "CL"
+          ],
+          "unmet" : [
+
+          ],
+          "withoutLights" : [
+
+          ]
+        },
+        "name" : "master-flat",
+        "steps" : [
+          "Master Bias · 20 Apr 2026",
+          "Master Bias · 21 Apr 2026",
+          "Master Dark 60 s · 20 Apr 2026",
+          "Master Dark 60 s · 21 Apr 2026",
+          "Master Flat CL · 20 Apr 2026",
+          "Master Flat CL · 21 Apr 2026",
+          "Calibrate Lights · 20 Apr 2026",
+          "Calibrate Lights · 21 Apr 2026",
+          "Debayer",
+          "Align",
+          "Remove Trails",
+          "Integrate",
+          "Calibrate Lights · 20 Apr 2026 · Other night",
+          "Debayer · Other night",
+          "Align · Other night",
+          "Remove Trails · Other night",
+          "Integrate · Other night"
+        ]
+      },
+      {
+        "adoption" : {
+          "excluded" : [
+
+          ],
+          "excludedSessions" : [
+
+          ],
+          "flatOverrides" : [
+
+          ],
+          "masterChoices" : [
+
+          ],
+          "plan" : [
+            {
+              "filter" : "CL",
+              "groups" : [
+                {
+                  "bias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "da0.fits",
+                      "da1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "fbCL0.fits",
+                      "fbCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : "night-2026-04-20+night-2026-04-21"
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "lights" : [
+                    "laCL0.fits",
+                    "laCL1.fits",
+                    "laCL2.fits"
+                  ],
+                  "session" : "night-2026-04-20"
+                },
+                {
+                  "bias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "db0.fits",
+                      "db1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "fbCL0.fits",
+                      "fbCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : "night-2026-04-20+night-2026-04-21"
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "lights" : [
+                    "lbCL0.fits",
+                    "lbCL1.fits",
+                    "lbCL2.fits"
+                  ],
+                  "session" : "night-2026-04-21"
+                }
+              ],
+              "onlyFilter" : true
+            }
+          ],
+          "unadopted" : [
+            {
+              "kind" : "flat",
+              "label" : "CL",
+              "session" : null
+            }
+          ],
+          "unadoptedSessions" : [
+
+          ],
+          "variantsStack" : [
+            false
+          ]
+        },
+        "bases" : [
+          {
+            "filter" : "CL",
+            "groups" : [
+              {
+                "bias" : {
+                  "files" : [
+                    "ba0.fits",
+                    "ba1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "dark" : {
+                  "files" : [
+                    "da0.fits",
+                    "da1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "dark",
+                    "label" : "60",
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "darkBias" : {
+                  "files" : [
+                    "ba0.fits",
+                    "ba1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "exposure" : "60",
+                "filter" : "CL",
+                "flat" : {
+                  "files" : [
+                    "fbCL0.fits",
+                    "fbCL1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "flat",
+                    "label" : "CL",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "flatBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "lights" : [
+                  "laCL0.fits",
+                  "laCL1.fits",
+                  "laCL2.fits"
+                ],
+                "session" : "night-2026-04-20"
+              },
+              {
+                "bias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "dark" : {
+                  "files" : [
+                    "db0.fits",
+                    "db1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "dark",
+                    "label" : "60",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "darkBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "exposure" : "60",
+                "filter" : "CL",
+                "flat" : "none",
+                "flatBias" : "none",
+                "lights" : [
+                  "lbCL0.fits",
+                  "lbCL1.fits",
+                  "lbCL2.fits"
+                ],
+                "session" : "night-2026-04-21"
+              }
+            ],
+            "onlyFilter" : true
+          }
+        ],
+        "effect" : {
+          "changes" : true,
+          "filters" : [
+            "CL"
+          ],
+          "unmet" : [
+
+          ],
+          "withoutLights" : [
+
+          ]
+        },
+        "name" : "all-sessions-cell",
+        "steps" : [
+          "Master Bias · 20 Apr 2026",
+          "Master Bias · 21 Apr 2026",
+          "Master Dark 60 s · 20 Apr 2026",
+          "Master Dark 60 s · 21 Apr 2026",
+          "Master Flat CL · 20 Apr 2026",
+          "Master Flat CL · 21 Apr 2026",
+          "Calibrate Lights · 20 Apr 2026",
+          "Calibrate Lights · 21 Apr 2026",
+          "Debayer",
+          "Align",
+          "Remove Trails",
+          "Integrate",
+          "Calibrate Lights · 20 Apr 2026 · Other night",
+          "Calibrate Lights · 21 Apr 2026 · Other night",
+          "Debayer · Other night",
+          "Align · Other night",
+          "Remove Trails · Other night",
+          "Integrate · Other night"
+        ]
+      },
+      {
+        "adoption" : {
+          "excluded" : [
+
+          ],
+          "excludedSessions" : [
+
+          ],
+          "flatOverrides" : [
+
+          ],
+          "masterChoices" : [
+
+          ],
+          "plan" : [
+            {
+              "filter" : "CL",
+              "groups" : [
+                {
+                  "bias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "da0.fits",
+                      "da1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "faCL0.fits",
+                      "faCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "lights" : [
+                    "laCL0.fits",
+                    "laCL1.fits",
+                    "laCL2.fits"
+                  ],
+                  "session" : "night-2026-04-20"
+                },
+                {
+                  "bias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "db0.fits",
+                      "db1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "fbCL0.fits",
+                      "fbCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "lights" : [
+                    "lbCL0.fits",
+                    "lbCL1.fits",
+                    "lbCL2.fits"
+                  ],
+                  "session" : "night-2026-04-21"
+                }
+              ],
+              "onlyFilter" : true
+            }
+          ],
+          "unadopted" : [
+
+          ],
+          "unadoptedSessions" : [
+
+          ],
+          "variantsStack" : [
+            false
+          ]
+        },
+        "bases" : [
+
+        ],
+        "effect" : {
+          "changes" : false,
+          "filters" : [
+
+          ],
+          "unmet" : [
+
+          ],
+          "withoutLights" : [
+
+          ]
+        },
+        "name" : "no-change",
+        "steps" : [
+          "Master Bias · 20 Apr 2026",
+          "Master Bias · 21 Apr 2026",
+          "Master Dark 60 s · 20 Apr 2026",
+          "Master Dark 60 s · 21 Apr 2026",
+          "Master Flat CL · 20 Apr 2026",
+          "Master Flat CL · 21 Apr 2026",
+          "Calibrate Lights · 20 Apr 2026",
+          "Calibrate Lights · 21 Apr 2026",
+          "Debayer",
+          "Align",
+          "Remove Trails",
+          "Integrate"
+        ]
+      },
+      {
+        "adoption" : {
+          "excluded" : [
+
+          ],
+          "excludedSessions" : [
+
+          ],
+          "flatOverrides" : [
+
+          ],
+          "masterChoices" : [
+            {
+              "choice" : "accepted:lib-gone",
+              "slot" : {
+                "kind" : "dark",
+                "label" : "60",
+                "session" : "night-2026-04-20"
+              }
+            }
+          ],
+          "plan" : [
+            {
+              "filter" : "CL",
+              "groups" : [
+                {
+                  "bias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "dark" : {
+                    "file" : "lib-gone.fits",
+                    "premade" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "darkBias" : "none",
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "faCL0.fits",
+                      "faCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "lights" : [
+                    "laCL0.fits",
+                    "laCL1.fits",
+                    "laCL2.fits"
+                  ],
+                  "session" : "night-2026-04-20"
+                },
+                {
+                  "bias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "db0.fits",
+                      "db1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "fbCL0.fits",
+                      "fbCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "lights" : [
+                    "lbCL0.fits",
+                    "lbCL1.fits",
+                    "lbCL2.fits"
+                  ],
+                  "session" : "night-2026-04-21"
+                }
+              ],
+              "onlyFilter" : true
+            }
+          ],
+          "unadopted" : [
+            {
+              "kind" : "flat",
+              "label" : "CL",
+              "session" : "night-2026-04-20"
+            }
+          ],
+          "unadoptedSessions" : [
+
+          ],
+          "variantsStack" : [
+            false
+          ]
+        },
+        "bases" : [
+
+        ],
+        "effect" : {
+          "changes" : false,
+          "filters" : [
+
+          ],
+          "unmet" : [
+            {
+              "kind" : "dark",
+              "label" : "60",
+              "session" : "night-2026-04-20"
+            },
+            {
+              "kind" : "flat",
+              "label" : "CL",
+              "session" : "night-2026-04-20"
+            }
+          ],
+          "withoutLights" : [
+
+          ]
+        },
+        "name" : "nothing-found",
+        "steps" : [
+          "Master Bias · 20 Apr 2026",
+          "Master Bias · 21 Apr 2026",
+          "Master Dark 60 s · 20 Apr 2026",
+          "Master Dark 60 s · 21 Apr 2026",
+          "Master Flat CL · 20 Apr 2026",
+          "Master Flat CL · 21 Apr 2026",
+          "Calibrate Lights · 20 Apr 2026",
+          "Calibrate Lights · 21 Apr 2026",
+          "Debayer",
+          "Align",
+          "Remove Trails",
+          "Integrate"
+        ]
+      },
+      {
+        "adoption" : {
+          "excluded" : [
+            "faCL0.fits",
+            "faCL1.fits"
+          ],
+          "excludedSessions" : [
+
+          ],
+          "flatOverrides" : [
+
+          ],
+          "masterChoices" : [
+
+          ],
+          "plan" : [
+            {
+              "filter" : "CL",
+              "groups" : [
+                {
+                  "bias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "da0.fits",
+                      "da1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "fbCL0.fits",
+                      "fbCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : "night-2026-04-20+night-2026-04-21"
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "lights" : [
+                    "laCL0.fits",
+                    "laCL1.fits",
+                    "laCL2.fits"
+                  ],
+                  "session" : "night-2026-04-20"
+                },
+                {
+                  "bias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "db0.fits",
+                      "db1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "fbCL0.fits",
+                      "fbCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : "night-2026-04-20+night-2026-04-21"
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "lights" : [
+                    "lbCL0.fits",
+                    "lbCL1.fits",
+                    "lbCL2.fits"
+                  ],
+                  "session" : "night-2026-04-21"
+                },
+                {
+                  "bias" : "none",
+                  "dark" : "none",
+                  "darkBias" : "none",
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : "none",
+                  "flatBias" : "none",
+                  "lights" : [
+                    "lcCL0.fits",
+                    "lcCL1.fits",
+                    "lcCL2.fits"
+                  ],
+                  "session" : "night-2026-04-22"
+                }
+              ],
+              "onlyFilter" : true
+            }
+          ],
+          "unadopted" : [
+
+          ],
+          "unadoptedSessions" : [
+
+          ],
+          "variantsStack" : [
+            false
+          ]
+        },
+        "bases" : [
+          {
+            "filter" : "CL",
+            "groups" : [
+              {
+                "bias" : {
+                  "files" : [
+                    "ba0.fits",
+                    "ba1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "dark" : {
+                  "files" : [
+                    "da0.fits",
+                    "da1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "dark",
+                    "label" : "60",
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "darkBias" : {
+                  "files" : [
+                    "ba0.fits",
+                    "ba1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "exposure" : "60",
+                "filter" : "CL",
+                "flat" : {
+                  "files" : [
+                    "fbCL0.fits",
+                    "fbCL1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "flat",
+                    "label" : "CL",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "flatBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "lights" : [
+                  "laCL0.fits",
+                  "laCL1.fits",
+                  "laCL2.fits"
+                ],
+                "session" : "night-2026-04-20"
+              },
+              {
+                "bias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "dark" : {
+                  "files" : [
+                    "db0.fits",
+                    "db1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "dark",
+                    "label" : "60",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "darkBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "exposure" : "60",
+                "filter" : "CL",
+                "flat" : {
+                  "files" : [
+                    "fbCL0.fits",
+                    "fbCL1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "flat",
+                    "label" : "CL",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "flatBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "lights" : [
+                  "lbCL0.fits",
+                  "lbCL1.fits",
+                  "lbCL2.fits"
+                ],
+                "session" : "night-2026-04-21"
+              },
+              {
+                "bias" : "none",
+                "dark" : "none",
+                "darkBias" : "none",
+                "exposure" : "60",
+                "filter" : "CL",
+                "flat" : "none",
+                "flatBias" : "none",
+                "lights" : [
+                  "lcCL0.fits",
+                  "lcCL1.fits",
+                  "lcCL2.fits"
+                ],
+                "session" : "night-2026-04-22"
+              }
+            ],
+            "onlyFilter" : true
+          }
+        ],
+        "effect" : {
+          "changes" : true,
+          "filters" : [
+            "CL"
+          ],
+          "unmet" : [
+
+          ],
+          "withoutLights" : [
+
+          ]
+        },
+        "name" : "third-session",
+        "steps" : [
+          "Master Bias · 20 Apr 2026",
+          "Master Bias · 21 Apr 2026",
+          "Master Dark 60 s · 20 Apr 2026",
+          "Master Dark 60 s · 21 Apr 2026",
+          "Master Flat CL · 20 Apr 2026",
+          "Master Flat CL · 21 Apr 2026",
+          "Calibrate Lights · 20 Apr 2026",
+          "Calibrate Lights · 21 Apr 2026",
+          "Calibrate Lights · 22 Apr 2026",
+          "Debayer",
+          "Align",
+          "Remove Trails",
+          "Integrate",
+          "Calibrate Lights · 20 Apr 2026 · Other night",
+          "Debayer · Other night",
+          "Align · Other night",
+          "Remove Trails · Other night",
+          "Integrate · Other night"
+        ]
+      },
+      {
+        "adoption" : {
+          "excluded" : [
+
+          ],
+          "excludedSessions" : [
+            "night-2026-04-21"
+          ],
+          "flatOverrides" : [
+
+          ],
+          "masterChoices" : [
+
+          ],
+          "plan" : [
+            {
+              "filter" : "CL",
+              "groups" : [
+                {
+                  "bias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : null
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "da0.fits",
+                      "da1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : null
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : null
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "faCL0.fits",
+                      "faCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : null
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : null
+                    }
+                  },
+                  "lights" : [
+                    "laCL0.fits",
+                    "laCL1.fits",
+                    "laCL2.fits"
+                  ],
+                  "session" : null
+                }
+              ],
+              "onlyFilter" : true
+            }
+          ],
+          "unadopted" : [
+
+          ],
+          "unadoptedSessions" : [
+
+          ],
+          "variantsStack" : [
+            false
+          ]
+        },
+        "bases" : [
+
+        ],
+        "effect" : {
+          "changes" : false,
+          "filters" : [
+
+          ],
+          "unmet" : [
+
+          ],
+          "withoutLights" : [
+
+          ]
+        },
+        "name" : "only-a",
+        "steps" : [
+          "Master Bias · 20 Apr 2026",
+          "Master Bias · 21 Apr 2026",
+          "Master Dark 60 s · 20 Apr 2026",
+          "Master Dark 60 s · 21 Apr 2026",
+          "Master Flat CL · 20 Apr 2026",
+          "Master Flat CL · 21 Apr 2026",
+          "Calibrate Lights · 20 Apr 2026",
+          "Calibrate Lights · 21 Apr 2026",
+          "Debayer",
+          "Align",
+          "Remove Trails",
+          "Integrate"
+        ]
+      },
+      {
+        "adoption" : {
+          "excluded" : [
+
+          ],
+          "excludedSessions" : [
+
+          ],
+          "flatOverrides" : [
+
+          ],
+          "masterChoices" : [
+
+          ],
+          "plan" : [
+            {
+              "filter" : "CL",
+              "groups" : [
+                {
+                  "bias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "da0.fits",
+                      "da1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "faCL0.fits",
+                      "faCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "lights" : [
+                    "laCL0.fits",
+                    "laCL1.fits",
+                    "laCL2.fits"
+                  ],
+                  "session" : "night-2026-04-20"
+                },
+                {
+                  "bias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "db0.fits",
+                      "db1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "fbCL0.fits",
+                      "fbCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "lights" : [
+                    "lbCL0.fits",
+                    "lbCL1.fits",
+                    "lbCL2.fits"
+                  ],
+                  "session" : "night-2026-04-21"
+                }
+              ],
+              "onlyFilter" : true
+            }
+          ],
+          "unadopted" : [
+
+          ],
+          "unadoptedSessions" : [
+
+          ],
+          "variantsStack" : [
+            false
+          ]
+        },
+        "bases" : [
+
+        ],
+        "effect" : {
+          "changes" : false,
+          "filters" : [
+
+          ],
+          "unmet" : [
+
+          ],
+          "withoutLights" : [
+
+          ]
+        },
+        "name" : "both-nights",
+        "steps" : [
+          "Master Bias · 20 Apr 2026",
+          "Master Bias · 21 Apr 2026",
+          "Master Dark 60 s · 20 Apr 2026",
+          "Master Dark 60 s · 21 Apr 2026",
+          "Master Flat CL · 20 Apr 2026",
+          "Master Flat CL · 21 Apr 2026",
+          "Calibrate Lights · 20 Apr 2026",
+          "Calibrate Lights · 21 Apr 2026",
+          "Debayer",
+          "Align",
+          "Remove Trails",
+          "Integrate"
+        ]
+      },
+      {
+        "adoption" : {
+          "excluded" : [
+
+          ],
+          "excludedSessions" : [
+            "night-2026-04-20"
+          ],
+          "flatOverrides" : [
+
+          ],
+          "masterChoices" : [
+
+          ],
+          "plan" : [
+            {
+              "filter" : "CL",
+              "groups" : [
+                {
+                  "bias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : null
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "db0.fits",
+                      "db1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : null
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : null
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "fbCL0.fits",
+                      "fbCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : null
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : null
+                    }
+                  },
+                  "lights" : [
+                    "lbCL0.fits",
+                    "lbCL1.fits",
+                    "lbCL2.fits"
+                  ],
+                  "session" : null
+                }
+              ],
+              "onlyFilter" : true
+            }
+          ],
+          "unadopted" : [
+
+          ],
+          "unadoptedSessions" : [
+
+          ],
+          "variantsStack" : [
+            false
+          ]
+        },
+        "bases" : [
+
+        ],
+        "effect" : {
+          "changes" : false,
+          "filters" : [
+
+          ],
+          "unmet" : [
+
+          ],
+          "withoutLights" : [
+
+          ]
+        },
+        "name" : "only-b-left-out",
+        "steps" : [
+          "Master Bias",
+          "Master Dark",
+          "Master Flat",
+          "Calibrate Lights",
+          "Debayer",
+          "Align",
+          "Remove Trails",
+          "Integrate"
+        ]
+      },
+      {
+        "adoption" : {
+          "excluded" : [
+
+          ],
+          "excludedSessions" : [
+            "night-2026-04-21"
+          ],
+          "flatOverrides" : [
+
+          ],
+          "masterChoices" : [
+
+          ],
+          "plan" : [
+            {
+              "filter" : "CL",
+              "groups" : [
+                {
+                  "bias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : null
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "da0.fits",
+                      "da1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : null
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : null
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "faCL0.fits",
+                      "faCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : null
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : null
+                    }
+                  },
+                  "lights" : [
+                    "laCL0.fits",
+                    "laCL1.fits",
+                    "laCL2.fits"
+                  ],
+                  "session" : null
+                }
+              ],
+              "onlyFilter" : false
+            },
+            {
+              "filter" : "Ha",
+              "groups" : [
+                {
+                  "bias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : null
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "da0.fits",
+                      "da1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : null
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : null
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "Ha",
+                  "flat" : {
+                    "files" : [
+                      "faHa0.fits",
+                      "faHa1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "Ha",
+                      "session" : null
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : null
+                    }
+                  },
+                  "lights" : [
+                    "laHa0.fits",
+                    "laHa1.fits",
+                    "laHa2.fits"
+                  ],
+                  "session" : null
+                }
+              ],
+              "onlyFilter" : false
+            }
+          ],
+          "unadopted" : [
+
+          ],
+          "unadoptedSessions" : [
+
+          ],
+          "variantsStack" : [
+            false
+          ]
+        },
+        "bases" : [
+
+        ],
+        "effect" : {
+          "changes" : false,
+          "filters" : [
+
+          ],
+          "unmet" : [
+
+          ],
+          "withoutLights" : [
+
+          ]
+        },
+        "name" : "only-a-ha",
+        "steps" : [
+          "Master Bias · 20 Apr 2026",
+          "Master Bias · 21 Apr 2026",
+          "Master Dark 60 s · 20 Apr 2026",
+          "Master Dark 60 s · 21 Apr 2026",
+          "Master Flat CL · 20 Apr 2026",
+          "Master Flat CL · 21 Apr 2026",
+          "Master Flat Ha · 20 Apr 2026",
+          "Calibrate Lights CL · 20 Apr 2026",
+          "Calibrate Lights CL · 21 Apr 2026",
+          "Calibrate Lights Ha · 20 Apr 2026",
+          "Debayer CL",
+          "Debayer Ha",
+          "Find Reference",
+          "Align CL",
+          "Align Ha",
+          "Remove Trails CL",
+          "Remove Trails Ha",
+          "Integrate CL",
+          "Integrate Ha"
+        ]
+      },
+      {
+        "adoption" : {
+          "excluded" : [
+
+          ],
+          "excludedSessions" : [
+            "night-2026-04-20"
+          ],
+          "flatOverrides" : [
+
+          ],
+          "masterChoices" : [
+
+          ],
+          "plan" : [
+            {
+              "filter" : "CL",
+              "groups" : [
+                {
+                  "bias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : null
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "db0.fits",
+                      "db1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : null
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : null
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "fbCL0.fits",
+                      "fbCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : null
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : null
+                    }
+                  },
+                  "lights" : [
+                    "lbCL0.fits",
+                    "lbCL1.fits",
+                    "lbCL2.fits"
+                  ],
+                  "session" : null
+                }
+              ],
+              "onlyFilter" : true
+            }
+          ],
+          "unadopted" : [
+
+          ],
+          "unadoptedSessions" : [
+
+          ],
+          "variantsStack" : [
+            false
+          ]
+        },
+        "bases" : [
+
+        ],
+        "effect" : {
+          "changes" : false,
+          "filters" : [
+
+          ],
+          "unmet" : [
+
+          ],
+          "withoutLights" : [
+
+          ]
+        },
+        "name" : "only-b-ha",
+        "steps" : [
+          "Master Bias · 20 Apr 2026",
+          "Master Bias · 21 Apr 2026",
+          "Master Dark 60 s · 20 Apr 2026",
+          "Master Dark 60 s · 21 Apr 2026",
+          "Master Flat CL · 20 Apr 2026",
+          "Master Flat CL · 21 Apr 2026",
+          "Master Flat Ha · 20 Apr 2026",
+          "Calibrate Lights CL · 20 Apr 2026",
+          "Calibrate Lights CL · 21 Apr 2026",
+          "Calibrate Lights Ha · 20 Apr 2026",
+          "Debayer CL",
+          "Debayer Ha",
+          "Find Reference",
+          "Align CL",
+          "Align Ha",
+          "Remove Trails CL",
+          "Remove Trails Ha",
+          "Integrate CL",
+          "Integrate Ha"
+        ]
+      },
+      {
+        "adoption" : {
+          "excluded" : [
+
+          ],
+          "excludedSessions" : [
+            "night-2026-04-21"
+          ],
+          "flatOverrides" : [
+            {
+              "filter" : "cl",
+              "session" : "night-2026-04-20"
+            }
+          ],
+          "masterChoices" : [
+
+          ],
+          "plan" : [
+            {
+              "filter" : "CL",
+              "groups" : [
+                {
+                  "bias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : null
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "da0.fits",
+                      "da1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : null
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : null
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : "none",
+                  "flatBias" : "none",
+                  "lights" : [
+                    "laCL0.fits",
+                    "laCL1.fits",
+                    "laCL2.fits"
+                  ],
+                  "session" : null
+                }
+              ],
+              "onlyFilter" : true
+            }
+          ],
+          "unadopted" : [
+
+          ],
+          "unadoptedSessions" : [
+
+          ],
+          "variantsStack" : [
+            false
+          ]
+        },
+        "bases" : [
+          {
+            "filter" : "CL",
+            "groups" : [
+              {
+                "bias" : {
+                  "files" : [
+                    "ba0.fits",
+                    "ba1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "dark" : {
+                  "files" : [
+                    "da0.fits",
+                    "da1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "dark",
+                    "label" : "60",
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "darkBias" : {
+                  "files" : [
+                    "ba0.fits",
+                    "ba1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "exposure" : "60",
+                "filter" : "CL",
+                "flat" : "none",
+                "flatBias" : "none",
+                "lights" : [
+                  "laCL0.fits",
+                  "laCL1.fits",
+                  "laCL2.fits"
+                ],
+                "session" : "night-2026-04-20"
+              },
+              {
+                "bias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "dark" : {
+                  "files" : [
+                    "db0.fits",
+                    "db1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "dark",
+                    "label" : "60",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "darkBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "exposure" : "60",
+                "filter" : "CL",
+                "flat" : {
+                  "files" : [
+                    "fbCL0.fits",
+                    "fbCL1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "flat",
+                    "label" : "CL",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "flatBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "lights" : [
+                  "lbCL0.fits",
+                  "lbCL1.fits",
+                  "lbCL2.fits"
+                ],
+                "session" : "night-2026-04-21"
+              }
+            ],
+            "onlyFilter" : true
+          }
+        ],
+        "effect" : {
+          "changes" : true,
+          "filters" : [
+            "CL"
+          ],
+          "unmet" : [
+
+          ],
+          "withoutLights" : [
+
+          ]
+        },
+        "name" : "a-without-flat",
+        "steps" : [
+          "Master Bias · 20 Apr 2026",
+          "Master Bias · 21 Apr 2026",
+          "Master Dark 60 s · 20 Apr 2026",
+          "Master Dark 60 s · 21 Apr 2026",
+          "Master Flat CL · 20 Apr 2026",
+          "Master Flat CL · 21 Apr 2026",
+          "Calibrate Lights · 20 Apr 2026",
+          "Calibrate Lights · 21 Apr 2026",
+          "Debayer",
+          "Align",
+          "Remove Trails",
+          "Integrate",
+          "Calibrate Lights · 20 Apr 2026 · Other night",
+          "Debayer · Other night",
+          "Align · Other night",
+          "Remove Trails · Other night",
+          "Integrate · Other night"
+        ]
+      },
+      {
+        "adoption" : {
+          "excluded" : [
+
+          ],
+          "excludedSessions" : [
+            "night-2026-04-21"
+          ],
+          "flatOverrides" : [
+
+          ],
+          "masterChoices" : [
+
+          ],
+          "plan" : [
+            {
+              "filter" : "CL",
+              "groups" : [
+                {
+                  "bias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : null
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "da0.fits",
+                      "da1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : null
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : null
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "faCL0.fits",
+                      "faCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : null
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : null
+                    }
+                  },
+                  "lights" : [
+                    "laCL0.fits",
+                    "laCL1.fits",
+                    "laCL2.fits"
+                  ],
+                  "session" : null
+                }
+              ],
+              "onlyFilter" : true
+            }
+          ],
+          "unadopted" : [
+            {
+              "kind" : "flat",
+              "label" : "CL",
+              "session" : "night-2026-04-20"
+            }
+          ],
+          "unadoptedSessions" : [
+
+          ],
+          "variantsStack" : [
+            false
+          ]
+        },
+        "bases" : [
+          {
+            "filter" : "CL",
+            "groups" : [
+              {
+                "bias" : {
+                  "files" : [
+                    "ba0.fits",
+                    "ba1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "dark" : {
+                  "files" : [
+                    "da0.fits",
+                    "da1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "dark",
+                    "label" : "60",
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "darkBias" : {
+                  "files" : [
+                    "ba0.fits",
+                    "ba1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "exposure" : "60",
+                "filter" : "CL",
+                "flat" : {
+                  "files" : [
+                    "fbCL0.fits",
+                    "fbCL1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "flat",
+                    "label" : "CL",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "flatBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "lights" : [
+                  "laCL0.fits",
+                  "laCL1.fits",
+                  "laCL2.fits"
+                ],
+                "session" : "night-2026-04-20"
+              },
+              {
+                "bias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "dark" : {
+                  "files" : [
+                    "db0.fits",
+                    "db1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "dark",
+                    "label" : "60",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "darkBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "exposure" : "60",
+                "filter" : "CL",
+                "flat" : {
+                  "files" : [
+                    "fbCL0.fits",
+                    "fbCL1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "flat",
+                    "label" : "CL",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "flatBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "lights" : [
+                  "lbCL0.fits",
+                  "lbCL1.fits",
+                  "lbCL2.fits"
+                ],
+                "session" : "night-2026-04-21"
+              }
+            ],
+            "onlyFilter" : true
+          }
+        ],
+        "effect" : {
+          "changes" : true,
+          "filters" : [
+            "CL"
+          ],
+          "unmet" : [
+
+          ],
+          "withoutLights" : [
+
+          ]
+        },
+        "name" : "a-with-flats-of-b",
+        "steps" : [
+          "Master Bias · 20 Apr 2026",
+          "Master Bias · 21 Apr 2026",
+          "Master Dark 60 s · 20 Apr 2026",
+          "Master Dark 60 s · 21 Apr 2026",
+          "Master Flat CL · 20 Apr 2026",
+          "Master Flat CL · 21 Apr 2026",
+          "Calibrate Lights · 20 Apr 2026",
+          "Calibrate Lights · 21 Apr 2026",
+          "Debayer",
+          "Align",
+          "Remove Trails",
+          "Integrate",
+          "Calibrate Lights · 20 Apr 2026 · Other night",
+          "Debayer · Other night",
+          "Align · Other night",
+          "Remove Trails · Other night",
+          "Integrate · Other night"
+        ]
+      },
+      {
+        "adoption" : {
+          "excluded" : [
+
+          ],
+          "excludedSessions" : [
+
+          ],
+          "flatOverrides" : [
+
+          ],
+          "masterChoices" : [
+            {
+              "choice" : "declined",
+              "slot" : {
+                "kind" : "flat",
+                "label" : "CL",
+                "session" : "night-2026-04-20"
+              }
+            }
+          ],
+          "plan" : [
+            {
+              "filter" : "CL",
+              "groups" : [
+                {
+                  "bias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "da0.fits",
+                      "da1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "fbCL0.fits",
+                      "fbCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : "night-2026-04-20+night-2026-04-21"
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "lights" : [
+                    "laCL0.fits",
+                    "laCL1.fits",
+                    "laCL2.fits"
+                  ],
+                  "session" : "night-2026-04-20"
+                },
+                {
+                  "bias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "db0.fits",
+                      "db1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "fbCL0.fits",
+                      "fbCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : "night-2026-04-20+night-2026-04-21"
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "lights" : [
+                    "lbCL0.fits",
+                    "lbCL1.fits",
+                    "lbCL2.fits"
+                  ],
+                  "session" : "night-2026-04-21"
+                }
+              ],
+              "onlyFilter" : true
+            }
+          ],
+          "unadopted" : [
+
+          ],
+          "unadoptedSessions" : [
+
+          ],
+          "variantsStack" : [
+            false
+          ]
+        },
+        "bases" : [
+          {
+            "filter" : "CL",
+            "groups" : [
+              {
+                "bias" : {
+                  "files" : [
+                    "ba0.fits",
+                    "ba1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "dark" : {
+                  "files" : [
+                    "da0.fits",
+                    "da1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "dark",
+                    "label" : "60",
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "darkBias" : {
+                  "files" : [
+                    "ba0.fits",
+                    "ba1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "exposure" : "60",
+                "filter" : "CL",
+                "flat" : {
+                  "files" : [
+                    "fbCL0.fits",
+                    "fbCL1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "flat",
+                    "label" : "CL",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "flatBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "lights" : [
+                  "laCL0.fits",
+                  "laCL1.fits",
+                  "laCL2.fits"
+                ],
+                "session" : "night-2026-04-20"
+              },
+              {
+                "bias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "dark" : {
+                  "files" : [
+                    "db0.fits",
+                    "db1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "dark",
+                    "label" : "60",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "darkBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "exposure" : "60",
+                "filter" : "CL",
+                "flat" : {
+                  "files" : [
+                    "fbCL0.fits",
+                    "fbCL1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "flat",
+                    "label" : "CL",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "flatBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "lights" : [
+                  "lbCL0.fits",
+                  "lbCL1.fits",
+                  "lbCL2.fits"
+                ],
+                "session" : "night-2026-04-21"
+              }
+            ],
+            "onlyFilter" : true
+          }
+        ],
+        "effect" : {
+          "changes" : true,
+          "filters" : [
+            "CL"
+          ],
+          "unmet" : [
+
+          ],
+          "withoutLights" : [
+
+          ]
+        },
+        "name" : "accepted-flat",
+        "steps" : [
+          "Master Bias · 20 Apr 2026",
+          "Master Bias · 21 Apr 2026",
+          "Master Dark 60 s · 20 Apr 2026",
+          "Master Dark 60 s · 21 Apr 2026",
+          "Master Flat CL · 20 Apr 2026",
+          "Master Flat CL · 21 Apr 2026",
+          "Calibrate Lights · 20 Apr 2026",
+          "Calibrate Lights · 21 Apr 2026",
+          "Debayer",
+          "Align",
+          "Remove Trails",
+          "Integrate",
+          "Calibrate Lights · 20 Apr 2026 · Other night",
+          "Debayer · Other night",
+          "Align · Other night",
+          "Remove Trails · Other night",
+          "Integrate · Other night"
+        ]
+      },
+      {
+        "adoption" : {
+          "excluded" : [
+
+          ],
+          "excludedSessions" : [
+
+          ],
+          "flatOverrides" : [
+            {
+              "filter" : "cl",
+              "session" : "night-2026-04-20"
+            }
+          ],
+          "masterChoices" : [
+            {
+              "choice" : "declined",
+              "slot" : {
+                "kind" : "flat",
+                "label" : "CL",
+                "session" : "night-2026-04-20"
+              }
+            }
+          ],
+          "plan" : [
+            {
+              "filter" : "CL",
+              "groups" : [
+                {
+                  "bias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "da0.fits",
+                      "da1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : "none",
+                  "flatBias" : "none",
+                  "lights" : [
+                    "laCL0.fits",
+                    "laCL1.fits",
+                    "laCL2.fits"
+                  ],
+                  "session" : "night-2026-04-20"
+                },
+                {
+                  "bias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "db0.fits",
+                      "db1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "fbCL0.fits",
+                      "fbCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "lights" : [
+                    "lbCL0.fits",
+                    "lbCL1.fits",
+                    "lbCL2.fits"
+                  ],
+                  "session" : "night-2026-04-21"
+                }
+              ],
+              "onlyFilter" : true
+            }
+          ],
+          "unadopted" : [
+
+          ],
+          "unadoptedSessions" : [
+
+          ],
+          "variantsStack" : [
+            false
+          ]
+        },
+        "bases" : [
+          {
+            "filter" : "CL",
+            "groups" : [
+              {
+                "bias" : {
+                  "files" : [
+                    "ba0.fits",
+                    "ba1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "dark" : {
+                  "files" : [
+                    "da0.fits",
+                    "da1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "dark",
+                    "label" : "60",
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "darkBias" : {
+                  "files" : [
+                    "ba0.fits",
+                    "ba1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "exposure" : "60",
+                "filter" : "CL",
+                "flat" : "none",
+                "flatBias" : "none",
+                "lights" : [
+                  "laCL0.fits",
+                  "laCL1.fits",
+                  "laCL2.fits"
+                ],
+                "session" : "night-2026-04-20"
+              },
+              {
+                "bias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "dark" : {
+                  "files" : [
+                    "db0.fits",
+                    "db1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "dark",
+                    "label" : "60",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "darkBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "exposure" : "60",
+                "filter" : "CL",
+                "flat" : {
+                  "files" : [
+                    "fbCL0.fits",
+                    "fbCL1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "flat",
+                    "label" : "CL",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "flatBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "lights" : [
+                  "lbCL0.fits",
+                  "lbCL1.fits",
+                  "lbCL2.fits"
+                ],
+                "session" : "night-2026-04-21"
+              }
+            ],
+            "onlyFilter" : true
+          }
+        ],
+        "effect" : {
+          "changes" : true,
+          "filters" : [
+            "CL"
+          ],
+          "unmet" : [
+
+          ],
+          "withoutLights" : [
+
+          ]
+        },
+        "name" : "accepted-flat-none",
+        "steps" : [
+          "Master Bias · 20 Apr 2026",
+          "Master Bias · 21 Apr 2026",
+          "Master Dark 60 s · 20 Apr 2026",
+          "Master Dark 60 s · 21 Apr 2026",
+          "Master Flat CL · 20 Apr 2026",
+          "Master Flat CL · 21 Apr 2026",
+          "Calibrate Lights · 20 Apr 2026",
+          "Calibrate Lights · 21 Apr 2026",
+          "Debayer",
+          "Align",
+          "Remove Trails",
+          "Integrate",
+          "Calibrate Lights · 20 Apr 2026 · Other night",
+          "Debayer · Other night",
+          "Align · Other night",
+          "Remove Trails · Other night",
+          "Integrate · Other night"
+        ]
+      },
+      {
+        "adoption" : {
+          "excluded" : [
+
+          ],
+          "excludedSessions" : [
+
+          ],
+          "flatOverrides" : [
+
+          ],
+          "masterChoices" : [
+            {
+              "choice" : "accepted:lib-dark",
+              "slot" : {
+                "kind" : "dark",
+                "label" : "60",
+                "session" : "night-2026-04-20"
+              }
+            }
+          ],
+          "plan" : [
+            {
+              "filter" : "CL",
+              "groups" : [
+                {
+                  "bias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "dark" : {
+                    "file" : "lib-dark.fits",
+                    "premade" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "darkBias" : "none",
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "faCL0.fits",
+                      "faCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "lights" : [
+                    "laCL0.fits",
+                    "laCL1.fits",
+                    "laCL2.fits"
+                  ],
+                  "session" : "night-2026-04-20"
+                },
+                {
+                  "bias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "db0.fits",
+                      "db1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "darkBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "fbCL0.fits",
+                      "fbCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "lights" : [
+                    "lbCL0.fits",
+                    "lbCL1.fits",
+                    "lbCL2.fits"
+                  ],
+                  "session" : "night-2026-04-21"
+                }
+              ],
+              "onlyFilter" : true
+            }
+          ],
+          "unadopted" : [
+            {
+              "kind" : "dark",
+              "label" : "60",
+              "session" : "night-2026-04-20"
+            }
+          ],
+          "unadoptedSessions" : [
+
+          ],
+          "variantsStack" : [
+            false
+          ]
+        },
+        "bases" : [
+          {
+            "filter" : "CL",
+            "groups" : [
+              {
+                "bias" : {
+                  "files" : [
+                    "ba0.fits",
+                    "ba1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "dark" : "none",
+                "darkBias" : "none",
+                "exposure" : "60",
+                "filter" : "CL",
+                "flat" : {
+                  "files" : [
+                    "faCL0.fits",
+                    "faCL1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "flat",
+                    "label" : "CL",
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "flatBias" : {
+                  "files" : [
+                    "ba0.fits",
+                    "ba1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "lights" : [
+                  "laCL0.fits",
+                  "laCL1.fits",
+                  "laCL2.fits"
+                ],
+                "session" : "night-2026-04-20"
+              },
+              {
+                "bias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "dark" : {
+                  "files" : [
+                    "db0.fits",
+                    "db1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "dark",
+                    "label" : "60",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "darkBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "exposure" : "60",
+                "filter" : "CL",
+                "flat" : {
+                  "files" : [
+                    "fbCL0.fits",
+                    "fbCL1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "flat",
+                    "label" : "CL",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "flatBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "lights" : [
+                  "lbCL0.fits",
+                  "lbCL1.fits",
+                  "lbCL2.fits"
+                ],
+                "session" : "night-2026-04-21"
+              }
+            ],
+            "onlyFilter" : true
+          }
+        ],
+        "effect" : {
+          "changes" : true,
+          "filters" : [
+            "CL"
+          ],
+          "unmet" : [
+
+          ],
+          "withoutLights" : [
+
+          ]
+        },
+        "name" : "accepted-dark-none",
+        "steps" : [
+          "Master Bias · 20 Apr 2026",
+          "Master Bias · 21 Apr 2026",
+          "Master Dark 60 s · 20 Apr 2026",
+          "Master Dark 60 s · 21 Apr 2026",
+          "Master Flat CL · 20 Apr 2026",
+          "Master Flat CL · 21 Apr 2026",
+          "Calibrate Lights · 20 Apr 2026",
+          "Calibrate Lights · 21 Apr 2026",
+          "Debayer",
+          "Align",
+          "Remove Trails",
+          "Integrate",
+          "Calibrate Lights · 20 Apr 2026 · Other night",
+          "Debayer · Other night",
+          "Align · Other night",
+          "Remove Trails · Other night",
+          "Integrate · Other night"
+        ]
+      },
+      {
+        "adoption" : {
+          "excluded" : [
+
+          ],
+          "excludedSessions" : [
+
+          ],
+          "flatOverrides" : [
+
+          ],
+          "masterChoices" : [
+
+          ],
+          "plan" : [
+            {
+              "filter" : "CL",
+              "groups" : [
+                {
+                  "bias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "da0.fits",
+                      "da1.fits",
+                      "db0.fits",
+                      "db1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : null
+                    }
+                  },
+                  "darkBias" : "none",
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "faCL0.fits",
+                      "faCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "ba0.fits",
+                      "ba1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-20"
+                    }
+                  },
+                  "lights" : [
+                    "laCL0.fits",
+                    "laCL1.fits",
+                    "laCL2.fits"
+                  ],
+                  "session" : "night-2026-04-20"
+                },
+                {
+                  "bias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "dark" : {
+                    "files" : [
+                      "da0.fits",
+                      "da1.fits",
+                      "db0.fits",
+                      "db1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "dark",
+                      "label" : "60",
+                      "session" : null
+                    }
+                  },
+                  "darkBias" : "none",
+                  "exposure" : "60",
+                  "filter" : "CL",
+                  "flat" : {
+                    "files" : [
+                      "fbCL0.fits",
+                      "fbCL1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "flat",
+                      "label" : "CL",
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "flatBias" : {
+                    "files" : [
+                      "bb0.fits",
+                      "bb1.fits"
+                    ],
+                    "frames" : {
+                      "kind" : "bias",
+                      "label" : null,
+                      "session" : "night-2026-04-21"
+                    }
+                  },
+                  "lights" : [
+                    "lbCL0.fits",
+                    "lbCL1.fits",
+                    "lbCL2.fits"
+                  ],
+                  "session" : "night-2026-04-21"
+                }
+              ],
+              "onlyFilter" : true
+            }
+          ],
+          "unadopted" : [
+            {
+              "kind" : "dark",
+              "label" : "60",
+              "session" : "night-2026-04-20"
+            }
+          ],
+          "unadoptedSessions" : [
+
+          ],
+          "variantsStack" : [
+            false
+          ]
+        },
+        "bases" : [
+          {
+            "filter" : "CL",
+            "groups" : [
+              {
+                "bias" : {
+                  "files" : [
+                    "ba0.fits",
+                    "ba1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "dark" : {
+                  "files" : [
+                    "longB0.fits",
+                    "longB1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "dark",
+                    "label" : "120",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "darkBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "exposure" : "60",
+                "filter" : "CL",
+                "flat" : {
+                  "files" : [
+                    "faCL0.fits",
+                    "faCL1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "flat",
+                    "label" : "CL",
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "flatBias" : {
+                  "files" : [
+                    "ba0.fits",
+                    "ba1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-20"
+                  }
+                },
+                "lights" : [
+                  "laCL0.fits",
+                  "laCL1.fits",
+                  "laCL2.fits"
+                ],
+                "session" : "night-2026-04-20"
+              },
+              {
+                "bias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "dark" : {
+                  "files" : [
+                    "da0.fits",
+                    "da1.fits",
+                    "db0.fits",
+                    "db1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "dark",
+                    "label" : "60",
+                    "session" : null
+                  }
+                },
+                "darkBias" : "none",
+                "exposure" : "60",
+                "filter" : "CL",
+                "flat" : {
+                  "files" : [
+                    "fbCL0.fits",
+                    "fbCL1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "flat",
+                    "label" : "CL",
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "flatBias" : {
+                  "files" : [
+                    "bb0.fits",
+                    "bb1.fits"
+                  ],
+                  "frames" : {
+                    "kind" : "bias",
+                    "label" : null,
+                    "session" : "night-2026-04-21"
+                  }
+                },
+                "lights" : [
+                  "lbCL0.fits",
+                  "lbCL1.fits",
+                  "lbCL2.fits"
+                ],
+                "session" : "night-2026-04-21"
+              }
+            ],
+            "onlyFilter" : true
+          }
+        ],
+        "effect" : {
+          "changes" : true,
+          "filters" : [
+            "CL"
+          ],
+          "unmet" : [
+
+          ],
+          "withoutLights" : [
+
+          ]
+        },
+        "name" : "dark-of-another-exposure",
+        "steps" : [
+          "Master Bias · 20 Apr 2026",
+          "Master Bias · 21 Apr 2026",
+          "Master Dark",
+          "Master Flat CL · 20 Apr 2026",
+          "Master Flat CL · 21 Apr 2026",
+          "Calibrate Lights · 20 Apr 2026",
+          "Calibrate Lights · 21 Apr 2026",
+          "Debayer",
+          "Align",
+          "Remove Trails",
+          "Integrate",
+          "Master Dark 60 s · Other night",
+          "Master Dark 120 s · 21 Apr 2026 · Other night",
+          "Calibrate Lights · 20 Apr 2026 · Other night",
+          "Debayer · Other night",
+          "Align · Other night",
+          "Remove Trails · Other night",
+          "Integrate · Other night"
+        ]
+      }
+    ]
+  },
+  "values_tolerance" : "exact"
+}

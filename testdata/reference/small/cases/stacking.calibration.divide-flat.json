@@ -1,0 +1,52 @@
+{
+  "format" : 1,
+  "id" : "stacking.calibration.divide-flat",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/calibration-light.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "exposure_time" : 60,
+        "frame_type" : "light"
+      },
+      "name" : "calibration-light",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/calibration-flat-normalized.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "exposure_time" : 2,
+        "frame_type" : "flat"
+      },
+      "name" : "calibration-flat-normalized",
+      "width" : 64
+    }
+  ],
+  "operation" : "dividing(byFlat:)",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/stacking.calibration.divide-flat.result.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb",
+        "exposure_time" : 60,
+        "frame_type" : "light"
+      },
+      "name" : "result",
+      "width" : 64
+    }
+  ],
+  "parameters" : {
+    "minimum_flat_value" : 0.05000000074505806
+  },
+  "tolerance" : "pointwise"
+}

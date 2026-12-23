@@ -1,0 +1,237 @@
+{
+  "format" : 1,
+  "id" : "stacking.integration.normalized",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/integration-frame-00.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "integration-frame-00",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/integration-frame-01.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "integration-frame-01",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/integration-frame-02.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "integration-frame-02",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/integration-frame-03.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "integration-frame-03",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/integration-frame-04.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "integration-frame-04",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/integration-frame-05.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "integration-frame-05",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/integration-frame-06.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "integration-frame-06",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/integration-frame-07.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "integration-frame-07",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/integration-frame-08.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "integration-frame-08",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/integration-frame-09.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "integration-frame-09",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/integration-frame-10.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "integration-frame-10",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/inputs/integration-frame-11.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "integration-frame-11",
+      "width" : 64
+    }
+  ],
+  "operation" : "IntegrationStep.run",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/stacking.integration.normalized.image.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+        "header_cards" : {
+          "NCOMBINE" : "12"
+        }
+      },
+      "name" : "image",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/stacking.integration.normalized.rejection-map.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rejection-map",
+      "width" : 64
+    },
+    {
+      "channels" : 1,
+      "file" : "data/stacking.integration.normalized.coverage.f32",
+      "height" : 64,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "coverage",
+      "width" : 64
+    }
+  ],
+  "parameters" : {
+    "empty_value" : "0.0",
+    "high_sigma" : 3,
+    "low_sigma" : 4,
+    "max_iterations" : 10,
+    "normalizes" : true
+  },
+  "tolerance" : "accumulation",
+  "values" : {
+    "rejections" : [
+      {
+        "high" : 1,
+        "low" : 0
+      },
+      {
+        "high" : 1,
+        "low" : 0
+      },
+      {
+        "high" : 1,
+        "low" : 0
+      },
+      {
+        "high" : 1,
+        "low" : 0
+      },
+      {
+        "high" : 2,
+        "low" : 0
+      },
+      {
+        "high" : 1,
+        "low" : 0
+      },
+      {
+        "high" : 3,
+        "low" : 0
+      },
+      {
+        "high" : 1,
+        "low" : 0
+      },
+      {
+        "high" : 1,
+        "low" : 0
+      },
+      {
+        "high" : 1,
+        "low" : 0
+      },
+      {
+        "high" : 1,
+        "low" : 0
+      },
+      {
+        "high" : 1,
+        "low" : 0
+      }
+    ]
+  },
+  "values_tolerance" : "exact"
+}

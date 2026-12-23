@@ -1,0 +1,30 @@
+{
+  "format" : 1,
+  "id" : "core.painted-mask.resampled-up",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/painted-mask.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "name" : "painted-mask",
+      "width" : 48
+    }
+  ],
+  "operation" : "PaintedMask.resampled",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/core.painted-mask.resampled-up.result.f32",
+      "height" : 70,
+      "layout" : "planar",
+      "name" : "result",
+      "width" : 80
+    }
+  ],
+  "parameters" : {
+    "height" : 70,
+    "width" : 80
+  },
+  "tolerance" : "interpolation"
+}

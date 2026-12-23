@@ -1,0 +1,37 @@
+{
+  "format" : 1,
+  "id" : "module.unsharp-mask.step-mask-stars",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb",
+      "width" : 48
+    }
+  ],
+  "operation" : "apply(mask)",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/module.unsharp-mask.step-mask-stars.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "growth" : 2,
+    "kind" : "stars",
+    "softness" : 0.5
+  },
+  "tolerance" : "convolution"
+}

@@ -1,0 +1,32 @@
+{
+  "format" : 1,
+  "id" : "core.display-components.unstretched",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/edge.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "edge",
+      "width" : 48
+    }
+  ],
+  "operation" : "displayComponents",
+  "outputs" : [
+    {
+      "channels" : 4,
+      "file" : "data/core.display-components.unstretched.components.f32",
+      "height" : 48,
+      "layout" : "interleaved",
+      "name" : "components",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+
+  },
+  "tolerance" : "exact"
+}

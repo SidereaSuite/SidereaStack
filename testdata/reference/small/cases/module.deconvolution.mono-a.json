@@ -1,0 +1,42 @@
+{
+  "format" : 1,
+  "id" : "module.deconvolution.mono-a",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/mono.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "mono",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.deconvolution",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/module.deconvolution.mono-a.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "angle" : 45,
+    "effect" : "rgb",
+    "ellipticity" : 1.25,
+    "fwhm" : 2,
+    "manualPSF" : true,
+    "noiseDamping" : 0.25,
+    "starProtection" : 0.25,
+    "strength" : 0.25
+  },
+  "tolerance" : "iterative"
+}

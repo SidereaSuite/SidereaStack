@@ -1,0 +1,53 @@
+{
+  "format" : 1,
+  "id" : "astrometry.unsolvable.five-stars",
+  "inputs" : [
+
+  ],
+  "note" : "fewer than 8 stars",
+  "operation" : "PlateSolver.solve",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+    "blindFallback" : true,
+    "fitDistortion" : true,
+    "height" : 2000,
+    "pointingRadiusDegrees" : 15,
+    "stars" : [
+      [
+        1436.6437109502263,
+        846.28155710984072,
+        27.266921619319149
+      ],
+      [
+        895.32650556160218,
+        1418.8157891698909,
+        12.346200704741086
+      ],
+      [
+        1848.8707840891263,
+        614.76927215615194,
+        22.684522551784706
+      ],
+      [
+        605.05096024099737,
+        1565.7699372692164,
+        22.262262492100508
+      ],
+      [
+        2456.6338947507543,
+        350.01395435696645,
+        76.243561727958792
+      ]
+    ],
+    "timeLimit" : 30,
+    "width" : 3000
+  },
+  "tolerance" : "measured",
+  "values" : {
+    "found" : 5,
+    "reason" : "not-enough-stars",
+    "solved" : false
+  }
+}

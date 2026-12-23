@@ -1,0 +1,6 @@
+{
+  "A spectral curve needs at least 2 points (found: %d).": "A spectral curve needs at least 2 points (found: {1}).",
+  "Line %d has a negative wavelength or value.": "Line {1} has a negative wavelength or value.",
+  "Line %d is not a \"wavelength,value\" pair of finite numbers.": "Line {1} is not a \"wavelength,value\" pair of finite numbers.",
+  "The wavelengths must increase strictly; line %d does not.": "The wavelengths must increase strictly; line {1} does not."
+}

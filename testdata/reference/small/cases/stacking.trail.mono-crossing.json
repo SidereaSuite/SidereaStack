@@ -1,0 +1,77 @@
+{
+  "format" : 1,
+  "id" : "stacking.trail.mono-crossing",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/trail-mono-crossing-image.f32",
+      "height" : 144,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "trail-mono-crossing-image",
+      "width" : 192
+    }
+  ],
+  "note" : "Two crossing streaks of different width (sigma 1.3 and 2.2).",
+  "operation" : "TrailDetector.detect + maskedByTrails",
+  "outputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/stacking.trail.mono-crossing.masked.f32",
+      "height" : 144,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "masked",
+      "width" : 192
+    }
+  ],
+  "parameters" : {
+    "detector" : {
+      "detection_sigma" : 3,
+      "max_gap" : 3,
+      "max_trails" : 8,
+      "max_working_dimension" : 1024,
+      "min_aspect" : 15,
+      "min_fill" : 0.59999999999999998,
+      "min_length_fraction" : 0.10000000000000001,
+      "min_length_pixels" : 32
+    }
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "blanked" : 2932,
+    "trails" : [
+      {
+        "rho" : 24.676777304214681,
+        "segments" : [
+          [
+            191.97030300249986,
+            116.72159989978141,
+            -1.0662908143584815,
+            26.72950773828336
+          ]
+        ],
+        "theta" : 2.0070335343349686,
+        "width" : 3.0996438148556695
+      },
+      {
+        "rho" : 122.75220118281237,
+        "segments" : [
+          [
+            139.26835746281299,
+            -0.35161870138069418,
+            62.174366479828599,
+            144.37869368545961
+          ]
+        ],
+        "theta" : 0.48944341484826998,
+        "width" : 5.1483660857929987
+      }
+    ]
+  },
+  "values_tolerance" : "measured"
+}

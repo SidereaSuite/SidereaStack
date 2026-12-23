@@ -1,0 +1,1062 @@
+{
+  "format" : 1,
+  "id" : "stacking.project.masters.library",
+  "inputs" : [
+
+  ],
+  "note" : "A library whose index lost an entry's capture time and a master, and lists a file that is gone; an unreadable index; an index of a newer version; the masters folder of a project",
+  "operation" : "MasterLibrary.masters",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+    "libraries" : [
+      "masters",
+      "masters-damaged",
+      "masters-newer"
+    ],
+    "locale" : "en_GB",
+    "project_masters" : "project-masters",
+    "root" : "data/stacking.project/masters.library",
+    "time_zone" : "Europe/Berlin"
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "libraries" : {
+      "masters" : {
+        "entries" : [
+          {
+            "camera" : "Canon",
+            "capturedAt" : "2026-04-22T19:30:00Z",
+            "capturedNight" : "2026-04-22",
+            "channelCount" : 1,
+            "createdAt" : "2026-04-22T20:00:00Z",
+            "effectiveValidity" : {
+              "from" : "2026-04-22",
+              "until" : null
+            },
+            "exposureTime" : 1,
+            "filter" : "L",
+            "gain" : null,
+            "height" : 4,
+            "id" : "master-flat-raw",
+            "isBiasSubtracted" : false,
+            "iso" : null,
+            "kind" : "flat",
+            "name" : "Flat raw",
+            "origin" : "library",
+            "sourceFrameCount" : 20,
+            "temperature" : null,
+            "usesCameraClock" : true,
+            "validity" : null,
+            "width" : 4
+          },
+          {
+            "camera" : "ASI294",
+            "capturedAt" : "2026-04-21T17:00:00Z",
+            "capturedNight" : "2026-04-21",
+            "channelCount" : 1,
+            "createdAt" : "2026-04-21T17:30:00Z",
+            "effectiveValidity" : {
+              "from" : "2026-04-21",
+              "until" : "2026-04-23"
+            },
+            "exposureTime" : 3,
+            "filter" : "Ha",
+            "gain" : 100,
+            "height" : 4,
+            "id" : "master-flat-Ha",
+            "isBiasSubtracted" : false,
+            "iso" : null,
+            "kind" : "flat",
+            "name" : "Flat Ha",
+            "origin" : "library",
+            "sourceFrameCount" : 20,
+            "temperature" : null,
+            "usesCameraClock" : false,
+            "validity" : {
+              "from" : "2026-04-21",
+              "until" : "2026-04-23"
+            },
+            "width" : 4
+          },
+          {
+            "camera" : "ASI294",
+            "capturedAt" : "2026-04-20T17:00:00Z",
+            "capturedNight" : "2026-04-20",
+            "channelCount" : 1,
+            "createdAt" : "2026-04-20T17:30:00Z",
+            "effectiveValidity" : {
+              "from" : "2026-04-20",
+              "until" : null
+            },
+            "exposureTime" : 2,
+            "filter" : "L",
+            "gain" : 100,
+            "height" : 4,
+            "id" : "master-flat-L",
+            "isBiasSubtracted" : false,
+            "iso" : null,
+            "kind" : "flat",
+            "name" : "Flat L",
+            "origin" : "library",
+            "sourceFrameCount" : 20,
+            "temperature" : null,
+            "usesCameraClock" : false,
+            "validity" : null,
+            "width" : 4
+          },
+          {
+            "camera" : "ASI294",
+            "capturedAt" : "2026-04-19T12:00:00Z",
+            "capturedNight" : "2026-04-19",
+            "channelCount" : 1,
+            "createdAt" : "2026-04-19T13:00:00Z",
+            "effectiveValidity" : {
+              "from" : null,
+              "until" : null
+            },
+            "exposureTime" : 120,
+            "filter" : null,
+            "gain" : 100,
+            "height" : 4,
+            "id" : "master-dark-120",
+            "isBiasSubtracted" : false,
+            "iso" : null,
+            "kind" : "dark",
+            "name" : "Dark 120 s",
+            "origin" : "library",
+            "sourceFrameCount" : 30,
+            "temperature" : -10,
+            "usesCameraClock" : false,
+            "validity" : null,
+            "width" : 4
+          },
+          {
+            "camera" : "ASI294",
+            "capturedAt" : "2026-04-19T10:00:00Z",
+            "capturedNight" : "2026-04-19",
+            "channelCount" : 1,
+            "createdAt" : "2026-04-19T11:00:00Z",
+            "effectiveValidity" : {
+              "from" : null,
+              "until" : null
+            },
+            "exposureTime" : 60,
+            "filter" : null,
+            "gain" : 100,
+            "height" : 4,
+            "id" : "master-dark-60",
+            "isBiasSubtracted" : true,
+            "iso" : null,
+            "kind" : "dark",
+            "name" : "Dark 60 s",
+            "origin" : "library",
+            "sourceFrameCount" : 30,
+            "temperature" : -10,
+            "usesCameraClock" : false,
+            "validity" : null,
+            "width" : 4
+          },
+          {
+            "camera" : "ASI294",
+            "capturedAt" : "2026-04-19T09:30:00Z",
+            "capturedNight" : "2026-04-18",
+            "channelCount" : 1,
+            "createdAt" : "2026-04-19T10:00:00Z",
+            "effectiveValidity" : {
+              "from" : null,
+              "until" : null
+            },
+            "exposureTime" : 0,
+            "filter" : null,
+            "gain" : 100,
+            "height" : 4,
+            "id" : "master-bias",
+            "isBiasSubtracted" : false,
+            "iso" : null,
+            "kind" : "bias",
+            "name" : "Bias ASI294",
+            "origin" : "library",
+            "sourceFrameCount" : 50,
+            "temperature" : null,
+            "usesCameraClock" : false,
+            "validity" : null,
+            "width" : 4
+          },
+          {
+            "camera" : "Other Cam",
+            "capturedAt" : "2026-04-18T17:00:00Z",
+            "capturedNight" : "2026-04-18",
+            "channelCount" : 1,
+            "createdAt" : "2026-04-18T17:30:00Z",
+            "effectiveValidity" : {
+              "from" : "2026-04-20",
+              "until" : "2026-04-25"
+            },
+            "exposureTime" : 2,
+            "filter" : "L",
+            "gain" : 100,
+            "height" : 8,
+            "id" : "master-flat-wide",
+            "isBiasSubtracted" : false,
+            "iso" : null,
+            "kind" : "flat",
+            "name" : "Flat L wide",
+            "origin" : "library",
+            "sourceFrameCount" : 20,
+            "temperature" : null,
+            "usesCameraClock" : false,
+            "validity" : {
+              "from" : "2026-04-20",
+              "until" : "2026-04-25"
+            },
+            "width" : 8
+          },
+          {
+            "camera" : null,
+            "capturedAt" : null,
+            "capturedNight" : null,
+            "channelCount" : 1,
+            "createdAt" : "2026-03-01T08:00:00Z",
+            "effectiveValidity" : {
+              "from" : null,
+              "until" : null
+            },
+            "exposureTime" : 60,
+            "filter" : null,
+            "gain" : null,
+            "height" : 4,
+            "id" : "master-dark-iso",
+            "isBiasSubtracted" : false,
+            "iso" : 800,
+            "kind" : "dark",
+            "name" : "master-dark-iso",
+            "origin" : "library",
+            "sourceFrameCount" : null,
+            "temperature" : 20,
+            "usesCameraClock" : false,
+            "validity" : null,
+            "width" : 4
+          }
+        ],
+        "holdsLibrary" : true,
+        "sections" : [
+          {
+            "kind" : "bias",
+            "rows" : [
+              {
+                "details" : "ASI294 · 50 frames · Night of 18 Apr 2026",
+                "id" : "master-bias",
+                "isUsedByProject" : false,
+                "validityFrom" : null,
+                "validityText" : "Valid without limit",
+                "validityUntil" : null,
+                "values" : "0 s · g100"
+              }
+            ],
+            "title" : "Bias"
+          },
+          {
+            "kind" : "dark",
+            "rows" : [
+              {
+                "details" : "ASI294 · 30 frames · Night of 19 Apr 2026",
+                "id" : "master-dark-120",
+                "isUsedByProject" : false,
+                "validityFrom" : null,
+                "validityText" : "Valid without limit",
+                "validityUntil" : null,
+                "values" : "120 s · g100 · −10 °C"
+              },
+              {
+                "details" : "ASI294 · 30 frames · Night of 19 Apr 2026",
+                "id" : "master-dark-60",
+                "isUsedByProject" : false,
+                "validityFrom" : null,
+                "validityText" : "Valid without limit",
+                "validityUntil" : null,
+                "values" : "60 s · g100 · −10 °C"
+              },
+              {
+                "details" : "Created 1 Mar 2026",
+                "id" : "master-dark-iso",
+                "isUsedByProject" : false,
+                "validityFrom" : null,
+                "validityText" : "Valid without limit",
+                "validityUntil" : null,
+                "values" : "60 s · 20 °C"
+              }
+            ],
+            "title" : "Darks"
+          },
+          {
+            "kind" : "flat",
+            "rows" : [
+              {
+                "details" : "L · Canon · 20 frames · Night of 22 Apr 2026",
+                "id" : "master-flat-raw",
+                "isUsedByProject" : false,
+                "validityFrom" : "2026-04-22",
+                "validityText" : "Valid from 22 Apr 2026",
+                "validityUntil" : null,
+                "values" : "1 s"
+              },
+              {
+                "details" : "Ha · ASI294 · 20 frames · Night of 21 Apr 2026",
+                "id" : "master-flat-Ha",
+                "isUsedByProject" : false,
+                "validityFrom" : "2026-04-21",
+                "validityText" : "Valid from 21 Apr 2026 until 23 Apr 2026",
+                "validityUntil" : "2026-04-23",
+                "values" : "3 s · g100"
+              },
+              {
+                "details" : "L · ASI294 · 20 frames · Night of 20 Apr 2026",
+                "id" : "master-flat-L",
+                "isUsedByProject" : false,
+                "validityFrom" : "2026-04-20",
+                "validityText" : "Valid from 20 Apr 2026",
+                "validityUntil" : null,
+                "values" : "2 s · g100"
+              },
+              {
+                "details" : "L · Other Cam · 20 frames · Night of 18 Apr 2026",
+                "id" : "master-flat-wide",
+                "isUsedByProject" : false,
+                "validityFrom" : "2026-04-20",
+                "validityText" : "Valid from 20 Apr 2026 until 25 Apr 2026",
+                "validityUntil" : "2026-04-25",
+                "values" : "2 s · g100"
+              }
+            ],
+            "title" : "Flats"
+          }
+        ]
+      },
+      "masters-damaged" : {
+        "entries" : [
+          {
+            "camera" : "Canon",
+            "capturedAt" : "2026-04-22T19:30:00Z",
+            "capturedNight" : "2026-04-22",
+            "channelCount" : 1,
+            "createdAt" : "2026-04-22T20:00:00Z",
+            "effectiveValidity" : {
+              "from" : "2026-04-22",
+              "until" : null
+            },
+            "exposureTime" : 1,
+            "filter" : "L",
+            "gain" : null,
+            "height" : 4,
+            "id" : "master-flat-raw",
+            "isBiasSubtracted" : false,
+            "iso" : null,
+            "kind" : "flat",
+            "name" : "master-flat-raw",
+            "origin" : "library",
+            "sourceFrameCount" : 20,
+            "temperature" : null,
+            "usesCameraClock" : true,
+            "validity" : null,
+            "width" : 4
+          },
+          {
+            "camera" : "ASI294",
+            "capturedAt" : "2026-04-21T17:00:00Z",
+            "capturedNight" : "2026-04-21",
+            "channelCount" : 1,
+            "createdAt" : "2026-04-21T17:30:00Z",
+            "effectiveValidity" : {
+              "from" : "2026-04-21",
+              "until" : null
+            },
+            "exposureTime" : 3,
+            "filter" : "Ha",
+            "gain" : 100,
+            "height" : 4,
+            "id" : "master-flat-Ha",
+            "isBiasSubtracted" : false,
+            "iso" : null,
+            "kind" : "flat",
+            "name" : "master-flat-Ha",
+            "origin" : "library",
+            "sourceFrameCount" : 20,
+            "temperature" : null,
+            "usesCameraClock" : false,
+            "validity" : null,
+            "width" : 4
+          },
+          {
+            "camera" : "ASI294",
+            "capturedAt" : "2026-04-20T17:00:00Z",
+            "capturedNight" : "2026-04-20",
+            "channelCount" : 1,
+            "createdAt" : "2026-04-20T17:30:00Z",
+            "effectiveValidity" : {
+              "from" : "2026-04-20",
+              "until" : null
+            },
+            "exposureTime" : 2,
+            "filter" : "L",
+            "gain" : 100,
+            "height" : 4,
+            "id" : "master-flat-L",
+            "isBiasSubtracted" : false,
+            "iso" : null,
+            "kind" : "flat",
+            "name" : "master-flat-L",
+            "origin" : "library",
+            "sourceFrameCount" : 20,
+            "temperature" : null,
+            "usesCameraClock" : false,
+            "validity" : null,
+            "width" : 4
+          },
+          {
+            "camera" : "ASI294",
+            "capturedAt" : "2026-04-19T12:00:00Z",
+            "capturedNight" : "2026-04-19",
+            "channelCount" : 1,
+            "createdAt" : "2026-04-19T13:00:00Z",
+            "effectiveValidity" : {
+              "from" : null,
+              "until" : null
+            },
+            "exposureTime" : 120,
+            "filter" : null,
+            "gain" : 100,
+            "height" : 4,
+            "id" : "master-dark-120",
+            "isBiasSubtracted" : false,
+            "iso" : null,
+            "kind" : "dark",
+            "name" : "master-dark-120",
+            "origin" : "library",
+            "sourceFrameCount" : 30,
+            "temperature" : -10,
+            "usesCameraClock" : false,
+            "validity" : null,
+            "width" : 4
+          },
+          {
+            "camera" : "ASI294",
+            "capturedAt" : "2026-04-19T10:00:00Z",
+            "capturedNight" : "2026-04-19",
+            "channelCount" : 1,
+            "createdAt" : "2026-04-19T11:00:00Z",
+            "effectiveValidity" : {
+              "from" : null,
+              "until" : null
+            },
+            "exposureTime" : 60,
+            "filter" : null,
+            "gain" : 100,
+            "height" : 4,
+            "id" : "master-dark-60",
+            "isBiasSubtracted" : true,
+            "iso" : null,
+            "kind" : "dark",
+            "name" : "master-dark-60",
+            "origin" : "library",
+            "sourceFrameCount" : 30,
+            "temperature" : -10,
+            "usesCameraClock" : false,
+            "validity" : null,
+            "width" : 4
+          },
+          {
+            "camera" : "ASI294",
+            "capturedAt" : "2026-04-19T09:30:00Z",
+            "capturedNight" : "2026-04-18",
+            "channelCount" : 1,
+            "createdAt" : "2026-04-19T10:00:00Z",
+            "effectiveValidity" : {
+              "from" : null,
+              "until" : null
+            },
+            "exposureTime" : 0,
+            "filter" : null,
+            "gain" : 100,
+            "height" : 4,
+            "id" : "master-bias",
+            "isBiasSubtracted" : false,
+            "iso" : null,
+            "kind" : "bias",
+            "name" : "master-bias",
+            "origin" : "library",
+            "sourceFrameCount" : 50,
+            "temperature" : null,
+            "usesCameraClock" : false,
+            "validity" : null,
+            "width" : 4
+          },
+          {
+            "camera" : "Other Cam",
+            "capturedAt" : "2026-04-18T17:00:00Z",
+            "capturedNight" : "2026-04-18",
+            "channelCount" : 1,
+            "createdAt" : "2026-04-18T17:30:00Z",
+            "effectiveValidity" : {
+              "from" : "2026-04-18",
+              "until" : null
+            },
+            "exposureTime" : 2,
+            "filter" : "L",
+            "gain" : 100,
+            "height" : 8,
+            "id" : "master-flat-wide",
+            "isBiasSubtracted" : false,
+            "iso" : null,
+            "kind" : "flat",
+            "name" : "master-flat-wide",
+            "origin" : "library",
+            "sourceFrameCount" : 20,
+            "temperature" : null,
+            "usesCameraClock" : false,
+            "validity" : null,
+            "width" : 8
+          },
+          {
+            "camera" : null,
+            "capturedAt" : null,
+            "capturedNight" : null,
+            "channelCount" : 1,
+            "createdAt" : "2026-03-01T08:00:00Z",
+            "effectiveValidity" : {
+              "from" : null,
+              "until" : null
+            },
+            "exposureTime" : 60,
+            "filter" : null,
+            "gain" : null,
+            "height" : 4,
+            "id" : "master-dark-iso",
+            "isBiasSubtracted" : false,
+            "iso" : 800,
+            "kind" : "dark",
+            "name" : "master-dark-iso",
+            "origin" : "library",
+            "sourceFrameCount" : null,
+            "temperature" : 20,
+            "usesCameraClock" : false,
+            "validity" : null,
+            "width" : 4
+          }
+        ],
+        "holdsLibrary" : true,
+        "sections" : [
+          {
+            "kind" : "bias",
+            "rows" : [
+              {
+                "details" : "ASI294 · 50 frames · Night of 18 Apr 2026",
+                "id" : "master-bias",
+                "isUsedByProject" : false,
+                "validityFrom" : null,
+                "validityText" : "Valid without limit",
+                "validityUntil" : null,
+                "values" : "0 s · g100"
+              }
+            ],
+            "title" : "Bias"
+          },
+          {
+            "kind" : "dark",
+            "rows" : [
+              {
+                "details" : "ASI294 · 30 frames · Night of 19 Apr 2026",
+                "id" : "master-dark-120",
+                "isUsedByProject" : false,
+                "validityFrom" : null,
+                "validityText" : "Valid without limit",
+                "validityUntil" : null,
+                "values" : "120 s · g100 · −10 °C"
+              },
+              {
+                "details" : "ASI294 · 30 frames · Night of 19 Apr 2026",
+                "id" : "master-dark-60",
+                "isUsedByProject" : false,
+                "validityFrom" : null,
+                "validityText" : "Valid without limit",
+                "validityUntil" : null,
+                "values" : "60 s · g100 · −10 °C"
+              },
+              {
+                "details" : "Created 1 Mar 2026",
+                "id" : "master-dark-iso",
+                "isUsedByProject" : false,
+                "validityFrom" : null,
+                "validityText" : "Valid without limit",
+                "validityUntil" : null,
+                "values" : "60 s · 20 °C"
+              }
+            ],
+            "title" : "Darks"
+          },
+          {
+            "kind" : "flat",
+            "rows" : [
+              {
+                "details" : "L · Canon · 20 frames · Night of 22 Apr 2026",
+                "id" : "master-flat-raw",
+                "isUsedByProject" : false,
+                "validityFrom" : "2026-04-22",
+                "validityText" : "Valid from 22 Apr 2026",
+                "validityUntil" : null,
+                "values" : "1 s"
+              },
+              {
+                "details" : "Ha · ASI294 · 20 frames · Night of 21 Apr 2026",
+                "id" : "master-flat-Ha",
+                "isUsedByProject" : false,
+                "validityFrom" : "2026-04-21",
+                "validityText" : "Valid from 21 Apr 2026",
+                "validityUntil" : null,
+                "values" : "3 s · g100"
+              },
+              {
+                "details" : "L · ASI294 · 20 frames · Night of 20 Apr 2026",
+                "id" : "master-flat-L",
+                "isUsedByProject" : false,
+                "validityFrom" : "2026-04-20",
+                "validityText" : "Valid from 20 Apr 2026",
+                "validityUntil" : null,
+                "values" : "2 s · g100"
+              },
+              {
+                "details" : "L · Other Cam · 20 frames · Night of 18 Apr 2026",
+                "id" : "master-flat-wide",
+                "isUsedByProject" : false,
+                "validityFrom" : "2026-04-18",
+                "validityText" : "Valid from 18 Apr 2026",
+                "validityUntil" : null,
+                "values" : "2 s · g100"
+              }
+            ],
+            "title" : "Flats"
+          }
+        ]
+      },
+      "masters-newer" : {
+        "entries" : [
+          {
+            "camera" : "Canon",
+            "capturedAt" : "2026-04-22T19:30:00Z",
+            "capturedNight" : "2026-04-22",
+            "channelCount" : 1,
+            "createdAt" : "2026-04-22T20:00:00Z",
+            "effectiveValidity" : {
+              "from" : "2026-04-22",
+              "until" : null
+            },
+            "exposureTime" : 1,
+            "filter" : "L",
+            "gain" : null,
+            "height" : 4,
+            "id" : "master-flat-raw",
+            "isBiasSubtracted" : false,
+            "iso" : null,
+            "kind" : "flat",
+            "name" : "master-flat-raw",
+            "origin" : "library",
+            "sourceFrameCount" : 20,
+            "temperature" : null,
+            "usesCameraClock" : true,
+            "validity" : null,
+            "width" : 4
+          },
+          {
+            "camera" : "ASI294",
+            "capturedAt" : "2026-04-21T17:00:00Z",
+            "capturedNight" : "2026-04-21",
+            "channelCount" : 1,
+            "createdAt" : "2026-04-21T17:30:00Z",
+            "effectiveValidity" : {
+              "from" : "2026-04-21",
+              "until" : null
+            },
+            "exposureTime" : 3,
+            "filter" : "Ha",
+            "gain" : 100,
+            "height" : 4,
+            "id" : "master-flat-Ha",
+            "isBiasSubtracted" : false,
+            "iso" : null,
+            "kind" : "flat",
+            "name" : "master-flat-Ha",
+            "origin" : "library",
+            "sourceFrameCount" : 20,
+            "temperature" : null,
+            "usesCameraClock" : false,
+            "validity" : null,
+            "width" : 4
+          },
+          {
+            "camera" : "ASI294",
+            "capturedAt" : "2026-04-20T17:00:00Z",
+            "capturedNight" : "2026-04-20",
+            "channelCount" : 1,
+            "createdAt" : "2026-04-20T17:30:00Z",
+            "effectiveValidity" : {
+              "from" : "2026-04-20",
+              "until" : null
+            },
+            "exposureTime" : 2,
+            "filter" : "L",
+            "gain" : 100,
+            "height" : 4,
+            "id" : "master-flat-L",
+            "isBiasSubtracted" : false,
+            "iso" : null,
+            "kind" : "flat",
+            "name" : "master-flat-L",
+            "origin" : "library",
+            "sourceFrameCount" : 20,
+            "temperature" : null,
+            "usesCameraClock" : false,
+            "validity" : null,
+            "width" : 4
+          },
+          {
+            "camera" : "ASI294",
+            "capturedAt" : "2026-04-19T12:00:00Z",
+            "capturedNight" : "2026-04-19",
+            "channelCount" : 1,
+            "createdAt" : "2026-04-19T13:00:00Z",
+            "effectiveValidity" : {
+              "from" : null,
+              "until" : null
+            },
+            "exposureTime" : 120,
+            "filter" : null,
+            "gain" : 100,
+            "height" : 4,
+            "id" : "master-dark-120",
+            "isBiasSubtracted" : false,
+            "iso" : null,
+            "kind" : "dark",
+            "name" : "master-dark-120",
+            "origin" : "library",
+            "sourceFrameCount" : 30,
+            "temperature" : -10,
+            "usesCameraClock" : false,
+            "validity" : null,
+            "width" : 4
+          },
+          {
+            "camera" : "ASI294",
+            "capturedAt" : "2026-04-19T10:00:00Z",
+            "capturedNight" : "2026-04-19",
+            "channelCount" : 1,
+            "createdAt" : "2026-04-19T11:00:00Z",
+            "effectiveValidity" : {
+              "from" : null,
+              "until" : null
+            },
+            "exposureTime" : 60,
+            "filter" : null,
+            "gain" : 100,
+            "height" : 4,
+            "id" : "master-dark-60",
+            "isBiasSubtracted" : true,
+            "iso" : null,
+            "kind" : "dark",
+            "name" : "master-dark-60",
+            "origin" : "library",
+            "sourceFrameCount" : 30,
+            "temperature" : -10,
+            "usesCameraClock" : false,
+            "validity" : null,
+            "width" : 4
+          },
+          {
+            "camera" : "ASI294",
+            "capturedAt" : "2026-04-19T09:30:00Z",
+            "capturedNight" : "2026-04-18",
+            "channelCount" : 1,
+            "createdAt" : "2026-04-19T10:00:00Z",
+            "effectiveValidity" : {
+              "from" : null,
+              "until" : null
+            },
+            "exposureTime" : 0,
+            "filter" : null,
+            "gain" : 100,
+            "height" : 4,
+            "id" : "master-bias",
+            "isBiasSubtracted" : false,
+            "iso" : null,
+            "kind" : "bias",
+            "name" : "master-bias",
+            "origin" : "library",
+            "sourceFrameCount" : 50,
+            "temperature" : null,
+            "usesCameraClock" : false,
+            "validity" : null,
+            "width" : 4
+          },
+          {
+            "camera" : "Other Cam",
+            "capturedAt" : "2026-04-18T17:00:00Z",
+            "capturedNight" : "2026-04-18",
+            "channelCount" : 1,
+            "createdAt" : "2026-04-18T17:30:00Z",
+            "effectiveValidity" : {
+              "from" : "2026-04-18",
+              "until" : null
+            },
+            "exposureTime" : 2,
+            "filter" : "L",
+            "gain" : 100,
+            "height" : 8,
+            "id" : "master-flat-wide",
+            "isBiasSubtracted" : false,
+            "iso" : null,
+            "kind" : "flat",
+            "name" : "master-flat-wide",
+            "origin" : "library",
+            "sourceFrameCount" : 20,
+            "temperature" : null,
+            "usesCameraClock" : false,
+            "validity" : null,
+            "width" : 8
+          },
+          {
+            "camera" : null,
+            "capturedAt" : null,
+            "capturedNight" : null,
+            "channelCount" : 1,
+            "createdAt" : "2026-03-01T08:00:00Z",
+            "effectiveValidity" : {
+              "from" : null,
+              "until" : null
+            },
+            "exposureTime" : 60,
+            "filter" : null,
+            "gain" : null,
+            "height" : 4,
+            "id" : "master-dark-iso",
+            "isBiasSubtracted" : false,
+            "iso" : 800,
+            "kind" : "dark",
+            "name" : "master-dark-iso",
+            "origin" : "library",
+            "sourceFrameCount" : null,
+            "temperature" : 20,
+            "usesCameraClock" : false,
+            "validity" : null,
+            "width" : 4
+          }
+        ],
+        "holdsLibrary" : true,
+        "sections" : [
+          {
+            "kind" : "bias",
+            "rows" : [
+              {
+                "details" : "ASI294 · 50 frames · Night of 18 Apr 2026",
+                "id" : "master-bias",
+                "isUsedByProject" : false,
+                "validityFrom" : null,
+                "validityText" : "Valid without limit",
+                "validityUntil" : null,
+                "values" : "0 s · g100"
+              }
+            ],
+            "title" : "Bias"
+          },
+          {
+            "kind" : "dark",
+            "rows" : [
+              {
+                "details" : "ASI294 · 30 frames · Night of 19 Apr 2026",
+                "id" : "master-dark-120",
+                "isUsedByProject" : false,
+                "validityFrom" : null,
+                "validityText" : "Valid without limit",
+                "validityUntil" : null,
+                "values" : "120 s · g100 · −10 °C"
+              },
+              {
+                "details" : "ASI294 · 30 frames · Night of 19 Apr 2026",
+                "id" : "master-dark-60",
+                "isUsedByProject" : false,
+                "validityFrom" : null,
+                "validityText" : "Valid without limit",
+                "validityUntil" : null,
+                "values" : "60 s · g100 · −10 °C"
+              },
+              {
+                "details" : "Created 1 Mar 2026",
+                "id" : "master-dark-iso",
+                "isUsedByProject" : false,
+                "validityFrom" : null,
+                "validityText" : "Valid without limit",
+                "validityUntil" : null,
+                "values" : "60 s · 20 °C"
+              }
+            ],
+            "title" : "Darks"
+          },
+          {
+            "kind" : "flat",
+            "rows" : [
+              {
+                "details" : "L · Canon · 20 frames · Night of 22 Apr 2026",
+                "id" : "master-flat-raw",
+                "isUsedByProject" : false,
+                "validityFrom" : "2026-04-22",
+                "validityText" : "Valid from 22 Apr 2026",
+                "validityUntil" : null,
+                "values" : "1 s"
+              },
+              {
+                "details" : "Ha · ASI294 · 20 frames · Night of 21 Apr 2026",
+                "id" : "master-flat-Ha",
+                "isUsedByProject" : false,
+                "validityFrom" : "2026-04-21",
+                "validityText" : "Valid from 21 Apr 2026",
+                "validityUntil" : null,
+                "values" : "3 s · g100"
+              },
+              {
+                "details" : "L · ASI294 · 20 frames · Night of 20 Apr 2026",
+                "id" : "master-flat-L",
+                "isUsedByProject" : false,
+                "validityFrom" : "2026-04-20",
+                "validityText" : "Valid from 20 Apr 2026",
+                "validityUntil" : null,
+                "values" : "2 s · g100"
+              },
+              {
+                "details" : "L · Other Cam · 20 frames · Night of 18 Apr 2026",
+                "id" : "master-flat-wide",
+                "isUsedByProject" : false,
+                "validityFrom" : "2026-04-18",
+                "validityText" : "Valid from 18 Apr 2026",
+                "validityUntil" : null,
+                "values" : "2 s · g100"
+              }
+            ],
+            "title" : "Flats"
+          }
+        ]
+      }
+    },
+    "projectMasters" : [
+      {
+        "camera" : "ASI294",
+        "capturedAt" : "2026-04-19T09:30:00Z",
+        "capturedNight" : "2026-04-18",
+        "channelCount" : 1,
+        "createdAt" : "2026-04-19T10:00:00Z",
+        "effectiveValidity" : {
+          "from" : null,
+          "until" : null
+        },
+        "exposureTime" : 0,
+        "filter" : null,
+        "gain" : 100,
+        "height" : 4,
+        "id" : "project:master-bias",
+        "isBiasSubtracted" : false,
+        "iso" : null,
+        "kind" : "bias",
+        "name" : "Bias",
+        "origin" : "project",
+        "sourceFrameCount" : 50,
+        "temperature" : null,
+        "usesCameraClock" : false,
+        "validity" : null,
+        "width" : 4
+      },
+      {
+        "camera" : "ASI294",
+        "capturedAt" : "2026-04-19T10:00:00Z",
+        "capturedNight" : "2026-04-19",
+        "channelCount" : 1,
+        "createdAt" : "2026-04-19T11:00:00Z",
+        "effectiveValidity" : {
+          "from" : null,
+          "until" : null
+        },
+        "exposureTime" : 60,
+        "filter" : null,
+        "gain" : 100,
+        "height" : 4,
+        "id" : "project:master-dark",
+        "isBiasSubtracted" : false,
+        "iso" : null,
+        "kind" : "dark",
+        "name" : "Dark 60 s",
+        "origin" : "project",
+        "sourceFrameCount" : 30,
+        "temperature" : -10,
+        "usesCameraClock" : false,
+        "validity" : null,
+        "width" : 4
+      },
+      {
+        "camera" : "ASI294",
+        "capturedAt" : "2026-04-20T17:00:00Z",
+        "capturedNight" : "2026-04-20",
+        "channelCount" : 1,
+        "createdAt" : "2026-04-20T17:30:00Z",
+        "effectiveValidity" : {
+          "from" : "2026-04-20",
+          "until" : null
+        },
+        "exposureTime" : 2,
+        "filter" : "L",
+        "gain" : null,
+        "height" : 4,
+        "id" : "project:master-flat-L",
+        "isBiasSubtracted" : false,
+        "iso" : null,
+        "kind" : "flat",
+        "name" : "Flat L",
+        "origin" : "project",
+        "sourceFrameCount" : 20,
+        "temperature" : null,
+        "usesCameraClock" : false,
+        "validity" : {
+          "from" : "2026-04-20",
+          "until" : null
+        },
+        "width" : 4
+      },
+      {
+        "camera" : null,
+        "capturedAt" : "2026-04-21T17:00:00Z",
+        "capturedNight" : "2026-04-21",
+        "channelCount" : 1,
+        "createdAt" : "2026-04-21T17:30:00Z",
+        "effectiveValidity" : {
+          "from" : "2026-04-21",
+          "until" : "2026-04-30"
+        },
+        "exposureTime" : 3,
+        "filter" : "Ha",
+        "gain" : null,
+        "height" : 4,
+        "id" : "project:orion-flat",
+        "isBiasSubtracted" : false,
+        "iso" : null,
+        "kind" : "flat",
+        "name" : "orion-flat",
+        "origin" : "project",
+        "sourceFrameCount" : null,
+        "temperature" : null,
+        "usesCameraClock" : false,
+        "validity" : {
+          "from" : "2026-04-21",
+          "until" : "2026-04-30"
+        },
+        "width" : 4
+      }
+    ]
+  },
+  "values_tolerance" : "exact"
+}

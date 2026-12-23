@@ -1,0 +1,55 @@
+# German names of deep-sky objects. EDIT HERE, then rebuild the deep-sky catalog (see ../README.md).
+# Format: designation;German name. The designation is the Messier number ("M 31") or the OpenNGC primary designation
+# ("NGC 7000", "IC 434"). Only names that are really in use in German are listed; everything else shows its English
+# name or its catalog designation. Lines starting with # are comments.
+M 1;Krebsnebel
+M 8;Lagunennebel
+M 13;Herkuleshaufen
+M 16;Adlernebel
+M 17;Omeganebel
+M 20;Trifidnebel
+M 27;Hantelnebel
+M 31;Andromedagalaxie
+M 33;Dreiecksnebel
+M 42;Orionnebel
+M 43;De-Mairans-Nebel
+M 44;Krippe
+M 45;Plejaden
+M 51;Whirlpoolgalaxie
+M 57;Ringnebel
+M 63;Sonnenblumengalaxie
+M 64;Schwarzauggalaxie
+M 76;Kleiner Hantelnebel
+M 78;M-78-Nebel
+M 81;Bodes Galaxie
+M 82;Zigarrengalaxie
+M 97;Eulennebel
+M 101;Feuerradgalaxie
+M 104;Sombrerogalaxie
+NGC 104;47 Tucanae
+NGC 253;Sculptor-Galaxie
+NGC 281;Pacman-Nebel
+NGC 869;Doppelhaufen h Persei
+NGC 884;Doppelhaufen chi Persei
+NGC 1499;Kalifornianebel
+NGC 2024;Flammennebel
+NGC 2174;Affenkopfnebel
+NGC 2237;Rosettennebel
+NGC 2264;Weihnachtsbaumhaufen
+NGC 2392;Eskimonebel
+NGC 3372;Carinanebel
+NGC 4565;Nadelgalaxie
+NGC 4631;Walfischgalaxie
+NGC 5128;Centaurus A
+NGC 5139;Omega Centauri
+NGC 6543;Katzenaugennebel
+NGC 6888;Sichelnebel
+NGC 6960;Besennebel
+NGC 6992;Schleiernebel
+NGC 7000;Nordamerikanebel
+NGC 7293;Helixnebel
+NGC 7635;Blasennebel
+IC 434;Pferdekopfnebel
+IC 1396;Elefantenrüsselnebel
+IC 5070;Pelikannebel
+Mel 22;Plejaden

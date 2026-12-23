@@ -1,0 +1,27 @@
+{
+  "frames" : [
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-60.fits"
+    },
+    {
+      "group" : "darks",
+      "path" : "@CASE@/frames/dark-wide.fits"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/flat-L.fits"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/flat-rgb.fits"
+    },
+    {
+      "group" : "bias",
+      "path" : "@CASE@/frames/bias-1.fits"
+    }
+  ],
+  "name" : "masters_only",
+  "timeZone" : "Europe/Berlin",
+  "version" : 1
+}

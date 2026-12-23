@@ -1,0 +1,36 @@
+{
+  "format" : 1,
+  "id" : "module.background-neutralization.default",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.background-neutralization",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/module.background-neutralization.default.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "limit" : 1,
+    "target" : "average"
+  },
+  "tolerance" : "accumulation"
+}

@@ -1,0 +1,36 @@
+{
+  "format" : 1,
+  "id" : "module.saturation.default",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.saturation",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/module.saturation.default.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "backgroundProtection" : 0,
+    "saturation" : 1
+  },
+  "tolerance" : "pointwise"
+}

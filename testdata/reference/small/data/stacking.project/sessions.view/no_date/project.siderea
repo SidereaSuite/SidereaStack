@@ -1,0 +1,23 @@
+{
+  "frames" : [
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/nd-1.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/nd-2.fits"
+    },
+    {
+      "group" : "lights",
+      "path" : "@CASE@/frames/la-1.fits"
+    },
+    {
+      "group" : "flats",
+      "path" : "@CASE@/frames/nd-flat.fits"
+    }
+  ],
+  "name" : "No date",
+  "timeZone" : "Europe/Berlin",
+  "version" : 1
+}

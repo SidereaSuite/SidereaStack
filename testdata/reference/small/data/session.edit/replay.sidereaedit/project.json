@@ -1,0 +1,96 @@
+{
+  "source" : {
+    "kind" : "embedded"
+  },
+  "steps" : [
+    {
+      "moduleID" : "builtin.histogram-stretch",
+      "moduleName" : "Histogram Stretch",
+      "parameters" : {
+        "channels" : {
+          "choice" : "linked"
+        },
+        "highlights" : {
+          "number" : 1
+        },
+        "highlights.blue" : {
+          "number" : 1
+        },
+        "highlights.green" : {
+          "number" : 1
+        },
+        "highlights.red" : {
+          "number" : 1
+        },
+        "midtones" : {
+          "number" : 0.5
+        },
+        "midtones.blue" : {
+          "number" : 0.5
+        },
+        "midtones.green" : {
+          "number" : 0.5
+        },
+        "midtones.red" : {
+          "number" : 0.5
+        },
+        "shadows" : {
+          "number" : 0
+        },
+        "shadows.blue" : {
+          "number" : 0
+        },
+        "shadows.green" : {
+          "number" : 0
+        },
+        "shadows.red" : {
+          "number" : 0
+        }
+      }
+    },
+    {
+      "moduleID" : "builtin.saturation",
+      "moduleName" : "Saturation",
+      "parameters" : {
+        "backgroundProtection" : {
+          "number" : 0
+        },
+        "saturation" : {
+          "number" : 1
+        }
+      }
+    },
+    {
+      "moduleID" : "builtin.arcsinh-stretch",
+      "moduleName" : "Arcsinh Stretch",
+      "parameters" : {
+        "blackPoint" : {
+          "number" : 0
+        },
+        "blackPoint.blue" : {
+          "number" : 0
+        },
+        "blackPoint.green" : {
+          "number" : 0
+        },
+        "blackPoint.red" : {
+          "number" : 0
+        },
+        "channels" : {
+          "choice" : "linked"
+        },
+        "stretch" : {
+          "number" : 100
+        }
+      }
+    },
+    {
+      "moduleID" : "builtin.invert",
+      "moduleName" : "Invert",
+      "parameters" : {
+
+      }
+    }
+  ],
+  "version" : 1
+}

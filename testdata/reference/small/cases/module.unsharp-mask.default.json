@@ -1,0 +1,37 @@
+{
+  "format" : 1,
+  "id" : "module.unsharp-mask.default",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.unsharp-mask",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/module.unsharp-mask.default.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "amount" : 0.80000000000000004,
+    "radius" : 1.5,
+    "threshold" : 0
+  },
+  "tolerance" : "convolution"
+}

@@ -1,0 +1,35 @@
+{
+  "format" : 1,
+  "id" : "module.debayer.default",
+  "inputs" : [
+    {
+      "channels" : 1,
+      "file" : "data/inputs/mosaic.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+        "bayer_pattern" : "rggb"
+      },
+      "name" : "mosaic",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.debayer",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/module.debayer.default.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "pattern" : "auto"
+  },
+  "tolerance" : "convolution"
+}

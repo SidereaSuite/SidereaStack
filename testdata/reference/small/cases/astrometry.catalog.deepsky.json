@@ -1,0 +1,176 @@
+{
+  "format" : 1,
+  "id" : "astrometry.catalog.deepsky",
+  "inputs" : [
+
+  ],
+  "operation" : "DeepSkyCatalog.objects(inConeAround:)",
+  "outputs" : [
+
+  ],
+  "parameters" : {
+    "dec" : -5.3899999999999997,
+    "ra" : 83.819999999999993,
+    "radius" : 1.5
+  },
+  "tolerance" : "exact",
+  "values" : {
+    "objectCount" : 12579,
+    "objects" : [
+      {
+        "angle" : null,
+        "constellation" : "Ori",
+        "dec" : -4.5047499999999996,
+        "designation" : "IC 420",
+        "english" : null,
+        "german" : null,
+        "magnitude" : null,
+        "major" : 6.0300000000000002,
+        "messier" : null,
+        "minor" : null,
+        "ra" : 83.039580000000001,
+        "type" : "other"
+      },
+      {
+        "angle" : null,
+        "constellation" : "Ori",
+        "dec" : -6.6164399999999999,
+        "designation" : "IC 427",
+        "english" : null,
+        "german" : null,
+        "magnitude" : null,
+        "major" : null,
+        "messier" : null,
+        "minor" : null,
+        "ra" : 84.07508,
+        "type" : "other"
+      },
+      {
+        "angle" : null,
+        "constellation" : "Ori",
+        "dec" : -6.4515599999999997,
+        "designation" : "IC 428",
+        "english" : null,
+        "german" : null,
+        "magnitude" : null,
+        "major" : null,
+        "messier" : null,
+        "minor" : null,
+        "ra" : 84.100880000000004,
+        "type" : "other"
+      },
+      {
+        "angle" : null,
+        "constellation" : "Ori",
+        "dec" : -4.7317799999999997,
+        "designation" : "NGC 1973",
+        "english" : null,
+        "german" : null,
+        "magnitude" : 7,
+        "major" : 5,
+        "messier" : null,
+        "minor" : 5,
+        "ra" : 83.769919999999999,
+        "type" : "other"
+      },
+      {
+        "angle" : null,
+        "constellation" : "Ori",
+        "dec" : -4.6852200000000002,
+        "designation" : "NGC 1975",
+        "english" : null,
+        "german" : null,
+        "magnitude" : 7,
+        "major" : 10,
+        "messier" : null,
+        "minor" : 5,
+        "ra" : 83.8245,
+        "type" : "other"
+      },
+      {
+        "angle" : null,
+        "constellation" : "Ori",
+        "dec" : -5.3896699999999997,
+        "designation" : "NGC 1976",
+        "english" : "Great Orion Nebula",
+        "german" : "Orionnebel",
+        "magnitude" : 4,
+        "major" : 90,
+        "messier" : 42,
+        "minor" : 60,
+        "ra" : 83.818669999999997,
+        "type" : "emissionNebula"
+      },
+      {
+        "angle" : null,
+        "constellation" : "Ori",
+        "dec" : -4.8443300000000002,
+        "designation" : "NGC 1977",
+        "english" : "the Running Man Nebula",
+        "german" : null,
+        "magnitude" : null,
+        "major" : 10.199999999999999,
+        "messier" : null,
+        "minor" : null,
+        "ra" : 83.815830000000005,
+        "type" : "emissionNebula"
+      },
+      {
+        "angle" : null,
+        "constellation" : "Ori",
+        "dec" : -5.9098899999999999,
+        "designation" : "NGC 1980",
+        "english" : "Lower Sword",
+        "german" : null,
+        "magnitude" : 2.5,
+        "major" : 9.3000000000000007,
+        "messier" : null,
+        "minor" : null,
+        "ra" : 83.858289999999997,
+        "type" : "emissionNebula"
+      },
+      {
+        "angle" : null,
+        "constellation" : "Ori",
+        "dec" : -4.4250600000000002,
+        "designation" : "NGC 1981",
+        "english" : "Upper Sword",
+        "german" : null,
+        "magnitude" : 4.2000000000000002,
+        "major" : 9,
+        "messier" : null,
+        "minor" : null,
+        "ra" : 83.789959999999994,
+        "type" : "emissionNebula"
+      },
+      {
+        "angle" : null,
+        "constellation" : "Ori",
+        "dec" : -5.2674700000000003,
+        "designation" : "NGC 1982",
+        "english" : "Mairan's Nebula",
+        "german" : "De-Mairans-Nebel",
+        "magnitude" : 9,
+        "major" : 20,
+        "messier" : 43,
+        "minor" : 15,
+        "ra" : 83.880750000000006,
+        "type" : "emissionNebula"
+      },
+      {
+        "angle" : null,
+        "constellation" : "Ori",
+        "dec" : -6.7158600000000002,
+        "designation" : "NGC 1999",
+        "english" : null,
+        "german" : null,
+        "magnitude" : 9.5,
+        "major" : 2,
+        "messier" : null,
+        "minor" : 2,
+        "ra" : 84.105630000000005,
+        "type" : "reflectionNebula"
+      }
+    ]
+  }
+}

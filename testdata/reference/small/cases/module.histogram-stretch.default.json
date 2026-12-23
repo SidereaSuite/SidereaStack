@@ -1,0 +1,47 @@
+{
+  "format" : 1,
+  "id" : "module.histogram-stretch.default",
+  "inputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/inputs/rgb.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "rgb",
+      "width" : 48
+    }
+  ],
+  "operation" : "builtin.histogram-stretch",
+  "outputs" : [
+    {
+      "channels" : 3,
+      "file" : "data/module.histogram-stretch.default.result.f32",
+      "height" : 48,
+      "layout" : "planar",
+      "metadata" : {
+
+      },
+      "name" : "result",
+      "width" : 48
+    }
+  ],
+  "parameters" : {
+    "channels" : "linked",
+    "highlights" : 1,
+    "highlights.blue" : 1,
+    "highlights.green" : 1,
+    "highlights.red" : 1,
+    "midtones" : 0.5,
+    "midtones.blue" : 0.5,
+    "midtones.green" : 0.5,
+    "midtones.red" : 0.5,
+    "shadows" : 0,
+    "shadows.blue" : 0,
+    "shadows.green" : 0,
+    "shadows.red" : 0
+  },
+  "tolerance" : "pointwise"
+}
