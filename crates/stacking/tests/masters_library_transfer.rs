@@ -332,6 +332,29 @@ fn a_destination_that_holds_the_same_index_is_not_refused() {
 }
 
 #[test]
+fn a_second_run_over_masters_of_different_ages_finds_the_same_index_and_is_not_refused() {
+    // The index lists the masters in the order they were added (oldest first), while reading it sorts them newest first. The
+    // first run must still leave an index byte-identical to the source's, or the second run takes it for another library.
+    let directory = TempDir::new();
+    let library = MasterLibrary::new(directory.join("Old"));
+    for (index, seconds) in [1_700_000_000_u64, 1_700_000_600].into_iter().enumerate() {
+        let source = MasterFile::dark()
+            .exposure(Some((index + 1) as f64))
+            .temperature(None)
+            .write(directory.path(), &format!("master-{index}.fits"));
+        set_modified(&source, seconds);
+        library.add(&source, None).unwrap();
+    }
+    let destination = directory.join("New");
+    MasterLibrary::transfer(library.folder(), &destination, false).unwrap();
+
+    let count = MasterLibrary::transfer(library.folder(), &destination, true).unwrap();
+
+    assert_eq!(count, 0);
+    assert_eq!(MasterLibrary::new(&destination).masters().unwrap().len(), 2);
+}
+
+#[test]
 fn a_source_index_from_a_newer_version_is_refused_before_anything_is_copied() {
     let directory = TempDir::new();
     let old = old_library(&directory, 2);

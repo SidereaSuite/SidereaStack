@@ -121,12 +121,19 @@ fn canonical(value: serde_json::Value) -> serde_json::Value {
     }
 }
 
-/// `text` with the path of the temporary folder `root` named `<root>`, also where it sits in a JSON string (a Windows path holds
-/// backslashes, which JSON writes doubled).
+/// `text` with the path of the temporary folder `root` named `<root>`, also where it sits in a JSON string and where a JSON string
+/// holds it in Rust's debug form, as a cache key does (a Windows path holds backslashes, which each of them writes doubled).
 fn mask_root(text: &str, root: &Path) -> String {
     let raw = root.to_string_lossy();
-    let escaped = serde_json::to_string(raw.as_ref()).expect("a string");
-    text.replace(escaped.trim_matches('"'), "<root>")
+    let json = |text: &str| {
+        serde_json::to_string(text)
+            .expect("a string")
+            .trim_matches('"')
+            .to_owned()
+    };
+    let debug = format!("{raw:?}");
+    text.replace(&json(debug.trim_matches('"')), "<root>")
+        .replace(&json(&raw), "<root>")
         .replace(raw.as_ref(), "<root>")
 }
 

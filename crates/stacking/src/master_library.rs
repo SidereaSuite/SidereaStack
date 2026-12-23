@@ -540,6 +540,21 @@ impl MasterLibrary {
             .into_iter()
             .filter(|entry| arrived_ids.contains(&entry.id))
             .collect();
+            // In the order of the source index, not the newest-first order of reading it: a later run compares the two files byte
+            // for byte, and a reordered copy would be taken for another library.
+            let source_order: Vec<String> = source_library
+                .read_index()
+                .unwrap_or_default()
+                .into_iter()
+                .map(|entry| entry.id)
+                .collect();
+            let mut arrived = arrived;
+            arrived.sort_by_key(|entry| {
+                source_order
+                    .iter()
+                    .position(|id| *id == entry.id)
+                    .unwrap_or(usize::MAX)
+            });
             if !arrived.is_empty() || identical_index {
                 let target = MasterLibrary::new(destination);
                 let _guard = target.guard();
