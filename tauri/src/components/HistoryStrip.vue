@@ -2,8 +2,8 @@
 import { computed } from "vue";
 import { t } from "../i18n";
 import { stripItems } from "../logic/history";
-import { jumpTo, openCopySteps, pasteSteps, redo, state, undo } from "../state";
-import { withShortcut } from "../commands";
+import { jumpTo, openCopySteps, pasteSteps, state } from "../state";
+import { menuContext, runCommand, withShortcut } from "../commands";
 import Icon from "./Icon.vue";
 import ModuleIcon from "./ModuleIcon.vue";
 
@@ -19,6 +19,9 @@ const items = computed(() =>
       )
     : [],
 );
+// Undo and Redo act on what the menu items would (in paint mode the strokes of the mask, SIDEREA-267), with their state and title.
+const undoItem = computed(() => menuContext().undo);
+const redoItem = computed(() => menuContext().redo);
 const canCopy = computed(() => (state.session?.active ?? 0) > 0 && !state.busy);
 const canPaste = computed(() => state.clipboardLength > 0 && state.doc !== null && !state.busy);
 </script>
@@ -26,8 +29,8 @@ const canPaste = computed(() => state.clipboardLength > 0 && state.doc !== null 
 <template>
   <div v-if="state.doc" class="strip">
     <div class="seg" role="group" :aria-label="t('Undo and redo')">
-      <button :disabled="!state.session?.canUndo || state.busy" :title="withShortcut(t('Undo'), 'edit.undo')" :aria-label="t('Undo')" @click="undo()"><Icon name="undo" /></button>
-      <button :disabled="!state.session?.canRedo || state.busy" :title="withShortcut(t('Redo'), 'edit.redo')" :aria-label="t('Redo')" @click="redo()"><Icon name="redo" /></button>
+      <button :disabled="!undoItem.enabled" :title="withShortcut(undoItem.title, 'edit.undo')" :aria-label="undoItem.title" @click="runCommand('edit.undo', 'menu')"><Icon name="undo" /></button>
+      <button :disabled="!redoItem.enabled" :title="withShortcut(redoItem.title, 'edit.redo')" :aria-label="redoItem.title" @click="runCommand('edit.redo', 'menu')"><Icon name="redo" /></button>
     </div>
     <div class="entries" role="list" :aria-label="t('History')">
       <button
