@@ -22,7 +22,7 @@ Roland Karlsson and parts of the Adobe DNG SDK; their notices are in LibRaw's `C
 
 ## IBM Plex Sans
 
-The typeface of the frame report PDF. It is embedded in the PDF (only the characters the report uses), so the report looks the same on every computer.
+The typeface of the frame report PDF and of the text overlay of exported images. In the PDF it is embedded, so the report looks the same on every computer.
 
 - Version: 3.005 (Regular and Bold)
 - Copyright: © 2017 IBM Corp. with Reserved Font Name "Plex"
@@ -39,3 +39,7 @@ Siderea Stack ships sky catalogs for plate solving and the object overlay. Their
 - **Deep-sky objects:** [OpenNGC](https://github.com/mattiaverga/OpenNGC) by Mattia Verga, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Siderea's deep-sky catalog, which adds German names, is shared under the same license; anyone who receives the app may take the file out and reuse it under CC BY-SA 4.0. This applies to the data file only, not to the license of the program.
 - **Star names:** the [IAU Catalog of Star Names](https://www.iau.org/public/themes/naming_stars/) of the IAU Working Group on Star Names (WGSN), released under Creative Commons Attribution (CC BY).
 - **Constellation boundaries:** the IAU boundaries by Delporte (1930, *Délimitation scientifique des constellations*), as tabulated by Roman (1987, PASP 99, 695), provided by CDS, Strasbourg, catalogue VI/42.
+
+## Other libraries
+
+Siderea Stack is built with the [Tauri](https://tauri.app) framework, the [Vue](https://vuejs.org) web framework and further open-source libraries for Rust and JavaScript. Their licenses (MIT, Apache 2.0, BSD and similar) are all compatible with Siderea's GPL 3.0.

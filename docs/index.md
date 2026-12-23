@@ -3,7 +3,7 @@ layout: home
 hero:
   name: Siderea Stack
   text: Astrophotography, stacked and processed.
-  tagline: A small, native app for macOS and Windows for turning raw frames of the night sky into a finished image.
+  tagline: One small desktop app for macOS, Windows and Linux for turning raw frames of the night sky into a finished image.
   actions:
     - theme: brand
       text: Get started
@@ -15,9 +15,9 @@ features:
   - title: Linear 32-bit pipeline
     details: Every image is converted to linear floating point on load. Nothing is rounded or clipped until you export.
   - title: Made for astro data
-    details: Reads FITS and XISF from astro cameras, camera RAW and TIFF. Previews are auto-stretched so faint nebulosity is visible.
+    details: Reads FITS and XISF from astro cameras and camera RAW frames for stacking. Previews are auto-stretched so faint nebulosity is visible.
   - title: Non-destructive history
     details: Every step is kept. Undo goes back one step at a time, the original is never touched.
-  - title: Mac and Windows
-    details: The Mac app (macOS 26) is the main version. A prototype for Windows 11 runs the same processing core with the same steps, modules and file formats.
+  - title: macOS, Windows and Linux
+    details: One app with the same window, workflow steps, modules and file formats on all three systems.
 ---

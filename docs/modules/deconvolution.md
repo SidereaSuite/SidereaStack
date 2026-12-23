@@ -43,12 +43,9 @@ brightness curve. If the open image already looks stretched (its sky is bright),
 - One blur for the whole image is assumed. Stars in the corners that are visibly worse than in the middle
   (coma, tilt) are sharpened a bit too little or too much there.
 
-**The live preview** is calculated at full resolution on the part of the image that is visible, not on a reduced copy:
-the blur is measured in pixels, so a reduced copy would show something else than **Apply**. The processed part is
-drawn over the same part of the image; the rest of the image stays as it is until you apply. Pan or zoom and the
-preview follows. Zoomed far out, only the middle of the view is calculated. The blur itself is always measured on all
-stars of the image. The before/after divider is not shown for this module; switch **Live Preview** off to see the
-image as it is.
+**The live preview** is calculated on a reduced copy of the image, like that of the other modules. The blur is measured in pixels, so a reduced copy
+shows less sharpening than **Apply** gives: judge the result after **Apply**, at 100 %, and use **Undo** if it is too much. The blur itself is always
+measured on all stars of the image.
 
 ## How it works
 

@@ -1,6 +1,6 @@
 # Luminanz kombinieren
 
-**Schritt:** Feinschliff
+**Schritt:** Finish
 
 Führt zwei offene Bilder zu einem zusammen. Ein Stack mit mehreren Filtern, zum Beispiel CL und DB, liefert pro
 Filter ein eigenes Ergebnisfenster, alle auf dieselbe Referenz ausgerichtet, sie liegen also deckungsgleich
@@ -22,7 +22,7 @@ viele Kanäle haben, sonst lehnt das Modul mit einer Meldung ab; es skaliert nic
 
 ## Wann es passt
 
-Nutze es im Schritt Feinschliff, nachdem beide Bilder gleich gestreckt wurden: Die Luminanz wird aus den Werten so
+Nutze es im Schritt Finish, nachdem beide Bilder gleich gestreckt wurden: Die Luminanz wird aus den Werten so
 genommen, wie sie sind. Ein gestrecktes Farbbild und ein gestrecktes Luminanzbild passen also zusammen, ein
 lineares und ein gestrecktes nicht. Ein typischer Fall ist eine One-Shot-Color-Kamera mit Dualband-Filter (DB) für
 die Farbe und einem Klar- oder Luminanzfilter (CL) für den feinen Detailreichtum: Beide stacken, beide strecken,

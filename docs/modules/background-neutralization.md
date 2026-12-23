@@ -56,13 +56,6 @@ and MAD as robust measures go back to F. R. Hampel, "The influence curve and its
 Journal of the American Statistical Association 69, 383 (1974). Here the cut is made on brightness so that every
 channel is measured on the same pixels.
 
-## Zoomed preview
-
-While you zoom into the live preview, the part of the image you see is calculated at full resolution, before and after, next to the
-divider. The background levels are measured once on the whole image, so the part shows what **Apply** gives; a crop that holds only a
-bright nebula would measure other levels. The sharp part starts as soon as the reduced preview would look softer than your screen, so on a
-Retina screen (two pixels to a point) it starts at a smaller zoom than on a screen with one.
-
 ## Errors
 
 - **Background neutralization needs a color image.** The image has one channel. If it is a mosaic from a

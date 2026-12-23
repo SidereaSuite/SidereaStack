@@ -20,24 +20,6 @@ Das Modul braucht ein Farbbild. Ein Mono-Bild oder ein Bayer-Mosaik ohne Debayer
 | Referenzkanal | Rot, Grün, Blau | Grün | Nur im Modus Automatisch. Dieser Kanal bleibt, wo er ist; die beiden anderen werden auf ihn geschoben. Grün ist die übliche Wahl: Eine Farbkamera hat doppelt so viele grüne Pixel, der Kanal ist also der schärfste. |
 | Rot-X-Verschiebung, Rot-Y-Verschiebung, Grün …, Blau … | −10 … 10 px | 0 | Nur im Modus Manuell. Wie weit der Kanal nach rechts (X) und nach unten (Y) wandert, in Pixeln. Negative Werte schieben nach links und oben. |
 
-## Kanalvorschau
-
-Unter den Parametern zeigt das Feld die drei Kanäle einzeln: einen kleinen Ausschnitt um den hellsten Stern des sichtbaren Bildteils,
-als je ein Graubild pro Kanal (**Rot**, **Grün**, **Blau**). Die Reihe **Aktuell** zeigt das Bild, wie es jetzt ist, die Reihe
-**Vorschau** mit deinen Einstellungen. Alle sechs Bilder nutzen dieselbe Anzeigekurve, ein Bildpixel ist ein Block, sodass du siehst, ob
-die drei Kanäle des Sterns übereinanderliegen. Die Ausschnitte folgen dem Bild beim Scrollen und Zoomen und brauchen die eingeschaltete
-Live-Vorschau.
-Änderst du eine Einstellung, bleiben die alten Bilder abgedunkelt stehen, bis die neuen fertig sind. Ein Mono-Bild oder ein Bayer-Mosaik, das noch nicht debayert ist,
-hat keine Kanäle zum Zeigen; das Feld sagt es, statt zu warten. Dasselbe gilt, wenn das Modul nicht laufen kann, zum Beispiel im Modus **Automatisch** bei
-zu wenigen Sternen zum Messen: das Feld sagt dann, dass sich die Kanäle nicht zeigen lassen, und verweist auf die Meldung darüber, die den Grund nennt.
-
-Unter den Bildern schneidet das **Sternprofil** denselben Stern waagerecht und senkrecht an, als je eine Kurve pro Kanal (Rot, Grün,
-Blau), wieder als **Aktuell** und **Vorschau**. Jede Kurve ist durch ihren eigenen Gipfel geteilt, weil der Blaukanal viel schwächer ist
-als der grüne, verglichen werden also nur die Lagen der Gipfel. Eine Verschiebung zwischen den Kanälen zeigt sich als Gipfel, die
-nebeneinanderliegen; passen die Kanäle, stehen die drei Gipfel übereinander. Unter jedem Paar nennt **Abstand zu Grün**, wie weit der
-rote und der blaue Stern vom grünen entfernt liegen, waagerecht und senkrecht, in Pixeln. Eine Verschiebung um einen Bruchteil eines
-Pixels, die die Graubilder kaum zeigen, sieht man hier leicht.
-
 ## Wann du es nutzt
 
 Nutze es am linearen Bild, früh: nach [Debayer](./debayer) und vor [Gradienten entfernen](./gradient-removal),
@@ -60,8 +42,7 @@ Jeder Kanal wird dann mit Lanczos-Resampling (6 × 6 Pixel) um diesen Abstand ve
 Sternprofil. Ein Kanal, der sich nicht bewegt, wird bitgleich kopiert, der Referenzkanal bleibt also unberührt. Am Rand wird
 das Randpixel wiederholt, es entsteht also kein schwarzer oder leerer Rand.
 
-Das Ergebnis eines Bildausschnitts in der Live-Vorschau nutzt die Messung am ganzen Bild, du siehst also, was Anwenden
-liefert. Eine Schrittmaske funktioniert wie bei jedem Modul.
+Eine Schrittmaske funktioniert wie bei jedem Modul.
 
 ## Fehler
 

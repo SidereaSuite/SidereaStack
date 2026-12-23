@@ -1,6 +1,6 @@
 # Unscharf maskieren
 
-**Schritt:** Feinschliff
+**Schritt:** Finish
 
 Lässt feine Details hervortreten: Kanten werden knackiger, die Struktur in den Armen einer Galaxie und die feine
 Textur eines Nebels sind leichter zu sehen. Das Modul weichzeichnet eine Kopie des Bildes, bildet den Unterschied

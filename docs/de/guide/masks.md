@@ -7,7 +7,7 @@ hervorzuheben, oder nur den Nebel schärfen, indem du ihn übermalst.
 
 ## Eine Maske verwenden
 
-Öffne ein Modul im Schritt Linear, Strecken oder Feinschliff. Unter seinen Parametern steht die Auswahl **Maske**:
+Öffne ein Modul im Schritt Linear, Stretch oder Finish. Im Inspektor steht unter seinen Parametern die Auswahl **Maske**:
 
 | Maske | Was der Schritt ändert |
 |-------|------------------------|
@@ -21,12 +21,12 @@ Bei **Sterne** und **Ohne Sterne** erscheinen zwei Regler:
 
 | Einstellung | Bereich | Standard | Wirkung |
 |-------------|---------|----------|---------|
-| **Maskenwachstum** | 0…20 Pixel | 2 | Zusätzliche Pixel um jeden Stern. Erhöhe es, wenn Halos oder der schwache Rand der Sterne außerhalb der Maske bleiben. |
+| **Maskenwachstum (Pixel)** | 0…20 Pixel | 2 | Zusätzliche Pixel um jeden Stern. Erhöhe es, wenn Halos oder der schwache Rand der Sterne außerhalb der Maske bleiben. |
 | **Weichheit** | 0…1 | 0,5 | Wie weich der Rand der Maske ausläuft. 0 ist ein harter Rand, 1 ein breiter, sanfter Übergang. |
 
 Die Live-Vorschau und der Vorher-Nachher-Vergleich zeigen das maskierte Ergebnis. **Anwenden** legt den Schritt mit seiner
 Maske im Verlauf ab; **Widerrufen** und **Wiederholen** behandeln ihn wie jeden anderen Schritt. **Zurücksetzen** schaltet die
-Maske wieder aus. Wie du vor dem Anwenden prüfst, was sie trifft, steht unter [Die Maske anzeigen](#die-maske-anzeigen).
+Maske wieder aus. Wie du vor dem Anwenden prüfst, was eine gemalte Maske trifft, steht unter [Die Maske anzeigen](#die-maske-anzeigen).
 
 Die Maske gehört zum Schritt: Ein anderes Modul beginnt ohne Maske, und ein angewendeter Schritt behält die Maske, mit der er
 angewendet wurde. Ein gespeichertes Bearbeitungsprojekt legt die Maske beim Schritt ab und stellt sie beim Öffnen wieder her.
@@ -34,34 +34,32 @@ angewendet wurde. Ein gespeichertes Bearbeitungsprojekt legt die Maske beim Schr
 ## Gemalte Maske
 
 Mit **Gemalt** oder **Gemalt umgekehrt** zeichnest du die Maske selbst auf das Bild, zum Beispiel über den Nebel, um nur ihn zu
-schärfen. Schalte unter der Auswahl **Auf dem Bild malen** ein (oder **Darstellung → Maske malen**, <kbd>⌥</kbd><kbd>⌘</kbd><kbd>B</kbd>).
-Solange er an ist, malt die Maus auf dem Bild, statt es zu verschieben, und die Maske erscheint als rote Einfärbung von
+schärfen. Schalte unter der Auswahl **Auf dem Bild malen** ein (oder **Ansicht → Maske malen**, <kbd>⌥</kbd><kbd>⌘</kbd><kbd>B</kbd> / <kbd>Strg</kbd><kbd>Alt</kbd><kbd>B</kbd>).
+Solange er an ist, malt die linke Maustaste auf dem Bild, statt es zu verschieben, und die Maske erscheint als rote Einfärbung von
 [Maske zeigen](#die-maske-anzeigen): Der Schritt wirkt dort, wo du gemalt hast (keine Einfärbung), und lässt die eingefärbten Teile
 in Ruhe. Bei **Gemalt umgekehrt** ist es umgekehrt.
 
 | Werkzeug | Was es tut |
 |----------|------------|
 | **Pinsel** | Malt die Maske Richtung 1. |
-| **Radierer** | Senkt die Maske Richtung 0. <kbd>⌥</kbd><kbd>⌘</kbd><kbd>E</kbd> (**Darstellung → Radierer**) wechselt zwischen Pinsel und Radierer. |
+| **Radierer** | Senkt die Maske Richtung 0. <kbd>⌥</kbd><kbd>⌘</kbd><kbd>E</kbd> / <kbd>Strg</kbd><kbd>Alt</kbd><kbd>E</kbd> (**Ansicht → Radierer**, beim Malen) wechselt zwischen Pinsel und Radierer. |
 
 | Einstellung | Bereich | Standard | Wirkung |
 |-------------|---------|----------|---------|
-| **Größe** | 1…1000 Pixel | 80 | Der Durchmesser des Pinsels in Pixeln des Bildes. Ein Kreis dieser Größe folgt dem Zeiger, bei jedem Zoom. |
-| **Weichheit** | 0…1 | 0,5 | Wie weit der Rand des Pinsels von der Mitte aus ausläuft. 0 ist ein harter Rand, 1 läuft von der Mitte bis zum Rand aus. |
+| **Größe (Pixel)** | 1…1000 Pixel | 80 | Der Durchmesser des Pinsels in Pixeln des Bildes. Ein Kreis dieser Größe folgt dem Zeiger, bei jedem Zoom. |
+| **Härte** | 0…1 | 0,5 | Wie hart der Rand des Pinsels ist. 1 ist ein harter Rand, 0 läuft von der Mitte bis zum Rand aus. |
 | **Deckkraft** | 0,01…1 | 1 | Wie weit ein Strich einen Pixel Richtung gemalt (oder radiert) bringt. 0,3 bringt einen Pixel 30 % des Weges, egal wie oft der Pinsel im selben Strich darüber fährt; für mehr beginne einen neuen Strich. |
 
 **Maske leeren** entfernt alle Farbe, **Maske füllen** malt das ganze Bild voll; mit dem **Radierer** schneidest du dann Teile heraus.
 
-**Zoomen und Verschieben** bleiben beim Malen möglich: Scrolle, zoome mit zwei Fingern oder nimm <kbd>⌘</kbd><kbd>+</kbd> und
-<kbd>⌘</kbd><kbd>−</kbd> wie gewohnt, und halte beim Ziehen die <kbd>Leertaste</kbd> gedrückt, um das Bild zu verschieben. Die
+**Zoomen und Verschieben** bleiben beim Malen möglich: Scrolle, zoome mit zwei Fingern oder nimm <kbd>⌘</kbd><kbd>+</kbd> / <kbd>Strg</kbd><kbd>+</kbd> und
+<kbd>⌘</kbd><kbd>−</kbd> / <kbd>Strg</kbd><kbd>−</kbd> wie gewohnt, und halte beim Ziehen die <kbd>Leertaste</kbd> gedrückt (oder ziehe mit der rechten Maustaste), um das Bild zu verschieben. Die
 Live-Vorschau zeigt den Schritt nach jedem Strich durch die Maske.
 
 ### Widerrufen beim Malen
 
 Ein Strich, **Maske leeren** und **Maske füllen** sind je ein Widerrufsschritt der Maske, getrennt von den Schritten im Verlauf des
-Bildes. Solange **Auf dem Bild malen** an ist, wirken **Widerrufen** und **Wiederholen** (<kbd>⌘</kbd><kbd>Z</kbd>,
-<kbd>⇧</kbd><kbd>⌘</kbd><kbd>Z</kbd>, die Buttons der Symbolleiste) nur auf die Maske, und das Menü Bearbeiten sagt **Maskenänderung
-widerrufen**; schalte **Auf dem Bild malen** aus, um wieder Bildschritte zu widerrufen. Siderea Stack hält dafür bis zu 512 MB an Änderungen
+Bildes. **Strich widerrufen** und **Strich wiederholen** unter den Pinseleinstellungen nehmen sie zurück und wiederholen sie; ihr Hovertext nennt die Änderung. **Widerrufen** und **Wiederholen** im Menü Bearbeiten und in der Verlaufsleiste wirken weiter auf die Schritte des Bildes. Siderea Stack hält dafür bis zu 512 MB an Änderungen
 vor und vergisst die ältesten zuerst.
 
 ### Die Maske gehört zum Bild
@@ -86,25 +84,19 @@ nicht, und ein gespeichertes Bearbeitungsprojekt wiederholt ihn genau so.
 
 ## Die Maske anzeigen
 
-Sobald eine Maske gewählt ist, legt der Schalter **Maske zeigen** unter der Auswahl (oder **Darstellung → Maske zeigen**,
-<kbd>⌥</kbd><kbd>⌘</kbd><kbd>K</kbd>) eine rote Einfärbung über das Bild, und zwar auf die Teile, die die Maske **schützt**: die Teile,
+Bei einer gemalten Maske legt der Schalter **Maske zeigen** unter der Auswahl (oder **Ansicht → Maske zeigen**,
+<kbd>⌥</kbd><kbd>⌘</kbd><kbd>K</kbd> / <kbd>Strg</kbd><kbd>Alt</kbd><kbd>K</kbd>) eine rote Einfärbung über das Bild, und zwar auf die Teile, die die Maske **schützt**: die Teile,
 die der Schritt so lässt, wie sie sind. Wo die Maske 1 ist, wirkt der Schritt voll und das Bild zeigt sich unverändert; wo sie 0 ist,
 bleibt der Pixel, wie er war, und trägt die volle Einfärbung; der weiche Rand der Maske erscheint dazwischen als Abstufung. Bei
-**Sterne** ist der Himmel eingefärbt und die Sterne sind frei, bei **Ohne Sterne** umgekehrt. Das Bild bleibt unter der Einfärbung
-sichtbar.
+**Gemalt** ist der nicht gemalte Teil eingefärbt, bei **Gemalt umgekehrt** der gemalte. Das Bild bleibt unter der Einfärbung
+sichtbar. Der Schalter ist standardmäßig an, und die Einfärbung erscheint, sobald etwas gemalt ist.
 
-Die Einfärbung folgt **Maskenwachstum**, **Weichheit** und der Auswahl der Maske, während du sie änderst, und bei einer gemalten Maske jedem Strich. Sie verschwindet, wenn du
-sie ausschaltest, **Keine** wählst, **Zurücksetzen** drückst oder ein anderes Modul öffnest. Sie ist nur eine Anzeigehilfe: Sie ändert
-weder das Ergebnis noch einen Export, und der Verlauf hält sie nicht fest. VoiceOver sagt an, wenn die Maske gezeigt und wenn sie
-ausgeblendet wird.
-
-Die Maske wird aus derselben verkleinerten Kopie des Bildes gezeichnet wie die Live-Vorschau (**Vorschaugröße** in den
-[Einstellungen](/de/guide/settings)), deshalb sind die feinsten Kanten etwas gröber als in der Maske, die **Anwenden** auf dem ganzen
-Bild benutzt.
+Die Einfärbung folgt jedem Strich. Sie verschwindet, wenn du sie ausschaltest, eine nicht gemalte Maske wählst, **Zurücksetzen** drückst oder ein anderes Modul öffnest. Sie ist nur eine Anzeigehilfe: Sie ändert
+weder das Ergebnis noch einen Export, und der Verlauf hält sie nicht fest. Die Sternmasken haben keine Einfärbung: Die Live-Vorschau zeigt, was sie ändern.
 
 ## Welche Module eine Maske nehmen
 
-Jedes Modul in den Schritten Linear, Strecken und Feinschliff, außer denen, die die Größe oder die Kanäle des Bildes ändern:
+Jedes Modul in den Schritten Linear, Stretch und Finish, außer denen, die die Größe oder die Kanäle des Bildes ändern:
 [Zuschneiden](/de/modules/crop), [Drehen und Spiegeln](/de/modules/rotate), [Binning und Skalieren](/de/modules/resample)
 und [Debayer](/de/modules/debayer) haben keine Auswahl **Maske**.
 

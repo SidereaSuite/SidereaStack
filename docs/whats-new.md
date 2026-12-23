@@ -9,6 +9,15 @@ says otherwise. Windows has no 0.5.1 (0.5.2 follows 0.5.0 there) and no 0.6.2 to
 Mac version below. The badge under each version says which apps have it: **Mac** and **Windows**, or **Mac only** /
 **Windows only** until the other app has caught up.
 
+## 1.0.0 — 2026-12-23
+
+<Badge type="tip" text="macOS · Windows · Linux" />
+
+### New
+
+- **One app for macOS, Windows and Linux**: Siderea Stack is rebuilt on a new core and runs on all three systems with the same steps, modules and file formats. Everything below this version describes the earlier Mac and Windows apps; from here on, a line applies to every system unless it starts with **macOS only:**, **Windows only:** or **Linux only:**. See [Getting started](/guide/getting-started).
+- **Built-in help**: the **Help** menu (<kbd>⌘</kbd><kbd>?</kbd> / <kbd>Ctrl</kbd><kbd>?</kbd>), the info button of every step and of every module's settings, and **See All Changes** on the start page open these pages in a window of their own, without internet. Shortcuts are given for macOS and for Windows and Linux. See [Settings](/guide/settings).
+
 ## 0.9.1 — 2026-12-23
 
 <Badge type="warning" text="Mac only" />
@@ -141,7 +150,7 @@ This version is about the Windows app only.
 
 - The apps have new names: the Mac app is now **Siderea Stack** and the app for iPhone and iPad is **Siderea Viewer**, so that "Siderea" can name the whole family of apps. The apps keep their icon, and your projects and files stay readable. Because the Mac app now has an identity of its own, it starts with fresh settings and an empty list of recent projects: open each project once with **Open Project…**, and set your preferences again in **Settings**. If you installed Siderea before, delete the old **Siderea.app** from **Applications**. Siderea Viewer also gets a new identity, so the old **Siderea** app on iPhone and iPad stays installed next to it: delete it and install **Siderea Viewer**.
 - The start page shows the version and the date and time of the build at the bottom.
-- **Windows only:** the Windows app is called **Siderea Stack** too. Unlike the Mac app it keeps its settings and the list of recent projects, the installer replaces the old Start menu entry, and the program file stays `Siderea.exe`. See [Siderea Stack on Windows](/guide/getting-started#siderea-on-windows-prototype).
+- **Windows only:** the Windows app is called **Siderea Stack** too. Unlike the Mac app it keeps its settings and the list of recent projects, the installer replaces the old Start menu entry, and the program file stays `Siderea.exe`. See [Siderea Stack on Windows](/guide/getting-started).
 
 ### Fixed
 
@@ -189,10 +198,10 @@ This version is about the Windows app only.
 
 ### Improved
 
-- The **Stretch** window of **Histogram Stretch** and **Arcsinh Stretch** now holds all the controls: the module's panel on the left stays empty. New **Reset** and **Apply** buttons at the bottom: **Apply** adds the stretch and sets the window back to its default values, so you can stretch the result again and again, as in PixInsight. **Curves** gets its own **Curves** window the same way. See [The Stretch window](/modules/histogram-stretch#the-stretch-window) and [The Curves window](/modules/curves#the-curves-window).
+- The **Stretch** window of **Histogram Stretch** and **Arcsinh Stretch** now holds all the controls: the module's panel on the left stays empty. New **Reset** and **Apply** buttons at the bottom: **Apply** adds the stretch and sets the window back to its default values, so you can stretch the result again and again, as in PixInsight. **Curves** gets its own **Curves** window the same way. See [The Stretch window](/modules/histogram-stretch#the-settings) and [The Curves window](/modules/curves#the-settings).
 - In the **Progress** panel of the **Stack** step, drag the line between the step names and their bars to make the names wider, so long names such as *Calibrate Lights · 21 Apr 2025* are no longer cut off. A double click goes back to the default width. See [Stacking](/guide/stacking).
 
-- **Windows only:** the **Curves** window belongs to the main window like the **Stretch** window: it stays in front of it and has no taskbar button of its own. **Apply** in both windows is <kbd>Ctrl</kbd><kbd>Enter</kbd>. See [The Curves window](/modules/curves#the-curves-window).
+- **Windows only:** the **Curves** window belongs to the main window like the **Stretch** window: it stays in front of it and has no taskbar button of its own. **Apply** in both windows is <kbd>Ctrl</kbd><kbd>Enter</kbd>. See [The Curves window](/modules/curves#the-settings).
 
 ### Fixed
 
@@ -249,7 +258,7 @@ This version is about the Windows app only.
 
 - A **stack queue**: line up several projects and let them be stacked one after another, for example overnight, while you keep working. Add projects from **File → Add to Stack Queue…**, the start dialog or by dropping folders on the **Stack Queue** window, and follow each project's progress there; the status bar shows how many are in line and, once a project has been stacked, about how long they need. While the queue works, **Start Stacking** in the Stack step adds the open project to the queue, and the Mac stays awake while any stack runs. See [Stack queue](/guide/stacking#stack-queue).
 
-- A floating **Stretch** window for **Histogram Stretch** and **Arcsinh Stretch**: the histogram of the live preview and of your image with the stretch curve over it, triangles to drag the **Shadows**, **Midtones** and **Highlights** points, zoom for the faint end of the histogram, **Autozero**, a count of the clipped values and a **Live Preview** switch for slower computers. A new **Channels** choice (**Linked** or **Separate**) gives red, green and blue their own levels; **Arcsinh Stretch** separates only the black points, so star colors stay intact. See [The Stretch window](/modules/histogram-stretch#the-stretch-window).
+- A floating **Stretch** window for **Histogram Stretch** and **Arcsinh Stretch**: the histogram of the live preview and of your image with the stretch curve over it, triangles to drag the **Shadows**, **Midtones** and **Highlights** points, zoom for the faint end of the histogram, **Autozero**, a count of the clipped values and a **Live Preview** switch for slower computers. A new **Channels** choice (**Linked** or **Separate**) gives red, green and blue their own levels; **Arcsinh Stretch** separates only the black points, so star colors stay intact. See [The Stretch window](/modules/histogram-stretch#the-settings).
 
 - The **Catalog** mode of **Color Calibration** now works: it takes the colors of the stars in your plate-solved image from the Tycho-2 catalog that ships with the app (stars to about magnitude 11) instead of assuming that the average star is white, and needs no download. It is a simpler method than a calibration against stellar spectra, so it is less exact. See [Color Calibration](/modules/color-calibration#catalog-mode).
 
@@ -313,9 +322,9 @@ This version is about the Windows app only.
 ### New
 
 - A small **cross** marks the center of the crop rectangle, so you can place an object exactly in the middle. See
-  [Crop](/modules/crop#drawing-the-rectangle-on-the-image).
+  [Crop](/modules/crop).
 - A **3 × 3 grid** (rule of thirds) divides the crop rectangle into nine equal fields to help you compose the crop. See
-  [Crop](/modules/crop#drawing-the-rectangle-on-the-image).
+  [Crop](/modules/crop).
 
 ### Fixed
 
@@ -450,9 +459,9 @@ The first version of the Windows app. The Mac app had no version number yet.
   window of the same design, with all seven workflow steps (**Frames**, **Analyze**, **Stack**, **Linear**,
   **Stretch**, **Finish**, **Export**), stacking with calibration masters and sessions, plate solving, the night chart
   and the frame report. English and German, offline help, contrast themes and screen reader support. See
-  [Siderea on Windows](/guide/getting-started#siderea-on-windows-prototype).
+  [Siderea on Windows](/guide/getting-started).
 - **Windows only:** an installer and a ZIP, both without administrator rights. The installer adds **Open with Siderea**
   for sessions and edit projects to the Explorer context menu. See
-  [Siderea on Windows](/guide/getting-started#siderea-on-windows-prototype).
+  [Siderea on Windows](/guide/getting-started).
 - **Windows only:** known gaps in this version: the app is not signed, so Windows SmartScreen warns on a download
   (**More info**, then **Run anyway**), and **Open in GraXpert** is missing until 0.5.0.

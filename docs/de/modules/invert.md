@@ -1,6 +1,6 @@
 # Invertieren
 
-**Schritt:** Strecken
+**Schritt:** Stretch
 
 Dreht jeden Pixelwert um: Schwarz wird Weiß, Weiß wird Schwarz. Bei RGB-Bildern wird jeder Farbkanal für
 sich invertiert, Farben werden also zu ihren Komplementärfarben.

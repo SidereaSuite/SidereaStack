@@ -1,28 +1,24 @@
 # In GraXpert öffnen
 
 [GraXpert](https://graxpert.com) entfernt Gradienten und Rauschen und ist für viele der übliche Schritt nach dem Stacking.
-**In GraXpert öffnen** übergibt das vorderste Bild an GraXpert und holt das Ergebnis als neues Bild zurück (auf Windows als Schritt
-der History): ein Klick hin, ein Klick zurück. GraXpert bedienst du selbst; Siderea Stack gibt nur das Bild weiter und übernimmt, was GraXpert speichert.
+**In GraXpert öffnen** übergibt das vorderste Bild an GraXpert und holt das Ergebnis als neues Bild zurück: ein Klick hin, ein Klick zurück.
+GraXpert bedienst du selbst; Siderea Stack gibt nur das Bild weiter und übernimmt, was GraXpert speichert.
 
 GraXpert ist ein eigenes Programm mit eigener Lizenz. Siderea Stack enthält es nicht; installiere es von der eigenen Webseite.
 
 ## So läuft es ab
 
-1. Öffne das Bild und wähle **Bild → In GraXpert öffnen** (<kbd>⌥</kbd><kbd>⌘</kbd><kbd>G</kbd>, auf Windows <kbd>Strg</kbd><kbd>Alt</kbd><kbd>G</kbd>) oder die Kachel **GraXpert**
-   unter **Bild** (Tooltip **In GraXpert öffnen**) im Panel der Schritte Linear, Strecken und Feinschliff. Siderea Stack schreibt das Bild als lineare
+1. Öffne das Bild und wähle **Bild → In GraXpert öffnen** (<kbd>⌥</kbd><kbd>⌘</kbd><kbd>G</kbd> / <kbd>Strg</kbd><kbd>Alt</kbd><kbd>G</kbd>) oder die Kachel **GraXpert**
+   unter **Bild** (Tooltip **In GraXpert öffnen**) im Werkzeugpanel der Schritte Linear, Stretch und Finish. Siderea Stack schreibt das Bild als lineare
    32-Bit-Float-FITS-Datei, so wie es an dieser Stelle der History ist und ohne Anzeige-Stretch, in den Austauschordner und
-   startet GraXpert mit dieser Datei.
-2. Die Statusleiste zeigt **In GraXpert geöffnet, warte auf das Ergebnis …** mit **Ergebnis laden …** und **Abbrechen**.
-3. Arbeite in GraXpert und speichere das Ergebnis **in denselben Ordner**. GraXpert nennt es meist wie die übergebene Datei
-   mit angehängtem `_GraXpert`. Jede neue Bilddatei im Ordner zählt.
-4. Ist die Datei vollständig, fragt Siderea Stack **Ergebnis aus GraXpert öffnen?**. **Ergebnis öffnen** öffnet es als neues Bild in
-   einem eigenen Fenster; das gesendete Bild bleibt mit seiner History, wie es ist. Auf Windows heißt die Frage **Ergebnis aus
-   GraXpert übernehmen?**, und **Ergebnis übernehmen** legt einen neuen History-Schritt **GraXpert** an. **Jetzt nicht**
-   beendet das Warten; **Ergebnis laden …** geht weiterhin. Lehnt Siderea Stack das Ergebnis ab (andere Größe oder Kanalzahl),
-   endet das Warten ebenfalls: Speichere ein korrigiertes Ergebnis und hol es mit **Ergebnis laden …**.
+   startet GraXpert mit dieser Datei. Die Statusleiste meldet **In GraXpert geöffnet, warte auf das Ergebnis …**.
+2. Arbeite in GraXpert und speichere das Ergebnis **in denselben Ordner**, als FITS- oder XISF-Datei. GraXpert nennt es meist wie die übergebene Datei
+   mit angehängtem `_GraXpert`; jede neuere Bilddatei im Ordner zählt, die so benannten zuerst.
+3. Ist die Datei vollständig, öffnet Siderea Stack sie ohne Rückfrage als neues Bild in einem eigenen Fenster; das gesendete Bild bleibt mit seiner History, wie es ist.
+4. Lehnt Siderea Stack das Ergebnis ab (andere Größe oder Kanalzahl oder eine Datei, die sich nicht lesen lässt), sagt es in der Statusleiste warum
+   und hört auf zu warten: Speichere ein korrigiertes Ergebnis und sende das Bild erneut. Eine TIFF-Datei im Austauschordner wird bemerkt, lässt sich aber nicht lesen: Speichere FITS oder XISF.
 
-Speichert GraXpert woanders oder unter anderem Namen, nimm **Bild → GraXpert-Ergebnis laden …** (oder **Ergebnis laden …** in der
-Statusleiste): Der Dateidialog öffnet im Austauschordner und liest FITS, XISF und TIFF (auf Windows FITS und XISF).
+Um das Warten zu beenden, etwa weil du GraXpert ohne Speichern geschlossen hast, wähle **Bild → Nicht mehr auf GraXpert warten**. Solange ein Bild wartet, sagt das der Tooltip der Kachel, und das erneute Senden desselben Bildes ersetzt das erste Warten.
 
 ## Was erhalten bleibt
 
@@ -30,14 +26,21 @@ Statusleiste): Der Dateidialog öffnet im Austauschordner und liest FITS, XISF u
   warum.
 - Header und Weltkoordinaten (WCS) des gesendeten Bildes bleiben erhalten; nur die Pixel kommen aus dem Ergebnis. Die Geometrie
   ändert sich nicht, die Koordinaten bleiben gültig.
-- Das neue Bild hat die Ergebnisdatei im Austauschordner hinter sich: Ein Schnappschuss landet daneben.
-- Der Schritt **GraXpert** (Windows und ältere Bearbeitungsprojekte) ist kein Modul mit Werten. Ein Bearbeitungsprojekt kann ihn speichern, beim Öffnen hält es aber an diesem
-  Schritt mit einer Meldung an: GraXpert lässt sich von Siderea Stack aus nicht noch einmal ausführen.
+- Das Ergebnis ist ein neues Bild ohne eigene History und nicht an die Ergebnisdatei im Austauschordner gebunden.
+- Ein Bearbeitungsprojekt, das einen Schritt **GraXpert** aus einer älteren Version enthält, hat kein Modul mit Werten: Beim Öffnen hält es an diesem
+  Schritt mit einer Meldung an, weil sich GraXpert von Siderea Stack aus nicht noch einmal ausführen lässt.
 
 ## Einstellungen
 
-Unter **Einstellungen → Werkzeuge** wählst du die GraXpert-App (standardmäßig sucht Siderea Stack in `/Applications` und
-`~/Applications`, auf Windows nach `GraXpert*.exe` in `Program Files` und `%LOCALAPPDATA%\Programs`) und den Austauschordner (standardmäßig `cache/graxpert` im Projekt, ohne Projekt ein temporärer Ordner).
-Siehe [Einstellungen](/de/guide/settings#werkzeuge).
+In den Einstellungen hat die Gruppe **GraXpert** das **GraXpert-Programm** (**Automatisch** sucht an den üblichen Stellen deines Systems, siehe unten) und den **Austauschordner** (**Automatisch** ist `cache/graxpert` im Projekt, ohne Projekt ein temporärer Ordner).
+**Auswählen …** nimmt ein anderes Programm oder einen anderen Ordner, **Automatisch verwenden** geht zurück. Siehe [Einstellungen](/de/guide/settings#werkzeuge).
 
-Wird GraXpert nicht gefunden, sagt Siderea Stack das und bietet **GraXpert auswählen …** und einen Link zur Download-Seite an.
+Wo Siderea Stack nach GraXpert sucht:
+
+| System | Orte |
+|--------|------|
+| macOS | eine App, deren Name mit `GraXpert` beginnt, in `/Applications`, dann in `~/Applications` |
+| Windows | `GraXpert.exe`, in einem Ordner `GraXpert` oder direkt in `%LOCALAPPDATA%\Programs` und `%ProgramFiles%` |
+| Linux | `graxpert` in den Ordnern von `PATH`, dann `~/.local/bin/graxpert`, `/opt/GraXpert/GraXpert`, `/usr/local/bin/graxpert`, dann ein AppImage, dessen Name mit `GraXpert` beginnt, in `~/Applications` oder `~/Downloads` |
+
+Wird GraXpert nicht gefunden, sagt Siderea Stack **GraXpert wurde nicht gefunden.** und zeigt die Adresse der Download-Seite, die du mit **Link kopieren** kopieren kannst; die App öffnet selbst keine Webseiten.

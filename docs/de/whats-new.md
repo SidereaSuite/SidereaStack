@@ -9,6 +9,15 @@ Zeile nichts anderes sagt. Windows hat keine 0.5.1 (dort folgt 0.5.2 auf 0.5.0) 
 ersten Mac-Version weiter unten. Das Badge unter jeder Version zeigt, welche Apps sie haben: **Mac** und **Windows**, oder
 **Nur Mac** / **Nur Windows**, bis die andere App nachgezogen hat.
 
+## 1.0.0 — 2026-12-23
+
+<Badge type="tip" text="macOS · Windows · Linux" />
+
+### Neu
+
+- **Eine App für macOS, Windows und Linux**: Siderea Stack ist auf einem neuen Kern neu gebaut und läuft auf allen drei Systemen mit denselben Schritten, Modulen und Dateiformaten. Alles unterhalb dieser Version beschreibt die früheren Mac- und Windows-Apps; ab hier gilt eine Zeile für jedes System, außer sie beginnt mit **Nur macOS:**, **Nur Windows:** oder **Nur Linux:**. Siehe [Erste Schritte](/de/guide/getting-started).
+- **Eingebaute Hilfe**: Das Menü **Hilfe** (<kbd>⌘</kbd><kbd>?</kbd> / <kbd>Strg</kbd><kbd>?</kbd>), der Info-Knopf jedes Schritts und der Einstellungen jedes Moduls und **Alle Neuerungen ansehen** auf der Startseite öffnen diese Seiten in einem eigenen Fenster, ohne Internet. Die Tastenkürzel stehen für macOS und für Windows und Linux da. Siehe [Einstellungen](/de/guide/settings).
+
 ## 0.9.1 — 2026-12-23
 
 <Badge type="warning" text="Nur Mac" />
@@ -141,7 +150,7 @@ Diese Version betrifft nur die Windows-App.
 
 - Die Apps heißen jetzt anders: Die Mac-App ist jetzt **Siderea Stack**, die App für iPhone und iPad **Siderea Viewer**, damit „Siderea“ die ganze Familie der Apps benennen kann. Die Symbole bleiben, und deine Projekte und Dateien bleiben lesbar. Weil die Mac-App jetzt eine eigene Kennung hat, startet sie mit frischen Einstellungen und einer leeren Liste der zuletzt geöffneten Projekte: Öffne jedes Projekt einmal mit **Projekt öffnen…** und stelle deine Einstellungen in den **Einstellungen** neu ein. Falls du Siderea schon installiert hattest, lösche die alte **Siderea.app** aus dem Ordner **Programme**. Auch Siderea Viewer bekommt eine neue Kennung, deshalb bleibt die alte **Siderea**-App auf iPhone und iPad daneben installiert: Lösche sie und installiere **Siderea Viewer**.
 - Die Startseite zeigt unten die Version sowie Datum und Uhrzeit des Builds.
-- **Nur Windows:** Auch die Windows-App heißt jetzt **Siderea Stack**. Anders als die Mac-App behält sie ihre Einstellungen und die Liste der zuletzt geöffneten Projekte, der Installer ersetzt den alten Startmenü-Eintrag, und die Programmdatei bleibt `Siderea.exe`. Siehe [Siderea Stack unter Windows](/de/guide/getting-started#siderea-unter-windows-prototyp).
+- **Nur Windows:** Auch die Windows-App heißt jetzt **Siderea Stack**. Anders als die Mac-App behält sie ihre Einstellungen und die Liste der zuletzt geöffneten Projekte, der Installer ersetzt den alten Startmenü-Eintrag, und die Programmdatei bleibt `Siderea.exe`. Siehe [Siderea Stack unter Windows](/de/guide/getting-started).
 
 ### Behoben
 
@@ -189,10 +198,10 @@ Diese Version betrifft nur die Windows-App.
 
 ### Verbessert
 
-- Das **Stretch**-Fenster von **Histogram Stretch** und **Arcsinh Stretch** enthält jetzt alle Regler: Das Panel des Moduls links bleibt leer. Neu sind die Knöpfe **Zurücksetzen** und **Anwenden** unten: **Anwenden** übernimmt den Stretch und setzt das Fenster auf seine Standardwerte zurück, du kannst das Ergebnis also immer wieder strecken, wie in PixInsight. **Kurven** bekommt auf dieselbe Weise ein eigenes **Kurven**-Fenster. Siehe [Das Stretch-Fenster](/de/modules/histogram-stretch#das-stretch-fenster) und [Das Kurven-Fenster](/de/modules/curves#das-kurven-fenster).
+- Das **Stretch**-Fenster von **Histogram Stretch** und **Arcsinh Stretch** enthält jetzt alle Regler: Das Panel des Moduls links bleibt leer. Neu sind die Knöpfe **Zurücksetzen** und **Anwenden** unten: **Anwenden** übernimmt den Stretch und setzt das Fenster auf seine Standardwerte zurück, du kannst das Ergebnis also immer wieder strecken, wie in PixInsight. **Kurven** bekommt auf dieselbe Weise ein eigenes **Kurven**-Fenster. Siehe [Das Stretch-Fenster](/de/modules/histogram-stretch#die-einstellungen) und [Das Kurven-Fenster](/de/modules/curves#die-einstellungen).
 - Im Bereich **Fortschritt** des Schritts **Stack** ziehst du die Linie zwischen den Schrittnamen und ihren Balken, um die Namen breiter zu machen, damit lange Namen wie *Lights kalibrieren · 21. Apr. 2025* nicht mehr abgeschnitten werden. Ein Doppelklick stellt die Standardbreite wieder her. Siehe [Stacking](/de/guide/stacking).
 
-- **Nur Windows:** Das Fenster **Kurven** gehört wie das Fenster **Stretch** zum Hauptfenster: Es bleibt vor ihm und hat keinen eigenen Taskleistenknopf. **Anwenden** ist in beiden Fenstern <kbd>Strg</kbd><kbd>Eingabe</kbd>. Siehe [Das Kurven-Fenster](/de/modules/curves#das-kurven-fenster).
+- **Nur Windows:** Das Fenster **Kurven** gehört wie das Fenster **Stretch** zum Hauptfenster: Es bleibt vor ihm und hat keinen eigenen Taskleistenknopf. **Anwenden** ist in beiden Fenstern <kbd>Strg</kbd><kbd>Eingabe</kbd>. Siehe [Das Kurven-Fenster](/de/modules/curves#die-einstellungen).
 
 ### Behoben
 
@@ -249,7 +258,7 @@ Diese Version betrifft nur die Windows-App.
 
 - Eine **Stack-Warteschlange**: Reihe mehrere Projekte ein und lass sie nacheinander stacken, zum Beispiel über Nacht, während du weiterarbeitest. Projekte fügst du über **Ablage → Zur Stack-Warteschlange hinzufügen …**, den Startdialog oder durch Ziehen von Ordnern auf das Fenster **Stack-Warteschlange** hinzu und verfolgst dort den Fortschritt jedes Projekts; die Statusleiste zeigt, wie viele in der Schlange stehen und, sobald ein Projekt gestackt wurde, etwa wie lange sie brauchen. Solange die Warteschlange arbeitet, hängt **Stacking starten** im Schritt Stack das offene Projekt an die Warteschlange an, und der Mac bleibt wach, solange ein Stack läuft. Siehe [Stack-Warteschlange](/de/guide/stacking#stack-warteschlange).
 
-- Ein schwebendes **Stretch**-Fenster für **Histogram Stretch** und **Arcsinh Stretch**: das Histogramm der Live-Vorschau und deines Bildes mit der Stretch-Kurve darüber, Dreiecke zum Ziehen der Punkte **Tiefen**, **Mitteltöne** und **Lichter**, Zoom für das schwache Ende des Histogramms, **Autozero**, die Zahl der abgeschnittenen Werte und ein Schalter **Live-Vorschau** für langsamere Rechner. Eine neue Auswahl **Kanäle** (**Gekoppelt** oder **Getrennt**) gibt Rot, Grün und Blau eigene Pegel; **Arcsinh Stretch** trennt nur die Schwarzpunkte, damit die Sternfarben erhalten bleiben. Siehe [Das Stretch-Fenster](/de/modules/histogram-stretch#das-stretch-fenster).
+- Ein schwebendes **Stretch**-Fenster für **Histogram Stretch** und **Arcsinh Stretch**: das Histogramm der Live-Vorschau und deines Bildes mit der Stretch-Kurve darüber, Dreiecke zum Ziehen der Punkte **Tiefen**, **Mitteltöne** und **Lichter**, Zoom für das schwache Ende des Histogramms, **Autozero**, die Zahl der abgeschnittenen Werte und ein Schalter **Live-Vorschau** für langsamere Rechner. Eine neue Auswahl **Kanäle** (**Gekoppelt** oder **Getrennt**) gibt Rot, Grün und Blau eigene Pegel; **Arcsinh Stretch** trennt nur die Schwarzpunkte, damit die Sternfarben erhalten bleiben. Siehe [Das Stretch-Fenster](/de/modules/histogram-stretch#die-einstellungen).
 
 - Der Modus **Katalog** der **Farbkalibrierung** funktioniert jetzt: Er nimmt die Farben der Sterne in deinem plattengelösten Bild aus dem Tycho-2-Katalog, den die App mitbringt (Sterne bis etwa Helligkeit 11), statt anzunehmen, dass der durchschnittliche Stern weiß ist, und braucht keinen Download. Es ist ein einfacheres Verfahren als eine Kalibrierung an Sternspektren und daher weniger genau. Siehe [Farbkalibrierung](/de/modules/color-calibration#katalogmodus).
 
@@ -313,9 +322,9 @@ Diese Version betrifft nur die Windows-App.
 ### Neu
 
 - Ein kleines **Kreuz** markiert die Mitte des Zuschnitt-Rechtecks, damit du ein Objekt genau mittig setzen kannst. Siehe
-  [Zuschneiden](/de/modules/crop#rechteck-auf-dem-bild-aufziehen).
+  [Zuschneiden](/de/modules/crop).
 - Ein **3 × 3-Raster** (Drittelregel) teilt das Zuschnitt-Rechteck in neun gleiche Felder, damit du den Ausschnitt besser gestalten kannst. Siehe
-  [Zuschneiden](/de/modules/crop#rechteck-auf-dem-bild-aufziehen).
+  [Zuschneiden](/de/modules/crop).
 
 ### Behoben
 
@@ -457,9 +466,9 @@ Die erste Version der Windows-App. Die Mac-App hatte noch keine Versionsnummer.
   einem Fenster im selben Design, mit allen sieben Arbeitsschritten (**Frames**, **Analysieren**, **Stacken**,
   **Linear**, **Strecken**, **Feinschliff**, **Export**), Stacking mit Kalibrier-Mastern und Sessions, Plate Solving,
   Nachtdiagramm und Frame-Bericht. Deutsch und Englisch, Offline-Hilfe, Kontrastdesigns und Unterstützung für
-  Screenreader. Siehe [Siderea unter Windows](/de/guide/getting-started#siderea-unter-windows-prototyp).
+  Screenreader. Siehe [Siderea unter Windows](/de/guide/getting-started).
 - **Nur Windows:** ein Installer und eine ZIP-Datei, beide ohne Administratorrechte. Der Installer fügt dem Explorer-Kontextmenü
   **Mit Siderea öffnen** für Sessions und Bearbeitungsprojekte hinzu. Siehe
-  [Siderea unter Windows](/de/guide/getting-started#siderea-unter-windows-prototyp).
+  [Siderea unter Windows](/de/guide/getting-started).
 - **Nur Windows:** Bekannte Lücken in dieser Version: Die App ist nicht signiert, deshalb warnt Windows SmartScreen bei einem
   Download (**Weitere Informationen**, dann **Trotzdem ausführen**), und **In GraXpert öffnen** fehlt bis 0.5.0.

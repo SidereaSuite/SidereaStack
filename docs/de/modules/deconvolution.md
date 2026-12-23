@@ -45,12 +45,9 @@ schärfen. Sieht das geöffnete Bild schon gestreckt aus (sein Himmel ist hell),
 - Es wird eine Unschärfe für das ganze Bild angenommen. Sterne in den Ecken, die sichtbar schlechter sind als in der Mitte
   (Koma, Verkippung), werden dort etwas zu wenig oder zu stark geschärft.
 
-**Die Live-Vorschau** wird in voller Auflösung an dem Teil des Bildes berechnet, der sichtbar ist, nicht an einer
-verkleinerten Kopie: Die Unschärfe wird in Pixeln gemessen, eine verkleinerte Kopie würde also etwas anderes zeigen als
-**Anwenden**. Der berechnete Teil wird über denselben Teil des Bildes gelegt; der Rest des Bildes bleibt, wie er ist,
-bis du anwendest. Verschiebst oder zoomst du, folgt die Vorschau. Weit herausgezoomt wird nur die Mitte der Ansicht
-berechnet. Die Unschärfe selbst wird immer an allen Sternen des Bildes gemessen. Der Vorher-Nachher-Trenner erscheint
-bei diesem Modul nicht; schalte die **Live-Vorschau** aus, um das Bild so zu sehen, wie es ist.
+**Die Live-Vorschau** wird wie bei den anderen Modulen an einer verkleinerten Kopie des Bildes berechnet. Die Unschärfe wird in Pixeln gemessen, die
+verkleinerte Kopie zeigt also weniger Schärfung, als **Anwenden** ergibt: Beurteile das Ergebnis nach **Anwenden** bei 100 % und nimm es mit **Widerrufen**
+zurück, wenn es zu viel ist. Die Unschärfe selbst wird immer an allen Sternen des Bildes gemessen.
 
 ## So funktioniert es
 

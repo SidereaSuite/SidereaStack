@@ -58,13 +58,6 @@ und MAD als robuste Maße gehen auf F. R. Hampel zurück, „The influence curve
 Journal of the American Statistical Association 69, 383 (1974). Hier wird der Schnitt an der Helligkeit gemacht,
 damit jeder Kanal an denselben Pixeln gemessen wird.
 
-## Zoom in der Vorschau
-
-Zoomst du in die Live-Vorschau hinein, wird der sichtbare Bildteil in voller Auflösung berechnet, vorher und nachher, neben dem
-Trenner. Die Hintergrundpegel werden einmal auf dem ganzen Bild gemessen, sodass der Ausschnitt zeigt, was **Anwenden** ergibt; ein
-Ausschnitt mit nur einem hellen Nebel würde andere Pegel messen. Der scharfe Teil beginnt, sobald die verkleinerte Vorschau weicher
-aussähe als dein Bildschirm; auf einem Retina-Bildschirm (zwei Pixel pro Punkt) also bei einem kleineren Zoom als auf einem mit einem Pixel.
-
 ## Fehler
 
 - **Die Hintergrund-Neutralisierung braucht ein Farbbild.** Das Bild hat einen Kanal. Ist es ein Mosaik einer

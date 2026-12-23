@@ -1,6 +1,6 @@
 # Rauschreduzierung
 
-**Schritt:** Feinschliff
+**Schritt:** Finish
 
 Glättet das körnige Rauschen im Hintergrund und in schwachen Nebelstrukturen und lässt Sterne und scharfe Kanten
 stehen. Das Modul zerlegt das Bild in Ebenen von feiner bis grober Struktur, entfernt in jeder Ebene die kleinen

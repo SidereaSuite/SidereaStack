@@ -1,6 +1,6 @@
 # Sterne verkleinern
 
-**Schritt:** Feinschliff
+**Schritt:** Finish
 
 Macht die Sterne kleiner, damit der Nebel oder die Galaxie dahinter zur Geltung kommt. Das Modul findet die Sterne,
 legt über jeden eine weiche Maske und verkleinert die Sterne in der Maske mit einem Minimum-Filter („Erosion“).

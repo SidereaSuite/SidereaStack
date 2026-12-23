@@ -6,10 +6,9 @@
 |--------|------------|-------|
 | FITS | `.fits`, `.fit`, `.fts` | Mono or RGB, 8/16/32-bit integer or 32/64-bit float. Integer data is scaled by the type's full range, not by the image's own brightest pixel, so frames from one camera stay comparable. Capture details from the header (frame type, exposure, gain, temperature, filter, Bayer pattern) are kept and written back on FITS export. |
 | XISF | `.xisf` | The open astro format of PixInsight. Mono or RGB, 8-bit, 16-bit or 32-bit float, stored planar and uncompressed in one file. The capture details are read from the header's FITS keywords; if a keyword is missing, the XISF properties for exposure time, sensor temperature, filter and start of observation fill in. The property `Instrument:Camera:Gain` is the conversion gain in e⁻/ADU (such as 0.25), not the gain setting of the camera (such as 120, the FITS card `GAIN`), so it is kept as the electron gain and never as the gain. Compressed or interleaved XISF files and 16-bit or 32-bit files in big-endian byte order are refused with a message. |
-| Camera RAW | `.cr2`, `.cr3`, `.nef`, `.arw`, `.dng` and more | **Open** develops the file: demosaiced and white-balanced on load, ready for editing but not for calibration with darks and flats. On Windows Siderea Stack develops it itself (LibRaw, bilinear demosaicing, a simple white balance) without the camera's color profile, so the colors differ from the Mac. **File → Open Raw Sensor Data…** and the [Stack step](./stacking) read the undeveloped sensor data instead, see below. |
-| TIFF, PNG, JPEG | `.tif`, `.tiff`, `.png`, `.jpg`, `.jpeg` | Converted to linear values on load. Windows also opens `.bmp`. |
+| Camera RAW | `.cr2`, `.cr3`, `.nef`, `.arw`, `.dng` and more | Only as frames of a project: the Frames, Analyze and Stack steps read the undeveloped sensor data, see [Camera RAW as sensor data](#camera-raw-as-sensor-data). **File → Open Image…** does not open RAW files. |
 
-Instead of **File → Open Image…** you can drag files from Finder (Windows: Explorer) onto the canvas in the middle of the window. Each image opens in a window of its own; a file Siderea Stack cannot read is reported without stopping the others, and other folders are ignored. Edit projects and sessions (below) can be dropped the same way.
+**File → Open Image…** opens FITS and XISF files. Instead of the dialog you can drag files from Finder (Windows: Explorer, Linux: your file manager) onto the image area in the middle of the window. Each image opens in a window of its own. Edit projects and sessions (below) can be dropped the same way.
 
 ### FITS header information
 
@@ -78,26 +77,24 @@ Three header values describe how a camera amplifies, and they are not the same n
 
 ### Camera RAW as sensor data
 
-**File → Open Raw Sensor Data…** opens a camera RAW file the way a FITS frame from an astro camera looks: one mono
+The steps for a project's frames (Frames, Analyze and Stack) read a camera RAW file the way a FITS frame from an astro camera looks: one mono
 image that still holds the Bayer mosaic. Black and white point are applied, so a frame without light sits near 0 and
 full saturation is 1; the Bayer pattern, exposure time, ISO, sensor temperature and capture date are kept as header
-information and written along when you export FITS. Apply the [Debayer](../modules/debayer) module to turn it into a
-color image. The capture date (DATE-OBS) is the time on the camera's clock, not UTC: RAW files carry no time zone.
+information. The capture date (DATE-OBS) is the time on the camera's clock, not UTC: RAW files carry no time zone.
 
-The [Stack step](./stacking) always reads camera RAW this way, so darks, flats and bias frames can be applied
-before debayering.
+This way darks, flats and bias frames can be applied before debayering in the [Stack step](./stacking).
 
 Supported are cameras with a Bayer sensor (red, green, blue filters). Fujifilm X-Trans and Foveon sensors are not
 supported, and neither are DNG files with lossy or deflate compression. The masked border of the sensor is cut off.
 
 ## Project folders
 
-A project (**File → Save Project**) is a folder. It holds `project.siderea`, a small text file in JSON, and five
+A project (**File → New Project…**) is a folder. It holds `project.siderea`, a small text file in JSON, and five
 subfolders for everything Siderea Stack produces for the project: `cache`, `masters`, `results`, `export` and `logs`. Siderea Stack
 creates the subfolders when it creates the project and again on opening if one is missing. To open a project, choose its folder
 (**File → Open Project…**).
 
-**Save Project** also saves what you have open: every image window on every desktop with its place, zoom and the steps you applied, the names of the desktops, the window in front and the workflow step you are in. They are written to `workspace.sidereasession` in the project folder (the same format as [sessions](#sessions)). When you open the project, the windows come back as you saved them, also after you quit the app. An image that has no file of its own, such as a stack result, is stored as a reference to its result file in `results`, relative to the project folder, so keep that file; a project folder that you copy or move finds its own results. **Save Project** is available whenever a project is open, also when only the windows changed. You do not have to press it for the windows, though: they are also saved by themselves a moment after you open, close, move or resize one, apply or undo a step, paint on the mask, zoom or scroll, or switch the workflow step, when you close the project or open another, and when you quit. If some windows could not be restored when the project opened (a file on a drive that is not connected, say), the windows are not saved automatically until you choose **Save Project** yourself, so they are not lost.
+**Save Project** also saves what you have open: every image window on every desktop with its place, zoom and the steps you applied, the names of the desktops, the window in front and the workflow step you are in. They are written to `workspace.sidereasession` in the project folder (the same format as [sessions](#sessions)). When you open the project, the windows come back as you saved them, also after you quit the app. An image that has no file of its own, such as a stack result, is stored as a reference to its result file in `results`, relative to the project folder, so keep that file; a project folder that you copy or move finds its own results. **Save Project** is available whenever a project is open, also when only the windows changed. You do not have to press it for the windows, though: they are also saved by themselves a moment after you open, close, move or resize one, apply or undo a step, or switch the workflow step, and when you quit. If some windows could not be restored when the project opened (a file on a drive that is not connected, say), the windows are not saved automatically until you choose **Save Project** yourself, so they are not lost.
 
 `project.siderea` holds the project name, the version of the file format and, for each frame, where the file is and
 which group it belongs to: Lights, Darks, Flats, Bias or Unsorted. The frames themselves are not copied into the project
@@ -105,9 +102,7 @@ folder and never changed.
 
 - **Groups are kept as you set them.** A frame you moved to another group stays there when you open the project again,
   even if its header (`IMAGETYP`) says something else.
-- **Moved frames are found again.** Besides the path, the project stores a macOS bookmark for each file. Siderea Stack uses it
-  to open the frames without asking for access again, and to find a file that you moved or renamed after saving. On Windows the project stores only the path;
-  a frame that you moved is found again with **Locate Missing Frames…**.
+- **Moved frames are found again.** The project stores the path of each file. A frame that you moved or renamed after saving is found again with **Locate Missing Frames…**.
 - **Missing frames are not lost.** If a file is gone, or cannot be read, the project still opens, with the frame marked
   as missing. Saving the project again keeps its reference. If the file is back at its place the next time you open
   the project, it is a frame of its group again.
@@ -125,25 +120,21 @@ converted; create the project again.
 
 ## Snapshots
 
-**File → Save Snapshot** (<kbd>⌥</kbd><kbd>⌘</kbd><kbd>S</kbd>) saves the current state of the image in front as a copy and opens the copy as a new image window, so you can keep working with it, without a dialog. It is meant for quick intermediate states, not for export. The copy lies next to the file the image was loaded from and is named `<name>_v01`, then `_v02`, and so on (the next number after the highest one in the folder; a snapshot of `M31_v02.fits` becomes `M31_v03.fits`).
+**File → Save Snapshot** (<kbd>⌥</kbd><kbd>⌘</kbd><kbd>S</kbd> / <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>S</kbd>) saves the current state of the image in front as a copy, without a dialog. It is meant for quick intermediate states, not for export. The copy lies next to the file the image was loaded from and is named `<name>_v01`, then `_v02`, and so on (the next number after the highest one in the folder; a snapshot of `M31_v02.fits` becomes `M31_v03.fits`). The status bar says *Saved snapshot M31_v03.fits*.
 
-The copy button in the toolbar (right of the disk button) and **File → Save Snapshot As…** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd>) open a small dialog first: the **Name** (suggested as above; the extension of the format stands behind the field), the **Location** (the folder of the file, **Choose…** picks another) and the check box **Open the copy right away**, which is on by default. A name that already exists in the folder is not replaced: the dialog says so and **Save** stays off.
+**File → Save Snapshot As…** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd> / <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>S</kbd>) opens a small dialog first: the **Name** (suggested as above; the extension of the format stands behind the field), the **Location** (the folder of the file, **Choose…** picks another) and the check box **Open the copy right away**, which is off by default; when it is on, the copy opens as a new image window that starts without history. A name that already exists in the folder is marked in the dialog; **Save** replaces that file.
 
-- **Same format.** A FITS image is saved as FITS, an XISF image as XISF, at full resolution with the values as they are (32-bit float) and the file header. An image from a TIFF, PNG, JPEG or camera RAW file, and an image without a file, is saved as FITS, because FITS and XISF keep the linear values without loss.
-- **No file to put it next to.** An image without a file of its own, such as a stack result of a project, asks for the name and the place in the dialog, even with **Save Snapshot**. So does an image you opened from the project's `results` folder, from the list of results or from a comparison. The dialog suggests the export folder, never the project's `results` folder: every FITS file there counts as a finished stack.
-- **The original stays.** The window you saved from keeps its steps and its history; the snapshot opens as a separate image that starts without history.
+- **Same format.** A FITS image is saved as FITS, an XISF image as XISF, at full resolution with the values as they are (32-bit float) and the file header. An image without a file is saved as FITS, because FITS and XISF keep the linear values without loss.
+- **No file to put it next to.** An image without a file of its own, such as a stack result of a project, asks for the name and the place in the dialog, even with **Save Snapshot**. So does an image you opened from the project's `results` folder. The dialog suggests a folder that is never the project's `results` folder: every FITS file there counts as a finished stack.
+- **The original stays.** The window you saved from keeps its steps and its history.
 
 ## Edit projects
 
 **File → Save Edit Project…** saves where you are in an edit: the original image and the steps you applied, with the
 values of each. **File → Open Edit Project…** (or dropping the folder onto the canvas) opens it again and applies the steps once more, so you can keep working
-or take a step back. An edit project is a folder named `<name>.sidereaedit`, which Finder shows as one file (Windows shows a folder).
+or take a step back. An edit project is a folder named `<name>.sidereaedit`.
 
-- **A file you opened is not copied.** The project remembers where it is, on the Mac also through a macOS bookmark, and finds it
-  again after you moved or renamed it (on Windows it knows only the path). If it is really gone, Siderea Stack tells you which file is missing. A camera RAW file
-  that you opened as sensor data is opened as sensor data again. Siderea Stack finds the original through the path only
-  while macOS still allows access to it; without a usable bookmark, a file that was moved or sits somewhere Siderea Stack
-  may no longer read is reported as missing.
+- **A file you opened is not copied.** The project remembers where it is and finds it again by its path. If it is gone or was moved, Siderea Stack tells you which file is missing.
 - **A finished stack has no file,** so the project holds a FITS copy of it inside the folder. Keep the folder together
   when you copy the project to another computer.
 - **The steps are applied again, not stored as pixels,** so a project stays small. If a step cannot be applied, for
@@ -163,7 +154,7 @@ The undo history of an edit is not part of the project: after opening, the steps
 **File → Save Session…** saves every [image window](/guide/window#image-windows) at once: where it is on the canvas, its size
 and state (minimized, rolled up, maximized), its zoom and position, and an edit project that rebuilds its image.
 **File → Open Session…** (or dropping the folder onto the canvas) adds those windows to the canvas; windows that are already open stay. A session is a folder named
-`<name>.sidereasession`, which Finder shows as one file (Windows shows a folder), with one edit project folder per window inside.
+`<name>.sidereasession` with one edit project folder per window inside.
 
 - Everything said about [edit projects](#edit-projects) holds for each window: files are not copied, a finished stack is
   stored as a FITS copy inside the folder, and the steps are applied again when you open the session.

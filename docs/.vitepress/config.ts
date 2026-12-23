@@ -97,7 +97,7 @@ const sidebarDe: DefaultTheme.Sidebar = [
 
 export default defineConfig({
   title: 'Siderea Stack',
-  description: 'Stacking and processing astrophotography images on the Mac.',
+  description: 'Stacking and processing astrophotography images on macOS, Windows and Linux.',
   cleanUrls: true,
   lastUpdated: true,
   appearance: 'force-dark',
@@ -124,7 +124,7 @@ export default defineConfig({
       label: 'Deutsch',
       lang: 'de',
       link: '/de/',
-      description: 'Astrofotos stacken und bearbeiten auf dem Mac.',
+      description: 'Astrofotos stacken und bearbeiten auf macOS, Windows und Linux.',
       themeConfig: {
         nav: [
           { text: 'Anleitung', link: '/de/guide/getting-started' },

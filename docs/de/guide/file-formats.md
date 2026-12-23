@@ -6,10 +6,9 @@
 |--------|----------|----------|
 | FITS | `.fits`, `.fit`, `.fts` | Mono oder RGB, 8/16/32-Bit-Ganzzahl oder 32/64-Bit-Gleitkomma. Ganzzahlen werden über den vollen Bereich des Datentyps skaliert, nicht über das hellste Pixel des Bildes. So bleiben Aufnahmen derselben Kamera vergleichbar. Aufnahmedaten aus dem Header (Bildtyp, Belichtung, Gain, Temperatur, Filter, Bayer-Muster) bleiben erhalten und werden beim FITS-Export zurückgeschrieben. |
 | XISF | `.xisf` | Das offene Astro-Format von PixInsight. Mono oder RGB, 8 Bit, 16 Bit oder 32-Bit-Gleitkomma, planar und unkomprimiert in einer Datei. Die Aufnahmedaten stammen aus den FITS-Schlüsselwörtern im Header; fehlt eines, springen die XISF-Eigenschaften für Belichtungszeit, Sensortemperatur, Filter und Beobachtungsbeginn ein. Die Eigenschaft `Instrument:Camera:Gain` ist die Konversionsverstärkung in e⁻/ADU (zum Beispiel 0,25), nicht die Gain-Einstellung der Kamera (zum Beispiel 120, die FITS-Karte `GAIN`); sie wird deshalb als Elektronen-Gain geführt und nie als Gain. Komprimierte oder verschränkt gespeicherte XISF-Dateien sowie 16- oder 32-Bit-Dateien in Big-Endian-Byte-Reihenfolge werden mit einer Meldung abgelehnt. |
-| Kamera-RAW | `.cr2`, `.cr3`, `.nef`, `.arw`, `.dng` und weitere | **Öffnen** entwickelt die Datei: Sie wird beim Laden entmosaikt und weißabgeglichen, bereit zum Bearbeiten, aber nicht für die Kalibrierung mit Darks und Flats. Unter Windows entwickelt Siderea Stack sie selbst (LibRaw, bilineare Entmosaikung, ein einfacher Weißabgleich) ohne das Farbprofil der Kamera; die Farben weichen deshalb vom Mac ab. **Ablage → Sensor-Rohdaten öffnen…** und der [Schritt Stacken](./stacking) lesen stattdessen die unentwickelten Sensordaten, siehe unten. |
-| TIFF, PNG, JPEG | `.tif`, `.tiff`, `.png`, `.jpg`, `.jpeg` | Wird beim Öffnen in lineare Werte umgerechnet. Windows öffnet auch `.bmp`. |
+| Kamera-RAW | `.cr2`, `.cr3`, `.nef`, `.arw`, `.dng` und weitere | Nur als Frames eines Projekts: Die Schritte Frames, Analysieren und Stacken lesen die unentwickelten Sensordaten, siehe [Kamera-RAW als Sensordaten](#kamera-raw-als-sensordaten). **Datei → Bild öffnen…** öffnet keine RAW-Dateien. |
 
-Statt **Ablage → Bild öffnen…** kannst du Dateien aus dem Finder (Windows: Explorer) auf die Arbeitsfläche in der Mitte des Fensters ziehen. Jedes Bild öffnet sich in einem eigenen Fenster; eine Datei, die Siderea Stack nicht lesen kann, wird gemeldet, ohne die übrigen zu stoppen, und andere Ordner werden ignoriert. Bearbeitungsprojekte und Sitzungen (siehe unten) lassen sich genauso ablegen.
+**Datei → Bild öffnen…** öffnet FITS- und XISF-Dateien. Statt des Dialogs kannst du Dateien aus dem Finder (Windows: Explorer, Linux: dein Dateimanager) auf die Bildfläche in der Mitte des Fensters ziehen. Jedes Bild öffnet sich in einem eigenen Fenster. Bearbeitungsprojekte und Sitzungen (siehe unten) lassen sich genauso ablegen.
 
 ### FITS-Header-Informationen
 
@@ -84,15 +83,13 @@ Drei Header-Werte beschreiben, wie eine Kamera verstärkt, und es sind nicht die
 
 ### Kamera-RAW als Sensordaten
 
-**Ablage → Sensor-Rohdaten öffnen…** öffnet eine Kamera-RAW-Datei so, wie ein FITS-Frame einer Astrokamera aussieht: ein
+Die Schritte für die Frames eines Projekts (Frames, Analysieren und Stacken) lesen eine Kamera-RAW-Datei so, wie ein FITS-Frame einer Astrokamera aussieht: ein
 einzelnes Graustufenbild, das noch das Bayer-Mosaik enthält. Schwarz- und Weißpunkt sind angewendet, ein Frame ohne
 Licht liegt also bei etwa 0 und volle Sättigung ist 1; Bayer-Muster, Belichtungszeit, ISO, Sensortemperatur und
-Aufnahmedatum bleiben als Header-Informationen erhalten und werden beim FITS-Export mitgeschrieben. Mit dem Modul
-[Debayer](../modules/debayer) entwickelst du daraus ein Farbbild. Das Aufnahmedatum (DATE-OBS) ist die Uhrzeit der
+Aufnahmedatum bleiben als Header-Informationen erhalten. Das Aufnahmedatum (DATE-OBS) ist die Uhrzeit der
 Kamera, nicht UTC: RAW-Dateien enthalten keine Zeitzone.
 
-Der [Schritt Stacken](./stacking) liest Kamera-RAW immer auf diese Weise, damit sich Darks, Flats und Bias-Frames vor
-dem Debayern anwenden lassen.
+So lassen sich Darks, Flats und Bias-Frames im [Schritt Stacken](./stacking) vor dem Debayern anwenden.
 
 Unterstützt werden Kameras mit Bayer-Sensor (Rot-, Grün- und Blaufilter). Fujifilm-X-Trans- und Foveon-Sensoren werden
 nicht unterstützt, ebenso wenig DNG-Dateien mit verlustbehafteter oder Deflate-Kompression. Der abgedeckte Rand des
@@ -100,12 +97,12 @@ Sensors wird abgeschnitten.
 
 ## Projektordner
 
-Ein Projekt (**Ablage → Projekt sichern**) ist ein Ordner. Er enthält `project.siderea`, eine kleine Textdatei im
+Ein Projekt (**Datei → Neues Projekt…**) ist ein Ordner. Er enthält `project.siderea`, eine kleine Textdatei im
 JSON-Format, und fünf Unterordner für alles, was Siderea Stack für das Projekt erzeugt: `cache`, `masters`, `results`,
 `export` und `logs`. Siderea Stack legt die Unterordner beim Anlegen des Projekts an und beim Öffnen erneut, falls einer fehlt. Zum
-Öffnen eines Projekts wählst du seinen Ordner (**Ablage → Projekt öffnen…**).
+Öffnen eines Projekts wählst du seinen Ordner (**Datei → Projekt öffnen…**).
 
-**Projekt sichern** speichert auch, was du offen hast: jedes Bildfenster auf jeder Arbeitsfläche mit Platz, Zoom und den angewendeten Schritten, die Namen der Arbeitsflächen, das vorderste Fenster und den Workflow-Schritt, in dem du bist. Sie liegen in `workspace.sidereasession` im Projektordner (dasselbe Format wie [Sitzungen](#sitzungen)). Öffnest du das Projekt, kommen die Fenster so zurück, wie du sie gespeichert hast, auch nach einem Neustart der App. Ein Bild ohne eigene Datei, etwa ein Stack-Ergebnis, wird als Verweis auf seine Ergebnisdatei in `results` gespeichert, relativ zum Projektordner; behalte diese Datei. Ein Projektordner, den du kopierst oder verschiebst, findet seine eigenen Ergebnisse. **Projekt sichern** ist verfügbar, solange ein Projekt offen ist, auch wenn sich nur die Fenster geändert haben. Für die Fenster musst du es aber nicht drücken: Sie werden auch von selbst gespeichert, kurz nachdem du eines öffnest, schließt, verschiebst oder in der Größe änderst, einen Schritt anwendest oder zurücknimmst, auf der Maske malst, zoomst oder scrollst oder den Workflow-Schritt wechselst, wenn du das Projekt schließt oder ein anderes öffnest und beim Beenden. Konnten beim Öffnen des Projekts nicht alle Fenster wiederhergestellt werden (etwa eine Datei auf einem nicht angeschlossenen Laufwerk), werden die Fenster nicht automatisch gespeichert, bis du selbst **Projekt sichern** wählst, damit nichts verloren geht.
+**Projekt sichern** speichert auch, was du offen hast: jedes Bildfenster auf jedem Desktop mit Platz, Zoom und den angewendeten Schritten, die Namen der Desktops, das vorderste Fenster und den Workflow-Schritt, in dem du bist. Sie liegen in `workspace.sidereasession` im Projektordner (dasselbe Format wie [Sitzungen](#sitzungen)). Öffnest du das Projekt, kommen die Fenster so zurück, wie du sie gespeichert hast, auch nach einem Neustart der App. Ein Bild ohne eigene Datei, etwa ein Stack-Ergebnis, wird als Verweis auf seine Ergebnisdatei in `results` gespeichert, relativ zum Projektordner; behalte diese Datei. Ein Projektordner, den du kopierst oder verschiebst, findet seine eigenen Ergebnisse. **Projekt sichern** ist verfügbar, solange ein Projekt offen ist, auch wenn sich nur die Fenster geändert haben. Für die Fenster musst du es aber nicht drücken: Sie werden auch von selbst gespeichert, kurz nachdem du eines öffnest, schließt, verschiebst oder in der Größe änderst, einen Schritt anwendest oder zurücknimmst oder den Workflow-Schritt wechselst, und beim Beenden. Konnten beim Öffnen des Projekts nicht alle Fenster wiederhergestellt werden (etwa eine Datei auf einem nicht angeschlossenen Laufwerk), werden die Fenster nicht automatisch gespeichert, bis du selbst **Projekt sichern** wählst, damit nichts verloren geht.
 
 `project.siderea` enthält den Projektnamen, die Version des Dateiformats und für jeden Frame, wo die Datei liegt und zu
 welcher Gruppe sie gehört: Lights, Darks, Flats, Bias oder Unsortiert. Die Frames selbst werden weder in den
@@ -113,9 +110,7 @@ Projektordner kopiert noch verändert.
 
 - **Gruppen bleiben, wie du sie eingestellt hast.** Ein Frame, den du in eine andere Gruppe verschoben hast, bleibt dort,
   wenn du das Projekt wieder öffnest, auch wenn sein Header (`IMAGETYP`) etwas anderes sagt.
-- **Verschobene Frames werden wiedergefunden.** Neben dem Pfad speichert das Projekt für jede Datei ein macOS-Lesezeichen.
-  Siderea Stack öffnet damit die Frames, ohne erneut nach Zugriff zu fragen, und findet auch eine Datei, die du nach dem
-  Sichern verschoben oder umbenannt hast. Unter Windows speichert das Projekt nur den Pfad; einen verschobenen Frame findest du mit **Fehlende Frames suchen…** wieder.
+- **Verschobene Frames werden wiedergefunden.** Das Projekt speichert den Pfad jeder Datei. Einen Frame, den du nach dem Sichern verschoben oder umbenannt hast, findest du mit **Fehlende Frames suchen…** wieder.
 - **Fehlende Frames gehen nicht verloren.** Ist eine Datei weg oder nicht lesbar, öffnet sich das Projekt trotzdem, und
   der Frame ist als fehlend markiert. Sicherst du das Projekt erneut, bleibt sein Verweis erhalten. Liegt die Datei beim
   nächsten Öffnen wieder an ihrem Platz, ist sie wieder ein Frame ihrer Gruppe.
@@ -134,26 +129,22 @@ raten. Dasselbe gilt für einen Ordner ohne Datei `project.siderea`. Projekte, d
 
 ## Zwischenstände
 
-**Ablage → Zwischenstand sichern** (<kbd>⌥</kbd><kbd>⌘</kbd><kbd>S</kbd>) speichert den aktuellen Stand des vorderen Bildes ohne Dialog als Kopie und öffnet die Kopie als neues Bildfenster, sodass du damit weiterarbeiten kannst. Gedacht ist es für schnelle Zwischenstände, nicht für den Export. Die Kopie liegt neben der Datei, aus der das Bild geladen wurde, und heißt `<Name>_v01`, dann `_v02` und so weiter (die nächste Nummer nach der höchsten im Ordner; ein Zwischenstand von `M31_v02.fits` wird `M31_v03.fits`).
+**Datei → Zwischenstand sichern** (<kbd>⌥</kbd><kbd>⌘</kbd><kbd>S</kbd> / <kbd>Strg</kbd><kbd>Alt</kbd><kbd>S</kbd>) speichert den aktuellen Stand des vorderen Bildes ohne Dialog als Kopie. Gedacht ist es für schnelle Zwischenstände, nicht für den Export. Die Kopie liegt neben der Datei, aus der das Bild geladen wurde, und heißt `<Name>_v01`, dann `_v02` und so weiter (die nächste Nummer nach der höchsten im Ordner; ein Zwischenstand von `M31_v02.fits` wird `M31_v03.fits`). Die Statusleiste meldet *Zwischenstand M31_v03.fits gesichert*.
 
-Der Kopier-Knopf in der Symbolleiste (rechts vom Disketten-Knopf) und **Ablage → Zwischenstand sichern unter …** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd>) öffnen zuerst einen kleinen Dialog: den **Namen** (wie oben vorgeschlagen; die Endung des Formats steht hinter dem Feld), den **Ort** (der Ordner der Datei, mit **Auswählen …** nimmst du einen anderen) und das Kästchen **Kopie gleich öffnen**, das standardmäßig an ist. Einen Namen, den es im Ordner schon gibt, ersetzt das Programm nicht: Der Dialog sagt es, und **Sichern** bleibt aus.
+**Datei → Zwischenstand sichern unter …** (<kbd>⌥</kbd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>S</kbd> / <kbd>Strg</kbd><kbd>Alt</kbd><kbd>Umschalt</kbd><kbd>S</kbd>) öffnet zuerst einen kleinen Dialog: den **Namen** (wie oben vorgeschlagen; die Endung des Formats steht hinter dem Feld), den **Ort** (der Ordner der Datei, mit **Auswählen …** nimmst du einen anderen) und das Kästchen **Kopie gleich öffnen**, das standardmäßig aus ist; ist es an, öffnet sich die Kopie als neues Bildfenster ohne Verlauf. Einen Namen, den es im Ordner schon gibt, markiert der Dialog; **Sichern** ersetzt diese Datei.
 
-- **Gleiches Format.** Ein FITS-Bild wird als FITS gespeichert, ein XISF-Bild als XISF, in voller Auflösung mit den Werten, wie sie sind (32-Bit-Gleitkomma), und dem Dateikopf. Ein Bild aus einer TIFF-, PNG-, JPEG- oder Kamera-RAW-Datei und ein Bild ohne Datei werden als FITS gespeichert, weil FITS und XISF die linearen Werte verlustfrei halten.
-- **Keine Datei als Nachbar.** Ein Bild ohne eigene Datei, etwa das Stack-Ergebnis eines Projekts, fragt im Dialog nach Name und Ort, auch bei **Zwischenstand sichern**. Das tut auch ein Bild, das du aus dem Ordner `results` des Projekts geöffnet hast, aus der Ergebnisliste oder aus einem Vergleich. Der Dialog schlägt den Export-Ordner vor, nie den Ordner `results` des Projekts: Jede FITS-Datei dort gilt als fertiger Stack.
-- **Das Original bleibt.** Das Fenster, aus dem du gespeichert hast, behält seine Schritte und seinen Verlauf; der Zwischenstand öffnet sich als eigenes Bild ohne Verlauf.
+- **Gleiches Format.** Ein FITS-Bild wird als FITS gespeichert, ein XISF-Bild als XISF, in voller Auflösung mit den Werten, wie sie sind (32-Bit-Gleitkomma), und dem Dateikopf. Ein Bild ohne Datei wird als FITS gespeichert, weil FITS und XISF die linearen Werte verlustfrei halten.
+- **Keine Datei als Nachbar.** Ein Bild ohne eigene Datei, etwa das Stack-Ergebnis eines Projekts, fragt im Dialog nach Name und Ort, auch bei **Zwischenstand sichern**. Das tut auch ein Bild, das du aus dem Ordner `results` des Projekts geöffnet hast. Der Dialog schlägt einen Ordner vor, der nie der Ordner `results` des Projekts ist: Jede FITS-Datei dort gilt als fertiger Stack.
+- **Das Original bleibt.** Das Fenster, aus dem du gespeichert hast, behält seine Schritte und seinen Verlauf.
 
 ## Bearbeitungsprojekte
 
-**Ablage → Bearbeitungsprojekt sichern…** speichert, wo du in einer Bearbeitung stehst: das Originalbild und die
-angewendeten Schritte mit den jeweiligen Werten. **Ablage → Bearbeitungsprojekt öffnen…** (oder der auf die Arbeitsfläche gezogene Ordner) öffnet es wieder und wendet
+**Datei → Bearbeitungsprojekt sichern…** speichert, wo du in einer Bearbeitung stehst: das Originalbild und die
+angewendeten Schritte mit den jeweiligen Werten. **Datei → Bearbeitungsprojekt öffnen…** (oder der auf die Bildfläche gezogene Ordner) öffnet es wieder und wendet
 die Schritte erneut an, sodass du weiterarbeiten oder einen Schritt zurückgehen kannst. Ein Bearbeitungsprojekt ist ein
-Ordner namens `<Name>.sidereaedit`, den der Finder als eine Datei zeigt (Windows zeigt einen Ordner).
+Ordner namens `<Name>.sidereaedit`.
 
-- **Eine geöffnete Datei wird nicht kopiert.** Das Projekt merkt sich, wo sie liegt, auf dem Mac auch über ein macOS-Lesezeichen,
-  und findet sie nach dem Verschieben oder Umbenennen wieder (unter Windows kennt es nur den Pfad). Ist sie wirklich weg, sagt Siderea Stack, welche Datei fehlt.
-  Eine Kamera-RAW-Datei, die du als Sensordaten geöffnet hast, wird wieder als Sensordaten geöffnet. Über den Pfad
-  findet Siderea Stack das Original nur, solange macOS den Zugriff darauf noch erlaubt; ohne brauchbares Lesezeichen gilt
-  eine verschobene Datei oder eine an einem Ort, den Siderea Stack nicht mehr lesen darf, als fehlend.
+- **Eine geöffnete Datei wird nicht kopiert.** Das Projekt merkt sich, wo sie liegt, und findet sie über ihren Pfad wieder. Ist sie weg oder verschoben, sagt Siderea Stack, welche Datei fehlt.
 - **Ein fertiger Stack hat keine Datei.** Das Projekt legt deshalb eine FITS-Kopie davon im Ordner ab. Kopierst du das
   Projekt auf einen anderen Rechner, nimm den ganzen Ordner mit.
 - **Die Schritte werden neu angewendet, nicht als Pixel gespeichert,** das Projekt bleibt also klein. Lässt sich ein
@@ -171,10 +162,10 @@ Der Rückgängig-Verlauf einer Bearbeitung gehört nicht zum Projekt: Nach dem �
 
 ## Sitzungen
 
-**Ablage → Sitzung sichern…** speichert alle [Bildfenster](/de/guide/window#bildfenster) auf einmal: ihren Platz auf der
+**Datei → Sitzung sichern…** speichert alle [Bildfenster](/de/guide/window#bildfenster) auf einmal: ihren Platz auf der
 Bildfläche, Größe und Zustand (minimiert, eingerollt, maximiert), Zoom und Ausschnitt und je ein Bearbeitungsprojekt, das
-das Bild wieder aufbaut. **Ablage → Sitzung öffnen…** (oder der auf die Arbeitsfläche gezogene Ordner) fügt diese Fenster der Bildfläche hinzu; schon offene Fenster bleiben.
-Eine Sitzung ist ein Ordner namens `<Name>.sidereasession`, den der Finder als eine Datei zeigt (Windows zeigt einen Ordner), mit einem
+das Bild wieder aufbaut. **Datei → Sitzung öffnen…** (oder der auf die Bildfläche gezogene Ordner) fügt diese Fenster der Bildfläche hinzu; schon offene Fenster bleiben.
+Eine Sitzung ist ein Ordner namens `<Name>.sidereasession` mit einem
 Bearbeitungsprojekt-Ordner je Fenster darin.
 
 - Alles, was über [Bearbeitungsprojekte](#bearbeitungsprojekte) gesagt ist, gilt für jedes Fenster: Dateien werden nicht

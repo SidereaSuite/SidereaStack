@@ -16,38 +16,27 @@ contrast of the object without letting the sky sink. Use it after the image has 
 A curve has 2 to 16 points, each with an input and an output between 0 and 1. The inputs rise from point to point.
 The first and last point start at 0 and 1 and can be moved: moving them sets a black point and a white point.
 
-## The Curves window
+## The settings
 
-While Curves is open, a floating window called **Curves** opens beside the image and closes again with the module. It holds the
-**Effect** choice, the curve editor and a **Live Preview** switch; the module's panel on the left has no controls of its own (on the Mac the **Mask** choice and the help button are in the window; on Windows the **Mask** choice stays in the panel). If you
-close the window with its close button, it stays closed until you open the module again (on the Mac, click its tile twice: the first click closes the module, the second opens it with the window). On Windows, **Show Curves Window** in the module's panel brings it back. **Apply** adds the curve to the history and sets the window back to the gentle S-curve, so you can shape the result again;
-**Reset** sets it back without applying anything (<kbd>⌘</kbd><kbd>Return</kbd> applies too).
-
-**On Windows:** like the Stretch window, the Curves window belongs to the main window: it stays in front of it and goes with it when you minimize it, and it has no taskbar button. <kbd>Ctrl</kbd><kbd>Enter</kbd> applies. **Window → Curves** opens it by hand.
+When you click **Curves** in the tool panel, its settings open below the panel, in the left column: the **Effect** choice, the curve editor, the **Mask** choice, and **Reset** and **Apply** at the bottom. The image shows a live preview while you drag a point; **Before** and **After** in the header of the settings switch between the image as it is and the preview. **Apply** (<kbd>⌘</kbd><kbd>↩</kbd> / <kbd>Ctrl</kbd><kbd>Enter</kbd>) adds the curve to the history and sets the curve back to the gentle S-curve, so you can shape the result again; **Reset** sets it back without applying anything.
 
 ## The curve editor
 
 The plot is square: the input (the value in the image) runs along the bottom, the output (the value after the module) up the side.
-The dashed diagonal is the reference for "no change", and the histogram of the image lies behind the curve, so you see where the
-data is. With **Single channels** a choice above the plot picks red, green or blue, and each curve has the color of its channel.
+The dashed diagonal is the reference for "no change". With **Single channels** a choice above the plot picks red, green or blue, and each curve has the color of its channel.
 
-![The curve editor of the Curves module: the curve with its points, the pivot as a dashed vertical line, the Input and Output fields and the buttons Light, Medium, Strong, Find Pivot and Reset Curve](/images/curves-editor.png)
+![The curve editor of the Curves module: the curve with its points, the pivot as a vertical line and the buttons Light, Medium, Strong, Find Pivot and Reset Curve](/images/curves-editor.png)
 
 - **Add a point:** click on the curve. Up to 16 points fit.
 - **Move a point:** drag it. A point cannot be dragged past its neighbour, so the curve never turns back on itself.
-- **Delete a point:** double-click it, or select it with <kbd>Tab</kbd> and press <kbd>⌫</kbd>. Two points always stay.
+- **Delete a point:** double-click it, or focus it with <kbd>Tab</kbd> and press <kbd>Delete</kbd> or <kbd>Backspace</kbd>. Two points always stay.
 - **Black point and white point:** drag the first or the last point to the right or left. Everything beyond it is set to its output.
-- **Keyboard:** <kbd>Tab</kbd> moves from point to point, the arrow keys move the point by 1 %, with <kbd>⌥</kbd> by 0.1 %.
-  VoiceOver reads each point as "Point 2 of 5, input 34 %, output 41 %".
-- **Input** and **Output** show the numbers of the selected point; type a value to place it exactly.
-- The **pivot** is marked by a dashed vertical line and a ring on the curve. **Find Pivot** measures it again on the image and
+- **Keyboard:** <kbd>Tab</kbd> moves from point to point, the arrow keys move the point by 1 %, with <kbd>Shift</kbd> by 10 %.
+  Every point has a label with its input and output for screen readers.
+- The **pivot** is marked by a vertical line. **Find Pivot** measures it again on the image and
   rebuilds the curve as a light S-curve around it.
 - **Light**, **Medium** and **Strong** replace the curve with an S-curve of that strength around the pivot. **Reset Curve** sets the
   edited curve back to the straight line.
-- **Pipette:** click a pixel in the image (without dragging) and its value shows on the plot as a thin vertical line, with a dot on the
-  curve for the output that value gets: the brightness for the master curve, the channel's value with single channels. Click with
-  <kbd>⌥</kbd> held and the editor adds a point at that value. The line of the **pixel crosshair** (<kbd>⌥</kbd><kbd>⌘</kbd><kbd>P</kbd>) works the same way
-  when you have not clicked a pixel.
 
 The preview follows while you drag, like the sliders of other modules.
 

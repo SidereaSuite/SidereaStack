@@ -1,6 +1,6 @@
 # Grünstich entfernen
 
-**Schritt:** Feinschliff
+**Schritt:** Finish
 
 Entfernt einen Grünstich. Bilder von Farbkameras (One-Shot-Color), besonders nach dem Debayern, zeigen oft einen
 grünen Schleier im Rauschen und im schwachen Hintergrund: Eine Farbkamera hat doppelt so viele grüne wie rote

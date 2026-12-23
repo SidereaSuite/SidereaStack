@@ -22,7 +22,7 @@ von Roland Karlsson und Teile des Adobe DNG SDK; ihre Hinweise stehen in LibRaws
 
 ## IBM Plex Sans
 
-Die Schrift des Frame-Bericht-PDFs. Sie wird in das PDF eingebettet (nur die Zeichen, die der Bericht braucht), damit der Bericht auf jedem Rechner gleich aussieht.
+Die Schrift des Frame-Bericht-PDFs und der Textüberlagerung exportierter Bilder. Im PDF wird sie eingebettet, damit der Bericht auf jedem Rechner gleich aussieht.
 
 - Version: 3.005 (Regular und Bold)
 - Copyright: © 2017 IBM Corp. mit dem reservierten Schriftnamen „Plex“
@@ -39,3 +39,7 @@ Siderea Stack bringt Himmelskataloge für das Plate Solving und die Objekt-Einbl
 - **Deep-Sky-Objekte:** [OpenNGC](https://github.com/mattiaverga/OpenNGC) von Mattia Verga, lizenziert unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.de). Sidereas Deep-Sky-Katalog, der deutsche Namen ergänzt, wird unter derselben Lizenz weitergegeben; wer die App erhält, darf die Datei herausnehmen und unter CC BY-SA 4.0 weiterverwenden. Das gilt nur für die Datendatei, nicht für die Lizenz des Programms.
 - **Sternnamen:** der [IAU Catalog of Star Names](https://www.iau.org/public/themes/naming_stars/) der IAU Working Group on Star Names (WGSN), veröffentlicht unter Creative Commons Attribution (CC BY).
 - **Sternbildgrenzen:** die IAU-Grenzen von Delporte (1930, *Délimitation scientifique des constellations*), tabelliert von Roman (1987, PASP 99, 695), bereitgestellt vom CDS, Straßburg, Katalog VI/42.
+
+## Weitere Bibliotheken
+
+Siderea Stack ist mit dem Framework [Tauri](https://tauri.app), dem Web-Framework [Vue](https://vuejs.org) und weiteren Open-Source-Bibliotheken für Rust und JavaScript gebaut. Ihre Lizenzen (MIT, Apache 2.0, BSD und ähnliche) sind alle mit der GPL 3.0 von Siderea vereinbar.

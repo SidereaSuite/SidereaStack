@@ -1,6 +1,6 @@
 # Sättigung
 
-**Schritt:** Feinschliff
+**Schritt:** Finish
 
 Macht die Farben des Bildes stärker oder schwächer, ohne die Helligkeit eines Pixels zu verändern. Nutze es nach
 dem Stretchen: Ein gestrecktes Astrobild wirkt oft blass, und etwas mehr Sättigung holt das Blau von

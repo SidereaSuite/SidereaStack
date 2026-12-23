@@ -14,15 +14,15 @@ und liefert ein neues Bild, das zum nächsten Schritt im Verlauf wird.
 | Linear | [Hintergrund neutralisieren](./background-neutralization) | Macht einen getönten Himmelshintergrund neutral grau, indem der Hintergrundpegel der Farbkanäle angeglichen wird. |
 | Linear | [Farbkalibrierung](./color-calibration) | Weißabgleich an den Sternen: skaliert die Farbkanäle so, dass der durchschnittliche Stern neutral wird. |
 | Linear | [Dekonvolution](./deconvolution) | Stellt die Schärfe wieder her, die Atmosphäre und Optik den Sternen genommen haben, mit einer an deinem eigenen Bild gemessenen Unschärfe. |
-| Strecken | [Histogram Stretch](./histogram-stretch) | Hellt die schwachen Bereiche eines linearen Bildes auf. |
-| Strecken | [Arcsinh Stretch](./arcsinh-stretch) | Hellt schwache Bereiche auf und erhält die Sternfarben. |
-| Strecken | [Kurven](./curves) | Eine frei formbare Tonwertkurve, die als sanfte S-Kurve beginnt und dem Objekt Kontrast gibt, ohne den Himmel absacken zu lassen. |
-| Strecken | [Invertieren](./invert) | Macht Helles dunkel und Dunkles hell. |
-| Feinschliff | [Luminanz kombinieren](./luminance-combine) | Führt zwei offene Bilder gleicher Größe zusammen: die Helligkeit des einen mit der Farbe des anderen, oder eine einfache Überblendung. |
-| Feinschliff | [Sättigung](./saturation) | Macht die Farben stärker oder schwächer und behält die Helligkeit, auf Wunsch mit Schonung des dunklen Hintergrunds. |
-| Feinschliff | [Grünstich entfernen](./green-removal) | Entfernt einen Grünstich, indem Grün auf eine aus Rot und Blau gebildete neutrale Referenz begrenzt wird. |
-| Feinschliff | [Rauschreduzierung](./noise-reduction) | Glättet Rauschen und lässt Sterne und Kanten scharf. |
-| Feinschliff | [Unscharf maskieren](./unsharp-mask) | Schärft feine Details, indem der Unterschied zu einer weichgezeichneten Kopie wieder hinzugefügt wird. |
-| Feinschliff | [Sterne verkleinern](./star-reduction) | Verkleinert Sterne, indem sie innerhalb einer weichen Sternmaske geschrumpft werden. |
-| Feinschliff | [Sterne entfernen](./remove-stars) | Trennt die Sterne vom Rest: Das Bild wird sternlos, die Sterne öffnen sich als zweites Bild. |
-| Feinschliff | [Sterne einsetzen](./star-recombine) | Setzt die Sterne wieder in das sternlose Bild ein, nachdem beide bearbeitet wurden. |
+| Stretch | [Histogram Stretch](./histogram-stretch) | Hellt die schwachen Bereiche eines linearen Bildes auf. |
+| Stretch | [Arcsinh Stretch](./arcsinh-stretch) | Hellt schwache Bereiche auf und erhält die Sternfarben. |
+| Stretch | [Kurven](./curves) | Eine frei formbare Tonwertkurve, die als sanfte S-Kurve beginnt und dem Objekt Kontrast gibt, ohne den Himmel absacken zu lassen. |
+| Stretch | [Invertieren](./invert) | Macht Helles dunkel und Dunkles hell. |
+| Finish | [Luminanz kombinieren](./luminance-combine) | Führt zwei offene Bilder gleicher Größe zusammen: die Helligkeit des einen mit der Farbe des anderen, oder eine einfache Überblendung. |
+| Finish | [Sättigung](./saturation) | Macht die Farben stärker oder schwächer und behält die Helligkeit, auf Wunsch mit Schonung des dunklen Hintergrunds. |
+| Finish | [Grünstich entfernen](./green-removal) | Entfernt einen Grünstich, indem Grün auf eine aus Rot und Blau gebildete neutrale Referenz begrenzt wird. |
+| Finish | [Rauschreduzierung](./noise-reduction) | Glättet Rauschen und lässt Sterne und Kanten scharf. |
+| Finish | [Unscharf maskieren](./unsharp-mask) | Schärft feine Details, indem der Unterschied zu einer weichgezeichneten Kopie wieder hinzugefügt wird. |
+| Finish | [Sterne verkleinern](./star-reduction) | Verkleinert Sterne, indem sie innerhalb einer weichen Sternmaske geschrumpft werden. |
+| Finish | [Sterne entfernen](./remove-stars) | Trennt die Sterne vom Rest: Das Bild wird sternlos, die Sterne öffnen sich als zweites Bild. |
+| Finish | [Sterne einsetzen](./star-recombine) | Setzt die Sterne wieder in das sternlose Bild ein, nachdem beide bearbeitet wurden. |

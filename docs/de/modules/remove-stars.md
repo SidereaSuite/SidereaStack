@@ -1,6 +1,6 @@
 # Sterne entfernen
 
-**Schritt:** Feinschliff
+**Schritt:** Finish
 
 Trennt die Sterne vom Rest des Bildes. Das Bild, an dem du arbeitest, wird zum **sternlosen** Bild, und die Sterne öffnen
 sich als neues Bildfenster mit dem Namen **„&lt;Name&gt; – Sterne“**. So kannst du den Nebel oder die Galaxie ohne die Sterne
@@ -21,7 +21,7 @@ Original.
 
 ## Wann es passt
 
-Nimm es an einem fertigen oder fast fertigen Bild, am Anfang des Schritts **Feinschliff**, oder am gestreckten Bild: Es
+Nimm es an einem fertigen oder fast fertigen Bild, am Anfang des Schritts **Finish**, oder am gestreckten Bild: Es
 funktioniert an linearen und an gestreckten Daten, in Mono und Farbe, und Pixel ohne Daten bleiben ohne Daten.
 
 - Nach **Anwenden** ist das aktive Bild das sternlose. Das Sternfenster öffnet sich daneben; es ist ein eigenes Bild mit

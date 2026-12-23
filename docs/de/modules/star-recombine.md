@@ -1,6 +1,6 @@
 # Sterne einsetzen
 
-**Schritt:** Feinschliff
+**Schritt:** Finish
 
 Setzt ein Sternbild wieder in das Bild ein, an dem du arbeitest. Es ist die zweite Hälfte des Kreislaufs, der mit
 [Sterne entfernen](./remove-stars) beginnt: Dieses Modul lässt das sternlose Bild in deinem Bild und öffnet die Sterne als

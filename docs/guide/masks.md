@@ -7,7 +7,7 @@ nebula by painting over it.
 
 ## Using a mask
 
-Open a module in the Linear, Stretch or Finish step. Below its parameters is the choice **Mask**:
+Open a module in the Linear, Stretch or Finish step. In the inspector, below its parameters, is the choice **Mask**:
 
 | Mask | What the step changes |
 |------|-----------------------|
@@ -21,11 +21,11 @@ With **Stars** or **All but stars** two sliders appear:
 
 | Setting | Range | Default | Effect |
 |---------|-------|---------|--------|
-| **Mask growth** | 0…20 pixels | 2 | Extra pixels around every star. Raise it if halos or the faint rim of the stars are left out of the mask. |
+| **Mask growth (pixels)** | 0…20 pixels | 2 | Extra pixels around every star. Raise it if halos or the faint rim of the stars are left out of the mask. |
 | **Softness** | 0…1 | 0.5 | How softly the edge of the mask fades. 0 is a hard edge, 1 a wide, gentle transition. |
 
 The live preview and the before and after view show the masked result. **Apply** adds the step with its mask to the
-history; **Undo** and **Redo** treat it like any other step. **Reset** switches the mask off again. To check what it hits before you apply, see [Showing the mask](#showing-the-mask).
+history; **Undo** and **Redo** treat it like any other step. **Reset** switches the mask off again. To check what a painted mask hits before you apply, see [Showing the mask](#showing-the-mask).
 
 The mask belongs to the step: another module starts without a mask, and a step you applied keeps the mask it was applied
 with. A saved edit project stores the mask with the step and restores it when you open the project.
@@ -33,31 +33,29 @@ with. A saved edit project stores the mask with the step and restores it when yo
 ## Painted mask
 
 With **Painted** or **Painted inverted** you draw the mask yourself on the image, for example over the nebula to sharpen only that.
-Below the choice, switch **Paint on Image** on (or **View → Paint Mask**, <kbd>⌥</kbd><kbd>⌘</kbd><kbd>B</kbd>). While it is on, the
-mouse paints on the image instead of panning it, and the mask is shown as the red tint of [Show Mask](#showing-the-mask): the step works
+Below the choice, switch **Paint on Image** on (or **View → Paint Mask**, <kbd>⌥</kbd><kbd>⌘</kbd><kbd>B</kbd> / <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>B</kbd>). While it is on, the
+left mouse button paints on the image instead of panning it, and the mask is shown as the red tint of [Show Mask](#showing-the-mask): the step works
 where you have painted (no tint) and leaves the tinted parts alone. With **Painted inverted** it is the other way round.
 
 | Tool | What it does |
 |------|--------------|
 | **Brush** | Paints the mask towards 1. |
-| **Eraser** | Lowers the mask towards 0. <kbd>⌥</kbd><kbd>⌘</kbd><kbd>E</kbd> (**View → Eraser**) switches between brush and eraser. |
+| **Eraser** | Lowers the mask towards 0. <kbd>⌥</kbd><kbd>⌘</kbd><kbd>E</kbd> / <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>E</kbd> (**View → Eraser**, while painting) switches between brush and eraser. |
 
 | Setting | Range | Default | Effect |
 |---------|-------|---------|--------|
-| **Size** | 1…1000 pixels | 80 | The diameter of the brush in pixels of the image. A circle of that size follows the pointer, at every zoom. |
-| **Softness** | 0…1 | 0.5 | How far the edge of the brush fades out from the centre. 0 is a hard edge, 1 fades from the centre to the rim. |
+| **Size (pixels)** | 1…1000 pixels | 80 | The diameter of the brush in pixels of the image. A circle of that size follows the pointer, at every zoom. |
+| **Hardness** | 0…1 | 0.5 | How hard the edge of the brush is. 1 is a hard edge, 0 fades from the centre to the rim. |
 | **Opacity** | 0.01…1 | 1 | How far one stroke takes a pixel towards painted (or erased). 0.3 gets a pixel 30 % of the way, however often the brush passes over it in the same stroke; start a new stroke to build it up. |
 
 **Clear Mask** removes all paint, **Fill Mask** paints the whole image, which is useful with **Eraser** to cut parts out of it.
 
-**Zooming and panning** stay possible while you paint: scroll, pinch or use <kbd>⌘</kbd><kbd>+</kbd> and <kbd>⌘</kbd><kbd>−</kbd> as
-usual, and hold <kbd>Space</kbd> while you drag to pan the image. The live preview shows the step through the mask after every stroke.
+**Zooming and panning** stay possible while you paint: scroll, pinch or use <kbd>⌘</kbd><kbd>+</kbd> / <kbd>Ctrl</kbd><kbd>+</kbd> and <kbd>⌘</kbd><kbd>−</kbd> / <kbd>Ctrl</kbd><kbd>−</kbd> as
+usual, and hold <kbd>Space</kbd> while you drag (or drag with the right mouse button) to pan the image. The live preview shows the step through the mask after every stroke.
 
 ### Undo while painting
 
-A stroke, **Clear Mask** and **Fill Mask** are each one undo step of the mask, separate from the steps in the history of the image. While
-**Paint on Image** is on, **Undo** and **Redo** (<kbd>⌘</kbd><kbd>Z</kbd>, <kbd>⇧</kbd><kbd>⌘</kbd><kbd>Z</kbd>, the toolbar buttons) act
-on the mask only, and the Edit menu says **Undo Mask Edit**; switch **Paint on Image** off to undo image steps again. Siderea Stack keeps up to
+A stroke, **Clear Mask** and **Fill Mask** are each one undo step of the mask, separate from the steps in the history of the image. **Undo stroke** and **Redo stroke**, under the brush settings, take them back and repeat them; their tooltip names the edit. **Undo** and **Redo** in the Edit menu and the history strip keep acting on the steps of the image. Siderea Stack keeps up to
 512 MB of changes for this and forgets the oldest first.
 
 ### The mask belongs to the image
@@ -80,18 +78,14 @@ a saved edit project repeats it exactly.
 
 ## Showing the mask
 
-Once a mask is chosen, the switch **Show Mask** under the choice (or **View → Show Mask**, <kbd>⌥</kbd><kbd>⌘</kbd><kbd>K</kbd>) lays a
+For a painted mask, the switch **Show Mask** under the choice (or **View → Show Mask**, <kbd>⌥</kbd><kbd>⌘</kbd><kbd>K</kbd> / <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>K</kbd>) lays a
 red tint over the image on the parts the mask **protects**: the parts the step leaves as they are. Where the mask is 1 the step works in
 full and the image shows untouched; where it is 0 the pixel stays as it was and carries the full tint; the soft edge of the mask appears as
-a gradation in between. With **Stars** the sky is tinted and the stars are clear, with **All but stars** it is the other way round. The
-image stays visible beneath the tint.
+a gradation in between. With **Painted** the unpainted part is tinted, with **Painted inverted** the painted part. The
+image stays visible beneath the tint. The switch is on by default, and the tint appears as soon as there is something painted.
 
-The tint follows **Mask growth**, **Softness** and the choice of the mask as you change them, and with a painted mask every stroke. It goes away when you switch it off,
-choose **None**, press **Reset**, or open another module. It is only a display aid: it changes neither the result nor an export, and the
-history does not record it. VoiceOver announces when the mask is shown and when it is hidden.
-
-The mask is drawn from the same reduced copy of the image as the live preview (**Preview size** in [Settings](/guide/settings)), so
-the finest edges are a little coarser than the mask **Apply** uses on the full image.
+The tint follows every stroke. It goes away when you switch it off, choose a mask that is not painted, press **Reset**, or open another module. It is only a display aid: it changes neither the result nor an export, and the
+history does not record it. The star masks have no tint: the live preview shows what they change.
 
 ## Which modules take a mask
 

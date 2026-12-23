@@ -1,6 +1,6 @@
 # Kurven
 
-**Schritt:** Strecken
+**Schritt:** Stretch
 
 Eine frei formbare Tonwertkurve für den Kontrast des Bildes. Sie beginnt als sanfte S-Kurve: Die Schatten werden etwas
 dunkler, die Lichter etwas heller, und ein Punkt dazwischen, der **Drehpunkt**, bleibt, wo er ist. So steigt der Kontrast
@@ -16,40 +16,28 @@ des Objekts, ohne dass der Himmel absackt. Nutze das Modul nach dem Stretchen.
 Eine Kurve hat 2 bis 16 Punkte mit je einem Eingang und einem Ausgang zwischen 0 und 1. Die Eingänge steigen von Punkt zu
 Punkt. Erster und letzter Punkt beginnen bei 0 und 1 und lassen sich verschieben: Damit legst du Schwarz- und Weißpunkt fest.
 
-## Das Kurven-Fenster
+## Die Einstellungen
 
-Solange Kurven geöffnet ist, öffnet sich neben dem Bild ein schwebendes Fenster namens **Kurven** und schließt sich mit dem Modul
-wieder. Es enthält die Wahl **Effekt**, den Kurveneditor und einen Schalter **Live-Vorschau**; das Panel des Moduls links hat keine
-eigenen Regler (auf dem Mac sind die Wahl **Maske** und der Hilfe-Knopf im Fenster; unter Windows bleibt die Wahl **Maske** im Panel). Schließt du das Fenster mit dem Schließen-Knopf, bleibt es zu, bis du das Modul erneut öffnest (auf dem Mac: klicke die Kachel zweimal, der erste Klick schließt das Modul, der zweite öffnet es mit dem Fenster). Unter Windows holt **Kurven-Fenster anzeigen** im Panel es zurück. **Anwenden** übernimmt die Kurve in den Verlauf und setzt das Fenster auf die sanfte S-Kurve
-zurück, du kannst das Ergebnis also erneut formen; **Zurücksetzen** setzt sie zurück, ohne etwas anzuwenden
-(<kbd>⌘</kbd><kbd>Return</kbd> wendet ebenfalls an).
-
-**Unter Windows:** Das Kurven-Fenster gehört wie das Stretch-Fenster zum Hauptfenster: Es bleibt vor ihm und verschwindet mit ihm beim Minimieren und hat keinen Taskleistenknopf. <kbd>Strg</kbd><kbd>Eingabe</kbd> wendet an. **Fenster → Kurven** öffnet es von Hand.
+Wenn du im Werkzeugbereich auf **Kurven** klickst, öffnen sich seine Einstellungen unter dem Werkzeugbereich, in der linken Spalte: die Wahl **Wirkung**, der Kurveneditor, die Auswahl **Maske** sowie **Zurücksetzen** und **Anwenden** unten. Das Bild zeigt eine Live-Vorschau, während du einen Punkt ziehst; **Vorher** und **Nachher** in der Kopfzeile der Einstellungen schalten zwischen dem Bild, wie es ist, und der Vorschau um. **Anwenden** (<kbd>⌘</kbd><kbd>↩</kbd> / <kbd>Strg</kbd><kbd>Eingabe</kbd>) übernimmt die Kurve in den Verlauf und setzt die Kurve auf die sanfte S-Kurve zurück, du kannst das Ergebnis also erneut formen; **Zurücksetzen** setzt sie zurück, ohne etwas anzuwenden.
 
 ## Der Kurveneditor
 
 Die Fläche ist quadratisch: Der Eingang (der Wert im Bild) läuft unten entlang, der Ausgang (der Wert nach dem Modul) an der Seite
-nach oben. Die gestrichelte Diagonale ist der Bezug für „keine Änderung“, und hinter der Kurve liegt das Histogramm des Bildes,
-damit du siehst, wo die Daten liegen. Bei **Einzelkanälen** wählst du über der Fläche Rot, Grün oder Blau, und jede Kurve hat die Farbe
+nach oben. Die gestrichelte Diagonale ist der Bezug für „keine Änderung“. Bei **Einzelkanälen** wählst du über der Fläche Rot, Grün oder Blau, und jede Kurve hat die Farbe
 ihres Kanals.
 
-![Der Kurveneditor des Moduls Kurven: die Kurve mit ihren Punkten, der Drehpunkt als gestrichelte senkrechte Linie, die Felder Eingang und Ausgang und die Schaltflächen Leicht, Mittel, Stark, Drehpunkt neu bestimmen und Kurve zurücksetzen](/images/curves-editor.png)
+![Der Kurveneditor des Moduls Kurven: die Kurve mit ihren Punkten, der Drehpunkt als senkrechte Linie und die Schaltflächen Leicht, Mittel, Stark, Drehpunkt neu bestimmen und Kurve zurücksetzen](/images/curves-editor.png)
 
 - **Punkt setzen:** auf die Kurve klicken. Bis zu 16 Punkte passen.
 - **Punkt verschieben:** ziehen. Ein Punkt lässt sich nicht über seinen Nachbarn ziehen, die Kurve kehrt also nie um.
-- **Punkt löschen:** doppelklicken, oder mit <kbd>Tab</kbd> auswählen und <kbd>⌫</kbd> drücken. Zwei Punkte bleiben immer.
+- **Punkt löschen:** doppelklicken, oder mit <kbd>Tab</kbd> fokussieren und <kbd>Entf</kbd> oder <kbd>⌫</kbd> drücken. Zwei Punkte bleiben immer.
 - **Schwarz- und Weißpunkt:** den ersten oder letzten Punkt nach rechts oder links ziehen. Alles dahinter bekommt dessen Ausgang.
-- **Tastatur:** <kbd>Tab</kbd> springt von Punkt zu Punkt, die Pfeiltasten bewegen den Punkt um 1 %, mit <kbd>⌥</kbd> um 0,1 %.
-  VoiceOver liest jeden Punkt als „Punkt 2 von 5, Eingang 34 %, Ausgang 41 %“.
-- **Eingang** und **Ausgang** zeigen die Zahlen des gewählten Punkts; tippe einen Wert ein, um ihn genau zu setzen.
-- Der **Drehpunkt** ist durch eine gestrichelte senkrechte Linie und einen Ring auf der Kurve markiert. **Drehpunkt neu bestimmen**
+- **Tastatur:** <kbd>Tab</kbd> springt von Punkt zu Punkt, die Pfeiltasten bewegen den Punkt um 1 %, mit <kbd>Umschalt</kbd> um 10 %.
+  Jeder Punkt hat für Screenreader eine Beschriftung mit Eingang und Ausgang.
+- Der **Drehpunkt** ist durch eine senkrechte Linie markiert. **Drehpunkt neu bestimmen**
   misst ihn am Bild neu und baut die Kurve als sanfte S-Kurve um ihn herum auf.
 - **Leicht**, **Mittel** und **Stark** ersetzen die Kurve durch eine S-Kurve dieser Stärke um den Drehpunkt. **Kurve zurücksetzen**
   setzt die bearbeitete Kurve auf die gerade Linie zurück.
-- **Pipette:** Klicke ein Pixel im Bild an (ohne zu ziehen), und sein Wert erscheint auf der Fläche als dünne senkrechte Linie, mit einem Punkt
-  auf der Kurve für den Ausgang, den dieser Wert bekommt: die Helligkeit bei der Gesamtkurve, der Kanalwert bei Einzelkanälen. Klickst du mit
-  gehaltener <kbd>⌥</kbd>-Taste, setzt der Editor einen Punkt bei diesem Wert. Das **Pixel-Fadenkreuz** (<kbd>⌥</kbd><kbd>⌘</kbd><kbd>P</kbd>) wirkt genauso,
-  solange du kein Pixel angeklickt hast.
 
 Die Vorschau folgt, während du ziehst, wie bei den Reglern anderer Module.
 
