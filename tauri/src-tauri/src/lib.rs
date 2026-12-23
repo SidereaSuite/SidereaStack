@@ -1095,6 +1095,7 @@ pub fn run() {
             stack::commands::stack_mosaic,
             stack::commands::stack_edit,
             stack::commands::stack_edit_mosaic,
+            stack::commands::stack_solve_tile,
             stack::commands::stack_start,
             stack::commands::stack_cancel,
             stack::commands::stack_run_state,

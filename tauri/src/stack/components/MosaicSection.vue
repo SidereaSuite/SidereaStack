@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { t } from "../../i18n";
-import { changeMosaic, isRunning, stack } from "../state";
+import { changeMosaic, isRunning, solveTileAgain, stack } from "../state";
 import { percentText } from "../logic/format";
 import type { TileRowDto } from "../types";
 
@@ -59,7 +59,8 @@ const SEVERITY_MARK = { error: "✕", warning: "!", info: "i" } as const;
             <td class="mono">{{ row.frames }}</td>
             <td class="mono">{{ row.exposure ?? "–" }}</td>
             <td class="mono">{{ percentText(row.share) }}<span v-if="row.behind" class="muted"> · {{ row.behind }}</span></td>
-            <td><span v-if="row.marked" class="mark" aria-hidden="true">{{ SEVERITY_MARK[row.marked] }}</span> {{ solveText(row) }}</td>
+            <td><span v-if="row.marked" class="mark" aria-hidden="true">{{ SEVERITY_MARK[row.marked] }}</span> {{ solveText(row) }}
+              <button v-if="row.solve === 'failed'" type="button" class="fr-btn-ghost" :disabled="locked" :aria-label="`${t('Solve Again')}: ${row.title}`" @click="solveTileAgain(row.id)">{{ t("Solve Again") }}</button></td>
           </tr>
         </tbody>
       </table>

@@ -17,6 +17,7 @@ use super::overview::{self, OverviewDto, OverviewInput, SettingsEdit};
 use super::queue::{QueueEnvironment, QueueService};
 use super::results::{self, ResultDto};
 use super::run::{Emit, ResultOpener, RunDetails, RunState, StackRunner, StartRequest};
+use super::tile_solver::{self, TileSolver};
 use super::variants::{self, VariantEdit, VariantsDto};
 use crate::l10n::tr;
 use crate::monitor::{Monitor, Reading};
@@ -61,6 +62,9 @@ pub struct StackState {
     runner: StackRunner,
     queue: QueueService,
     monitor: Monitor,
+    emit: Emit,
+    /// Solves the references of the mosaic tiles in the background.
+    tile_solver: Arc<TileSolver>,
 }
 
 impl StackState {
@@ -73,16 +77,21 @@ impl StackState {
     ) -> StackState {
         StackState {
             adopted_variant: std::sync::Mutex::new(None),
+            tile_solver: TileSolver::new(
+                tile_solver::catalog_factory(queue_options.configuration.catalog_directory.clone()),
+                Arc::clone(&emit),
+            ),
             runner: StackRunner::new(Arc::clone(&host), activity.clone(), Arc::clone(&emit)),
             queue: QueueService::new(QueueEnvironment {
                 file: queue_file,
                 configuration: queue_options.configuration.clone(),
                 activity: activity.clone(),
-                emit,
+                emit: Arc::clone(&emit),
             }),
             host,
             activity,
             monitor: Monitor::new(),
+            emit,
         }
     }
 
@@ -90,6 +99,18 @@ impl StackState {
     pub fn with_notes_sink(mut self, sink: super::run::NotesSink) -> StackState {
         self.runner = self.runner.with_notes_sink(sink);
         self
+    }
+
+    /// Solves the tiles' references with `solve` instead of the catalogs (tests).
+    pub fn with_tile_solve_function(mut self, solve: stack_stacking::SolveFunction) -> StackState {
+        self.tile_solver =
+            TileSolver::new(tile_solver::function_factory(solve), Arc::clone(&self.emit));
+        self
+    }
+
+    /// Waits until no tile reference is waiting or being solved (tests).
+    pub fn wait_for_tile_solves(&self) {
+        self.tile_solver.wait_idle();
     }
 
     pub fn runner(&self) -> &StackRunner {
@@ -111,7 +132,12 @@ impl StackState {
             .project
             .stack_settings
             .mosaic
-            .then(|| mosaic::section(&current, options.limits()).0.blocking)
+            .then(|| {
+                let pending = self.tile_solver.pending(&current.folder.url);
+                mosaic::section(&current, options.limits(), &pending)
+                    .dto
+                    .blocking
+            })
             .flatten();
         let queue_runs_it = self.queue.state().running_folder.is_some_and(|running| {
             stack_stacking::stack_queue::StackQueue::folder_key(Path::new(&running))
@@ -148,13 +174,36 @@ impl StackState {
         if !current.project.stack_settings.mosaic {
             return Ok(None);
         }
-        let (dto, adopted) = mosaic::section(&current, options.limits());
-        if let Some(tiles) = adopted {
+        let pending = self.tile_solver.pending(&current.folder.url);
+        let section = mosaic::section(&current, options.limits(), &pending);
+        if let Some(tiles) = section.adopted {
             self.host.edit(&current.folder.url, None, &mut |project| {
                 project.tiles = tiles.clone()
             });
         }
-        Ok(Some(dto))
+        // The references nobody has solved yet are solved now; the window hears of each change.
+        self.tile_solver.start(
+            &current.folder,
+            tile_solver::requests(&current.project, &current.folder, &section.unsolved, false),
+        );
+        Ok(Some(section.dto))
+    }
+
+    /// "Solve Again" of a tile whose reference could not be solved.
+    pub fn solve_tile(&self, tile: &str, options: &Options) -> Result<(), String> {
+        let current = self.host.current().ok_or_else(no_project)?;
+        let pending = self.tile_solver.pending(&current.folder.url);
+        let section = mosaic::section(&current, options.limits(), &pending);
+        let references: BTreeMap<String, PathBuf> = section
+            .references
+            .into_iter()
+            .filter(|(id, _)| id == tile)
+            .collect();
+        self.tile_solver.start(
+            &current.folder,
+            tile_solver::requests(&current.project, &current.folder, &references, true),
+        );
+        Ok(())
     }
 
     pub fn edit_mosaic(&self, edit: &MosaicEdit) -> Result<(), String> {

@@ -1,7 +1,7 @@
 //! The mosaic section of the Stack step (SIDEREA-259; Swift: `MosaicModel`, `MosaicTilesSection`): which tile each light is in, how much
 //! exposure each tile has, whether the tile references are solved, and the messages of the start checks. The text of a message is the
-//! core's (`MosaicChecks`), so it reads like the Swift app's. Solving a tile's reference is the Analyze step's plate solving: this
-//! section reads what it stored.
+//! core's (`MosaicChecks`), so it reads like the Swift app's. The references of the tiles are solved in the background by
+//! `tile_solver`; this section reads what it stored and what is still pending.
 
 use std::collections::BTreeMap;
 
@@ -22,6 +22,16 @@ pub fn load_adopting(
     folder: &ProjectFolder,
     limits: MosaicLimits,
 ) -> MosaicOverview {
+    load_adopting_pending(project, folder, limits, &BTreeMap::new())
+}
+
+/// `load_adopting` with the tiles that wait for their solution or are being solved (`TileSolver::pending`).
+pub fn load_adopting_pending(
+    project: &mut FrameProject,
+    folder: &ProjectFolder,
+    limits: MosaicLimits,
+    pending: &BTreeMap<String, TileSolveState>,
+) -> MosaicOverview {
     let analysis = folder.analysis();
     let solves = PlateSolveStore::new(analysis.folder.clone());
     let mut rounds = 0;
@@ -35,8 +45,7 @@ pub fn load_adopting(
             None,
             MosaicLimits::default(),
         );
-        let overview =
-            MosaicOverview::load(project, &run, &analysis, &solves, &BTreeMap::new(), limits);
+        let overview = MosaicOverview::load(project, &run, &analysis, &solves, pending, limits);
         let mut adopted = project.clone();
         adopted.adopt_proposed_tiles(&overview.layout);
         if adopted.tiles == project.tiles {
@@ -149,11 +158,26 @@ fn severity_name(severity: Severity) -> &'static str {
     }
 }
 
-/// The section for the project as it is. The second value is the tile list the overview adopted, when it differs from the project's:
-/// the caller stores it (the tiles are saved with the project, so they do not move on the next read).
-pub fn section(current: &Current, limits: MosaicLimits) -> (MosaicDto, Option<Vec<MosaicTile>>) {
+/// What the section is made of.
+pub struct Section {
+    pub dto: MosaicDto,
+    /// The tile list the overview adopted, when it differs from the project's: the caller stores it (the tiles are saved with the
+    /// project, so they do not move on the next read).
+    pub adopted: Option<Vec<MosaicTile>>,
+    /// The tiles whose reference is measured but has no stored answer: they are solved next.
+    pub unsolved: BTreeMap<String, std::path::PathBuf>,
+    /// The light each tile is solved by.
+    pub references: BTreeMap<String, std::path::PathBuf>,
+}
+
+/// The section for the project as it is.
+pub fn section(
+    current: &Current,
+    limits: MosaicLimits,
+    pending: &BTreeMap<String, TileSolveState>,
+) -> Section {
     let mut project = current.project.clone();
-    let overview = load_adopting(&mut project, &current.folder, limits);
+    let overview = load_adopting_pending(&mut project, &current.folder, limits, pending);
     let adopted = (project.tiles != current.project.tiles).then(|| project.tiles.clone());
     let titles: BTreeMap<&String, String> = overview
         .layout
@@ -189,10 +213,14 @@ pub fn section(current: &Current, limits: MosaicLimits) -> (MosaicDto, Option<Ve
                 .rows
                 .iter()
                 .map(|row| {
-                    let (solve, solve_message) = overview
-                        .solves
-                        .get(&row.tile)
-                        .map_or(("notMeasured", None), solve_name);
+                    // A tile solved again still has its stored failure until the new answer is stored.
+                    let state = match pending.get(&row.tile) {
+                        Some(state @ (TileSolveState::Solving | TileSolveState::Waiting)) => {
+                            Some(state)
+                        }
+                        _ => overview.solves.get(&row.tile),
+                    };
+                    let (solve, solve_message) = state.map_or(("notMeasured", None), solve_name);
                     TileRowDto {
                         id: row.tile.clone(),
                         title: titles
@@ -252,5 +280,10 @@ pub fn section(current: &Current, limits: MosaicLimits) -> (MosaicDto, Option<Ve
         reference_tile: overview.reference_tile.clone(),
         tiles_unsolved: overview.unsolved.len(),
     };
-    (dto, adopted)
+    Section {
+        dto,
+        adopted,
+        unsolved: overview.unsolved.clone(),
+        references: overview.references.clone(),
+    }
 }

@@ -75,4 +75,5 @@ A proposed tile that lost all lights is dropped, the others are numbered after t
 - **Empty canvas is 0**, not NaN. No rejection map. A rotated layout enlarges the canvas (the area check shows it).
 
 ## Gaps against the Swift reference
-- **No solver for tile references in the app.** Swift's `MosaicModel` solved each tile's reference before Start. In Tauri `MosaicOverview::load` is called with an empty `pending` map and only `analyze/field.rs` plate solves (the stack's one reference frame), so a tile whose reference was not solved there shows "not solved" and blocks Start. `unsolved` lists those tiles; the solving itself (`ReferenceSolver`, `PlateSolveStore`) exists in the crate.
+
+None known.

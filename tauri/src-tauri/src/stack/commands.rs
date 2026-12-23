@@ -232,6 +232,19 @@ pub(crate) async fn stack_edit_mosaic(
         .map_err(failed))
 }
 
+/// "Solve Again" of one tile's reference.
+#[tauri::command]
+pub(crate) async fn stack_solve_tile(
+    tile: String,
+    handle: AppHandle,
+    app: App<'_>,
+    stack: Stack<'_>,
+) -> CommandResult<()> {
+    with_state!(app, handle, stack, |state, options| state
+        .solve_tile(&tile, &options)
+        .map_err(failed))
+}
+
 /// Starts a run of the open project; the answer is the run's number.
 #[tauri::command]
 pub(crate) async fn stack_start(

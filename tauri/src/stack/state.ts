@@ -129,6 +129,11 @@ export async function listenToStack(): Promise<void> {
     await api.onQueueEvent((queue) => {
       stack.queue = queue;
     });
+    await api.onMosaicEvent(() => {
+      void api.mosaic().then((mosaic) => {
+        stack.mosaic = mosaic;
+      }).catch(fail);
+    });
   } catch {
     listening = false;
     return;
@@ -226,6 +231,15 @@ export async function change(edit: SettingsEdit): Promise<void> {
 export async function changeMosaic(edit: MosaicEdit): Promise<void> {
   try {
     await api.editMosaic(edit);
+  } catch (error) {
+    fail(error);
+  }
+  await refresh();
+}
+
+export async function solveTileAgain(tile: string): Promise<void> {
+  try {
+    await api.solveTile(tile);
   } catch (error) {
     fail(error);
   }

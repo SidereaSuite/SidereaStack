@@ -9,6 +9,7 @@ export const overview = (): Promise<OverviewDto> => invoke("stack_overview");
 export const mosaic = (): Promise<MosaicDto | null> => invoke("stack_mosaic");
 export const edit = (change: SettingsEdit): Promise<void> => invoke("stack_edit", { edit: change });
 export const editMosaic = (change: MosaicEdit): Promise<void> => invoke("stack_edit_mosaic", { edit: change });
+export const solveTile = (tile: string): Promise<void> => invoke("stack_solve_tile", { tile });
 export const start = (typedNames: Record<string, string>): Promise<number> => invoke("stack_start", { typedNames });
 export const cancel = (): Promise<void> => invoke("stack_cancel");
 export const runState = (): Promise<RunState> => invoke("stack_run_state");
@@ -43,3 +44,5 @@ export const queueCancel = (id: string): Promise<void> => invoke("queue_cancel",
 /** The light events of the run (`stack-event`: the state without the log) and of the queue (`stack-queue-event`). */
 export const onRunEvent = (handler: (state: RunState) => void): Promise<UnlistenFn> => listen<RunState>("stack-event", (event) => handler(event.payload));
 export const onQueueEvent = (handler: (queue: QueueDto) => void): Promise<UnlistenFn> => listen<QueueDto>("stack-queue-event", (event) => handler(event.payload));
+/** A tile's reference started or ended its solving (`stack-mosaic-changed`). */
+export const onMosaicEvent = (handler: () => void): Promise<UnlistenFn> => listen("stack-mosaic-changed", () => handler());

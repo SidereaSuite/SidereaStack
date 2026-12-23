@@ -13,4 +13,5 @@ pub mod queue;
 pub mod results;
 pub mod run;
 pub mod state;
+pub mod tile_solver;
 pub mod variants;
