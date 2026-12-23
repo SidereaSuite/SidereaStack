@@ -79,11 +79,16 @@ impl Dock for TauriDock {
             .any(|window| window.is_focused().unwrap_or(false))
     }
 
+    // The Dock badge is macOS only in Tauri; Windows and Linux show the end of a run by the attention request alone.
+    #[cfg(target_os = "macos")]
     fn set_badge(&self, label: Option<&str>) {
         if let Some(window) = self.window() {
             let _ = window.set_badge_label(label.map(str::to_string));
         }
     }
+
+    #[cfg(not(target_os = "macos"))]
+    fn set_badge(&self, _label: Option<&str>) {}
 
     fn request_attention(&self) {
         if let Some(window) = self.window() {
