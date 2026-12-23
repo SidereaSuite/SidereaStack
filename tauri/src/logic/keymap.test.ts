@@ -35,6 +35,13 @@ describe("commandForKey", () => {
     expect(commandForKey(press("Z", { ctrlKey: true, shiftKey: true }), "windows", true)).toBeNull();
     expect(commandForKey(press("o", { metaKey: true }), "mac", true)).toBe("file.openImage");
   });
+  it("leaves the keys of the help window to it: ⌘[ is Previous Frame here, Alt+Left the loupe's", () => {
+    expect(commandForKey(press("[", { metaKey: true }), "mac", false)).toBe("frame.previous");
+    expect(commandForKey(press("]", { metaKey: true }), "mac", false)).toBe("frame.next");
+    expect(commandForKey(press("ArrowLeft", { altKey: true }, "ArrowLeft"), "windows", false)).toBe("view.loupe.left");
+    expect(commandForKey(press("f", { ctrlKey: true }), "windows", false)).toBeNull();
+    expect(commandForKey(press("f", { metaKey: true }), "mac", false)).toBeNull();
+  });
   it("leaves the Option and Alt arrows to a field: they walk through its words", () => {
     const left = press("ArrowLeft", { altKey: true }, "ArrowLeft");
     expect(commandForKey(left, "mac", false)).toBe("view.loupe.left");

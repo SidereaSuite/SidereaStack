@@ -334,7 +334,14 @@ The user documentation of `docs/` (VitePress, English and German) is the app's o
 - **Opened** in one window (`help`, `src/help/window.rs`) by the command `help_open` with a topic (`src/help/pages.rs`: home, what's new, a module, a
   step). Links that leave the docs open in the browser, new windows are denied. Opened by the Help menu, `HelpButton.vue` (steps, module settings) and
   "See All Changes" on the start page; the window title follows the language setting.
-- **Tests**: `tests/help_pages.rs` (the topic → page mapping, pinned against the Swift `HelpPage` (tag `v0.9.1`), and that every page and anchor exists in both languages),
+- **Back, Forward, Find** (SIDEREA-276, `src/help/bridge.rs`, `bridge.js`): the pages have no IPC, so a script that `with_bridge` puts into every page
+  reports the window's history (Navigation API, else counted entries in `history.state`) to `siderea-help://localhost/__help/state`, which the scheme
+  handler answers itself; Rust keeps it with the focus in `HelpWindowState` and emits `help-state` to the main window, which makes the Help menu from it
+  (`logic/help.ts` `helpKeysActing`: on the Mac only while the help window is key, and the Frame menu gives ⌘[ ⌘] up meanwhile; elsewhere while it is
+  open). The items run `help_action`, which evals `history.back()`, `history.forward()` or `__helpFind` (opens the docs' local search) in the page.
+  On Windows and Linux the same script takes Alt+←/→ and Ctrl+F in the help window; on the Mac the system menu has the keys. The commands carry
+  `scope: "help"`, so the key handler of the main window never takes them.
+- **Tests**: `tests/help_bridge.rs`, `src/logic/helpBridge.test.ts` (runs `bridge.js` against a stand-in page), `tests/help_pages.rs` (the topic → page mapping, pinned against the Swift `HelpPage` (tag `v0.9.1`), and that every page and anchor exists in both languages),
   `tests/help_files.rs` (path → file), `tests/help_window.rs` (URLs, browser commands); `src/logic/help.test.ts`, `src/help.test.ts` in the window.
 - **Looking at it**: in a debug build `SIDEREA_NEXT_HELP_PAGE=de/guide/window cargo run -p stack-app` opens the help window on that page at start.
 

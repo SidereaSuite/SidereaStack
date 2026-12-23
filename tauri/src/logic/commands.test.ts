@@ -22,8 +22,8 @@ describe("the command table", () => {
     for (const platform of PLATFORMS) {
       const seen = new Map<string, string>();
       for (const command of COMMANDS) {
-        // A command's own alias may share the key of its binding (+ and =).
-        const own = new Set(bindingsOf(command, platform).map((binding) => signature(binding, platform)));
+        // A command's own alias may share the key of its binding (+ and =). The help window has keys of its own, which the main window never sees.
+        const own = new Set(bindingsOf(command, platform).map((binding) => `${command.scope ?? "main"}:${signature(binding, platform)}`));
         for (const key of own) {
           const owner = seen.get(key);
           expect(owner === undefined ? "" : `${platform}: ${key} is on ${owner} and on ${command.id}`).toBe("");
@@ -51,6 +51,9 @@ describe("the command table", () => {
     expect(mac("file.addFrames")).toBe("⇧⌘I");
     expect(mac("file.addFolders")).toBe("⌥⇧⌘I");
     expect(mac("view.history")).toBe("⇧⌘H");
+    expect(mac("help.back")).toBe("⌘[");
+    expect(mac("help.forward")).toBe("⌘]");
+    expect(mac("help.find")).toBe("⌘F");
     expect(mac("view.loupeCenter")).toBe("⌥⌘L");
     expect(["left", "right", "up", "down"].map((side) => mac(`view.loupe.${side}`))).toEqual(["⌥←", "⌥→", "⌥↑", "⌥↓"]);
     expect(mac("edit.undo")).toBe("⌘Z");
@@ -113,6 +116,14 @@ describe("the command table", () => {
     // The same keys move the pixel crosshair of an image and walk through the words of a text field.
     for (const side of ["left", "right", "up", "down"]) expect(commandById(`view.loupe.${side}`)?.whileEnabled, side).toBe(true);
     expect(COMMANDS.filter((command) => command.whileEnabled).map((command) => command.id)).toEqual(["view.loupe.left", "view.loupe.right", "view.loupe.up", "view.loupe.down"]);
+  });
+
+  it("gives the help window Alt and the arrows on Windows and Linux, and keeps its keys out of the main window's table", () => {
+    const other = (id: string): string => display(shortcutOf(commandById(id)!, "windows")!, "windows");
+    expect(other("help.back")).toBe("Alt+Left");
+    expect(other("help.forward")).toBe("Alt+Right");
+    expect(other("help.find")).toBe("Ctrl+F");
+    expect(COMMANDS.filter((command) => command.scope === "help").map((command) => command.id)).toEqual(["help.back", "help.forward", "help.find"]);
   });
 
   it("has a command for each workflow step", () => {

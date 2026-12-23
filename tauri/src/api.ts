@@ -9,7 +9,7 @@ import { brushPayload, stepMaskPayload, type MaskChoice } from "./logic/mask";
 import type { CanvasDto, ViewState } from "./logic/canvas";
 import type { Menu } from "./logic/menuModel";
 import type { Settings } from "./logic/settings";
-import type { HelpTopic } from "./logic/help";
+import type { HelpTopic, HelpWindowState } from "./logic/help";
 
 /** What the window learns about an opened image, and how long each step took in Rust. */
 export interface DocumentDto {
@@ -264,6 +264,8 @@ export const settingsSet = (value: Partial<Settings>): Promise<Settings> => invo
 export const settingsOpen = (): Promise<void> => invoke("settings_open");
 /** Opens the help window on the page of a topic (SIDEREA-258); Rust chooses the page in the language of the app. */
 export const helpOpen = (topic: HelpTopic): Promise<void> => invoke("help_open", { topic });
+export const helpAction = (action: "back" | "forward" | "find"): Promise<void> => invoke("help_action", { action });
+export const helpWindowState = (): Promise<HelpWindowState> => invoke("help_window_state");
 
 export interface RecentProjectDto {
   path: string;

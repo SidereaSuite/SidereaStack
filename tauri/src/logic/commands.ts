@@ -24,6 +24,11 @@ export interface Command {
    * words of a text field, so with nothing for the command to do the key goes on to them (the Mac's menu does the same with a disabled item).
    */
   whileEnabled?: boolean;
+  /**
+   * `"help"`: the key belongs to the help window, not to the main one, so the key handler of the main window never takes it and another
+   * command may have the same key there (⌘[ is Previous Frame; Alt+Left is the loupe's).
+   */
+  scope?: "help";
   /** The feature does not exist in this app yet: the item stays in the menu, disabled, and this is the ticket that brings it. */
   planned?: string;
 }
@@ -176,6 +181,10 @@ export const COMMANDS: readonly Command[] = [
 
   // Help
   { id: "help.help", title: msg("Siderea Stack Help"), shortcut: { key: "?", primary: true } },
+  // The history and the search of the help window (SIDEREA-276); their keys are the help window's own (`scope`).
+  { id: "help.back", title: msg("Back"), scope: "help", shortcut: { key: "[", primary: true }, other: arrow("ArrowLeft", { alt: true }) },
+  { id: "help.forward", title: msg("Forward"), scope: "help", shortcut: { key: "]", primary: true }, other: arrow("ArrowRight", { alt: true }) },
+  { id: "help.find", title: msg("Find…"), scope: "help", shortcut: { key: "f", primary: true } },
 ];
 
 const BY_ID = new Map(COMMANDS.map((command) => [command.id, command]));

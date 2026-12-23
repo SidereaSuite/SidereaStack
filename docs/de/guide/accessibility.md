@@ -119,6 +119,8 @@ Auf dem Mac hat das Menü außerdem **Minimieren**, **Zoom** und **Alle nach vor
 | Befehl | macOS | Windows und Linux |
 |--------|-------|-------------------|
 | **Siderea Stack Hilfe** (öffnet das Hilfefenster) | <kbd>⌘</kbd><kbd>?</kbd> | <kbd>Strg</kbd><kbd>?</kbd> |
+| **Zurück**, **Vorwärts** (die Seiten, die du im Hilfefenster geöffnet hast; ausgegraut, wenn es keine gibt) | <kbd>⌘</kbd><kbd>[</kbd> / <kbd>⌘</kbd><kbd>]</kbd>, solange das Hilfefenster die Tasten hat | <kbd>Alt</kbd><kbd>←</kbd> / <kbd>Alt</kbd><kbd>→</kbd> im Hilfefenster |
+| **Suchen…** (öffnet die Suche der Hilfe) | <kbd>⌘</kbd><kbd>F</kbd>, solange das Hilfefenster die Tasten hat | <kbd>Strg</kbd><kbd>F</kbd> im Hilfefenster |
 | **Über Siderea Stack** (zeigt die Version in der Statusleiste; auf dem Mac im Menü **Siderea Stack**) | – | – (Menü **Hilfe**) |
 
 Jeder Schritt und jedes Modul hat außerdem einen Hilfe-Knopf (das Info-Symbol), der die Seite dazu öffnet.

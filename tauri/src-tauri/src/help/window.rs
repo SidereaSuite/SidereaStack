@@ -8,8 +8,11 @@ use std::sync::Arc;
 
 use tauri::http::{Request, Response};
 use tauri::webview::NewWindowResponse;
-use tauri::{AppHandle, Manager, Url, WebviewUrl, WebviewWindowBuilder};
+use tauri::{AppHandle, Emitter, Manager, Url, WebviewUrl, WebviewWindowBuilder};
 
+use super::bridge::{
+    HelpAction, HelpWindowDto, HelpWindowState, STATE_PATH, parse_history, with_bridge,
+};
 use super::files::{find_help_root, respond, with_red_light};
 use super::pages::{Topic, page};
 use crate::app_state::AppState;
@@ -67,8 +70,46 @@ fn open_in_browser(url: &Url) {
     }
 }
 
+/// What the Help menu needs of the help window changed: tell the main window, which makes the menu.
+fn publish(app: &AppHandle, state: HelpWindowDto) {
+    let _ = app.emit("help-state", state);
+}
+
+/// A page of the help reported the history of the window (`bridge.js`): the answer is empty, the report goes on to the menu.
+fn take_report(app: &AppHandle, request: &Request<Vec<u8>>) -> Response<Cow<'static, [u8]>> {
+    if let (Some(history), Some(state)) = (
+        parse_history(request.uri().query()),
+        app.try_state::<Arc<HelpWindowState>>(),
+    ) {
+        publish(app, state.page_loaded(history));
+    }
+    Response::builder()
+        .status(204)
+        .body(Cow::Borrowed(&[][..]))
+        .unwrap_or_else(|_| Response::new(Cow::Borrowed(&[][..])))
+}
+
+/// The help window got or lost the focus, or closed: the Help menu follows (on the Mac its items act only while this window has the keys).
+pub fn on_window_event(window: &tauri::Window, event: &tauri::WindowEvent) {
+    if window.label() != HELP_WINDOW {
+        return;
+    }
+    let Some(state) = window.try_state::<Arc<HelpWindowState>>() else {
+        return;
+    };
+    let changed = match event {
+        tauri::WindowEvent::Focused(focused) => state.focus(*focused),
+        tauri::WindowEvent::Destroyed => state.closed(),
+        _ => return,
+    };
+    publish(window.app_handle(), changed);
+}
+
 /// The answer to one request of the help window.
 pub fn handle_request(app: &AppHandle, request: &Request<Vec<u8>>) -> Response<Cow<'static, [u8]>> {
+    if request.uri().path() == STATE_PATH {
+        return take_report(app, request);
+    }
     let resources = app.path().resource_dir().ok();
     let root = find_help_root(resources.as_deref(), &repository_root());
     let answer = respond(root.as_deref(), request.uri().path());
@@ -76,11 +117,13 @@ pub fn handle_request(app: &AppHandle, request: &Request<Vec<u8>>) -> Response<C
         && app
             .try_state::<Arc<AppState>>()
             .is_some_and(|state| state.settings().appearance == Appearance::RedLight);
+    let is_page = answer.mime.starts_with("text/html");
     let body = if red_light {
         with_red_light(&answer.body)
     } else {
         answer.body
     };
+    let body = if is_page { with_bridge(&body) } else { body };
     Response::builder()
         .status(answer.status)
         .header("Content-Type", answer.mime)
@@ -101,6 +144,7 @@ pub(crate) fn show_page(app: &AppHandle, page: &str) -> CommandResult<()> {
         .map_err(|error| CommandError(error.to_string()))?;
     if let Some(window) = app.get_webview_window(HELP_WINDOW) {
         window.navigate(url)?;
+        mark_open(app);
         if !crate::background_mode() {
             window.set_focus()?;
         }
@@ -127,7 +171,29 @@ pub(crate) fn show_page(app: &AppHandle, page: &str) -> CommandResult<()> {
         builder = builder.focused(false).always_on_bottom(true);
     }
     builder.build()?;
+    mark_open(app);
     Ok(())
+}
+
+fn mark_open(app: &AppHandle) {
+    if let Some(state) = app.try_state::<Arc<HelpWindowState>>() {
+        publish(app, state.opened());
+    }
+}
+
+/// Back, Forward or Find of the Help menu, in the help window; nothing when it is not open.
+#[tauri::command]
+pub(crate) fn help_action(app: AppHandle, action: HelpAction) -> CommandResult<()> {
+    if let Some(window) = app.get_webview_window(HELP_WINDOW) {
+        window.eval(action.script())?;
+    }
+    Ok(())
+}
+
+/// What the Help menu needs of the help window now, for the window that starts after it opened.
+#[tauri::command]
+pub(crate) fn help_window_state(state: tauri::State<'_, Arc<HelpWindowState>>) -> HelpWindowDto {
+    state.snapshot()
 }
 
 /// Opens the help window on the page of `topic` in the language of the app. Every help button and the Help menu call it.

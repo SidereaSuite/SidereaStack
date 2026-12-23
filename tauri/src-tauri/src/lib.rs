@@ -1017,7 +1017,9 @@ pub fn run() {
         .manage(Arc::clone(&inbox))
         .manage(Arc::new(app_commands::Exchanges::default()))
         .manage(Arc::new(quit_gate::QuitGate::default()))
+        .manage(Arc::new(help::bridge::HelpWindowState::default()))
         .on_window_event(|window, event| {
+            help::window::on_window_event(window, event);
             // The close button of the main window asks like Quit does; the settings window just closes.
             if let tauri::WindowEvent::CloseRequested { api, .. } = event
                 && window.label() == "main"
@@ -1151,6 +1153,8 @@ pub fn run() {
             app_commands::settings_set,
             app_commands::settings_open,
             help::window::help_open,
+            help::window::help_action,
+            help::window::help_window_state,
             app_commands::recent_projects,
             app_commands::forget_recent_project,
             app_commands::project_current,

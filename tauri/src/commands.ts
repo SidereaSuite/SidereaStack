@@ -6,8 +6,8 @@ import { computed, nextTick, ref, watch } from "vue";
 import * as api from "./api";
 import { APP_NAME, t } from "./i18n";
 import { commandById, shortcutOf } from "./logic/commands";
-import { HOME_TOPIC } from "./logic/help";
-import { openHelp } from "./help";
+import { HOME_TOPIC, helpKeysActing, type HelpWindowState } from "./logic/help";
+import { helpWindow, openHelp, takeHelpWindow } from "./help";
 import { isBrowserKey } from "./logic/browserKeys";
 import { nextZoomStop } from "./logic/inputGestures";
 import { DoubleRunGuard, commandForKey } from "./logic/keymap";
@@ -108,7 +108,9 @@ export function menuContext(): MenuContext {
     historyShown: state.historyShown,
     syncViews: state.syncViews,
     loupe: { available: state.step === "analyze" && analyze.loupeAvailable, open: analyze.loupe !== null },
-    frame: { available: analyzeShowsFrames(), playing: analyze.playing, excluded: rowOf(shownUrl() ?? "")?.isExcluded ?? false },
+    help: { acts: helpKeysActing(platform, helpWindow), canGoBack: helpWindow.canGoBack, canGoForward: helpWindow.canGoForward },
+    // On the Mac ⌘[ and ⌘] are the help window's while it has the keys, so the Frame menu gives them up meanwhile.
+    frame: { available: analyzeShowsFrames() && !(platform === "mac" && helpWindow.open && helpWindow.focused), playing: analyze.playing, excluded: rowOf(shownUrl() ?? "")?.isExcluded ?? false },
     display: {
       autoStretch: state.doc?.autoStretch ?? false, linkedChannels: state.doc?.linkedChannels ?? true, colorImage: (state.doc?.channels ?? 0) === 3,
     },
@@ -220,6 +222,9 @@ const ACTIONS: Record<string, () => Promise<void> | void> = {
   "image.stopGraxpert": stopWaitingForGraxpert,
   "app.settings": () => api.settingsOpen(),
   "help.help": () => openHelp(HOME_TOPIC),
+  "help.back": () => api.helpAction("back"),
+  "help.forward": () => api.helpAction("forward"),
+  "help.find": () => api.helpAction("find"),
   "file.closeImage": closeActiveWindow,
   "file.saveSession": saveSessionAs,
   "file.exportTiff": () => exportAs("tiff16"),
@@ -352,6 +357,8 @@ export async function startCommands(): Promise<void> {
   try {
     stops.push(await listen<string>("menu-command", (event) => void runCommand(event.payload, "menu")));
     // The listener is there before the files that waited are asked for, so none is lost between the two.
+    stops.push(await listen<HelpWindowState>("help-state", (event) => takeHelpWindow(event.payload)));
+    takeHelpWindow(await api.helpWindowState());
     stops.push(await listen<string[]>("open-paths", (event) => void openDropped(event.payload)));
     const waiting = await api.takeOpenedPaths();
     if (waiting.length > 0) void openDropped(waiting);

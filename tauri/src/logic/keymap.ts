@@ -15,6 +15,7 @@ const TEXT_KEYS = new Set(["edit.undo", "edit.redo"]);
 export function commandForKey(event: KeyLike, platform: Platform, typing: boolean, enabled: (id: string) => boolean = () => true): string | null {
   for (const command of COMMANDS) {
     if (typing && TEXT_KEYS.has(command.id)) continue;
+    if (command.scope === "help") continue;
     if (command.whileEnabled && (typing || !enabled(command.id))) continue;
     for (const binding of bindingsOf(command, platform)) {
       if (typing && platform !== "mac" && binding.alt && (binding.primary || binding.control)) continue;

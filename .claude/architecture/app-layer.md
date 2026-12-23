@@ -101,6 +101,5 @@ The iOS/iPadOS app that **shows** the results the Mac mirrors into iCloud Drive 
 - Module Settings window and floating Stretch / Curves windows (the inspector holds `StretchPanel` and `CurveEditor`).
 - Zoomed-region preview of the divider (`ZoomComparisonLayout`; the window draws the divider over the shrunk preview only); full-resolution region preview (`PreviewRequest::with_region` exists, the window never sends a region); channel tiles and star profile (Channel Shift).
 - Parking older history steps on disk (`cache/history`); Show Mask for star masks (only the painted layer is tinted).
-- Help window Back / Forward / Find menu items.
 - Security-scoped bookmarks, sandbox, `applicationShouldTerminate` (Dock Quit / logout cannot ask); "Restart Now" (language and text size apply live); a window of its own for the Stack Queue (it is a dialog).
 - Main status bar values for project size and linked frames; the mirror's field picture, frame report page and `NSFileCoordinator` write.

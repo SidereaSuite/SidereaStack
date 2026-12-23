@@ -119,6 +119,8 @@ On the Mac the menu also has **Minimize**, **Zoom** and **Bring All to Front** o
 | Command | macOS | Windows and Linux |
 |---------|-------|-------------------|
 | **Siderea Stack Help** (opens the help window) | <kbd>⌘</kbd><kbd>?</kbd> | <kbd>Ctrl</kbd><kbd>?</kbd> |
+| **Back**, **Forward** (the pages you opened in the help window; greyed out when there is none to go to) | <kbd>⌘</kbd><kbd>[</kbd> / <kbd>⌘</kbd><kbd>]</kbd> while the help window has the keys | <kbd>Alt</kbd><kbd>←</kbd> / <kbd>Alt</kbd><kbd>→</kbd> in the help window |
+| **Find…** (opens the search of the help) | <kbd>⌘</kbd><kbd>F</kbd> while the help window has the keys | <kbd>Ctrl</kbd><kbd>F</kbd> in the help window |
 | **About Siderea Stack** (shows the version in the status bar; on the Mac in the **Siderea Stack** menu) | – | – (menu **Help**) |
 
 Each step and each module also has a help button (the info symbol) that opens the page for it.

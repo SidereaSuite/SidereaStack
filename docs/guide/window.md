@@ -21,7 +21,7 @@ On the Mac the menus are in the system menu bar: the app menu (with **Settings�
 The step bar in the middle of the toolbar lists the seven steps from raw frames to a finished file. The open step is
 highlighted, a finished step shows a check mark instead of its number. Click any step at any time: the order is a
 recommendation, not a requirement. The shortcuts are <kbd>⌥</kbd><kbd>⌘</kbd><kbd>1</kbd> to <kbd>⌥</kbd><kbd>⌘</kbd><kbd>7</kbd> / <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>1</kbd> to <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>7</kbd> (the **View** menu lists them).
-In a narrow window only the open step shows its name. A project remembers the step that was open when you left it and comes back to it; without a project the window starts in **4 Linear**. The help button (an info icon) in the header of every step, and in the header of the inspector, opens the part of this help that explains that step or module. **Help → Siderea Stack Help** (<kbd>⌘</kbd><kbd>?</kbd> / <kbd>Ctrl</kbd><kbd>?</kbd>) opens the help at its start page.
+In a narrow window only the open step shows its name. A project remembers the step that was open when you left it and comes back to it; without a project the window starts in **4 Linear**. The help button (an info icon) in the header of every step, and in the header of the inspector, opens the part of this help that explains that step or module. **Help → Siderea Stack Help** (<kbd>⌘</kbd><kbd>?</kbd> / <kbd>Ctrl</kbd><kbd>?</kbd>) opens the help at its start page. In the help window **Help → Back** and **Forward** go through the pages you looked at (the items are greyed out when there is none to go to), and **Find…** opens the search of the help.
 
 | Step | What you do there | Check mark |
 |------|-------------------|------------|

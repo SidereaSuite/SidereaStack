@@ -72,6 +72,8 @@ export interface MenuContext {
   syncViews: boolean;
   /** The loupe of the Analyze step: a frame is shown to magnify (`available`), and the loupe is on it (`open`). */
   loupe: { available: boolean; open: boolean };
+  /** The Help menu's Back, Forward and Find act on the help window now (`helpKeysActing`), and its history has a page to go to. */
+  help: { acts: boolean; canGoBack: boolean; canGoForward: boolean };
   /** The Analyze step shows frames (`available`), whether its playback runs, and whether the shown frame is left out of the stack. */
   frame: { available: boolean; playing: boolean; excluded: boolean };
   /** How the active image window displays its image (SIDEREA-268): the stretch is on, the channels are linked, the image has color channels. */
@@ -79,7 +81,7 @@ export interface MenuContext {
 }
 
 export const NO_CONTEXT: MenuContext = {
-  hasImage: false, hasProject: false, hasLights: false, stackRunning: false, historyShown: true, syncViews: false, loupe: { available: false, open: false }, recents: [], viewerAvailable: false, waitingForGraxpert: false, step: "linear", canApply: false, canCopySteps: false, canPasteSteps: false, canPaint: false, paintMode: false, erasing: false,
+  hasImage: false, hasProject: false, hasLights: false, stackRunning: false, historyShown: true, syncViews: false, loupe: { available: false, open: false }, help: { acts: false, canGoBack: false, canGoForward: false }, recents: [], viewerAvailable: false, waitingForGraxpert: false, step: "linear", canApply: false, canCopySteps: false, canPasteSteps: false, canPaint: false, paintMode: false, erasing: false,
   showMask: true, showsImage: true, crosshair: false, windows: [], canArrange: false, desktops: { labels: ["Desktop 1"], activeIndex: 0, canAdd: true }, compared: false, linked: false, blinking: false,
   frame: { available: false, playing: false, excluded: false },
   display: { autoStretch: false, linkedChannels: true, colorImage: false },
@@ -121,6 +123,9 @@ function enabledFor(command: Command, context: MenuContext): boolean {
     case "image.applyModule": return context.canApply;
     case "window.tile": case "window.cascade": return visible.length > 0;
     case "window.syncViews": return canSyncViews(visible.length);
+    case "help.back": return context.help.acts && context.help.canGoBack;
+    case "help.forward": return context.help.acts && context.help.canGoForward;
+    case "help.find": return context.help.acts;
     case "view.loupeCenter": return context.loupe.available;
     case "view.loupe.left": case "view.loupe.right": case "view.loupe.up": case "view.loupe.down": return context.loupe.available && context.loupe.open;
     case "window.compare": return context.compared || visible.length >= 2;
@@ -279,7 +284,7 @@ export function buildMenuBar(context: MenuContext, platform: Platform): Menu[] {
   const image: Menu = { title: t("Image"), items: [it("image.applyModule"), separator, it("image.openInGraxpert"), it("image.stopGraxpert")] };
   const frame: Menu = { title: t("Frame"), items: [it("frame.previous"), it("frame.next"), it("frame.play"), separator, it("frame.exclude")] };
   const window: Menu = { title: t("Window"), role: "window", items: windowMenu(context, platform) };
-  const help: Menu = { title: t("Help"), role: "help", items: [it("help.help"), ...(mac ? [] : [separator, it("app.about")])] };
+  const help: Menu = { title: t("Help"), role: "help", items: [it("help.help"), separator, it("help.back"), it("help.forward"), it("help.find"), ...(mac ? [] : [separator, it("app.about")])] };
   return [...app, file, edit, view, image, frame, window, help];
 }
 

@@ -4,7 +4,7 @@ import { NO_CONTEXT, buildMenuBar, commandIdsOf, isCommandEnabled, type Menu, ty
 
 const WORKING: MenuContext = {
   hasImage: true, hasProject: true, recents: [{ title: "~/M31", available: true }, { title: "Andromeda — /Volumes/Sky/M31", available: false }],
-  hasLights: true, stackRunning: false, historyShown: true, syncViews: false, loupe: { available: true, open: true }, viewerAvailable: true, waitingForGraxpert: false, step: "stretch", canApply: true, canCopySteps: true, canPasteSteps: true, canPaint: true, paintMode: true, erasing: false, showMask: true, showsImage: true, crosshair: false,
+  hasLights: true, stackRunning: false, historyShown: true, syncViews: false, loupe: { available: true, open: true }, help: { acts: false, canGoBack: false, canGoForward: false }, viewerAvailable: true, waitingForGraxpert: false, step: "stretch", canApply: true, canCopySteps: true, canPasteSteps: true, canPaint: true, paintMode: true, erasing: false, showMask: true, showsImage: true, crosshair: false,
   windows: [
     { id: "a", title: "m31.fits", active: true, minimized: false },
     { id: "b", title: "m42.fits", active: false, minimized: false },
@@ -409,5 +409,33 @@ describe("the History, Loupe and Sync Views items (SIDEREA-275)", () => {
     expect(isCommandEnabled("view.loupe.left", { ...WORKING, loupe: { available: true, open: false } })).toBe(false);
     expect(isCommandEnabled("file.openImage", NO_CONTEXT)).toBe(true);
     expect(isCommandEnabled("no.such.command", NO_CONTEXT)).toBe(false);
+  });
+});
+
+describe("the Help menu of the help window (SIDEREA-276)", () => {
+  const acting = { ...WORKING, help: { acts: true, canGoBack: true, canGoForward: false } };
+  const help = (context: MenuContext, platform: "mac" | "windows"): string[] => {
+    const menu = buildMenuBar(context, platform).find((entry) => entry.title === "Help")!;
+    return menu.items.map((node) => (node.kind === "command" ? node.id : node.kind));
+  };
+  it("lists Back, Forward and Find after the help item", () => {
+    expect(help(WORKING, "mac")).toEqual(["help.help", "separator", "help.back", "help.forward", "help.find"]);
+    expect(help(WORKING, "windows")).toEqual(["help.help", "separator", "help.back", "help.forward", "help.find", "separator", "app.about"]);
+  });
+  it("greys Back and Forward out when there is nothing to go to, and all three when the help window is not the one the menu acts on", () => {
+    const enabled = (context: MenuContext, id: string): boolean => find(buildMenuBar(context, "mac"), id).enabled;
+    expect(enabled(acting, "help.back")).toBe(true);
+    expect(enabled(acting, "help.forward")).toBe(false);
+    expect(enabled(acting, "help.find")).toBe(true);
+    expect(enabled(WORKING, "help.back")).toBe(false);
+    expect(enabled(WORKING, "help.find")).toBe(false);
+    expect(enabled({ ...acting, help: { acts: false, canGoBack: true, canGoForward: true } }, "help.forward")).toBe(false);
+  });
+  it("shows the keys of each system", () => {
+    expect(find(buildMenuBar(acting, "mac"), "help.back")).toMatchObject({ shortcut: "⌘[", accelerator: "CmdOrCtrl+BracketLeft" });
+    expect(find(buildMenuBar(acting, "mac"), "help.find").shortcut).toBe("⌘F");
+    expect(find(buildMenuBar(acting, "windows"), "help.back").shortcut).toBe("Alt+Left");
+    expect(find(buildMenuBar(acting, "windows"), "help.forward").shortcut).toBe("Alt+Right");
+    expect(find(buildMenuBar(acting, "windows"), "help.find").shortcut).toBe("Ctrl+F");
   });
 });
