@@ -133,7 +133,8 @@ crate, see `scripts/check-crate-deps.sh`). `pnpm tauri build --bundles app` make
     switching, creating or opening a project (New and Open after the folder was chosen), and quitting. Quit covers the window's close button
     and Cmd+Q: Rust holds them back (`quit_gate.rs`, event `quit-requested`) until the window calls `quit_app`. Quit in the app menu of the
     Mac is a command of ours, because the system's item ends the app without asking; Quit in the Dock and logging out still do (tao has no
-    `applicationShouldTerminate`), and then only what the project's autosave wrote is kept. A failed save of the project's
+    `applicationShouldTerminate`); then the exit event saves the project's frame changes without asking
+    (`quit_gate::save_frames_on_unasked_exit`), and of the image windows only what the project's autosave wrote is kept. A failed save of the project's
     windows stops a project switch and keeps the windows.
   - All texts of these views are in `src/logic/texts.ts`, for the localisation (SIDEREA-252).
 - **Development without a window in front:** `SIDEREA_NEXT_BACKGROUND=1 pnpm tauri dev` (debug builds only) starts the app as a macOS

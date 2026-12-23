@@ -20,3 +20,10 @@ impl QuitGate {
         !self.open.load(Ordering::SeqCst)
     }
 }
+
+/// The app ends without the window's question (on the Mac Quit in the Dock and logging out end it at once, see `on_run_event`): the open
+/// project's frame changes are saved without asking, so nothing is lost (SIDEREA-257). After the window decided (it asked, and the person
+/// saved or discarded), nothing is written. Returns whether a save ran.
+pub fn save_frames_on_unasked_exit(gate: &QuitGate, frames: &crate::frames::FramesState) -> bool {
+    gate.holds_back() && frames.is_dirty() && frames.save().is_ok()
+}

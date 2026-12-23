@@ -1284,4 +1284,11 @@ fn on_run_event(handle: &AppHandle, event: &RunEvent, inbox: &OpenInbox) {
         api.prevent_exit();
         let _ = handle.emit("quit-requested", ());
     }
+    // The app ends; Quit in the Dock and logging out get here without the window's question, so the frame changes are saved unasked.
+    if let RunEvent::Exit = event {
+        quit_gate::save_frames_on_unasked_exit(
+            &handle.state::<Arc<quit_gate::QuitGate>>(),
+            &handle.state::<Arc<frames::FramesState>>(),
+        );
+    }
 }
