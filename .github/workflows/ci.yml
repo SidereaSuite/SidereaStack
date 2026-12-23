@@ -34,7 +34,9 @@ jobs:
       matrix:
         include:
           - name: macOS
-            os: macos-latest
+            # Intel runner: the Apple silicon pool did not hand out a runner for 15 minutes twice ("capacity constraints"); the Mac
+            # of the developer covers Apple silicon.
+            os: macos-15-intel
           - name: Windows
             os: windows-latest
           - name: Linux

@@ -181,7 +181,9 @@ jobs:
         include:
           # Universal binary: one app for Apple silicon and Intel.
           - name: macOS
-            os: macos-latest
+            # Intel runner: the Apple silicon pool did not hand out a runner for 15 minutes twice ("capacity constraints"). The universal
+            # build compiles both architectures either way.
+            os: macos-15-intel
             args: --target universal-apple-darwin --bundles app,dmg
             asset: Siderea-Stack_[version]_macOS-universal[ext]
           # NSIS only: without --bundles, "targets": "all" would build an MSI as well. The portable ZIP is added below.
