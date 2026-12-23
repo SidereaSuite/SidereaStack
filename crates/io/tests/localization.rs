@@ -44,9 +44,14 @@ fn the_catalog_of_the_crate_reads() {
 #[test]
 fn a_file_error_is_told_in_the_language_of_the_interface_and_keeps_its_english_text() {
     let bytes = truncated_fits();
-    let error = in_language(Language::English, || FitsReader.decode(&bytes).unwrap_err());
+    // Shown text depends on the global language, which the other tests switch in parallel: read it under the lock only.
+    let (error, shown) = in_language(Language::English, || {
+        let error = FitsReader.decode(&bytes).unwrap_err();
+        let shown = error.to_string();
+        (error, shown)
+    });
     assert_eq!(
-        error.to_string(),
+        shown,
         "The file could not be read: Data section is truncated. Check that the file is complete and not damaged; if it came from a card or drive, copy it again."
     );
     let (german, english) = in_language(Language::German, || {
@@ -58,8 +63,7 @@ fn a_file_error_is_told_in_the_language_of_the_interface_and_keeps_its_english_t
         "Die Datei konnte nicht gelesen werden: Der Datenbereich ist abgeschnitten. Prüfe, ob die Datei vollständig und unbeschädigt ist; stammt sie von einer Karte oder einem Laufwerk, kopiere sie erneut."
     );
     assert_eq!(
-        english,
-        error.to_string(),
+        english, shown,
         "the log text is English whatever the language is"
     );
     assert_eq!(error.description(TextLanguage::English), english);
