@@ -38,8 +38,9 @@ except `TileStackStep` (mosaic).
 - A master step keeps only its master in its folder: the bias-subtracted/normalized per-frame copies it makes are deleted once the master exists.
 - `ProjectCache`: `sizes()`, `clear_stacking()` (keeps `history/` and `analysis/`, the Analyze step's measurements, so Clear Cache never costs a re-measurement), `clear_all_but_history()`.
   Tauri: `StackState::clear_cache` (refused while a run uses it).
-- **Clear Project** (SIDEREA-147): core pieces exist — `FrameProject::remove_all_frames()` (frames and every decision about them; name, zone, other settings stay), `ProjectMasters::remove_all()`,
-  `ProjectCache::clear_all_but_history()` — but no Tauri command calls them yet.
+- **Clear Project** (SIDEREA-147, File menu since SIDEREA-274): `FrameProject::remove_all_frames()` (frames and every decision about them; name, zone, other settings stay), `ProjectMasters::remove_all()`,
+  `ProjectCache::clear_all_but_history()`. The app runs them in `tauri/src-tauri/src/frames/clear.rs` (`FramesState::clear_summary` for the question, `clear_project`: drops a running import, clears Undo, saves the
+  manifest; the first failed deletion is the error after the project was cleared), commands `frames_clear_summary` / `frames_clear_project` (refused while a stack or the queue runs). The window asks first (`frames/logic/clear.ts`).
 
 ## The steps
 

@@ -4,6 +4,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import type {
+  ClearSummary,
   Edited,
   FrameMenu,
   FrameRow,
@@ -81,3 +82,10 @@ export const closeLoupe = (): Promise<void> => invoke("frames_close_loupe");
 
 /** Tells the window what the import and the project do on their own; returns the function that stops listening. */
 export const onEvent = (handler: (event: FramesEvent) => void): Promise<UnlistenFn> => listen<FramesEvent>("frames-event", (event) => handler(event.payload));
+
+/** What Clear Project would take out, for its question. */
+export const clearSummary = (): Promise<ClearSummary> => invoke("frames_clear_summary");
+/** Empties the open project for a fresh start (frames, masters of the project, cache); the project is saved. */
+export const clearProject = (): Promise<FramesSnapshot> => invoke("frames_clear_project");
+/** Opens the project's `logs` folder in Finder, Explorer or Files. */
+export const showLogs = (): Promise<void> => invoke("frames_show_logs");

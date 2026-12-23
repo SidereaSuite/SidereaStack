@@ -22,7 +22,6 @@ import {
   startFrames,
 } from "../state";
 import type { FrameMenu } from "../types";
-import CalibrationDialog from "./CalibrationDialog.vue";
 import FramePreview from "./FramePreview.vue";
 import FramesMenu, { type MenuEntry } from "./FramesMenu.vue";
 import FramesSidebar from "./FramesSidebar.vue";
@@ -30,7 +29,6 @@ import FramesTable from "./FramesTable.vue";
 import FramesTopBar from "./FramesTopBar.vue";
 import MastersPage from "./MastersPage.vue";
 import NameDialog from "./NameDialog.vue";
-import SessionManagerDialog from "./SessionManagerDialog.vue";
 import ValidityDialog from "./ValidityDialog.vue";
 
 // The Frames step (SIDEREA-257), the window Swift's `FramesStepView` is: the sidebar, the bar and the table with the preview of the selected
@@ -191,8 +189,6 @@ async function renameSession(name: string): Promise<void> {
       @done="renameSession"
       @close="frames.renameSession = null"
     />
-    <CalibrationDialog v-if="frames.calibrationOpen" @close="frames.calibrationOpen = false" />
-    <SessionManagerDialog v-if="frames.sessionsOpen" @close="frames.sessionsOpen = null" />
     <ValidityDialog v-if="frames.validity" />
   </div>
 </template>

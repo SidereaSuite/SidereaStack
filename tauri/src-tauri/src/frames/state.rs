@@ -18,6 +18,7 @@ use stack_stacking::{
     UnrecognizedFrames,
 };
 
+use super::clear::{self, ClearSummaryDto};
 use super::masters::{self, LibraryDto, MastersDto, Transfer, ValidityDto};
 use super::preview::{LoupeRequest, Picture, Previews};
 use super::store::ProjectStore;
@@ -716,6 +717,33 @@ impl FramesState {
         if store.is_dirty() {
             store.save()?;
         }
+        Ok(self.snapshot_of(&inner))
+    }
+
+    // MARK: Clear Project
+
+    /// What Clear Project will take out, for the question before it.
+    pub fn clear_summary(&self) -> WorkspaceResult<ClearSummaryDto> {
+        self.with_store(|inner| {
+            let store = inner.store.as_ref().expect("a project is open");
+            Ok(clear::summary_of(store))
+        })
+    }
+
+    /// Clear Project: empties the open project for a fresh start (see `clear`). An import that still runs is dropped first. The project
+    /// is cleared and saved even when a file could not be deleted; that is the error then.
+    pub fn clear_project(&self) -> WorkspaceResult<FramesSnapshot> {
+        self.reset_work();
+        let mut inner = lock(&self.inner);
+        let store = inner.store.as_mut().ok_or_else(no_project)?;
+        let outcome = clear::clear(store);
+        inner.table = None;
+        inner.outcomes = None;
+        inner.matrix_actions = ActionList::default();
+        inner.session_actions = ActionList::default();
+        inner.run_notes = RunNotes::default();
+        inner.run_notes_revision += 1;
+        outcome?;
         Ok(self.snapshot_of(&inner))
     }
 

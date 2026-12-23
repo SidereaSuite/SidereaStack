@@ -46,6 +46,10 @@ export interface MenuContext {
   windows: { id: string; title: string; active: boolean; minimized: boolean }[];
   /** A project is open, and the recent ones for the Open Recent menu (`title` is what the item shows). */
   hasProject: boolean;
+  /** The open project holds light frames, so Sessions and Calibration has something to compare with flats, darks and bias. */
+  hasLights: boolean;
+  /** A stack of the open project runs: what Clear Project would delete is in use. */
+  stackRunning: boolean;
   recents: { title: string; available: boolean }[];
   /** Siderea Viewer can be reached (a Mac with iCloud Drive). */
   viewerAvailable: boolean;
@@ -68,7 +72,7 @@ export interface MenuContext {
 }
 
 export const NO_CONTEXT: MenuContext = {
-  hasImage: false, hasProject: false, recents: [], viewerAvailable: false, waitingForGraxpert: false, step: "linear", canApply: false, canCopySteps: false, canPasteSteps: false, canPaint: false, paintMode: false, erasing: false,
+  hasImage: false, hasProject: false, hasLights: false, stackRunning: false, recents: [], viewerAvailable: false, waitingForGraxpert: false, step: "linear", canApply: false, canCopySteps: false, canPasteSteps: false, canPaint: false, paintMode: false, erasing: false,
   showMask: true, showsImage: true, crosshair: false, windows: [], canArrange: false, desktops: { labels: ["Desktop 1"], activeIndex: 0, canAdd: true }, compared: false, linked: false, blinking: false,
   frame: { available: false, playing: false, excluded: false },
   display: { autoStretch: false, linkedChannels: true, colorImage: false },
@@ -87,6 +91,10 @@ function enabledFor(command: Command, context: MenuContext): boolean {
   const visible = context.windows.filter((window) => !window.minimized);
   switch (command.id) {
     case "file.saveProject": case "file.saveProjectAs": case "file.switchProject": return context.hasProject;
+    case "file.newStack": case "file.reviewFrames": case "file.addFrames": case "file.addFolders": case "file.manageSessions": case "file.showLogs":
+      return context.hasProject;
+    case "file.sessionsAndCalibration": return context.hasProject && context.hasLights;
+    case "file.clearProject": return context.hasProject && !context.stackRunning;
     case "file.sendToViewer": return context.hasImage && context.viewerAvailable;
     case "image.stopGraxpert": return context.waitingForGraxpert;
     case "edit.undo": return context.undo.enabled;
@@ -130,9 +138,13 @@ function checkedFor(command: Command, context: MenuContext): boolean | undefined
   }
 }
 
+/** The file manager of the system, by name, for Show Logs. */
+const logsTitle = (platform: Platform): string => (platform === "mac" ? t("Show Logs in Finder") : platform === "windows" ? t("Show Logs in Explorer") : t("Show Logs in Files"));
+
 /** The title a command shows now: the toggles say what they would do. */
-function titleFor(command: Command, context: MenuContext): string {
+function titleFor(command: Command, context: MenuContext, platform: Platform): string {
   switch (command.id) {
+    case "file.showLogs": return logsTitle(platform);
     case "window.compare": return context.compared ? t("Stop Comparing") : t(command.title, APP_NAME);
     case "window.link": return context.linked ? t("Unlink Compared Windows") : t(command.title, APP_NAME);
     case "window.blink": return context.blinking ? t("Stop Blinking") : t(command.title, APP_NAME);
@@ -150,7 +162,7 @@ function item(id: string, context: MenuContext, platform: Platform): MenuNode {
   const shortcut = shortcutOf(command, platform);
   const checked = checkedFor(command, context);
   return {
-    kind: "command", id, title: titleFor(command, context), enabled: enabledFor(command, context),
+    kind: "command", id, title: titleFor(command, context, platform), enabled: enabledFor(command, context),
     ...(checked === undefined ? {} : { checked }),
     ...(shortcut ? { accelerator: accelerator(shortcut), shortcut: display(shortcut, platform) } : {}),
   };
@@ -213,8 +225,9 @@ export function buildMenuBar(context: MenuContext, platform: Platform): Menu[] {
   const file: Menu = {
     title: t("File"),
     items: [
-      it("file.openImage"), it("file.openRawSensor"), it("file.openEditProject"), it("file.openSession"), separator,
+      it("file.openImage"), it("file.openRawSensor"), it("file.openEditProject"), it("file.openSession"), it("file.newStack"), it("file.reviewFrames"), separator,
       it("file.newProject"), it("file.openProject"), openRecent, it("file.switchProject"), it("file.addToStackQueue"), separator,
+      it("file.addFrames"), it("file.addFolders"), it("file.sessionsAndCalibration"), it("file.manageSessions"), it("file.clearProject"), it("file.importMasters"), it("file.showLogs"), separator,
       it("file.closeImage"), separator,
       it("file.saveProject"), it("file.saveProjectAs"), it("file.saveSnapshot"), it("file.saveSnapshotAs"), it("file.saveEditProject"), it("file.saveSession"), separator,
       it("file.exportTiff"), it("file.exportPng"), separator,

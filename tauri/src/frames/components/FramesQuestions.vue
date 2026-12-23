@@ -68,6 +68,8 @@ async function confirmed(): Promise<void> {
 .body {
   margin: 0;
   line-height: var(--lh-text);
+  /* The question before Clear Project lists what goes, one line each. */
+  white-space: pre-line;
 }
 footer {
   display: flex;

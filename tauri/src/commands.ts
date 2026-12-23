@@ -23,10 +23,11 @@ import {
   newProjectDialog, openEditProjectDialog, quitApp, openInGraxpert, openProject, openProjectDialog, saveEditProjectDialog, saveProject, saveProjectAsDialog, saveSnapshot, sendToViewer,
   stopWaitingForGraxpert, switchProject,
 } from "./projectState";
+import { askClearProject, addToProject, followProject, importMasterFrames, newStack, openCalibration, openSessionManager, reviewAllFrames, showLogs } from "./frames/projectCommands";
 import { frames, redo as redoFrames, undo as undoFrames } from "./frames/state";
 import type { TransportAction } from "./analyze/logic/transport";
 import { analyze, refresh as refreshAnalyze, rowOf, runTransport, shownUrl } from "./analyze/state";
-import { addFoldersToQueue, refresh as refreshStack, showQueue, stack } from "./stack/state";
+import { addFoldersToQueue, isRunning as stackIsRunning, refresh as refreshStack, showQueue, stack } from "./stack/state";
 import {
   activateNeighbour, activateWindow, addDesktop, cascadeWindows, closeActiveWindow, exportAs, fit, minimizeWindow, moveWindowToDesktop,
   moveWindowToNewDesktop, nudgeWindow, openCopySteps, openDialog, openDropped, openRawSensorDialog, openSessionDialog, pasteSteps, redo, redoPaint, saveSessionAs, selectDesktop,
@@ -81,6 +82,8 @@ export function menuContext(): MenuContext {
   return {
     hasImage: state.doc !== null,
     hasProject: state.project !== null,
+    hasLights: frames.snapshot.open && frames.snapshot.hasLights,
+    stackRunning: stackIsRunning(),
     recents: state.recents.map((entry) => ({ title: recentMenuTitle(entry, state.home), available: entry.available })),
     viewerAvailable: state.viewerAvailable,
     waitingForGraxpert: state.waitingForGraxpert.length > 0,
@@ -187,6 +190,15 @@ const ACTIONS: Record<string, () => Promise<void> | void> = {
   "file.openProject": openProjectDialog,
   "file.switchProject": switchProject,
   "file.addToStackQueue": addFoldersToQueue,
+  "file.newStack": newStack,
+  "file.reviewFrames": reviewAllFrames,
+  "file.addFrames": () => addToProject(false),
+  "file.addFolders": () => addToProject(true),
+  "file.sessionsAndCalibration": openCalibration,
+  "file.manageSessions": openSessionManager,
+  "file.clearProject": askClearProject,
+  "file.importMasters": importMasterFrames,
+  "file.showLogs": showLogs,
   "window.stackQueue": showQueue,
   "file.saveProject": () => saveProject(false),
   "file.saveProjectAs": saveProjectAsDialog,
@@ -335,6 +347,8 @@ export async function startCommands(): Promise<void> {
   } catch {
     // Not running inside Tauri.
   }
+  // The menu enables Sessions and Calibration by what the project holds, in whichever step the project was opened.
+  stops.push(watch(() => state.project?.path ?? null, (path) => void (path && followProject()), { immediate: true }));
   if (isMac(platform)) {
     // The system menu follows the window: it is sent again when something it shows changed (one message, built in Rust).
     let timer: number | undefined;

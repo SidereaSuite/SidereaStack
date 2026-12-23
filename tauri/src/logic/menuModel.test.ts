@@ -4,7 +4,7 @@ import { NO_CONTEXT, buildMenuBar, commandIdsOf, type Menu, type MenuContext, ty
 
 const WORKING: MenuContext = {
   hasImage: true, hasProject: true, recents: [{ title: "~/M31", available: true }, { title: "Andromeda — /Volumes/Sky/M31", available: false }],
-  viewerAvailable: true, waitingForGraxpert: false, step: "stretch", canApply: true, canCopySteps: true, canPasteSteps: true, canPaint: true, paintMode: true, erasing: false, showMask: true, showsImage: true, crosshair: false,
+  hasLights: true, stackRunning: false, viewerAvailable: true, waitingForGraxpert: false, step: "stretch", canApply: true, canCopySteps: true, canPasteSteps: true, canPaint: true, paintMode: true, erasing: false, showMask: true, showsImage: true, crosshair: false,
   windows: [
     { id: "a", title: "m31.fits", active: true, minimized: false },
     { id: "b", title: "m42.fits", active: false, minimized: false },
@@ -304,5 +304,54 @@ describe("Undo and Redo in the menu", () => {
     const menus = buildMenuBar(NO_CONTEXT, "windows");
     expect(find(menus, "edit.undo").enabled).toBe(false);
     expect(find(menus, "edit.redo").enabled).toBe(false);
+  });
+});
+
+describe("the project commands of the File menu (SIDEREA-274)", () => {
+  const fileIds = (platform: "mac" | "windows" | "linux" = "mac"): string[] => {
+    const file = buildMenuBar(WORKING, platform).find((menu) => menu.title === "File")!;
+    return file.items.map((node) => (node.kind === "command" ? node.id : node.kind === "submenu" ? `submenu:${node.title}` : node.kind));
+  };
+  const enabled = (context: MenuContext, id: string): boolean => find(buildMenuBar(context, "mac"), id).enabled;
+  const project = ["file.newStack", "file.reviewFrames", "file.addFrames", "file.addFolders", "file.manageSessions", "file.showLogs"];
+
+  it("puts New Stack and Review Frames after Open Session and the frame commands after Add to Stack Queue, as in the Swift app", () => {
+    const ids = fileIds();
+    expect(ids.slice(ids.indexOf("file.openSession"), ids.indexOf("file.openSession") + 3)).toEqual(["file.openSession", "file.newStack", "file.reviewFrames"]);
+    const queue = ids.indexOf("file.addToStackQueue");
+    expect(ids.slice(queue, queue + 8)).toEqual([
+      "file.addToStackQueue", "separator", "file.addFrames", "file.addFolders", "file.sessionsAndCalibration", "file.manageSessions", "file.clearProject", "file.importMasters",
+    ]);
+    expect(ids[queue + 8]).toBe("file.showLogs");
+    expect(ids).toContain("submenu:Open Recent Project");
+  });
+  it("has the keys of the Swift app, with Ctrl for Command on Windows and Linux", () => {
+    const keys = (platform: "mac" | "windows", id: string): string | undefined => find(buildMenuBar(WORKING, platform), id).shortcut;
+    expect(["file.newStack", "file.reviewFrames", "file.addFrames", "file.addFolders"].map((id) => keys("mac", id))).toEqual(["⇧⌘N", "⇧⌘R", "⇧⌘I", "⌥⇧⌘I"]);
+    expect(["file.newStack", "file.reviewFrames", "file.addFrames", "file.addFolders"].map((id) => keys("windows", id))).toEqual(
+      ["Ctrl+Shift+N", "Ctrl+Shift+R", "Ctrl+Shift+I", "Ctrl+Alt+Shift+I"],
+    );
+    for (const id of ["file.sessionsAndCalibration", "file.manageSessions", "file.clearProject", "file.importMasters", "file.showLogs"]) expect(keys("mac", id), id).toBeUndefined();
+  });
+  it("needs an open project, except Import Master Frames: the library belongs to the app", () => {
+    for (const id of project) {
+      expect(enabled(NO_CONTEXT, id), id).toBe(false);
+      expect(enabled(WORKING, id), id).toBe(true);
+    }
+    expect(enabled(NO_CONTEXT, "file.importMasters")).toBe(true);
+    expect(enabled(NO_CONTEXT, "file.clearProject")).toBe(false);
+  });
+  it("opens Sessions and Calibration only for a project with light frames, as the Swift app does", () => {
+    expect(enabled({ ...WORKING, hasLights: false }, "file.sessionsAndCalibration")).toBe(false);
+    expect(enabled({ ...WORKING, hasLights: false }, "file.manageSessions")).toBe(true);
+    expect(enabled(WORKING, "file.sessionsAndCalibration")).toBe(true);
+  });
+  it("does not clear a project while a stack runs", () => {
+    expect(enabled({ ...WORKING, stackRunning: true }, "file.clearProject")).toBe(false);
+    expect(enabled({ ...WORKING, stackRunning: true }, "file.addFrames")).toBe(true);
+  });
+  it("names the file manager of the system in Show Logs", () => {
+    const title = (platform: "mac" | "windows" | "linux"): string => find(buildMenuBar(WORKING, platform), "file.showLogs").title;
+    expect([title("mac"), title("windows"), title("linux")]).toEqual(["Show Logs in Finder", "Show Logs in Explorer", "Show Logs in Files"]);
   });
 });

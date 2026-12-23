@@ -46,6 +46,10 @@ describe("the command table", () => {
     expect(mac("file.openImage")).toBe("⌘O");
     expect(mac("file.closeImage")).toBe("⌘W");
     expect(mac("file.exportTiff")).toBe("⇧⌘E");
+    expect(mac("file.newStack")).toBe("⇧⌘N");
+    expect(mac("file.reviewFrames")).toBe("⇧⌘R");
+    expect(mac("file.addFrames")).toBe("⇧⌘I");
+    expect(mac("file.addFolders")).toBe("⌥⇧⌘I");
     expect(mac("edit.undo")).toBe("⌘Z");
     expect(mac("edit.redo")).toBe("⇧⌘Z");
     expect(mac("edit.copySteps")).toBe("⇧⌘C");

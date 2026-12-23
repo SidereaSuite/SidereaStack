@@ -2,6 +2,7 @@
 //! `stack-stacking`'s (`FrameProject`, `FrameTable`, `CalibrationMatrix`, `SessionManager`, `MasterLibrary`); this joins them to the window:
 //! `store` keeps the project with its undo history, `state` everything the window asks for, `commands` is the thin Tauri layer.
 
+pub mod clear;
 pub mod commands;
 pub mod masters;
 pub mod preview;

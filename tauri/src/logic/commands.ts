@@ -57,11 +57,22 @@ export const COMMANDS: readonly Command[] = [
   { id: "file.openSession", title: msg("Open Session…"), shortcut: { key: "o", ...SHIFT_CMD } },
   // Edit projects (SIDEREA-250): an image with its history, masks and companion images. The Swift app has both items without a key.
   { id: "file.openEditProject", title: msg("Open Edit Project…") },
+  // The open project's steps and frames (SIDEREA-274): the Swift menu has these commands in File as well.
+  { id: "file.newStack", title: msg("New Stack…"), shortcut: { key: "n", ...SHIFT_CMD } },
+  { id: "file.reviewFrames", title: msg("Review Frames…"), shortcut: { key: "r", ...SHIFT_CMD } },
   { id: "file.newProject", title: msg("New Project…"), shortcut: { key: "n", primary: true, alt: true } },
   { id: "file.openProject", title: msg("Open Project…"), shortcut: { key: "o", primary: true, alt: true } },
   { id: "file.switchProject", title: msg("Switch Project…") },
   // The queue stacks projects one after another while the window stays free (SIDEREA-157, SIDEREA-259); no key in the Swift menu either.
   { id: "file.addToStackQueue", title: msg("Add to Stack Queue…") },
+  { id: "file.addFrames", title: msg("Add Frames to Project…"), shortcut: { key: "i", ...SHIFT_CMD } },
+  { id: "file.addFolders", title: msg("Add Folders to Project…"), shortcut: { key: "i", primary: true, alt: true, shift: true } },
+  { id: "file.sessionsAndCalibration", title: msg("Sessions and Calibration…") },
+  { id: "file.manageSessions", title: msg("Manage Sessions…") },
+  { id: "file.clearProject", title: msg("Clear Project…") },
+  { id: "file.importMasters", title: msg("Import Master Frames…") },
+  // The title says Finder, Explorer or Files by the system (`menuModel.ts`).
+  { id: "file.showLogs", title: msg("Show Logs in Finder") },
   { id: "file.closeImage", title: msg("Close Image"), shortcut: { key: "w", primary: true } },
   { id: "file.saveProject", title: msg("Save Project"), shortcut: { key: "s", primary: true } },
   // A copy of the project folder under another name, which becomes the open project (SIDEREA-273).

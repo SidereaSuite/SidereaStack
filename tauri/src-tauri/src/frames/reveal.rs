@@ -65,6 +65,30 @@ pub fn reveal(paths: &[PathBuf]) -> WorkspaceResult<()> {
         .map_err(|error| WorkspaceError(error.to_string()))
 }
 
+/// The program and arguments that open a folder in the platform's file manager (Show Logs in Finder, Explorer or Files).
+pub fn open_folder_command(
+    platform: Platform,
+    folder: &Path,
+) -> (&'static str, Vec<std::ffi::OsString>) {
+    let program = match platform {
+        Platform::Mac => "open",
+        Platform::Windows => "explorer",
+        Platform::Linux => "xdg-open",
+    };
+    (program, vec![folder.as_os_str().to_owned()])
+}
+
+/// Opens the project's `logs` folder in the file manager, making it first when an older project has none yet.
+pub fn show_logs(logs: &Path) -> WorkspaceResult<()> {
+    std::fs::create_dir_all(logs).map_err(|error| WorkspaceError(error.to_string()))?;
+    let (program, arguments) = open_folder_command(Platform::CURRENT, logs);
+    Command::new(program)
+        .args(arguments)
+        .spawn()
+        .map(drop)
+        .map_err(|error| WorkspaceError(error.to_string()))
+}
+
 /// Whether a frame has a header to show: only FITS and XISF files do.
 pub fn has_header(path: &Path) -> bool {
     path.extension()

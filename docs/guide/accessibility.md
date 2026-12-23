@@ -38,10 +38,16 @@ The keys of the web browser (reload, find, print, zooming the page) do nothing: 
 | **Open Image…** | <kbd>⌘</kbd><kbd>O</kbd> | <kbd>Ctrl</kbd><kbd>O</kbd> |
 | **Open Edit Project…** | – | – |
 | **Open Session…** (the saved window layout) | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>O</kbd> | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>O</kbd> |
+| **New Stack…** (opens the [Stack step](/guide/stacking) of the open project) | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>N</kbd> | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>N</kbd> |
+| **Review Frames…** (opens the [Analyze step](/guide/analyze) with all lights) | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>R</kbd> | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>R</kbd> |
 | **New Project…** | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>N</kbd> | <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>N</kbd> |
 | **Open Project…** | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>O</kbd> | <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>O</kbd> |
 | **Open Recent Project**, **Switch Project…** | – | – |
 | **Add to Stack Queue…** (choose project folders for the [stack queue](/guide/stacking#stack-queue)) | – | – |
+| **Add Frames to Project…** | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>I</kbd> | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>I</kbd> |
+| **Add Folders to Project…** | <kbd>⌥</kbd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>I</kbd> | <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>I</kbd> |
+| **Sessions and Calibration…**, **Manage Sessions…**, **Clear Project…**, **Import Master Frames…** | – | – |
+| **Show Logs in Finder** (**Show Logs in Explorer** on Windows, **Show Logs in Files** on Linux: the project's `logs` folder) | – | – |
 | **Close Image** (closes the image in front) | <kbd>⌘</kbd><kbd>W</kbd> | <kbd>Ctrl</kbd><kbd>W</kbd> |
 | **Save Project** | <kbd>⌘</kbd><kbd>S</kbd> | <kbd>Ctrl</kbd><kbd>S</kbd> |
 | **Save Snapshot** | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>S</kbd> | <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>S</kbd> |

@@ -7,7 +7,7 @@ use std::ffi::OsString;
 use std::path::PathBuf;
 
 use frames_support::{Events, Spec, TempDir, add_and_wait, project, write_frame};
-use stack_app_lib::frames::reveal::{Platform, header_of, reveal_command};
+use stack_app_lib::frames::reveal::{Platform, header_of, open_folder_command, reveal_command};
 use stack_app_lib::frames::table::TableRequest;
 
 #[test]
@@ -78,4 +78,22 @@ fn each_platform_starts_its_own_file_manager() {
         Some(("xdg-open", args(&["/data"])))
     );
     assert_eq!(reveal_command(Platform::Mac, &[]), None);
+}
+
+#[test]
+fn each_platform_opens_the_logs_folder_in_its_own_file_manager() {
+    let logs = PathBuf::from("/data/Project/logs");
+    let args = |text: &str| vec![OsString::from(text)];
+    assert_eq!(
+        open_folder_command(Platform::Mac, &logs),
+        ("open", args("/data/Project/logs"))
+    );
+    assert_eq!(
+        open_folder_command(Platform::Windows, &logs),
+        ("explorer", args("/data/Project/logs"))
+    );
+    assert_eq!(
+        open_folder_command(Platform::Linux, &logs),
+        ("xdg-open", args("/data/Project/logs"))
+    );
 }

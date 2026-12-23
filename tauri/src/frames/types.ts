@@ -313,3 +313,10 @@ export interface LoupeRequest {
   mode: "stars" | "preview";
   autoStretch: boolean;
 }
+
+/** What Clear Project takes out (`frames_clear_summary`): the frames per group that has some, the project's own masters and the cache in bytes. */
+export interface ClearSummary {
+  frames: { name: string; count: number }[];
+  masters: number;
+  cacheBytes: number;
+}

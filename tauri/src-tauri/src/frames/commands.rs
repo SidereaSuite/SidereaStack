@@ -7,6 +7,7 @@ use std::sync::Arc;
 use tauri::ipc::Response;
 use tauri::{AppHandle, Emitter, Manager, State};
 
+use super::clear::ClearSummaryDto;
 use super::masters::{LibraryDto, MastersDto, Transfer, ValidityDto};
 use super::preview::LoupeRequest;
 use super::state::{EditAction, Edited, FramesEvent, FramesSnapshot, FramesState};
@@ -317,6 +318,42 @@ pub(crate) async fn frames_master_to_library(
 pub(crate) fn frames_reveal(paths: Vec<String>) -> CommandResult<()> {
     let paths: Vec<PathBuf> = paths.into_iter().map(PathBuf::from).collect();
     Ok(super::reveal::reveal(&paths)?)
+}
+
+/// What Clear Project will take out, for the question the window asks first.
+#[tauri::command]
+pub(crate) async fn frames_clear_summary(
+    app: App<'_>,
+    frames: Frames<'_>,
+) -> CommandResult<ClearSummaryDto> {
+    with_state!(app, frames, |state, _chosen| state.clear_summary())
+}
+
+/// Clear Project (SIDEREA-274): refused while a stack or the queue runs, as its results and log go into the project's folder.
+#[tauri::command]
+pub(crate) async fn frames_clear_project(
+    app: App<'_>,
+    frames: Frames<'_>,
+    activity: State<'_, crate::stack::activity::Activity>,
+) -> CommandResult<FramesSnapshot> {
+    if activity.is_stack_running() || activity.is_queue_working() {
+        return Err(crate::workspace::WorkspaceError(crate::l10n::tr(
+            "Not while a stack or the stack queue is running.",
+        ))
+        .into());
+    }
+    with_state!(app, frames, |state, _chosen| state.clear_project())
+}
+
+/// Opens the open project's `logs` folder in the platform's file manager.
+#[tauri::command]
+pub(crate) fn frames_show_logs(app: App<'_>) -> CommandResult<()> {
+    let folder = app
+        .project_folder()
+        .ok_or_else(|| crate::workspace::WorkspaceError(crate::l10n::tr("No project is open.")))?;
+    Ok(super::reveal::show_logs(
+        &stack_stacking::ProjectFolder::new(folder).logs_url(),
+    )?)
 }
 
 /// The header cards of one frame's file, for the header window.

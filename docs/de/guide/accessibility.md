@@ -38,10 +38,16 @@ Die Tasten des Webbrowsers (Neu laden, Suchen, Drucken, die Seite zoomen) tun ni
 | **Bild öffnen…** | <kbd>⌘</kbd><kbd>O</kbd> | <kbd>Strg</kbd><kbd>O</kbd> |
 | **Bearbeitungsprojekt öffnen…** | – | – |
 | **Sitzung öffnen…** (das gesicherte Fensterlayout) | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>O</kbd> | <kbd>Strg</kbd><kbd>Umschalt</kbd><kbd>O</kbd> |
+| **Neuer Stack…** (öffnet den [Schritt Stacken](/de/guide/stacking) des offenen Projekts) | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>N</kbd> | <kbd>Strg</kbd><kbd>Umschalt</kbd><kbd>N</kbd> |
+| **Frames sichten…** (öffnet den [Schritt Analysieren](/de/guide/analyze) mit allen Lights) | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>R</kbd> | <kbd>Strg</kbd><kbd>Umschalt</kbd><kbd>R</kbd> |
 | **Neues Projekt…** | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>N</kbd> | <kbd>Strg</kbd><kbd>Alt</kbd><kbd>N</kbd> |
 | **Projekt öffnen…** | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>O</kbd> | <kbd>Strg</kbd><kbd>Alt</kbd><kbd>O</kbd> |
 | **Zuletzt geöffnetes Projekt**, **Projekt wechseln…** | – | – |
 | **Zur Stack-Warteschlange hinzufügen …** (Projektordner für die [Stack-Warteschlange](/de/guide/stacking#stack-warteschlange) wählen) | – | – |
+| **Frames zum Projekt hinzufügen…** | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>I</kbd> | <kbd>Strg</kbd><kbd>Umschalt</kbd><kbd>I</kbd> |
+| **Ordner zum Projekt hinzufügen…** | <kbd>⌥</kbd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>I</kbd> | <kbd>Strg</kbd><kbd>Alt</kbd><kbd>Umschalt</kbd><kbd>I</kbd> |
+| **Sessions und Kalibrierung…**, **Sessions verwalten…**, **Projekt leeren…**, **Master-Frames importieren…** | – | – |
+| **Logs im Finder zeigen** (**Logs im Explorer zeigen** unter Windows, **Logs in Dateien zeigen** unter Linux: der Ordner `logs` des Projekts) | – | – |
 | **Bild schließen** (schließt das vorderste Bild) | <kbd>⌘</kbd><kbd>W</kbd> | <kbd>Strg</kbd><kbd>W</kbd> |
 | **Projekt sichern** | <kbd>⌘</kbd><kbd>S</kbd> | <kbd>Strg</kbd><kbd>S</kbd> |
 | **Zwischenstand sichern** | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>S</kbd> | <kbd>Strg</kbd><kbd>Alt</kbd><kbd>S</kbd> |

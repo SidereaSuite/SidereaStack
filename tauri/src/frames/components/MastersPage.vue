@@ -7,6 +7,7 @@ import * as api from "../api";
 import { errorText } from "../../api";
 import { state as app } from "../../state";
 import { askDeleteLibrary, changeLibraryFolder } from "../library";
+import { importMasterFrames } from "../projectCommands";
 import { frames, loadMasters } from "../state";
 import type { Library, MasterRow, MastersList } from "../types";
 
@@ -87,18 +88,7 @@ async function toLibrary(row: MasterRow, moving: boolean): Promise<void> {
   await loadMasters();
 }
 
-async function importMasters(): Promise<void> {
-  const chosen = await open({ title: t("Import Master Frames…"), multiple: true, directory: false, filters: [{ name: "FITS", extensions: ["fits", "fit", "fts"] }] });
-  const paths = Array.isArray(chosen) ? chosen : typeof chosen === "string" ? [chosen] : [];
-  if (paths.length === 0) return;
-  try {
-    const rejected = await api.importMasters(paths);
-    if (rejected.length > 0) frames.message = rejected.join("\n");
-  } catch (error) {
-    fail(error);
-  }
-  await loadMasters();
-}
+const importMasters = importMasterFrames;
 
 // MARK: The library's folder
 

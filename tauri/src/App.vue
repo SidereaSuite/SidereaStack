@@ -15,8 +15,10 @@ import AboutDialog from "./components/AboutDialog.vue";
 import HeaderDialog from "./components/HeaderDialog.vue";
 import StartView from "./components/StartView.vue";
 import AppDialogs from "./components/AppDialogs.vue";
+import CalibrationDialog from "./frames/components/CalibrationDialog.vue";
 import FramesQuestions from "./frames/components/FramesQuestions.vue";
 import FramesStep from "./frames/components/FramesStep.vue";
+import SessionManagerDialog from "./frames/components/SessionManagerDialog.vue";
 import AnalyzeStep from "./analyze/components/AnalyzeStep.vue";
 import ExportStep from "./export/components/ExportStep.vue";
 import StackQuestions from "./stack/components/StackQuestions.vue";
@@ -24,6 +26,7 @@ import StackStep from "./stack/components/StackStep.vue";
 import { saveSetting, startApp, startVisible } from "./projectState";
 import { startTheme, storedTextSize } from "./theme";
 import type { Appearance } from "./logic/theme";
+import { frames } from "./frames/state";
 import { refreshUsage, setTextSize, startSession, state } from "./state";
 
 state.appearance = startTheme();
@@ -83,6 +86,9 @@ onBeforeUnmount(() => {
     <AppDialogs />
     <!-- The question before quitting with unsaved frame changes may come from any step. -->
     <FramesQuestions />
+    <!-- Sessions and Calibration and Manage Sessions are commands of the File menu: they open over any step (SIDEREA-274). -->
+    <CalibrationDialog v-if="frames.calibrationOpen && state.project" @close="frames.calibrationOpen = false" />
+    <SessionManagerDialog v-if="frames.sessionsOpen && state.project" @close="frames.sessionsOpen = null" />
     <!-- The question before quitting while a stack or the queue runs, and the listener that opens finished stacks (SIDEREA-259). -->
     <StackQuestions />
   </div>

@@ -292,16 +292,20 @@ export async function addPaths(paths: string[]): Promise<void> {
   await guarded(() => api.add(paths));
 }
 
-export async function addFramesDialog(): Promise<void> {
+/** Asks for frames and adds them; answers whether any were chosen. */
+export async function addFramesDialog(): Promise<boolean> {
   const chosen = await open({ title: t("Add Frames…"), multiple: true, directory: false });
-  if (Array.isArray(chosen)) await addPaths(chosen);
-  else if (typeof chosen === "string") await addPaths([chosen]);
+  const paths = Array.isArray(chosen) ? chosen : typeof chosen === "string" ? [chosen] : [];
+  await addPaths(paths);
+  return paths.length > 0;
 }
 
-export async function addFoldersDialog(): Promise<void> {
+/** Asks for folders and adds the frames in them; answers whether any were chosen. */
+export async function addFoldersDialog(): Promise<boolean> {
   const chosen = await open({ title: t("Add Folders…"), multiple: true, directory: true });
-  if (Array.isArray(chosen)) await addPaths(chosen);
-  else if (typeof chosen === "string") await addPaths([chosen]);
+  const paths = Array.isArray(chosen) ? chosen : typeof chosen === "string" ? [chosen] : [];
+  await addPaths(paths);
+  return paths.length > 0;
 }
 
 export const cancelImport = (): Promise<void> => api.cancelImport().catch(() => undefined);
