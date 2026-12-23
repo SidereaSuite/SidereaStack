@@ -208,9 +208,10 @@ fn a_file_that_exists_but_cannot_be_read_is_missing_and_the_others_load() {
 fn the_same_file_twice_in_the_manifest_is_one_frame() {
     let root = TempDir::new();
     let light = write_typed_frame(root.path(), "light.fits", FrameType::Light);
+    // The path goes through the JSON encoder: a Windows path holds backslashes, which a manifest escapes.
     let entry = format!(
-        r#"{{"path": "{}", "group": "lights"}}"#,
-        light.to_string_lossy()
+        r#"{{"path": {}, "group": "lights"}}"#,
+        serde_json::to_string(&light.to_string_lossy()).unwrap()
     );
     let manifest = format!(r#"{{"version": 1, "name": "Twice", "frames": [{entry}, {entry}]}}"#);
 

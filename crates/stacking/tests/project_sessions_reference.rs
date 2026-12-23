@@ -71,16 +71,12 @@ fn check_case(file: &Path, blocks: &[&str]) -> usize {
     };
     let id = case["id"].as_str().unwrap_or("case");
     let temporary = TempDir::new();
-    let folder = temporary
-        .path()
-        .canonicalize()
-        .expect("a temporary folder")
-        .join("case");
+    let folder = common::canonical_folder(temporary.path()).join("case");
     copy_folder(
         &set_dir().join(case["parameters"]["root"].as_str().expect("a case root")),
         &folder,
     );
-    let replacement = folder.to_string_lossy().to_string();
+    let replacement = common::manifest_text(&folder);
     place_manifests(&folder, &replacement);
     let root = CaseRoot(&folder);
 

@@ -121,6 +121,15 @@ fn canonical(value: serde_json::Value) -> serde_json::Value {
     }
 }
 
+/// `text` with the path of the temporary folder `root` named `<root>`, also where it sits in a JSON string (a Windows path holds
+/// backslashes, which JSON writes doubled).
+fn mask_root(text: &str, root: &Path) -> String {
+    let raw = root.to_string_lossy();
+    let escaped = serde_json::to_string(raw.as_ref()).expect("a string");
+    text.replace(escaped.trim_matches('"'), "<root>")
+        .replace(raw.as_ref(), "<root>")
+}
+
 /// Every file below `shown`, relative to it: a JSON or project file with its text (the path of the temporary folder `root` named
 /// `<root>`), any other with its size. What a run leaves behind.
 fn files_below(root: &Path, shown: &Path) -> BTreeMap<String, String> {
@@ -137,9 +146,7 @@ fn files_below(root: &Path, shown: &Path) -> BTreeMap<String, String> {
                 .to_string_lossy()
                 .into_owned();
             let content = if name.ends_with(".json") || name.ends_with(".siderea") {
-                let text = std::fs::read_to_string(&path)
-                    .unwrap_or_default()
-                    .replace(root.to_string_lossy().as_ref(), "<root>");
+                let text = mask_root(&std::fs::read_to_string(&path).unwrap_or_default(), root);
                 serde_json::from_str(&text).map_or(text, |value| canonical(value).to_string())
             } else {
                 format!(
@@ -262,15 +269,16 @@ fn run_the_project(language: Language) -> (BTreeMap<String, String>, String, Vec
             |_, _| {},
         )
         .expect("a run");
-        let project_file = std::fs::read_to_string(folder.url.join("project.siderea"))
-            .expect("the project file")
-            .replace(root.path().to_string_lossy().as_ref(), "<root>");
+        let project_file = mask_root(
+            &std::fs::read_to_string(folder.url.join("project.siderea")).expect("the project file"),
+            root.path(),
+        );
         let log = std::fs::read_to_string(result.log_file.as_ref().expect("a log")).unwrap();
         // The only things in a log that differ between two runs are the clock and the folders.
         let lines: Vec<String> = log
             .lines()
             .map(|line| {
-                line.replace(root.path().to_string_lossy().as_ref(), "<root>")
+                mask_root(line, root.path())
                     .chars()
                     .map(|character| {
                         if character.is_ascii_digit() {

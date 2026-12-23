@@ -316,7 +316,11 @@ fn a_record_written_by_the_swift_app_is_read() {
     let (_root, light, store) = fixture();
     fs::create_dir_all(&store.folder).unwrap();
     let stamp = stack_stacking::AnalysisStamp::of(&light);
-    let path = stamp.path.replace('/', "\\/");
+    // JSON-escaped like the encoder does (a Windows path holds backslashes), then the slashes as Swift writes them.
+    let path = serde_json::to_string(&stamp.path)
+        .unwrap()
+        .trim_matches('"')
+        .replace('/', "\\/");
     let text = format!(
         "{{\"solved\":{{\"matchedStars\":61,\"pixelScale\":3.24,\"rmsArcsec\":0.8,\"solveSeconds\":2.5,\"usedHints\":true,\"usedStars\":80,\
 \"wcs\":{{\"cd\":{{\"m11\":-0.0009,\"m12\":0,\"m21\":0,\"m22\":-0.0009}},\"crpix\":{{\"x\":1499.5,\"y\":999.5}},\

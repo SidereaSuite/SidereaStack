@@ -14,7 +14,10 @@ use stack_io::{FitsWriter, ImageFormatRegistry, ImageWriter};
 use stack_reference::ReferenceSet;
 use stack_stacking::pipeline_variants::VariantEffect;
 use stack_stacking::stack_basis::{BasisCalibration, BasisGroup, StackBasis};
+// Only the queue file test uses these, and it runs where paths are POSIX paths.
+#[cfg(unix)]
 use stack_stacking::stack_queue::{EntryStatus, StackQueue};
+#[cfg(unix)]
 use stack_stacking::stack_queue_file::StackQueueFile;
 use stack_stacking::stack_variant::{
     StackVariant, StackVariantRun, Uuid, VariantChoice, VariantSlot,
@@ -33,6 +36,9 @@ fn case(id: &str) -> stack_reference::Case {
 
 // MARK: - The queue file
 
+// The case holds the Swift app's POSIX paths (`/projects/a`, written as `\/projects\/a`); on Windows a queue standardizes them to
+// a drive path, so the text differs by design.
+#[cfg(unix)]
 #[test]
 fn the_queue_file_is_the_text_swift_writes_and_a_restart_makes_the_same_of_it() {
     let case = case("stacking.queue.file");

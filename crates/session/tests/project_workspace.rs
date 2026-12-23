@@ -215,9 +215,10 @@ fn a_restored_result_stays_relative_on_the_next_save() {
 fn relative_paths_resolve_against_the_project_folder_and_absolute_ones_stay() {
     let resolve =
         |path: &str, folder: Option<&Path>| ProjectWorkspaceSource::absolute_path(path, folder);
+    // Joined with the separator of the system, so the paths are compared as paths.
     assert_eq!(
-        resolve("results/a.fits", Some(folder())).as_deref(),
-        Some("/tmp/M31/results/a.fits")
+        resolve("results/a.fits", Some(folder())).map(PathBuf::from),
+        Some(PathBuf::from("/tmp/M31/results/a.fits"))
     );
     assert_eq!(
         resolve("/data/a.fits", Some(folder())).as_deref(),

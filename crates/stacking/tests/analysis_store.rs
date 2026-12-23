@@ -329,6 +329,14 @@ fn number_text(value: f64) -> String {
     serde_json::to_string(&value).unwrap()
 }
 
+/// A path as the text of a JSON string the way Swift writes it: escaped (a Windows path holds backslashes), slashes as `\/`.
+fn swift_path_text(path: &Path) -> String {
+    serde_json::to_string(&path.to_string_lossy())
+        .unwrap()
+        .trim_matches('"')
+        .replace('/', "\\/")
+}
+
 #[test]
 fn a_record_as_the_swift_app_wrote_it_is_read() {
     // The text is what `JSONEncoder` with sorted keys writes for a light of 4 bytes modified 800 000 000.5 s after 2001-01-01; the
@@ -339,7 +347,7 @@ fn a_record_as_the_swift_app_wrote_it_is_read() {
     file.set_modified(UNIX_EPOCH + Duration::from_secs_f64(unix))
         .unwrap();
     drop(file);
-    let path = light.to_string_lossy().replace('/', "\\/");
+    let path = swift_path_text(&light);
     let text = format!(
         "{{\"bayerOverride\":\"rggb\",\"measurement\":{{\"metrics\":{{\"background\":0.07,\"fwhm\":2.8,\"roundness\":1.1,\"signal\":5400,\"stars\":412}},\
          \"stars\":[{{\"elongation\":1.05,\"fwhm\":2.7,\"x\":10.5,\"y\":20.25}}]}},\
@@ -361,7 +369,7 @@ fn a_record_as_the_swift_app_wrote_it_is_read() {
     file.set_modified(UNIX_EPOCH + Duration::from_secs_f64(unix))
         .unwrap();
     drop(file);
-    let path = failed.to_string_lossy().replace('/', "\\/");
+    let path = swift_path_text(&failed);
     let text = format!(
         "{{\"failure\":\"The file could not be read.\",\"stamp\":{{\"modified\":800000000.5,\"path\":\"{path}\",\"size\":4}},\"version\":2}}"
     );

@@ -487,10 +487,15 @@ fn a_run_of_a_project_folder_starts_with_the_analyze_step_and_keeps_the_measurem
         Some("Analyze"),
         "{steps:?}"
     );
-    // One stored measurement per light: the next run, and the report of this one, read them.
+    // One stored measurement per light: the next run, and the report of this one, read them. The store keys a record by the path
+    // text, so the paths are built like the project's (`project_in_mode`): `join("a/b")` would mix the separators on Windows.
     let stored = folder.analysis().lights_with_record(
         &(0..4)
-            .map(|index| root.path().join(format!("frames/light-{index}.fits")))
+            .map(|index| {
+                root.path()
+                    .join("frames")
+                    .join(format!("light-{index}.fits"))
+            })
             .collect::<Vec<_>>(),
     );
     assert_eq!(stored.len(), 4);

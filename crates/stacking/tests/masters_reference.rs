@@ -54,16 +54,12 @@ fn load_case(id: &str) -> Option<(TempDir, PathBuf, Value)> {
     }
     let case: Value = serde_json::from_slice(&std::fs::read(&file).expect("a case")).expect("JSON");
     let temporary = TempDir::new();
-    let folder = temporary
-        .path()
-        .canonicalize()
-        .expect("a temporary folder")
-        .join("case");
+    let folder = common::canonical_folder(temporary.path()).join("case");
     copy_folder(
         &set_dir().join(case["parameters"]["root"].as_str().expect("a case root")),
         &folder,
     );
-    place_manifests(&folder, &folder.to_string_lossy());
+    place_manifests(&folder, &common::manifest_text(&folder));
     Some((temporary, folder, case))
 }
 

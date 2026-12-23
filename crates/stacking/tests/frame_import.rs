@@ -490,9 +490,10 @@ fn unsorted_frames_can_be_moved_and_survive_the_project_file() {
 fn a_project_file_from_before_the_unsorted_group_still_loads() {
     let root = TempDir::new();
     let light = write("l.fits", root.path(), Some(FrameType::Light));
+    // The path goes through the JSON encoder: a Windows path holds backslashes, which a manifest escapes.
     let json = format!(
-        r#"{{"version":1,"name":"Old","frames":[{{"path":"{}","group":"lights"}}]}}"#,
-        light.display()
+        r#"{{"version":1,"name":"Old","frames":[{{"path":{},"group":"lights"}}]}}"#,
+        serde_json::to_string(&light.to_string_lossy()).unwrap()
     );
 
     let loaded = FrameProject::decode(json.as_bytes(), &NoBookmarks, &Zone::utc()).unwrap();

@@ -202,10 +202,12 @@ fn the_swift_preferences_become_settings_and_recent_projects_without_bookmarks()
 #[test]
 fn the_swift_preferences_are_looked_for_in_the_container_first() {
     let paths = swift_import::candidate_paths(Path::new("/Users/someone"));
+    // Compared as paths: on Windows the folders are joined with `\`.
     assert!(
-        paths[0]
-            .to_string_lossy()
-            .contains("Containers/de.kuhlmay.siderea.stack/Data/Library/Preferences")
+        paths[0].starts_with(
+            Path::new("/Users/someone/Library/Containers/de.kuhlmay.siderea.stack")
+                .join("Data/Library/Preferences")
+        )
     );
     assert!(paths[1].ends_with("Library/Preferences/de.kuhlmay.siderea.stack.plist"));
     assert!(swift_import::read(Path::new("/nonexistent/prefs.plist")).is_none());

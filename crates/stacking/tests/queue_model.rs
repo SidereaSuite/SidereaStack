@@ -276,6 +276,12 @@ fn the_name_is_the_folders_unless_given_and_the_path_is_standardized() {
         MOMENT,
         Uuid::generate(),
     );
-    assert_eq!(queue.entries()[0].folder_path, "/p/m31");
+    // `..` and the trailing slash are gone. On Windows a path without a drive gets the current one, so the path is compared as a
+    // path and the exact text only where there is no drive.
+    let standardized = &queue.entries()[0].folder_path;
+    assert!(Path::new(standardized).is_absolute());
+    assert!(Path::new(standardized).ends_with(Path::new("p").join("m31")));
+    #[cfg(unix)]
+    assert_eq!(standardized, "/p/m31");
     assert_eq!(names(&queue), ["m31", "Heart"]);
 }

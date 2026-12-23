@@ -43,6 +43,29 @@ impl Drop for TempDir {
     }
 }
 
+/// `folder` resolved through links (macOS keeps temporary folders below the link `/var`), in the form a manifest can name it. On
+/// Windows `canonicalize` answers a verbatim path (`\\?\C:\…`), where `/` is no separator, so a path of a manifest that mixes both
+/// cannot be opened; the prefix is taken off again.
+pub fn canonical_folder(folder: &Path) -> PathBuf {
+    let resolved = folder.canonicalize().expect("a temporary folder");
+    without_verbatim_prefix(&resolved)
+}
+
+/// A drive path without the `\\?\` of a verbatim one (`\\?\C:\a` becomes `C:\a`); every other path stays as it is.
+pub fn without_verbatim_prefix(path: &Path) -> PathBuf {
+    let text = path.to_string_lossy();
+    match text.strip_prefix(r"\\?\") {
+        Some(rest) if rest.as_bytes().get(1) == Some(&b':') => PathBuf::from(rest),
+        _ => path.to_path_buf(),
+    }
+}
+
+/// `folder` as the text that replaces `@CASE@` in a manifest: with `/` as the separator, which JSON takes as it is (a `\` would
+/// have to be escaped) and Windows accepts like its own.
+pub fn manifest_text(folder: &Path) -> String {
+    folder.to_string_lossy().replace('\\', "/")
+}
+
 /// What a test frame says in its FITS header and how big it is. Start from `FrameSpec::light()` and friends and chain the fields
 /// a test cares about; everything else stays at: 4 x 3 pixels, one channel, value 0.1, no other header field.
 #[derive(Debug, Clone)]
