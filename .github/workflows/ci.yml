@@ -94,7 +94,8 @@ jobs:
       # reference set is not in Git (.gitignore); the tests that need it skip themselves with a notice and pass
       # (ReferenceSet::large_or_skip).
       - name: Rust tests
-        run: cargo test --workspace
+        # --no-fail-fast: one failing crate must not hide the failures of the others on a system we cannot test locally.
+        run: cargo test --workspace --no-fail-fast
 
       # The dependency rule of the crates (scripts/check-crate-deps.sh), the same on every system, so once on Linux.
       - name: Crate dependency rule

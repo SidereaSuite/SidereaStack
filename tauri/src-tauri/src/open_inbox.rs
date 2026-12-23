@@ -105,6 +105,7 @@ mod tests {
         assert!(inbox.push(Vec::new()).is_empty());
     }
 
+    #[cfg(unix)]
     #[test]
     fn file_urls_become_paths_and_other_urls_are_left_out() {
         let urls = [
@@ -115,6 +116,21 @@ mod tests {
         assert_eq!(
             paths_of_urls(&urls),
             text(&["/Users/me/M 31.fits", "/tmp/Session.sidereasession/"])
+        );
+    }
+
+    // A Windows file URL names a drive; the path comes back with backslashes.
+    #[cfg(windows)]
+    #[test]
+    fn file_urls_become_paths_and_other_urls_are_left_out() {
+        let urls = [
+            tauri::Url::parse("file:///C:/Users/me/M%2031.fits").unwrap(),
+            tauri::Url::parse("https://example.org/a.fits").unwrap(),
+            tauri::Url::parse("file:///D:/Session.sidereasession").unwrap(),
+        ];
+        assert_eq!(
+            paths_of_urls(&urls),
+            text(&[r"C:\Users\me\M 31.fits", r"D:\Session.sidereasession"])
         );
     }
 

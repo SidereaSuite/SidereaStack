@@ -178,7 +178,7 @@ fn disk_of(disks: &Disks, folder: &Path) -> Option<DiskReading> {
         .find(|path| path.exists())
         .map(Path::to_path_buf)
         .unwrap_or_else(|| PathBuf::from(folder));
-    let resolved = existing.canonicalize().unwrap_or(existing);
+    let resolved = without_verbatim_prefix(existing.canonicalize().unwrap_or(existing));
     disks
         .iter()
         .filter(|disk| resolved.starts_with(disk.mount_point()))
@@ -188,6 +188,15 @@ fn disk_of(disks: &Disks, folder: &Path) -> Option<DiskReading> {
             available_bytes: disk.available_space(),
             total_bytes: disk.total_space(),
         })
+}
+
+/// `canonicalize` on Windows returns a verbatim path (`\\?\C:\…`) that no mount point (`C:\`) is a prefix of: the plain form is
+/// compared instead. A verbatim UNC path (`\\?\UNC\server\share`) stays as it is. Other systems never produce the prefix.
+fn without_verbatim_prefix(path: PathBuf) -> PathBuf {
+    match path.to_str().and_then(|text| text.strip_prefix(r"\\?\")) {
+        Some(rest) if !rest.starts_with(r"UNC\") => PathBuf::from(rest),
+        _ => path,
+    }
 }
 
 /// The free space of the disk a stack's working directory is on, for the checks before a run (`StackingSpace`).
@@ -240,6 +249,22 @@ mod tests {
         assert_eq!(byte_text(-5, ByteStyle::Memory), "0 B");
         // Rounding can reach the next unit: 1023.97 KB reads 1.0 MB.
         assert_eq!(byte_text(1_048_550, ByteStyle::Memory), "1.0 MB");
+    }
+
+    #[test]
+    fn a_verbatim_windows_path_is_compared_without_its_prefix() {
+        assert_eq!(
+            without_verbatim_prefix(PathBuf::from(r"\\?\C:\Users\me\Stack")),
+            PathBuf::from(r"C:\Users\me\Stack")
+        );
+        assert_eq!(
+            without_verbatim_prefix(PathBuf::from(r"\\?\UNC\server\share")),
+            PathBuf::from(r"\\?\UNC\server\share")
+        );
+        assert_eq!(
+            without_verbatim_prefix(PathBuf::from("/Volumes/Data/Stack")),
+            PathBuf::from("/Volumes/Data/Stack")
+        );
     }
 
     #[test]
