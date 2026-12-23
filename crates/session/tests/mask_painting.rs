@@ -319,6 +319,7 @@ fn a_project_reopened_with_a_crop_forgets_the_mask_when_the_crop_is_undone() {
         module_name: "Crop Left".to_string(),
         parameters: values,
         mask: StepMask::none(),
+        group: None,
     };
     assert_eq!(session.replay(&[step]), Ok(()));
     // The saved mask belongs to the cropped image (34 x 48); the replay ran without it.

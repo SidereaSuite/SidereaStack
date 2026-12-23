@@ -12,6 +12,8 @@ use stack_core::{
     StepMask,
 };
 
+use uuid::Uuid;
+
 use crate::apply_blocker::ApplyBlocker;
 use crate::l10n::trf;
 
@@ -38,6 +40,10 @@ pub struct AppliedStep {
     /// painted kind is replayed with the layer of the open image: the layer a step ran through is not part of this JSON.
     #[serde(default, skip_serializing_if = "step_mask_is_none")]
     pub mask: StepMask,
+    /// The paste the step belongs to (SIDEREA-223): the steps of one paste share an id, and undo, redo and jumping in the history
+    /// treat them as one. `None` for an ordinary step and for every project written before pastes existed.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub group: Option<Uuid>,
 }
 
 fn step_mask_is_none(mask: &StepMask) -> bool {

@@ -15,6 +15,7 @@ use stack_core::{
     CompanionImage, ImageAnalysis, ImageBuffer, ImageReference, ModuleCategory, ModuleError,
     ModuleRegistry, PaintedMask, ParameterValue, ParameterValues, ProcessingModule, StepMask,
 };
+use uuid::Uuid;
 
 use crate::apply_blocker::ApplyBlocker;
 use crate::cancel::CancelToken;
@@ -292,6 +293,31 @@ impl State {
         }
     }
 
+    /// `target` moved to the edge of the group it would split (SIDEREA-223): position `p` is inside a group when the step before
+    /// it and the step after it are of the same paste. Moving back ends before the group, moving forward after it.
+    fn outside_group(&self, target: usize) -> usize {
+        let group_at = |index: usize| self.entries.get(index).and_then(|entry| entry.group);
+        let Some(group) = target.checked_sub(1).and_then(group_at) else {
+            return target;
+        };
+        if group_at(target) != Some(group) {
+            return target;
+        }
+        if target < self.active {
+            let mut start = target - 1;
+            while start > 0 && group_at(start - 1) == Some(group) {
+                start -= 1;
+            }
+            start
+        } else {
+            let mut end = target;
+            while group_at(end) == Some(group) {
+                end += 1;
+            }
+            end
+        }
+    }
+
     /// Width and height of the current image.
     pub(crate) fn current_size(&self) -> Option<(usize, usize)> {
         let image = self.current_image()?;
@@ -461,6 +487,7 @@ impl Inner {
         input_token: u64,
         computed: Computed,
         parameters: ParameterValues,
+        group: Option<Uuid>,
         release: bool,
     ) -> bool {
         self.change(|state| {
@@ -487,6 +514,7 @@ impl Inner {
                 analysis: computed.analysis,
                 note: computed.note,
                 mask: computed.mask,
+                group,
                 painted_mask_change: computed.painted,
             });
             state.active += 1;
@@ -723,6 +751,7 @@ impl Session {
                 module_name: entry.module_name.clone(),
                 parameters: entry.parameters.clone(),
                 mask: entry.mask.clone(),
+                group: entry.group,
             })
             .collect()
     }
@@ -828,7 +857,7 @@ impl Session {
                 let outcome = match computed {
                     Ok(mut computed) => {
                         let companion = computed.companion.take();
-                        if inner.commit(job_id, token, computed, parameters, true) {
+                        if inner.commit(job_id, token, computed, parameters, None, true) {
                             *lock(&shared.companion) = companion;
                             ApplyOutcome::Applied
                         } else {
@@ -893,7 +922,7 @@ impl Session {
             if state.running.is_some() {
                 return (Err(SessionError::Blocked(ApplyBlocker::Busy)), false);
             }
-            let target = target(state).min(state.entries.len());
+            let target = state.outside_group(target(state).min(state.entries.len()));
             if target == state.active {
                 return (Ok(()), false);
             }
@@ -996,7 +1025,7 @@ impl Session {
             let companion = computed.companion.take();
             if !self
                 .inner
-                .commit(job_id, token, computed, parameters, false)
+                .commit(job_id, token, computed, parameters, step.group, false)
             {
                 return Err(cancelled());
             }

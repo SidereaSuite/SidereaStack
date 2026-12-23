@@ -140,6 +140,7 @@ fn step(module_id: &str, parameters: ParameterValues) -> AppliedStep {
         module_name: module_id.to_string(),
         parameters,
         mask: StepMask::none(),
+        group: None,
     }
 }
 

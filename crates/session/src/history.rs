@@ -3,6 +3,7 @@
 use std::sync::Arc;
 
 use stack_core::{ImageAnalysis, ImageBuffer, PaintedMask, ParameterValues, StepMask};
+use uuid::Uuid;
 
 /// One applied module: what ran with which values, and the image it produced.
 ///
@@ -26,6 +27,8 @@ pub struct HistoryEntry {
     /// recorded: a module that takes none, or a result of another size, leaves none here. A painted kind holds the layer as
     /// it was when the step ran.
     pub mask: StepMask,
+    /// The paste this step belongs to (SIDEREA-223); undo, redo and jumping treat the entries of one group as one step.
+    pub group: Option<Uuid>,
     /// Set by a geometry step: the painted mask before it and the one it carried along.
     pub(crate) painted_mask_change: Option<PaintedMaskChange>,
 }

@@ -6,8 +6,8 @@
 //! steps again ([`crate::Session::replay`]); that is why module ids never change after a release.
 //!
 //! Differences from Swift: no security-scoped bookmark is made (the bookmark of a file written by Swift is kept and written back, but
-//! never resolved), and the `group` of a step (the paste it belongs to, SIDEREA-223) is read and dropped, because the history of this
-//! app has no group undo yet.
+//! never resolved). The `group` of a step (the paste it belongs to, SIDEREA-223) is kept, so one undo still takes back a whole paste
+//! after a project is opened.
 
 use std::collections::BTreeMap;
 use std::fmt;
@@ -22,6 +22,7 @@ use stack_core::{
     ImageBuffer, PaintedMask, ParameterValue, ParameterValues, StepMask, StepMaskKind,
 };
 use stack_io::{FitsWriter, ImageWriter, PaintedMaskCodec};
+use uuid::Uuid;
 
 use crate::l10n::{tr, trf};
 use crate::project_workspace::ProjectWorkspaceSource;
@@ -349,6 +350,9 @@ struct StepContents {
     /// Absent for a step without a mask and in every version 1 file.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     mask: Option<MaskContents>,
+    /// The paste the step belongs to (SIDEREA-223); absent for an ordinary step and in every older file.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    group: Option<Uuid>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -407,6 +411,7 @@ impl Contents {
                     softness: step.mask.uses_star_settings().then(|| step.mask.softness()),
                     file: step.mask.painted().and_then(|mask| masks.name_of(mask)),
                 }),
+                group: step.group,
             })
             .collect();
         Contents {
@@ -463,6 +468,7 @@ impl Contents {
                 module_name: step.module_name,
                 parameters: ParameterValues::from(step.parameters),
                 mask,
+                group: step.group,
             });
         }
         let painted_mask = self.painted_mask.as_deref().map(&mut *load).transpose()?;

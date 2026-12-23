@@ -179,6 +179,7 @@ fn a_step_that_cannot_replay_opens_the_window_with_the_steps_before_it() {
         module_name: "GraXpert".to_owned(),
         parameters: ParameterValues::new(),
         mask: StepMask::none(),
+        group: None,
     });
     EditProjectFile::write(&project, None, &package).unwrap();
 

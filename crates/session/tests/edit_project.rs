@@ -41,6 +41,7 @@ fn step(id: &str, name: &str, amount: f64) -> AppliedStep {
         module_name: name.to_owned(),
         parameters: values(&[("amount", ParameterValue::Number(amount))]),
         mask: StepMask::none(),
+        group: None,
     }
 }
 
@@ -94,6 +95,7 @@ fn a_file_source_round_trips_with_steps_of_every_parameter_kind() {
                 ("spectrum", ParameterValue::SpectralCurve(None)),
             ]),
             mask: StepMask::none(),
+            group: None,
         }],
         painted_mask: None,
     };
@@ -493,6 +495,7 @@ fn a_step_another_program_made_stops_the_replay_with_a_message_of_its_own() {
         module_name: "GraXpert".to_owned(),
         parameters: ParameterValues::new(),
         mask: StepMask::none(),
+        group: None,
     }];
     let failure = session.replay(&steps).unwrap_err();
     assert_eq!(

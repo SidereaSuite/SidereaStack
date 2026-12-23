@@ -29,6 +29,7 @@ fn step(id: &str, amount: f64) -> AppliedStep {
         module_name: id.to_string(),
         parameters: add(amount),
         mask: StepMask::none(),
+        group: None,
     }
 }
 
@@ -42,6 +43,7 @@ fn mixed(values: &[(&str, ParameterValue)]) -> AppliedStep {
         module_name: "test.mixed".to_string(),
         parameters,
         mask: StepMask::none(),
+        group: None,
     }
 }
 

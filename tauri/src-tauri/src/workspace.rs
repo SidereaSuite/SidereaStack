@@ -996,7 +996,16 @@ impl Workspace {
     /// Returns how many steps were applied, and the companion images they made (the stars of a pasted Remove Stars), which the
     /// caller opens as images of their own, as after applying the step by hand.
     pub fn paste_steps(&self) -> WorkspaceResult<(usize, Vec<CompanionImage>)> {
-        let steps = lock(&self.clipboard).clone();
+        // The steps of one paste share a group, so one undo takes back the whole paste; the copied ones keep none of their own.
+        let group = uuid::Uuid::new_v4();
+        let steps: Vec<AppliedStep> = lock(&self.clipboard)
+            .iter()
+            .cloned()
+            .map(|step| AppliedStep {
+                group: Some(group),
+                ..step
+            })
+            .collect();
         if steps.is_empty() {
             return Err(WorkspaceError(tr("No steps are copied.")));
         }

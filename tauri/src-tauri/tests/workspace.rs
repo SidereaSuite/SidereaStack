@@ -441,6 +441,33 @@ fn copied_steps_are_pasted_onto_another_image_all_or_nothing() {
 }
 
 #[test]
+fn one_undo_takes_back_a_whole_paste_and_one_redo_puts_it_back() {
+    let workspace = Workspace::new().unwrap();
+    workspace.open(&fits_file("group-source.fits")).unwrap();
+    workspace
+        .apply(STRETCH, stretch_values(&workspace, 0.1), StepMask::none())
+        .unwrap();
+    workspace
+        .apply(STRETCH, stretch_values(&workspace, 0.3), StepMask::none())
+        .unwrap();
+    assert_eq!(workspace.copy_steps(&[1, 2]), 2);
+
+    workspace.open(&fits_file("group-target.fits")).unwrap();
+    assert_eq!(workspace.paste_steps().unwrap().0, 2);
+    assert_eq!(workspace.snapshot().active, 2);
+
+    workspace.undo().unwrap();
+    assert_eq!(workspace.snapshot().active, 0);
+    workspace.redo().unwrap();
+    assert_eq!(workspace.snapshot().active, 2);
+
+    // A second paste is a group of its own: one undo takes back only that one.
+    assert_eq!(workspace.paste_steps().unwrap().0, 2);
+    workspace.undo().unwrap();
+    assert_eq!(workspace.snapshot().active, 2);
+}
+
+#[test]
 fn a_paste_with_a_step_that_fails_takes_the_earlier_steps_back() {
     let workspace = Workspace::new().unwrap();
     workspace.open(&fits_file("wide.fits")).unwrap();
