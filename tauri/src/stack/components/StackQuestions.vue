@@ -3,6 +3,7 @@ import { onMounted } from "vue";
 import { t } from "../../i18n";
 import FramesDialog from "../../frames/components/FramesDialog.vue";
 import QueueDialog from "./QueueDialog.vue";
+import VariantsDialog from "./VariantsDialog.vue";
 import { computed } from "vue";
 import { discardOtherVariants, listenToStack, stack } from "../state";
 import { quitQuestion } from "../lifecycle";
@@ -30,6 +31,8 @@ const adoptionParts = computed((): string[] => {
 <template>
   <!-- The queue is a dialog over any step, so it can be seen from wherever the window is (File and Window menus, SIDEREA-259). -->
   <QueueDialog v-if="stack.dialog === 'queue'" />
+  <!-- So is the variants dialog (Stack menu, SIDEREA-251). -->
+  <VariantsDialog v-if="stack.dialog === 'variants'" />
   <FramesDialog v-if="quitQuestion.resolve" :title="t('Quit While Work Is Running?')" alert @close="answer(false)">
     <p v-for="line in quitQuestion.lines" :key="line" class="line">{{ line }}</p>
     <footer>

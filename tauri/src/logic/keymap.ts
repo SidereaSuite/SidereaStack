@@ -4,8 +4,8 @@ import { COMMANDS, bindingsOf } from "./commands";
 import type { Platform } from "./platform";
 import { matches, type KeyLike } from "./shortcuts";
 
-/** The commands whose key belongs to the text while a field has the focus. */
-const TEXT_KEYS = new Set(["edit.undo", "edit.redo"]);
+/** The commands whose key belongs to the text while a field has the focus (Command or Ctrl with Backspace and the down arrow edit and move in it). */
+const TEXT_KEYS = new Set(["edit.undo", "edit.redo", "frame.remove", "frame.openAsImage"]);
 
 /**
  * The command a key press runs, or `null`. While a text field has the focus Undo and Redo are the field's, and on Windows and Linux so are

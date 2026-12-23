@@ -10,6 +10,7 @@ import { HOME_TOPIC, helpKeysActing, type HelpWindowState } from "./logic/help";
 import { helpWindow, openHelp, takeHelpWindow } from "./help";
 import { isBrowserKey } from "./logic/browserKeys";
 import { nextZoomStop } from "./logic/inputGestures";
+import { suppressesContextMenu } from "./logic/contextMenu";
 import { DoubleRunGuard, commandForKey } from "./logic/keymap";
 import { isPainted } from "./logic/mask";
 import { buildMenuBar, isCommandEnabled, type MenuContext } from "./logic/menuModel";
@@ -23,11 +24,12 @@ import {
   newProjectDialog, openEditProjectDialog, quitApp, openInGraxpert, openProject, openProjectDialog, saveEditProjectDialog, saveProject, saveProjectAsDialog, saveSnapshot, sendToViewer,
   stopWaitingForGraxpert, switchProject,
 } from "./projectState";
+import { moveSelectedTo, openSelectedAsImage, removeSelected, revealSelected, toggleExcludeSelected } from "./frames/projectCommands";
 import { askClearProject, addToProject, followProject, importMasterFrames, newStack, openCalibration, openSessionManager, reviewAllFrames, showLogs } from "./frames/projectCommands";
-import { frames, redo as redoFrames, undo as undoFrames } from "./frames/state";
+import { frames, redo as redoFrames, refreshSelectionFacts, undo as undoFrames } from "./frames/state";
 import type { TransportAction } from "./analyze/logic/transport";
 import { analyze, centerLoupe, moveLoupe, refresh as refreshAnalyze, rowOf, runTransport, shownUrl } from "./analyze/state";
-import { addFoldersToQueue, isRunning as stackIsRunning, refresh as refreshStack, showQueue, stack } from "./stack/state";
+import { addFoldersToQueue, cancelRun, isRunning as stackIsRunning, refresh as refreshStack, showQueue, showVariants, stack } from "./stack/state";
 import {
   activateNeighbour, activateWindow, addDesktop, cascadeWindows, closeActiveWindow, exportAs, fit, minimizeWindow, moveWindowToDesktop,
   moveWindowToNewDesktop, nudgeWindow, openCopySteps, openDialog, openDropped, openRawSensorDialog, openSessionDialog, pasteSteps, redo, redoPaint, saveSessionAs, selectDesktop,
@@ -84,6 +86,8 @@ export function menuContext(): MenuContext {
     hasProject: state.project !== null,
     hasLights: frames.snapshot.open && frames.snapshot.hasLights,
     stackRunning: stackIsRunning(),
+    typing: typing.value,
+    framesSelection: { shown: state.step === "frames" && state.project !== null && frames.page === "frames" && frames.snapshot.open, facts: frames.selectionFacts },
     recents: state.recents.map((entry) => ({ title: recentMenuTitle(entry, state.home), available: entry.available })),
     viewerAvailable: state.viewerAvailable,
     waitingForGraxpert: state.waitingForGraxpert.length > 0,
@@ -250,7 +254,17 @@ const ACTIONS: Record<string, () => Promise<void> | void> = {
   "frame.previous": transport("previous"),
   "frame.next": transport("next"),
   "frame.play": transport("togglePlay"),
-  "frame.exclude": transport("toggleExclude"),
+  // One key for both steps: the frame shown in Analyze, the frames selected in Frames.
+  "frame.exclude": () => (state.step === "frames" ? toggleExcludeSelected() : transport("toggleExclude")()),
+  "frame.moveTo.lights": () => moveSelectedTo("lights"),
+  "frame.moveTo.darks": () => moveSelectedTo("darks"),
+  "frame.moveTo.flats": () => moveSelectedTo("flats"),
+  "frame.moveTo.bias": () => moveSelectedTo("bias"),
+  "frame.openAsImage": openSelectedAsImage,
+  "frame.showInFinder": revealSelected,
+  "frame.remove": removeSelected,
+  "stack.variants": showVariants,
+  "stack.cancel": cancelRun,
   "window.tile": tileWindows,
   "window.cascade": cascadeWindows,
   "window.compare": toggleComparison,
@@ -334,7 +348,8 @@ function onKeyDown(event: KeyboardEvent): void {
 
 /** No page menu (Back, Reload, Inspect) in the release build. */
 function onContextMenu(event: MouseEvent): void {
-  if (import.meta.env.PROD) event.preventDefault();
+  // A text field keeps the system's menu (Cut, Copy, Paste, Select All); the page menu has nothing for it.
+  if (suppressesContextMenu(textFieldIn(event.target), import.meta.env.PROD)) event.preventDefault();
 }
 
 let stops: (() => void)[] = [];
@@ -367,6 +382,17 @@ export async function startCommands(): Promise<void> {
   }
   // The menu enables Sessions and Calibration by what the project holds, in whichever step the project was opened.
   stops.push(watch(() => state.project?.path ?? null, (path) => void (path && followProject()), { immediate: true }));
+  // The Frame menu of the Frames step acts on the selected frames; what the selection allows comes from Rust, asked again when it changes.
+  stops.push(
+    watch(
+      () => [state.step, frames.page, frames.selection, frames.snapshot.revision, frames.snapshot.open] as const,
+      ([step, page]) => {
+        if (step === "frames" && page === "frames") void refreshSelectionFacts();
+        else frames.selectionFacts = null;
+      },
+      { immediate: true },
+    ),
+  );
   if (isMac(platform)) {
     // The system menu follows the window: it is sent again when something it shows changed (one message, built in Rust).
     let timer: number | undefined;

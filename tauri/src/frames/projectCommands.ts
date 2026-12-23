@@ -6,11 +6,12 @@ import { adoptProject as adoptAnalyze, showAll as showAllLights } from "../analy
 import { errorText } from "../api";
 import { t } from "../i18n";
 import { refresh as refreshStack } from "../stack/state";
-import { showStep, state } from "../state";
+import { openFile, showStep, state } from "../state";
 import * as api from "./api";
 import { clearQuestion } from "./logic/clear";
 import { NO_SELECTION } from "./logic/selection";
-import { addFoldersDialog, addFramesDialog, adoptProject, frames, loadMasters, refresh, startFrames } from "./state";
+import type { GroupId } from "./types";
+import { addFoldersDialog, addFramesDialog, adoptProject, edit, frames, loadMasters, refresh, removeFrames, selectedUrls, startFrames } from "./state";
 
 /** Makes the Frames step's state follow the open project; false when none is open. */
 export async function followProject(): Promise<boolean> {
@@ -102,3 +103,51 @@ export async function importMasterFrames(): Promise<void> {
 
 /** Show Logs in Finder: the project's `logs` folder. */
 export const showLogs = (): Promise<void> => api.showLogs();
+
+// MARK: The Frame menu of the Frames step (SIDEREA-251)
+
+/** Move to a group: the selected frames go there (undo takes them back). */
+export async function moveSelectedTo(group: GroupId): Promise<void> {
+  const urls = selectedUrls();
+  if (urls.length > 0) await edit({ kind: "move", urls, group });
+}
+
+/** Exclude from Stack or Include in Stack, whichever the menu item says: all selected frames are left out when they all are in already, else they all are. */
+export async function toggleExcludeSelected(): Promise<void> {
+  const urls = selectedUrls();
+  const facts = frames.selectionFacts;
+  if (urls.length > 0 && facts) await edit({ kind: "setExcluded", urls, excluded: !facts.excludesAll });
+}
+
+/** Remove from Project: the frames leave the project, never the disk; Undo brings them back. */
+export async function removeSelected(): Promise<void> {
+  const urls = selectedUrls();
+  if (urls.length > 0) await removeFrames(urls);
+}
+
+/** Opens a frame as an image window, as if its file had been dropped on the window, and goes to the first step that shows the canvas. */
+export async function openFrameAsImage(url: string): Promise<void> {
+  await openFile(url);
+  if (!state.error) showStep("linear");
+}
+
+/** Open as Image on the selected frame. */
+export async function openSelectedAsImage(): Promise<void> {
+  const [url] = selectedUrls();
+  if (selectedUrls().length === 1 && url !== undefined) await openFrameAsImage(url);
+}
+
+/** Shows files in the file manager; a failure goes to the message line of the step. */
+export async function revealFrames(paths: string[]): Promise<void> {
+  try {
+    await api.reveal(paths);
+  } catch (error) {
+    frames.message = errorText(error);
+  }
+}
+
+/** Show in Finder (Explorer, Files) on the selected frames whose files exist. */
+export async function revealSelected(): Promise<void> {
+  const existing = frames.selectionFacts?.existing ?? [];
+  if (existing.length > 0) await revealFrames(existing);
+}

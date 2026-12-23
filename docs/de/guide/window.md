@@ -409,7 +409,7 @@ Prüfungen, ändern sich mit dem Projekt und werden nicht gesichert.
 
 Ein Klick auf eine Zeile wählt einen Frame; <kbd>⇧</kbd>-Klick wählt einen Bereich, <kbd>⌘</kbd>-Klick / <kbd>Strg</kbd>-Klick fügt einen hinzu oder nimmt ihn heraus. Mit der Tastatur bewegen <kbd>↑</kbd> und <kbd>↓</kbd> die Auswahl (mit <kbd>Umschalt</kbd> erweitern sie sie), <kbd>Bild ↑</kbd>, <kbd>Bild ↓</kbd>, <kbd>Pos1</kbd> und <kbd>Ende</kbd> springen, <kbd>⌘</kbd><kbd>A</kbd> / <kbd>Strg</kbd><kbd>A</kbd> wählt alle gezeigten Frames, und <kbd>Eingabe</kbd> öffnet den Frame wie ein Doppelklick.
 
-**Das Kontextmenü** eines Frames wirkt auf die gewählten Frames oder auf das angeklickte, wenn es nicht gewählt ist. Öffne es mit der rechten Maustaste oder, solange die Tabelle den Fokus hat, mit der Menütaste (<kbd>Umschalt</kbd><kbd>F10</kbd>). Die Menüleiste hat kein Menü **Frame**, und die Befehle haben keine Kurzbefehle. Das Menü bietet:
+**Das Kontextmenü** eines Frames wirkt auf die gewählten Frames oder auf das angeklickte, wenn es nicht gewählt ist. Öffne es mit der rechten Maustaste oder, solange die Tabelle den Fokus hat, mit der Menütaste (<kbd>Umschalt</kbd><kbd>F10</kbd>). Die Menüleiste hat im Menü **Frame** dieselben Befehle, solange der Schritt Frames offen ist, mit Kurzbefehlen (aufgelistet unter [Barrierefreiheit](/de/guide/accessibility#tastatur)); sie wirken auf die gewählten Frames und sagen **Keine Frames ausgewählt**, wenn es keine gibt. Das Kontextmenü bietet:
 
 - **Verschieben nach …** (ein Eintrag je Gruppe) legt sie in eine andere Gruppe. Du kannst die gewählten Frames auch auf eine Gruppe in der
   Seitenleiste ziehen; die Gruppe leuchtet auf, solange sie darüber sind. Das hilft, wenn `IMAGETYP` falsch war oder fehlte,

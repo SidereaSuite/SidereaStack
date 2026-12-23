@@ -140,6 +140,20 @@ export const COMMANDS: readonly Command[] = [
   { id: "frame.play", title: msg("Play"), shortcut: { key: "p", ...SHIFT_CMD } },
   { id: "frame.exclude", title: msg("Exclude from Stack"), shortcut: { key: "e", primary: true } },
 
+  // Frames step: the table's context menu as menu items with keys, on the selected frames (Swift: the Frame menu in the Frames step).
+  { id: "frame.moveTo.lights", title: msg("Lights"), shortcut: { key: "1", primary: true, control: true }, other: { key: "1", primary: true, alt: true, shift: true } },
+  { id: "frame.moveTo.darks", title: msg("Darks"), shortcut: { key: "2", primary: true, control: true }, other: { key: "2", primary: true, alt: true, shift: true } },
+  { id: "frame.moveTo.flats", title: msg("Flats"), shortcut: { key: "3", primary: true, control: true }, other: { key: "3", primary: true, alt: true, shift: true } },
+  { id: "frame.moveTo.bias", title: msg("Bias"), shortcut: { key: "4", primary: true, control: true }, other: { key: "4", primary: true, alt: true, shift: true } },
+  { id: "frame.openAsImage", title: msg("Open as Image"), shortcut: { key: "ArrowDown", primary: true } },
+  // The title says Finder, Explorer or Files by the system (`menuModel.ts`).
+  { id: "frame.showInFinder", title: msg("Show in Finder"), shortcut: { key: "r", primary: true } },
+  { id: "frame.remove", title: msg("Remove from Project"), shortcut: { key: "Backspace", primary: true }, other: { key: "Delete", primary: true } },
+
+  // Stack
+  { id: "stack.variants", title: msg("Stack Variants…") },
+  { id: "stack.cancel", title: msg("Cancel Stack"), shortcut: { key: ".", primary: true } },
+
   // Window
   { id: "window.stackQueue", title: msg("Stack Queue") },
   { id: "window.tile", title: msg("Tile Windows") },

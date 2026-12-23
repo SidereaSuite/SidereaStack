@@ -4,7 +4,7 @@ import { NO_CONTEXT, buildMenuBar, commandIdsOf, isCommandEnabled, type Menu, ty
 
 const WORKING: MenuContext = {
   hasImage: true, hasProject: true, recents: [{ title: "~/M31", available: true }, { title: "Andromeda — /Volumes/Sky/M31", available: false }],
-  hasLights: true, stackRunning: false, historyShown: true, syncViews: false, loupe: { available: true, open: true }, help: { acts: false, canGoBack: false, canGoForward: false }, viewerAvailable: true, waitingForGraxpert: false, step: "stretch", canApply: true, canCopySteps: true, canPasteSteps: true, canPaint: true, paintMode: true, erasing: false, showMask: true, showsImage: true, crosshair: false,
+  hasLights: true, stackRunning: false, typing: false, framesSelection: { shown: false, facts: null }, historyShown: true, syncViews: false, loupe: { available: true, open: true }, help: { acts: false, canGoBack: false, canGoForward: false }, viewerAvailable: true, waitingForGraxpert: false, step: "stretch", canApply: true, canCopySteps: true, canPasteSteps: true, canPaint: true, paintMode: true, erasing: false, showMask: true, showsImage: true, crosshair: false,
   windows: [
     { id: "a", title: "m31.fits", active: true, minimized: false },
     { id: "b", title: "m42.fits", active: false, minimized: false },
@@ -15,6 +15,14 @@ const WORKING: MenuContext = {
   frame: { available: true, playing: false, excluded: false },
   display: { autoStretch: true, linkedChannels: true, colorImage: true },
   undo: { target: "image", enabled: true, title: "Undo" }, redo: { target: "image", enabled: false, title: "Redo" },
+};
+
+const FACTS = {
+  count: 1,
+  moveDisabled: { lights: true, darks: false, flats: false, bias: false },
+  excludesAll: false,
+  existing: ["/sky/a.fits"],
+  canOpenAsImage: true,
 };
 
 const find = (menus: Menu[], id: string): Extract<MenuNode, { kind: "command" }> => {
@@ -38,11 +46,11 @@ const titles = (menus: Menu[]): string[] => menus.map((menu) => menu.title);
 
 describe("the menu bar", () => {
   it("has the menus of the Swift app on the Mac, the app menu first", () => {
-    expect(titles(buildMenuBar(NO_CONTEXT, "mac"))).toEqual(["Siderea Stack", "File", "Edit", "View", "Image", "Frame", "Window", "Help"]);
+    expect(titles(buildMenuBar(NO_CONTEXT, "mac"))).toEqual(["Siderea Stack", "File", "Edit", "View", "Image", "Frame", "Stack", "Window", "Help"]);
   });
   it("has the same menus without the app menu on Windows and Linux", () => {
-    expect(titles(buildMenuBar(NO_CONTEXT, "windows"))).toEqual(["File", "Edit", "View", "Image", "Frame", "Window", "Help"]);
-    expect(titles(buildMenuBar(NO_CONTEXT, "linux"))).toEqual(["File", "Edit", "View", "Image", "Frame", "Window", "Help"]);
+    expect(titles(buildMenuBar(NO_CONTEXT, "windows"))).toEqual(["File", "Edit", "View", "Image", "Frame", "Stack", "Window", "Help"]);
+    expect(titles(buildMenuBar(NO_CONTEXT, "linux"))).toEqual(["File", "Edit", "View", "Image", "Frame", "Stack", "Window", "Help"]);
   });
   it("puts About, Settings and Quit in the app menu of the Mac and in File, Edit and Help elsewhere", () => {
     const mac = buildMenuBar(NO_CONTEXT, "mac")[0]!;
@@ -70,7 +78,11 @@ describe("the menu bar", () => {
     expect(flat(buildMenuBar(NO_CONTEXT, "windows"))).not.toContain("paste");
   });
   it("shows every command of the table in the menu of at least one system", () => {
-    const shown = new Set([...commandIdsOf(buildMenuBar(WORKING, "mac")), ...commandIdsOf(buildMenuBar(WORKING, "windows"))]);
+    // The Frame menu holds other items in the Frames step, so that step is looked at too.
+    const framesStep: MenuContext = { ...WORKING, step: "frames", framesSelection: { shown: true, facts: FACTS } };
+    const shown = new Set(
+      [WORKING, framesStep].flatMap((context) => [...commandIdsOf(buildMenuBar(context, "mac")), ...commandIdsOf(buildMenuBar(context, "windows"))]),
+    );
     // Nine desktops exist only when nine desktops exist: the rest of them are in the table for their key.
     const missing = COMMANDS.map((command) => command.id).filter((id) => !shown.has(id) && !/^desktop\.show\.[4-9]$/.test(id));
     expect(missing).toEqual([]);
@@ -437,5 +449,80 @@ describe("the Help menu of the help window (SIDEREA-276)", () => {
     expect(find(buildMenuBar(acting, "windows"), "help.back").shortcut).toBe("Alt+Left");
     expect(find(buildMenuBar(acting, "windows"), "help.forward").shortcut).toBe("Alt+Right");
     expect(find(buildMenuBar(acting, "windows"), "help.find").shortcut).toBe("Ctrl+F");
+  });
+});
+
+describe("the Frame menu of the Frames step (SIDEREA-251)", () => {
+  const FRAMES: MenuContext = { ...WORKING, step: "frames", frame: { available: false, playing: false, excluded: false }, framesSelection: { shown: true, facts: FACTS } };
+  const frameMenu = (context: MenuContext, platform: "mac" | "windows" | "linux" = "mac"): Menu => buildMenuBar(context, platform).find((menu) => menu.title === "Frame")!;
+  const enabled = (context: MenuContext, id: string): boolean => find(buildMenuBar(context, "mac"), id).enabled;
+
+  it("acts on the selected frames: Move to, Exclude, Open as Image, Show in Finder, Remove from Project", () => {
+    expect(commandIdsOf([frameMenu(FRAMES)])).toEqual([
+      "frame.moveTo.lights", "frame.moveTo.darks", "frame.moveTo.flats", "frame.moveTo.bias", "frame.exclude", "frame.openAsImage", "frame.showInFinder", "frame.remove",
+    ]);
+    const move = frameMenu(FRAMES).items[0];
+    expect(move).toMatchObject({ kind: "submenu", title: "Move to", enabled: true });
+  });
+  it("has the keys of the Swift app, and its own on Windows and Linux where Command and Control do not go together", () => {
+    const keys = (platform: "mac" | "windows"): (string | undefined)[] =>
+      ["frame.moveTo.lights", "frame.moveTo.darks", "frame.moveTo.flats", "frame.moveTo.bias", "frame.exclude", "frame.openAsImage", "frame.showInFinder", "frame.remove"].map(
+        (id) => find(buildMenuBar(FRAMES, platform), id).shortcut,
+      );
+    expect(keys("mac")).toEqual(["⌃⌘1", "⌃⌘2", "⌃⌘3", "⌃⌘4", "⌘E", "⌘↓", "⌘R", "⌘⌫"]);
+    expect(keys("windows")).toEqual(["Ctrl+Alt+Shift+1", "Ctrl+Alt+Shift+2", "Ctrl+Alt+Shift+3", "Ctrl+Alt+Shift+4", "Ctrl+E", "Ctrl+Down", "Ctrl+R", "Ctrl+Delete"]);
+    expect(find(buildMenuBar(FRAMES, "mac"), "frame.remove").accelerator).toBe("CmdOrCtrl+Backspace");
+  });
+  it("says that no frames are selected, in a line that does nothing", () => {
+    const none = frameMenu({ ...FRAMES, framesSelection: { shown: true, facts: null } });
+    expect(none.items).toEqual([{ kind: "command", id: "frame.none", title: "No Frames Selected", enabled: false }]);
+  });
+  it("keeps the items of the Analyze step outside the Frames step", () => {
+    expect(commandIdsOf([frameMenu(WORKING)])).toEqual(["frame.previous", "frame.next", "frame.play", "frame.exclude"]);
+  });
+  it("greys Move to a group out when the frames are in it already", () => {
+    expect(enabled(FRAMES, "frame.moveTo.lights")).toBe(false);
+    expect(enabled(FRAMES, "frame.moveTo.darks")).toBe(true);
+  });
+  it("opens one frame as an image, not several and not one whose file is gone", () => {
+    expect(enabled(FRAMES, "frame.openAsImage")).toBe(true);
+    const several = { ...FACTS, count: 2, canOpenAsImage: false };
+    expect(enabled({ ...FRAMES, framesSelection: { shown: true, facts: several } }, "frame.openAsImage")).toBe(false);
+    expect(enabled({ ...FRAMES, framesSelection: { shown: true, facts: { ...FACTS, existing: [] } } }, "frame.showInFinder")).toBe(false);
+    expect(enabled(FRAMES, "frame.showInFinder")).toBe(true);
+  });
+  it("names the file manager of the system in Show in Finder", () => {
+    expect(find(buildMenuBar(FRAMES, "mac"), "frame.showInFinder").title).toBe("Show in Finder");
+    expect(find(buildMenuBar(FRAMES, "windows"), "frame.showInFinder").title).toBe("Show in Explorer");
+    expect(find(buildMenuBar(FRAMES, "linux"), "frame.showInFinder").title).toBe("Show in Files");
+  });
+  it("says what Exclude would do to the selected frames", () => {
+    expect(find(buildMenuBar(FRAMES, "mac"), "frame.exclude")).toMatchObject({ title: "Exclude from Stack", enabled: true });
+    const excluded = { ...FRAMES, framesSelection: { shown: true, facts: { ...FACTS, excludesAll: true } } };
+    expect(find(buildMenuBar(excluded, "mac"), "frame.exclude").title).toBe("Include in Stack");
+  });
+  it("leaves the keys of Remove and Open as Image to a text field that has the focus", () => {
+    const typing = { ...FRAMES, typing: true };
+    expect(enabled(typing, "frame.remove")).toBe(false);
+    expect(enabled(typing, "frame.openAsImage")).toBe(false);
+    expect(enabled(typing, "frame.exclude")).toBe(true);
+    expect(enabled(FRAMES, "frame.remove")).toBe(true);
+  });
+});
+
+describe("the Stack menu (SIDEREA-251)", () => {
+  const stackMenu = (context: MenuContext): Menu => buildMenuBar(context, "mac").find((menu) => menu.title === "Stack")!;
+  it("has Stack Variants… and, after a line, Cancel Stack", () => {
+    expect(stackMenu(WORKING).items.map((node) => (node.kind === "command" ? node.id : node.kind))).toEqual(["stack.variants", "separator", "stack.cancel"]);
+    expect(find(buildMenuBar(WORKING, "mac"), "stack.cancel")).toMatchObject({ title: "Cancel Stack", shortcut: "⌘.", accelerator: "CmdOrCtrl+Period" });
+    expect(find(buildMenuBar(WORKING, "windows"), "stack.cancel").shortcut).toBe("Ctrl+.");
+  });
+  it("offers the variants with a project in any step, and cancel only while a stack runs", () => {
+    const enabled = (context: MenuContext, id: string): boolean => find(buildMenuBar(context, "mac"), id).enabled;
+    expect(enabled(WORKING, "stack.variants")).toBe(true);
+    expect(enabled({ ...WORKING, hasProject: false }, "stack.variants")).toBe(false);
+    expect(enabled(WORKING, "stack.cancel")).toBe(false);
+    expect(enabled({ ...WORKING, stackRunning: true, step: "linear" }, "stack.cancel")).toBe(true);
+    expect(enabled({ ...WORKING, stackRunning: true, step: "frames" }, "stack.cancel")).toBe(true);
   });
 });

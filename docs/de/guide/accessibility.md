@@ -96,6 +96,27 @@ Auf dem Mac hat das Menü außerdem den Vollbild-Befehl des Systems.
 | **In GraXpert öffnen** | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>G</kbd> | <kbd>Strg</kbd><kbd>Alt</kbd><kbd>G</kbd> |
 | **Nicht mehr auf GraXpert warten** | – | – |
 
+**Frame** (im Schritt Analysieren der Transport der Vorschau, im Schritt Frames die Befehle für die gewählten Frames; dieselben Befehle wie im Kontextmenü der Tabelle, siehe [Der Schritt Frames](/de/guide/window#der-schritt-frames); ohne Auswahl steht im Menü **Keine Frames ausgewählt**)
+
+| Befehl | macOS | Windows und Linux |
+|--------|-------|-------------------|
+| **Vorheriges Frame**, **Nächstes Frame** (Analysieren) | <kbd>⌘</kbd><kbd>[</kbd> / <kbd>⌘</kbd><kbd>]</kbd> | <kbd>Strg</kbd><kbd>[</kbd> / <kbd>Strg</kbd><kbd>]</kbd> |
+| **Abspielen** / **Pause** (Analysieren) | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>P</kbd> | <kbd>Strg</kbd><kbd>Umschalt</kbd><kbd>P</kbd> |
+| **Verschieben nach** ▸ **Lights**, **Darks**, **Flats**, **Bias** (Frames) | <kbd>⌃</kbd><kbd>⌘</kbd><kbd>1</kbd> bis <kbd>⌃</kbd><kbd>⌘</kbd><kbd>4</kbd> | <kbd>Strg</kbd><kbd>Alt</kbd><kbd>Umschalt</kbd><kbd>1</kbd> bis <kbd>Strg</kbd><kbd>Alt</kbd><kbd>Umschalt</kbd><kbd>4</kbd> |
+| **Aus dem Stack nehmen** / **Wieder in den Stack** (Analysieren: das gezeigte Frame; Frames: die gewählten Frames) | <kbd>⌘</kbd><kbd>E</kbd> | <kbd>Strg</kbd><kbd>E</kbd> |
+| **Als Bild öffnen** (Frames, ein Frame) | <kbd>⌘</kbd><kbd>↓</kbd> | <kbd>Strg</kbd><kbd>↓</kbd> |
+| **Im Finder zeigen** (Explorer, Dateien; Frames) | <kbd>⌘</kbd><kbd>R</kbd> | <kbd>Strg</kbd><kbd>R</kbd> |
+| **Aus dem Projekt entfernen** (Frames) | <kbd>⌘</kbd><kbd>⌫</kbd> | <kbd>Strg</kbd><kbd>Entf</kbd> |
+
+In einem Textfeld gehören <kbd>⌘</kbd><kbd>⌫</kbd> und <kbd>⌘</kbd><kbd>↓</kbd> (<kbd>Strg</kbd><kbd>Entf</kbd> und <kbd>Strg</kbd><kbd>↓</kbd>) dem Text, **Aus dem Projekt entfernen** und **Als Bild öffnen** tun dort also nichts.
+
+**Stack**
+
+| Befehl | macOS | Windows und Linux |
+|--------|-------|-------------------|
+| **Stack-Varianten…** (der Dialog der [Stack-Varianten](/de/guide/stacking#stack-varianten), aus jedem Schritt) | – | – |
+| **Stack abbrechen** (solange ein Stack läuft, aus jedem Schritt) | <kbd>⌘</kbd><kbd>.</kbd> | <kbd>Strg</kbd><kbd>.</kbd> |
+
 **Fenster** (die Bildfenster sind keine Systemfenster, also erreichst du sie mit diesen Befehlen; die offenen Bildfenster stehen im Menü, das vorderste ist angehakt)
 
 | Befehl | macOS | Windows und Linux |

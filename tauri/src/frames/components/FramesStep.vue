@@ -2,9 +2,8 @@
 import { computed, onMounted, ref, watch } from "vue";
 import { t } from "../../i18n";
 import { platform } from "../../commands";
-import { openFile, showHeaderOf, showStep, state as app } from "../../state";
-import { errorText } from "../../api";
-import * as api from "../api";
+import { showHeaderOf, showStep, state as app } from "../../state";
+import { openFrameAsImage, revealFrames } from "../projectCommands";
 import { revealKey } from "../logic/reveal";
 import "../frames.css";
 import { adoptProject as adoptAnalyze, reviewFrames } from "../../analyze/state";
@@ -97,23 +96,14 @@ function entriesOf(answer: FrameMenu, urls: string[]): MenuEntry[] {
   if (answer.lights > 1) entries.push({ kind: "item", label: t("Review Selected Frames"), run: () => reviewInAnalyze(urls) });
   if (urls.length === 1) {
     entries.push(
-      { kind: "item", label: t("Open as Image"), disabled: answer.existing.length === 0, run: () => void openAsImage(urls[0]) },
+      { kind: "item", label: t("Open as Image"), disabled: answer.existing.length === 0, run: () => void openFrameAsImage(urls[0]) },
       { kind: "item", label: t("Show File Header…"), disabled: !answer.canShowHeader, run: () => showHeaderOf(urls[0]) },
     );
   }
-  entries.push({ kind: "separator" }, { kind: "item", label: t(revealKey(platform)), disabled: answer.existing.length === 0, run: () => void reveal(answer.existing) });
+  entries.push({ kind: "separator" }, { kind: "item", label: t(revealKey(platform)), disabled: answer.existing.length === 0, run: () => void revealFrames(answer.existing) });
   if (answer.hasMissingFrames) entries.push({ kind: "item", label: t("Locate Missing Frames…"), run: () => void locateMissing() });
   entries.push({ kind: "item", label: t("Remove from Project"), run: () => void removeFrames(urls) });
   return entries;
-}
-
-/** Shows the files in the file manager; a failure goes to the message line of the step. */
-async function reveal(paths: string[]): Promise<void> {
-  try {
-    await api.reveal(paths);
-  } catch (error) {
-    frames.message = errorText(error);
-  }
 }
 
 /** Opens a frame as an image window, as if its file had been dropped on the window, and goes to the first step that shows the canvas. */
@@ -122,11 +112,6 @@ function reviewInAnalyze(urls: string[]): void {
   adoptAnalyze(app.project?.path ?? null);
   reviewFrames(urls);
   showStep("analyze");
-}
-
-async function openAsImage(url: string): Promise<void> {
-  await openFile(url);
-  if (!app.error) showStep("linear");
 }
 
 async function createSession(name: string): Promise<void> {
@@ -160,7 +145,7 @@ async function renameSession(name: string): Promise<void> {
           </div>
         </div>
         <div v-else class="split" :class="{ horizontal, reversed: previewFirst }">
-          <div class="half"><FramesTable :mosaic="mosaic" @menu="frameMenu" @open="openAsImage" /></div>
+          <div class="half"><FramesTable :mosaic="mosaic" @menu="frameMenu" @open="openFrameAsImage" /></div>
           <div class="half"><FramePreview /></div>
         </div>
       </template>

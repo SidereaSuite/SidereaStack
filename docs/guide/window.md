@@ -405,7 +405,7 @@ frame or open another project. Marks of the checks follow the current checks, ch
 
 Click a row to select a frame; <kbd>⇧</kbd>-click selects a range and <kbd>⌘</kbd>-click / <kbd>Ctrl</kbd>-click adds or removes one. With the keyboard, <kbd>↑</kbd> and <kbd>↓</kbd> move the selection (with <kbd>Shift</kbd> they extend it), <kbd>Page Up</kbd>, <kbd>Page Down</kbd>, <kbd>Home</kbd> and <kbd>End</kbd> jump, <kbd>⌘</kbd><kbd>A</kbd> / <kbd>Ctrl</kbd><kbd>A</kbd> selects all frames shown and <kbd>Return</kbd> opens the frame, like a double click.
 
-**The context menu** of a frame acts on the selected frames, or on the one you click if it is not selected. Open it with a right click, or with the menu key (<kbd>Shift</kbd><kbd>F10</kbd>) while the table has the focus. There is no menu **Frame** in the menu bar and the commands have no shortcuts. The menu offers:
+**The context menu** of a frame acts on the selected frames, or on the one you click if it is not selected. Open it with a right click, or with the menu key (<kbd>Shift</kbd><kbd>F10</kbd>) while the table has the focus. The menu bar has the same commands as the menu **Frame** while the Frames step is open, with shortcuts (listed in [Accessibility](/guide/accessibility#keyboard)); they act on the selected frames and say **No Frames Selected** when there are none. The context menu offers:
 
 - **Move to …** (one entry per group) puts them into another group. You can also drag the selected frames onto a group in the sidebar; the group
   lights up while they are over it. Moving is useful when `IMAGETYP` was wrong or missing, in particular for the frames in

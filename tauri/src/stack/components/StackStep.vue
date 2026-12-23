@@ -3,12 +3,11 @@ import { onBeforeUnmount, onMounted, watch } from "vue";
 import { t } from "../../i18n";
 import { state as app } from "../../state";
 import "../../frames/frames.css";
-import { cancelRun, enterStack, isRunning, refresh, stack, startRun } from "../state";
+import { enterStack, isRunning, refresh, stack, startRun } from "../state";
 import RunPanel from "./RunPanel.vue";
 import StackOverview from "./StackOverview.vue";
 import StackSettings from "./StackSettings.vue";
 import StackTopBar from "./StackTopBar.vue";
-import VariantsDialog from "./VariantsDialog.vue";
 
 // The Stack step of an open project (SIDEREA-259; Swift `StackStepView`): the settings of the run, the checks that can stop it, the run itself
 // with its progress and log, the queue and the variants. The run belongs to Rust: it goes on when this window is hidden or minimized, and the
@@ -19,9 +18,6 @@ function onKey(event: KeyboardEvent): void {
   if (event.key === "Enter" && !isRunning() && !stack.dialog && stack.overview && !stack.overview.blocker) {
     event.preventDefault();
     void startRun();
-  } else if (event.key === "." && isRunning()) {
-    event.preventDefault();
-    void cancelRun();
   }
 }
 
@@ -48,7 +44,6 @@ watch(() => app.project?.path, () => void refresh());
       </div>
       <StackSettings />
     </div>
-    <VariantsDialog v-if="stack.dialog === 'variants'" />
   </div>
 </template>
 

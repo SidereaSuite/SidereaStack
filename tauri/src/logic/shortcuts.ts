@@ -52,8 +52,8 @@ export function matches(event: KeyLike, shortcut: Shortcut, platform: Platform):
   return event.key.toLowerCase() === shortcut.key.toLowerCase();
 }
 
-const GLYPHS: Record<string, string> = { ArrowLeft: "←", ArrowRight: "→", ArrowUp: "↑", ArrowDown: "↓", Enter: "↩" };
-const WORDS: Record<string, string> = { ArrowLeft: "Left", ArrowRight: "Right", ArrowUp: "Up", ArrowDown: "Down", Enter: "Enter" };
+const GLYPHS: Record<string, string> = { ArrowLeft: "←", ArrowRight: "→", ArrowUp: "↑", ArrowDown: "↓", Enter: "↩", Backspace: "⌫" };
+const WORDS: Record<string, string> = { ArrowLeft: "Left", ArrowRight: "Right", ArrowUp: "Up", ArrowDown: "Down", Enter: "Enter", Backspace: "Backspace", Delete: "Delete" };
 
 /** The text a menu shows beside an item: "⌥⌘B" on the Mac (Control, Option, Shift, Command in that order), "Ctrl+Alt+B" elsewhere. */
 export function display(shortcut: Shortcut, platform: Platform): string {
@@ -70,11 +70,11 @@ export function display(shortcut: Shortcut, platform: Platform): string {
 }
 
 /** The key tokens the native menu understands (the accelerator syntax of Tauri's menu: letters, digits and these names). */
-export const ACCELERATOR_KEYS = ["Backquote", "Comma", "Period", "Minus", "Equal", "BracketLeft", "BracketRight", "Slash", "Left", "Right", "Up", "Down", "Enter"] as const;
+export const ACCELERATOR_KEYS = ["Backquote", "Comma", "Period", "Minus", "Equal", "BracketLeft", "BracketRight", "Slash", "Left", "Right", "Up", "Down", "Enter", "Backspace", "Delete"] as const;
 
 const ACCELERATOR_NAMES: Record<string, string> = {
   "`": "Backquote", ",": "Comma", ".": "Period", "-": "Minus", "=": "Equal", "+": "Equal", "[": "BracketLeft", "]": "BracketRight", "/": "Slash", "?": "Slash",
-  ArrowLeft: "Left", ArrowRight: "Right", ArrowUp: "Up", ArrowDown: "Down", Enter: "Enter",
+  ArrowLeft: "Left", ArrowRight: "Right", ArrowUp: "Up", ArrowDown: "Down", Enter: "Enter", Backspace: "Backspace", Delete: "Delete",
 };
 
 /**

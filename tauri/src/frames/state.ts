@@ -11,6 +11,7 @@ import { emptyRequest, pickGroup, pickSession, pruneFilter, sameRequest, showAll
 import { NO_SELECTION, click, contextClick, move, ordered, prune, selectAll, type Modifiers, type Selection } from "./logic/selection";
 import type { SaveAnswer } from "./logic/lifecycle";
 import { missingPages } from "./logic/virtual";
+import { selectionFacts, type SelectionFacts } from "./logic/selectionMenu";
 import type { FrameMenu, FrameRow, FramesEvent, FramesSnapshot, GroupId, Library, MastersList, SortKey, TableAnswer, TableRequest } from "./types";
 
 export const PAGE_SIZE = 100;
@@ -76,6 +77,8 @@ export const frames = reactive({
   transferQuestion: null as { folder: string; resolve: (answer: "move" | "copy" | "none" | "cancel") => void } | null,
   library: null as Library | null,
   projectMasters: null as MastersList | null,
+  /** What the Frame menu needs of the selected frames (`null` while none is selected or the step is not shown); `refreshSelectionFacts` keeps it. */
+  selectionFacts: null as SelectionFacts | null,
 });
 
 /** The rows loaded so far, by page. A plain map: Vue only needs to know that it changed. */
@@ -278,6 +281,23 @@ export async function locateMissing(): Promise<void> {
     frames.snapshot = snapshot;
     await ask();
   }
+}
+
+let factsTicket = 0;
+
+/** Asks Rust what the selected frames allow (the answer the context menu is made from), for the items of the Frame menu. The newest ask wins. */
+export async function refreshSelectionFacts(): Promise<void> {
+  const ticket = ++factsTicket;
+  const urls = selectedUrls();
+  let facts: SelectionFacts | null = null;
+  if (urls.length > 0 && frames.snapshot.open) {
+    try {
+      facts = selectionFacts(await api.menu(urls, frames.request));
+    } catch {
+      facts = null;
+    }
+  }
+  if (ticket === factsTicket) frames.selectionFacts = facts;
 }
 
 export async function menuFor(urls: string[]): Promise<FrameMenu | undefined> {

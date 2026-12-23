@@ -96,6 +96,27 @@ On the Mac the menu also has the full screen command of the system.
 | **Open in GraXpert** | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>G</kbd> | <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>G</kbd> |
 | **Stop Waiting for GraXpert** | – | – |
 
+**Frame** (in the Analyze step the transport of the preview, in the Frames step the commands for the selected frames; the same commands as the context menu of the table, see [The Frames step](/guide/window#the-frames-step); without a selection the menu says **No Frames Selected**)
+
+| Command | macOS | Windows and Linux |
+|---------|-------|-------------------|
+| **Previous Frame**, **Next Frame** (Analyze) | <kbd>⌘</kbd><kbd>[</kbd> / <kbd>⌘</kbd><kbd>]</kbd> | <kbd>Ctrl</kbd><kbd>[</kbd> / <kbd>Ctrl</kbd><kbd>]</kbd> |
+| **Play** / **Pause** (Analyze) | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>P</kbd> | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>P</kbd> |
+| **Move to** ▸ **Lights**, **Darks**, **Flats**, **Bias** (Frames) | <kbd>⌃</kbd><kbd>⌘</kbd><kbd>1</kbd> to <kbd>⌃</kbd><kbd>⌘</kbd><kbd>4</kbd> | <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>1</kbd> to <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>4</kbd> |
+| **Exclude from Stack** / **Include in Stack** (Analyze: the shown frame; Frames: the selected frames) | <kbd>⌘</kbd><kbd>E</kbd> | <kbd>Ctrl</kbd><kbd>E</kbd> |
+| **Open as Image** (Frames, one frame) | <kbd>⌘</kbd><kbd>↓</kbd> | <kbd>Ctrl</kbd><kbd>↓</kbd> |
+| **Show in Finder** (Explorer, Files; Frames) | <kbd>⌘</kbd><kbd>R</kbd> | <kbd>Ctrl</kbd><kbd>R</kbd> |
+| **Remove from Project** (Frames) | <kbd>⌘</kbd><kbd>⌫</kbd> | <kbd>Ctrl</kbd><kbd>Delete</kbd> |
+
+In a text field <kbd>⌘</kbd><kbd>⌫</kbd> and <kbd>⌘</kbd><kbd>↓</kbd> (<kbd>Ctrl</kbd><kbd>Delete</kbd> and <kbd>Ctrl</kbd><kbd>↓</kbd>) belong to the text, so **Remove from Project** and **Open as Image** do nothing there.
+
+**Stack**
+
+| Command | macOS | Windows and Linux |
+|---------|-------|-------------------|
+| **Stack Variants…** (the dialog of the [stack variants](/guide/stacking#stack-variants), from any step) | – | – |
+| **Cancel Stack** (while a stack runs, from any step) | <kbd>⌘</kbd><kbd>.</kbd> | <kbd>Ctrl</kbd><kbd>.</kbd> |
+
 **Window** (the image windows are not system windows, so these commands are how you reach them; the open image windows are listed in the menu, the one in front is checked)
 
 | Command | macOS | Windows and Linux |

@@ -35,6 +35,16 @@ describe("commandForKey", () => {
     expect(commandForKey(press("Z", { ctrlKey: true, shiftKey: true }), "windows", true)).toBeNull();
     expect(commandForKey(press("o", { metaKey: true }), "mac", true)).toBe("file.openImage");
   });
+  it("runs the frame commands from their keys, but leaves Remove and Open as Image to a text field", () => {
+    expect(commandForKey(press("Backspace", { metaKey: true }), "mac", false)).toBe("frame.remove");
+    expect(commandForKey(press("Delete", { ctrlKey: true }), "windows", false)).toBe("frame.remove");
+    expect(commandForKey(press("ArrowDown", { metaKey: true }), "mac", false)).toBe("frame.openAsImage");
+    expect(commandForKey(press("1", { metaKey: true, ctrlKey: true }, "Digit1"), "mac", false)).toBe("frame.moveTo.lights");
+    expect(commandForKey(press("4", { ctrlKey: true, altKey: true, shiftKey: true }, "Digit4"), "windows", false)).toBe("frame.moveTo.bias");
+    expect(commandForKey(press("Backspace", { metaKey: true }), "mac", true)).toBeNull();
+    expect(commandForKey(press("ArrowDown", { ctrlKey: true }), "windows", true)).toBeNull();
+    expect(commandForKey(press(".", { metaKey: true }), "mac", true)).toBe("stack.cancel");
+  });
   it("leaves the keys of the help window to it: ⌘[ is Previous Frame here, Alt+Left the loupe's", () => {
     expect(commandForKey(press("[", { metaKey: true }), "mac", false)).toBe("frame.previous");
     expect(commandForKey(press("]", { metaKey: true }), "mac", false)).toBe("frame.next");

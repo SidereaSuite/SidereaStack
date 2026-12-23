@@ -22,8 +22,8 @@ const titles = (language: "en" | "de"): string[] => {
 
 describe("the menu", () => {
   it("is written in the language of the window", () => {
-    expect(titles("en")).toEqual(["File", "Edit", "View", "Image", "Frame", "Window", "Help"]);
-    expect(titles("de")).toEqual(["Datei", "Bearbeiten", "Ansicht", "Bild", "Frame", "Fenster", "Hilfe"]);
+    expect(titles("en")).toEqual(["File", "Edit", "View", "Image", "Frame", "Stack", "Window", "Help"]);
+    expect(titles("de")).toEqual(["Datei", "Bearbeiten", "Ansicht", "Bild", "Frame", "Stack", "Fenster", "Hilfe"]);
   });
 
   it("names the commands in German too", () => {

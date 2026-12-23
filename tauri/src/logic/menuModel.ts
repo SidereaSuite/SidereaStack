@@ -7,6 +7,8 @@ import { commandById, shortcutOf, stepCommandId, type Command } from "./commands
 import type { Platform } from "./platform";
 import { accelerator, display } from "./shortcuts";
 import { canSyncViews } from "./syncViews";
+import { MOVE_GROUPS, type SelectionFacts } from "../frames/logic/selectionMenu";
+import { revealKey } from "../frames/logic/reveal";
 import type { UndoItem } from "./undoTarget";
 import { WORKFLOW_STEPS, type WorkflowStepId } from "./workflow";
 
@@ -49,6 +51,10 @@ export interface MenuContext {
   hasProject: boolean;
   /** The open project holds light frames, so Sessions and Calibration has something to compare with flats, darks and bias. */
   hasLights: boolean;
+  /** A text field has the focus: the keys of Remove from Project and Open as Image are then the field's. */
+  typing: boolean;
+  /** The Frames step shows its table (`shown`), and the facts of the frames selected in it, `null` while none is. */
+  framesSelection: { shown: boolean; facts: SelectionFacts | null };
   /** A stack of the open project runs: what Clear Project would delete is in use. */
   stackRunning: boolean;
   recents: { title: string; available: boolean }[];
@@ -81,7 +87,7 @@ export interface MenuContext {
 }
 
 export const NO_CONTEXT: MenuContext = {
-  hasImage: false, hasProject: false, hasLights: false, stackRunning: false, historyShown: true, syncViews: false, loupe: { available: false, open: false }, help: { acts: false, canGoBack: false, canGoForward: false }, recents: [], viewerAvailable: false, waitingForGraxpert: false, step: "linear", canApply: false, canCopySteps: false, canPasteSteps: false, canPaint: false, paintMode: false, erasing: false,
+  hasImage: false, hasProject: false, hasLights: false, stackRunning: false, typing: false, framesSelection: { shown: false, facts: null }, historyShown: true, syncViews: false, loupe: { available: false, open: false }, help: { acts: false, canGoBack: false, canGoForward: false }, recents: [], viewerAvailable: false, waitingForGraxpert: false, step: "linear", canApply: false, canCopySteps: false, canPasteSteps: false, canPaint: false, paintMode: false, erasing: false,
   showMask: true, showsImage: true, crosshair: false, windows: [], canArrange: false, desktops: { labels: ["Desktop 1"], activeIndex: 0, canAdd: true }, compared: false, linked: false, blinking: false,
   frame: { available: false, playing: false, excluded: false },
   display: { autoStretch: false, linkedChannels: true, colorImage: false },
@@ -115,7 +121,17 @@ function enabledFor(command: Command, context: MenuContext): boolean {
     case "view.pixelCrosshair": case "view.autoStretch": return context.hasImage && context.showsImage;
     // Without the stretch there is no curve to link, and a mono image has one channel.
     case "view.linkedChannels": return context.hasImage && context.showsImage && context.display.colorImage && context.display.autoStretch;
-    case "frame.previous": case "frame.next": case "frame.play": case "frame.exclude": return context.frame.available;
+    case "frame.previous": case "frame.next": case "frame.play": return context.frame.available;
+    case "frame.exclude": return context.frame.available || context.framesSelection.facts !== null;
+    case "frame.moveTo.lights": case "frame.moveTo.darks": case "frame.moveTo.flats": case "frame.moveTo.bias": {
+      const facts = context.framesSelection.facts;
+      return facts !== null && !facts.moveDisabled[command.id.slice("frame.moveTo.".length) as (typeof MOVE_GROUPS)[number]];
+    }
+    case "frame.openAsImage": return (context.framesSelection.facts?.canOpenAsImage ?? false) && !context.typing;
+    case "frame.showInFinder": return (context.framesSelection.facts?.existing.length ?? 0) > 0;
+    case "frame.remove": return context.framesSelection.facts !== null && !context.typing;
+    case "stack.variants": return context.hasProject;
+    case "stack.cancel": return context.stackRunning;
     case "edit.copySteps": return context.canCopySteps;
     case "edit.pasteSteps": return context.canPasteSteps;
     case "view.paintMask": return context.canPaint;
@@ -172,7 +188,11 @@ function titleFor(command: Command, context: MenuContext, platform: Platform): s
     case "window.link": return context.linked ? t("Unlink Compared Windows") : t(command.title, APP_NAME);
     case "window.blink": return context.blinking ? t("Stop Blinking") : t(command.title, APP_NAME);
     case "frame.play": return context.frame.playing ? t("Pause") : t(command.title);
-    case "frame.exclude": return context.frame.excluded ? t("Include in Stack") : t(command.title);
+    case "frame.exclude": {
+      const excluded = context.step === "frames" ? (context.framesSelection.facts?.excludesAll ?? false) : context.frame.excluded;
+      return excluded ? t("Include in Stack") : t(command.title);
+    }
+    case "frame.showInFinder": return t(revealKey(platform));
     case "edit.undo": return context.undo.title;
     case "edit.redo": return context.redo.title;
     default: return t(command.title, APP_NAME);
@@ -226,6 +246,21 @@ function windowMenu(context: MenuContext, platform: Platform): MenuNode[] {
     ...desktops,
     ...(platform === "mac" ? [separator, predefined("bringAllToFront")] : []),
   ];
+}
+
+/** The Frame menu: the items for the selected frames in the Frames step (Swift: the table's context menu with keys), else the Analyze step's transport. */
+function frameItems(context: MenuContext, platform: Platform): MenuNode[] {
+  const it = (id: string): MenuNode => item(id, context, platform);
+  if (context.step !== "frames" || !context.framesSelection.shown) {
+    return [it("frame.previous"), it("frame.next"), it("frame.play"), separator, it("frame.exclude")];
+  }
+  if (context.framesSelection.facts === null) return [dynamic("frame.none", t("No Frames Selected"), false)];
+  const moveTo: MenuNode = {
+    kind: "submenu", title: t("Move to"), enabled: true,
+    // Each item is named by its group, so the menu reads "Move to ▸ Darks".
+    items: MOVE_GROUPS.map((group) => it(`frame.moveTo.${group}`)),
+  };
+  return [moveTo, separator, it("frame.exclude"), it("frame.openAsImage"), it("frame.showInFinder"), it("frame.remove")];
 }
 
 /** The whole menu bar for a platform. */
@@ -282,10 +317,11 @@ export function buildMenuBar(context: MenuContext, platform: Platform): Menu[] {
     ],
   };
   const image: Menu = { title: t("Image"), items: [it("image.applyModule"), separator, it("image.openInGraxpert"), it("image.stopGraxpert")] };
-  const frame: Menu = { title: t("Frame"), items: [it("frame.previous"), it("frame.next"), it("frame.play"), separator, it("frame.exclude")] };
+  const frame: Menu = { title: t("Frame"), items: frameItems(context, platform) };
+  const stack: Menu = { title: t("menu.stack"), items: [it("stack.variants"), separator, it("stack.cancel")] };
   const window: Menu = { title: t("Window"), role: "window", items: windowMenu(context, platform) };
   const help: Menu = { title: t("Help"), role: "help", items: [it("help.help"), separator, it("help.back"), it("help.forward"), it("help.find"), ...(mac ? [] : [separator, it("app.about")])] };
-  return [...app, file, edit, view, image, frame, window, help];
+  return [...app, file, edit, view, image, frame, stack, window, help];
 }
 
 /** Every command id a menu bar contains, to check the table against the menu. */

@@ -51,6 +51,11 @@ describe("the command table", () => {
     expect(mac("file.addFrames")).toBe("⇧⌘I");
     expect(mac("file.addFolders")).toBe("⌥⇧⌘I");
     expect(mac("view.history")).toBe("⇧⌘H");
+    expect(["lights", "darks", "flats", "bias"].map((group) => mac(`frame.moveTo.${group}`))).toEqual(["⌃⌘1", "⌃⌘2", "⌃⌘3", "⌃⌘4"]);
+    expect(mac("frame.openAsImage")).toBe("⌘↓");
+    expect(mac("frame.showInFinder")).toBe("⌘R");
+    expect(mac("frame.remove")).toBe("⌘⌫");
+    expect(mac("stack.cancel")).toBe("⌘.");
     expect(mac("help.back")).toBe("⌘[");
     expect(mac("help.forward")).toBe("⌘]");
     expect(mac("help.find")).toBe("⌘F");

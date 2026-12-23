@@ -80,9 +80,9 @@ crate, see `scripts/check-crate-deps.sh`). `pnpm tauri build --bundles app` make
   Command on the Mac is Ctrl on Windows and Linux (`logic/shortcuts.ts` matches, shows and turns a binding into a menu accelerator; where
   Command and Control together have no Windows form the command has an `other` binding). The menu is data (`logic/menuModel.ts`): the Mac
   sends it to Rust as one message and `src-tauri/src/menu.rs` makes the native menu (app menu with About, Settings and Quit, File, Edit,
-  View, Image, Frame, Window, Help); a chosen item returns as the event `menu-command`. Windows and Linux draw the same tree in the window
-  (`MenuBar.vue`). Items of features that do not exist yet (Save Project As, Help) stay in the menu, disabled; the Stack menu
-  is left out until its step exists. Where the key and the menu both report one press, the
+  View, Image, Frame, Stack, Window, Help); a chosen item returns as the event `menu-command`. Windows and Linux draw the same tree in the window
+  (`MenuBar.vue`). The Frame menu holds the Analyze transport, or in the Frames step the commands for the selected frames (what the selection allows is
+  asked from Rust, `frames.selectionFacts`); the Stack menu has Stack Variants… and Cancel Stack ⌘. from every step. Where the key and the menu both report one press, the
   first runs it (`DoubleRunGuard`).
   **Files from outside:** `bundle.fileAssociations` keeps the extensions and type identifiers of `project.yml` (`.sidereaedit`,
   `.sidereasession`, owner, packages) and offers FITS and XISF as an alternate viewer (never the default app); `RunEvent::Opened` (Finder) and

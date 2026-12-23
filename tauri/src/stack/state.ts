@@ -384,6 +384,12 @@ export async function changeVariants(edit: VariantEdit): Promise<void> {
   await refresh();
 }
 
+/** Stack Variants… of the Stack menu: the dialog over any step, with the project's variants. */
+export async function showVariants(): Promise<void> {
+  await loadVariants();
+  stack.dialog = "variants";
+}
+
 // MARK: Queue
 
 export async function refreshQueue(): Promise<void> {

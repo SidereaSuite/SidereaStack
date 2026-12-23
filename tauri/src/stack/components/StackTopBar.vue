@@ -5,7 +5,7 @@ import HelpButton from "../../components/HelpButton.vue";
 import { stepTopic } from "../../logic/help";
 import { nextStep, stepTitle } from "../../logic/workflow";
 import ResourceReadout from "../../monitor/ResourceReadout.vue";
-import { addOpenProjectToQueue, cancelRun, change, continueFromStack, isRunning, loadVariants, showQueue, startRun, stack } from "../state";
+import { addOpenProjectToQueue, cancelRun, change, continueFromStack, isRunning, showQueue, showVariants, startRun, stack } from "../state";
 
 // The bar above the Stack step (Swift `StackStepView` top bar): Stack or Mosaic, the variants, Start and Cancel, the queue, and the way on.
 // The reason Start is off stands next to it as text, not only in a tooltip.
@@ -17,10 +17,7 @@ const startLabel = computed(() => (overview.value?.mastersOnly ? t("Build Master
 const blocker = computed(() => overview.value?.blocker?.message ?? "");
 const queueBusy = computed(() => !!stack.queue?.runningFolder && stack.queue.runningFolder === overview.value?.folder);
 
-async function openVariants(): Promise<void> {
-  await loadVariants();
-  stack.dialog = "variants";
-}
+const openVariants = showVariants;
 const openQueue = showQueue;
 </script>
 
