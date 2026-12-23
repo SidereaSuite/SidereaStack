@@ -72,6 +72,12 @@ export async function renderView(id: string, request: RenderRequest): Promise<Ui
   return new Uint8ClampedArray(bytes);
 }
 
+/** The same part without the live preview: the left half of the split view. */
+export async function renderViewBefore(id: string, request: RenderRequest): Promise<Uint8ClampedArray<ArrayBuffer>> {
+  const bytes = await invoke<ArrayBuffer>("render_view_before", { id, request });
+  return new Uint8ClampedArray(bytes);
+}
+
 // The session (SIDEREA-239): the modules, the live preview, apply, undo and redo, the export. The history lives in Rust.
 export const modules = (): Promise<ModuleInfo[]> => invoke("modules");
 /** The session of a window; without an id the active one. `null` when there is no such image. */
@@ -211,6 +217,28 @@ export const blinkToggle = (): Promise<BlinkDto | null> => invoke("blink_toggle"
 export const blinkSetInterval = (seconds: number): Promise<BlinkDto | null> => invoke("blink_set_interval", { seconds });
 export const blinkStep = (forward: boolean): Promise<BlinkDto | null> => invoke("blink_step", { forward });
 export const blinkStop = (): Promise<void> => invoke("blink_stop");
+/** Where the divider stands in the area (points from its left edge) and what the badges get; `ComparisonLayout`. */
+export interface SplitLayout {
+  scaledImageWidth: number;
+  lineX: number;
+  isLineVisible: boolean;
+  currentLeft: number;
+  currentWidth: number;
+  previewLeft: number;
+  previewWidth: number;
+  visibleTop: number;
+  visibleHeight: number;
+}
+export const splitStart = (fraction?: number): Promise<number> => invoke("split_start", { fraction: fraction ?? null });
+export const splitLayout = (
+  viewportWidth: number, viewportHeight: number, imageWidth: number, imageHeight: number, magnification: number, centerX: number, centerY: number, fraction: number,
+): Promise<SplitLayout> =>
+  invoke("split_layout", { viewportWidth, viewportHeight, imageWidth, imageHeight, magnification, centerX, centerY, fraction });
+export const splitDragged = (fraction: number, distance: number, scaledImageWidth: number): Promise<number> =>
+  invoke("split_dragged", { fraction, distance, scaledImageWidth });
+export const splitMoved = (fraction: number, delta: number): Promise<number> => invoke("split_moved", { fraction, delta });
+export const splitKeepVisible = (fraction: number, viewportWidth: number, imageWidth: number, magnification: number, centerX: number, inset: number): Promise<number> =>
+  invoke("split_keep_visible", { fraction, viewportWidth, imageWidth, magnification, centerX, inset });
 
 // The system menu, the files the system opens and the window size (SIDEREA-251).
 export const setMenu = (menus: Menu[]): Promise<void> => invoke("set_menu", { menus });

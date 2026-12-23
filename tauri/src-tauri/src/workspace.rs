@@ -308,6 +308,9 @@ pub struct Workspace {
     registry: Arc<ModuleRegistry>,
     session: Session,
     shown: Mutex<Option<Arc<Shown>>>,
+    /// The picture of the split view's left half: the image without the live preview, kept next to `shown` so drawing both halves does
+    /// not build one over and over.
+    shown_before: Mutex<Option<Arc<Shown>>>,
     /// Counts the opened images; a request made for an older one is refused.
     generation: Mutex<u64>,
     /// The file of the open image, for its header.
@@ -342,6 +345,7 @@ impl Workspace {
             session: Session::with_options(registry.clone(), options),
             registry,
             shown: Mutex::new(None),
+            shown_before: Mutex::new(None),
             generation: Mutex::new(0),
             path: Mutex::new(None),
             raw_sensor_data: Mutex::new(false),
@@ -554,8 +558,9 @@ impl Workspace {
             *generation += 1;
             *generation
         };
-        let (shown, stretch_ms, pyramid_ms) = self.build_shown(generation)?;
+        let (shown, stretch_ms, pyramid_ms) = self.build_shown(generation, false)?;
         *lock(&self.shown) = Some(Arc::new(shown));
+        *lock(&self.shown_before) = None;
         let display = self.display();
         let title = path
             .and_then(Path::file_name)
@@ -585,14 +590,19 @@ impl Workspace {
     }
 
     /// The picture for the session as it is now, with the milliseconds the stretch and the pyramid took.
-    fn build_shown(&self, generation: u64) -> WorkspaceResult<(Shown, f64, f64)> {
-        let snapshot = self.session.snapshot();
+    fn build_shown(&self, generation: u64, before: bool) -> WorkspaceResult<(Shown, f64, f64)> {
+        let mut snapshot = self.session.snapshot();
+        snapshot.shows_before |= before;
         let display = self.display();
         let key =
             ShownKey::of(&snapshot, display).ok_or_else(|| WorkspaceError(tr("No image open.")))?;
         let full_width = snapshot.width.unwrap_or(1).max(1);
         let preview = if key.preview_revision.is_some() {
-            self.session.displayed_preview_image()
+            if before {
+                self.session.preview_before_image()
+            } else {
+                self.session.displayed_preview_image()
+            }
         } else {
             None
         };
@@ -647,21 +657,27 @@ impl Workspace {
     }
 
     /// The picture the session shows now; built again when the image or the live preview picture changed since the last call.
-    fn shown(&self, generation: u64) -> WorkspaceResult<Arc<Shown>> {
+    fn shown(&self, generation: u64, before: bool) -> WorkspaceResult<Arc<Shown>> {
         if *lock(&self.generation) != generation {
             return Err(WorkspaceError(tr("The image changed.")));
         }
-        let snapshot = self.session.snapshot();
+        let mut snapshot = self.session.snapshot();
+        snapshot.shows_before |= before;
+        let slot = if before {
+            &self.shown_before
+        } else {
+            &self.shown
+        };
         let key = ShownKey::of(&snapshot, self.display())
             .ok_or_else(|| WorkspaceError(tr("No image open.")))?;
-        if let Some(shown) = lock(&self.shown).as_ref()
+        if let Some(shown) = lock(slot).as_ref()
             && shown.generation == generation
             && shown.key == key
         {
             return Ok(shown.clone());
         }
         let started = Instant::now();
-        let (shown, stretch_ms, pyramid_ms) = self.build_shown(generation)?;
+        let (shown, stretch_ms, pyramid_ms) = self.build_shown(generation, before)?;
         if cfg!(debug_assertions) {
             eprintln!(
                 "[bench] picture rebuilt: stretch {stretch_ms:.1} ms, pyramid {pyramid_ms:.1} ms, total {:.1} ms (preview {})",
@@ -670,14 +686,18 @@ impl Workspace {
             );
         }
         let shown = Arc::new(shown);
-        *lock(&self.shown) = Some(shown.clone());
+        *lock(slot) = Some(shown.clone());
         Ok(shown)
     }
 
     /// The visible part as raw RGBA (`out_w * out_h * 4` bytes, top row first). `x0`, `y0` and `scale` are in pixels of the full
     /// image, also while the shrunk preview picture is what is drawn.
     pub fn render(&self, request: &RenderRequestDto) -> WorkspaceResult<Vec<u8>> {
-        let shown = self.shown(request.generation)?;
+        self.render_picture(request, false)
+    }
+
+    fn render_picture(&self, request: &RenderRequestDto, before: bool) -> WorkspaceResult<Vec<u8>> {
+        let shown = self.shown(request.generation, before)?;
         let view = ViewRequest {
             x0: request.x0 * shown.ratio,
             y0: request.y0 * shown.ratio,
@@ -699,6 +719,12 @@ impl Workspace {
             );
         }
         Ok(rgba)
+    }
+
+    /// The visible part of the picture as it is without the live preview (the "before" of the split view), asked as `render`;
+    /// without a preview picture it is the picture `render` draws. The before/after toggle of the session stays as it is.
+    pub fn render_before(&self, request: &RenderRequestDto) -> WorkspaceResult<Vec<u8>> {
+        self.render_picture(request, true)
     }
 
     /// The input level an S-curve turns around for the current image (just above its background), `None` without an image.

@@ -6,7 +6,10 @@ import { imagePixel, imagePosition, liveTransform, renderRequest, tileCssSize, t
 import { crosshairKey, crosshairPath } from "../logic/crosshair";
 import { gestureFactor, wheelAction } from "../logic/inputGestures";
 import { platform } from "../commands";
+import ComparisonDivider from "./ComparisonDivider.vue";
 import CropOverlay from "./CropOverlay.vue";
+import { CROP_MODULE_ID } from "../logic/crop";
+import { clipRightInset } from "../logic/comparison";
 import { brushCursorSize, isPainted, MASK_TINT, overlayWorksOutside } from "../logic/mask";
 import {
   activateWindow, fit, hideCrosshair, moveCrosshair, panTo, refreshCrosshairReadout, setBox, setDpr, state, strokeEnd, strokeMove, strokeStart, viewControl,
@@ -22,6 +25,7 @@ const props = defineProps<{ windowId: string }>();
 
 const box = ref<HTMLElement | null>(null);
 const canvas = ref<HTMLCanvasElement | null>(null);
+const beforeCanvas = ref<HTMLCanvasElement | null>(null);
 
 /** The window this area belongs to. */
 const win = computed(() => state.windows[props.windowId]);
@@ -29,6 +33,24 @@ const win = computed(() => state.windows[props.windowId]);
 const shown = computed(() => (state.blink && state.blinkLead === props.windowId ? (state.windows[state.blink.current] ?? win.value) : win.value));
 /** The tools (mask, paint mode, inspector) work on the active window only. */
 const isActive = computed(() => state.activeId === props.windowId);
+/** The before/after divider shows while the live preview runs for the open module (not for the crop, not while a blink brings in another image). */
+const splitActive = computed(
+  () =>
+    isActive.value &&
+    state.livePreview &&
+    state.selectedId !== null &&
+    state.selectedId !== CROP_MODULE_ID &&
+    win.value?.session?.preview.hasPicture === true &&
+    shown.value === win.value,
+);
+/** Where the divider stands in the area; the picture left of it is the image without the preview. */
+const splitLineX = ref<number | null>(null);
+watch(splitActive, (on) => {
+  if (!on) splitLineX.value = null;
+});
+const beforeStyle = computed(() =>
+  splitLineX.value === null || !win.value ? { visibility: "hidden" as const } : { clipPath: `inset(0 ${clipRightInset(splitLineX.value, win.value.box.w)}px 0 0)` },
+);
 
 /** The view, the area size and the pixel ratio the tile on the canvas was rendered for. */
 interface Tile {
@@ -53,7 +75,7 @@ const overlay = (): api.RenderRequest["overlay"] =>
 const keyOfState = (): string => {
   const w = win.value;
   const s = shown.value;
-  return JSON.stringify([s?.id, s?.doc.generation, s?.revision, w?.view, w?.box, w?.dpr, overlay() !== undefined, state.mask.kind]);
+  return JSON.stringify([s?.id, s?.doc.generation, s?.revision, w?.view, w?.box, w?.dpr, overlay() !== undefined, state.mask.kind, splitActive.value]);
 };
 let lastKey = "";
 /** The message this view put into `state.error` when a picture could not be drawn, so a later good picture takes back exactly that message. */
@@ -74,7 +96,9 @@ async function renderTile(measure: boolean): Promise<TileTiming | null> {
   const request = renderRequest(view, area, dpr);
   const started = performance.now();
   try {
-    const rgba = await api.renderView(source.id, { generation: source.doc.generation, ...request, overlay: overlay() });
+    const asked = { generation: source.doc.generation, ...request, overlay: overlay() };
+    const withBefore = splitActive.value;
+    const [rgba, beforeRgba] = await Promise.all([api.renderView(source.id, asked), withBefore ? api.renderViewBefore(source.id, asked) : undefined]);
     const received = performance.now();
     // Another image has taken over meanwhile.
     if (shown.value?.doc.generation !== source.doc.generation || shown.value?.id !== source.id) return null;
@@ -83,6 +107,14 @@ async function renderTile(measure: boolean): Promise<TileTiming | null> {
       target.height = request.outH;
     }
     target.getContext("2d")?.putImageData(new ImageData(rgba, request.outW, request.outH), 0, 0);
+    const beforeTarget = beforeCanvas.value;
+    if (beforeRgba && beforeTarget) {
+      if (beforeTarget.width !== request.outW || beforeTarget.height !== request.outH) {
+        beforeTarget.width = request.outW;
+        beforeTarget.height = request.outH;
+      }
+      beforeTarget.getContext("2d")?.putImageData(new ImageData(beforeRgba, request.outW, request.outH), 0, 0);
+    }
     tile.value = { view, box: area, dpr };
     const drawn = performance.now();
     viewControl.drawnGeneration = source.doc.generation;
@@ -129,7 +161,7 @@ function offerToBench(): void {
 watch(isActive, (active) => active && offerToBench(), { immediate: true });
 
 watch(
-  () => [shown.value?.id, shown.value?.doc.generation, shown.value?.revision, win.value?.view.scale, win.value?.view.x, win.value?.view.y, win.value?.box.w, win.value?.box.h, win.value?.dpr, state.showMask, state.mask.kind, win.value?.session?.paint.hasMask],
+  () => [shown.value?.id, shown.value?.doc.generation, shown.value?.revision, win.value?.view.scale, win.value?.view.x, win.value?.view.y, win.value?.box.w, win.value?.box.h, win.value?.dpr, state.showMask, state.mask.kind, win.value?.session?.paint.hasMask, splitActive.value],
   () => schedule(),
   { flush: "post" },
 );
@@ -375,7 +407,13 @@ const label = computed(() => (shown.value ? t("%@, %lld by %lld pixels", shown.v
   >
     <div class="picture" role="img" :aria-label="label">
       <canvas ref="canvas" class="tile" :style="tileStyle"></canvas>
+      <!-- The image without the preview, cut at the divider; the preview is the canvas below it. -->
+      <div v-if="splitActive" class="before" :style="beforeStyle">
+        <canvas ref="beforeCanvas" class="tile" :style="tileStyle"></canvas>
+      </div>
     </div>
+
+    <ComparisonDivider v-if="splitActive" :window-id="props.windowId" @line="splitLineX = $event" />
 
     <!-- The keyboard crosshair: a dark line under a light one, so it shows on stars and on sky. The values are in the status bar. -->
     <svg v-if="crosshair && win" class="crosshair" :width="win.box.w" :height="win.box.h" aria-hidden="true">
@@ -444,6 +482,10 @@ const label = computed(() => (shown.value ? t("%@, %lld by %lld pixels", shown.v
   outline-offset: calc(-1 * var(--focus-w));
 }
 .picture {
+  position: absolute;
+  inset: 0;
+}
+.before {
   position: absolute;
   inset: 0;
 }

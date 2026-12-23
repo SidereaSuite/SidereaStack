@@ -411,6 +411,36 @@ fn the_before_after_toggle_changes_the_picture_while_a_preview_is_on() {
 }
 
 #[test]
+fn the_before_picture_of_the_split_view_is_the_image_while_a_preview_is_on_and_leaves_the_toggle_alone()
+ {
+    let workspace = Workspace::new().unwrap();
+    let document = workspace.open(&fits_file("split.fits")).unwrap();
+    let request = RenderRequestDto {
+        generation: document.generation,
+        x0: 0.0,
+        y0: 0.0,
+        scale: 1.0,
+        out_w: 96,
+        out_h: 64,
+        overlay: None,
+    };
+    workspace
+        .start_preview(STRETCH, stretch_values(&workspace, 0.05), StepMask::none())
+        .unwrap();
+    wait_for("the preview", || {
+        workspace.snapshot().preview.status == PreviewStatus::Ready
+    });
+    let after = workspace.render(&request).unwrap();
+    let before = workspace.render_before(&request).unwrap();
+    assert_ne!(before, after);
+    // It is the picture the toggle shows, and the toggle itself is not touched: the next `render` is still the after.
+    assert!(!workspace.snapshot().shows_before);
+    assert_eq!(workspace.render(&request).unwrap(), after);
+    workspace.set_shows_before(true);
+    assert_eq!(workspace.render(&request).unwrap(), before);
+}
+
+#[test]
 fn copied_steps_are_pasted_onto_another_image_all_or_nothing() {
     let workspace = Workspace::new().unwrap();
     workspace.open(&fits_file("source.fits")).unwrap();

@@ -119,6 +119,18 @@ async fn render_view(
     Ok(Response::new(rgba))
 }
 
+/// The same part without the live preview (the left half of the split view), as raw RGBA like `render_view`.
+#[tauri::command]
+async fn render_view_before(
+    id: String,
+    request: RenderRequestDto,
+    state: Shared<'_>,
+) -> CommandResult<Response> {
+    let workspace = state.workspace(parse_id(&id)?)?;
+    let rgba = blocking(move || workspace.render_before(&request)).await?;
+    Ok(Response::new(rgba))
+}
+
 /// The values of the image pixel of a window at an image position, or `null` outside the image.
 #[tauri::command]
 fn pixel_at(id: String, x: f64, y: f64, state: Shared<'_>) -> Option<ReadoutDto> {
@@ -1162,6 +1174,7 @@ pub fn run() {
             open_path,
             open_raw_sensor_path,
             render_view,
+            render_view_before,
             pixel_at,
             readable_extensions,
             raw_sensor_extensions,

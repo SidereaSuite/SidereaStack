@@ -42,6 +42,7 @@ Every opened image (file, edit project, stack result, GraXpert result, companion
 
 - **Layout**: frame, z-order, state (normal / rolled up / maximized), minimized, placement, `tile`, `cascade`, `keep_inside`, `nudge` / `resize_by` (arrow keys, step 10), minimum 200 × 120; the surface reports its size (`set_canvas_size`). `logic/canvas.ts` is pointer arithmetic only; `ImageWindow.vue`: 32 pt title bar, 8 pt resize strips.
 - **Desktops**: up to **9** (`CanvasDesktops::MAXIMUM_COUNT`), a window on exactly one; names ≤ **40** characters, fallback "Desktop N". `DesktopSwitcher.vue` in the status bar, ⌃⌥1–9; Move to Desktop / New Desktop (title-bar and Window menu) keeps size and state. Removing a desktop with images asks (move or discard, `WindowDisposal`).
+- **Before/after divider** (SIDEREA-248): `ComparisonDivider.vue` inside `ImageView.vue` while the live preview of an open module has a picture; the left half is a second tile from `render_view_before` (the image without the preview, clipped at the divider), position, limits, keys and drag come from `split_*` (`comparison_split.rs`), `logic/comparison.ts` only converts the view.
 - **Active window**: tools act on it; `state.doc` / `view` / `session` are getters of the active `WindowState`. Keyboard window commands and Close Image (⌘W) apply only where the image windows show (`MenuContext.showsImage`).
 - **Display per window** (SIDEREA-268): `DisplaySettings` (auto-stretch, linked channels) per `Workspace` ("Auto" pill / ⇧⌘A, Linked Channels; a linked compare group follows); new windows start as the settings say (`Documents::apply_settings`). Export "As displayed", Share JPEG and the Export step bake in `Workspace::display_stretch`.
 - **View**: zoom and pan per window (`logic/viewport.ts`, from Siderea Show; Fit ⌘0, 100 % ⌘1); a restored view waits as `pendingView` until the area has a size; wheel and pinch per platform: `logic/inputGestures.ts`. **Pixel crosshair** (⌥⌘P, ⌥-arrows ±1, ⇧ ±10, Esc): `logic/crosshair.ts`, values from `PixelReadout`, shown in the status bar and a live region.
@@ -98,7 +99,7 @@ The iOS/iPadOS app that **shows** the results the Mac mirrors into iCloud Drive 
 ## Not in the Rust/Tauri app (Swift had it)
 
 - Module Settings window and floating Stretch / Curves windows (the inspector holds `StretchPanel` and `CurveEditor`).
-- Before/after **divider** and zoomed-region preview (`ComparisonSplit`, `ComparisonLayout`, `split_*` commands exist, no window code uses them); full-resolution region preview (`PreviewRequest::with_region` exists, the window never sends a region); channel tiles and star profile (Channel Shift).
+- Zoomed-region preview of the divider (`ZoomComparisonLayout`; the window draws the divider over the shrunk preview only); full-resolution region preview (`PreviewRequest::with_region` exists, the window never sends a region); channel tiles and star profile (Channel Shift).
 - Parking older history steps on disk (`cache/history`); Show Mask for star masks (only the painted layer is tinted).
 - Help window Back / Forward / Find menu items.
 - Security-scoped bookmarks, sandbox, `applicationShouldTerminate` (Dock Quit / logout cannot ask); "Restart Now" (language and text size apply live); a window of its own for the Stack Queue (it is a dialog).
