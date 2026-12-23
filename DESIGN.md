@@ -377,7 +377,7 @@ at 50 % (channel cells), 35 % (star) or 30 % (detail), the plain `layers` fill a
 45 %, the Saturation dots at 100 % (green 30 %), gradients at 75 % (Background) and 80 % (Color Calibration). The gradients (`GRADIENTS`) are linear gradients of the theme colours, seen through the layer's shape (a mask), so they follow the appearance too. The plain parts take the colour the caller
 passes: `icon` at rest, `text` on the open tile. Adding an icon colour layer: add the SVG to `assets/module-icons/` and a line in the table (`moduleIcons.test.ts` checks that every layer has its SVG, that no part file is unused and that only known colours and gradients are named).
 
-**Tokens** (custom properties of `styles/icons.css`, a block per appearance; the Increase Contrast pairs are design values the window does not draw yet; contrast ratios by WCAG relative luminance, contrast = (L1 + 0.05) / (L2 + 0.05),
+**Tokens** (custom properties of `styles/icons.css`, a block per appearance, and the Increase Contrast pairs in a `prefers-contrast: more` block for dark and light; contrast ratios by WCAG relative luminance, contrast = (L1 + 0.05) / (L2 + 0.05),
 on `raised` (the tile fill), `panel`, `bg` and the open tile's fill, `accentSoft` over `panel`):
 
 | Token | Light | Dark | Light, Increase Contrast | Dark, Increase Contrast | Meaning |

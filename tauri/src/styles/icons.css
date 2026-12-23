@@ -1,6 +1,6 @@
 /* The colours of the coloured module icons (SIDEREA-226): one token per meaning (`DESIGN.md`, "Module icon colors"), resolved per
-   appearance. Red Light paints every layer in the one icon colour. The values are those of `Theme.Colors.icon*` of the Swift app (without
-   its Increase Contrast variants). */
+   appearance. Red Light paints every layer in the one icon colour. The values are those of `Theme.Colors.icon*` of the Swift app; with the
+   system's Increase Contrast (`prefers-contrast: more`) the high-contrast pairs of the token table take over. */
 :root,
 [data-theme="dark"] {
   --icon-red: #ff6b6b;
@@ -33,4 +33,26 @@
   --icon-intensity: var(--icon);
   --icon-detail: var(--icon);
   --icon-orange: var(--icon);
+}
+@media (prefers-contrast: more) {
+  [data-theme="dark"] {
+    --icon-red: #ffabab;
+    --icon-green: #7bd3a8;
+    --icon-blue: #9dc3ff;
+    --icon-star: #f4ca69;
+    --icon-geometry: #67d1d5;
+    --icon-intensity: #f3b573;
+    --icon-detail: #cfb5ff;
+    --icon-orange: #f5b380;
+  }
+  [data-theme="light"] {
+    --icon-red: #a52929;
+    --icon-green: #15653c;
+    --icon-blue: #2455ac;
+    --icon-star: #775109;
+    --icon-geometry: #0c6266;
+    --icon-intensity: #844a0a;
+    --icon-detail: #6740b6;
+    --icon-orange: #864913;
+  }
 }
