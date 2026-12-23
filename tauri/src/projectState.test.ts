@@ -67,13 +67,20 @@ async function answer(discard: boolean, asked: Promise<unknown>): Promise<void> 
 }
 
 describe("Save Snapshot", () => {
-  it("writes the copy without a dialog when Rust names a folder for it", async () => {
+  it("writes the copy without a dialog when Rust names a folder for it, and opens it as a new image window", async () => {
+    const copy = { ...document, generation: 2, name: "m31_v01.fits", path: "/sky/m31_v01.fits" };
+    const copyCanvas = { ...canvas, desktops: [{ windows: [{ id: "w1", isMinimized: false, state: "normal" }, { id: "w2", isMinimized: false, state: "normal" }], activeId: "w2" }] };
     api.snapshotPlan.mockResolvedValue({ silentDirectory: "/sky", directory: "/sky", name: "m31_v01", fileExtension: "fits" });
-    api.snapshotSave.mockResolvedValue({ path: "/sky/m31_v01.fits", opened: null });
+    api.snapshotSave.mockResolvedValue({ path: "/sky/m31_v01.fits", opened: { id: "w2", document: copy, canvas: copyCanvas } });
+    api.sessionState.mockResolvedValue(null);
+    vi.stubGlobal("window", { devicePixelRatio: 1 });
     await saveSnapshot(false);
-    expect(api.snapshotSave).toHaveBeenCalledWith("w1", "/sky", "m31_v01", false);
+    vi.unstubAllGlobals();
+    expect(api.snapshotSave).toHaveBeenCalledWith("w1", "/sky", "m31_v01", true);
     expect(state.snapshotDialog).toBeNull();
     expect(state.notice).toBe("Saved snapshot m31_v01.fits");
+    expect(state.windows.w2?.doc.path).toBe("/sky/m31_v01.fits");
+    expect(state.activeId).toBe("w2");
   });
 
   it("asks when Rust has no folder for it, and when the person chose Save Snapshot As", async () => {

@@ -276,15 +276,17 @@ export async function saveEditProjectDialog(): Promise<void> {
 
 // MARK: Snapshots
 
-/** Save Snapshot (`ask` false) writes the copy next to the file without a dialog when Rust says where it may go; Save Snapshot As… always asks. */
+/** Save Snapshot (`ask` false) writes the copy next to the file without a dialog when Rust says where it may go, and opens it as a new image
+ *  window; Save Snapshot As… always asks. */
 export async function saveSnapshot(ask: boolean): Promise<void> {
   const id = state.activeId;
   if (!id || !state.doc) return;
   try {
     const plan = await api.snapshotPlan(id);
     if (!ask && plan.silentDirectory !== null) {
-      const saved = await api.snapshotSave(id, plan.silentDirectory, plan.name, false);
+      const saved = await api.snapshotSave(id, plan.silentDirectory, plan.name, true);
       state.notice = TEXTS.snapshot.saved(baseName(saved.path));
+      if (saved.opened) await adoptOpened(saved.opened);
       return;
     }
     state.snapshotDialog = { id, plan, directory: plan.directory, name: plan.name, openAfter: false, exists: false };
