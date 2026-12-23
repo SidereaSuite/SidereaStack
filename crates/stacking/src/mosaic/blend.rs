@@ -176,7 +176,7 @@ impl MosaicBlend {
                 .iter()
                 .map(|plane| (plane.offset + plane.slope_v * v) as f32)
                 .collect();
-            for x in 0..box_width {
+            for (x, &column) in columns.iter().enumerate().take(box_width) {
                 let index = job.tile_row * box_width + x;
                 let w = weights[index];
                 if w <= 0.0 || w.is_nan() {
@@ -190,7 +190,7 @@ impl MosaicBlend {
                 for channel in 0..channels {
                     let value = scale * source[channel * band_plane + index]
                         + row_offsets[channel]
-                        + slope_u[channel] * columns[x];
+                        + slope_u[channel] * column;
                     let target = &mut job.channels[channel][box_x + x];
                     *target = if before == 0.0 {
                         value

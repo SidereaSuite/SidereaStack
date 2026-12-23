@@ -213,8 +213,8 @@ fn fit(
             for column in 0..size {
                 matrix[row * size + column] += basis[row] * basis[column];
             }
-            for channel in 0..channels {
-                right[channel][row] += basis[row] * f64::from(boxes.values[channel][box_index]);
+            for (sums, values) in right.iter_mut().zip(&boxes.values) {
+                sums[row] += basis[row] * f64::from(values[box_index]);
             }
         }
     }
