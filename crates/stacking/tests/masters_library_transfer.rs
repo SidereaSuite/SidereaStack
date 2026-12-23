@@ -59,6 +59,7 @@ fn foreign_dark(folder: &Path, name: &str) {
 }
 
 /// POSIX permissions do not stop root, so the permission tests cannot fail there: they return early.
+#[cfg(unix)]
 fn is_root(probe: &Path) -> bool {
     let file = probe.join("root-probe");
     let writable = std::fs::write(&file, b"x").is_ok();

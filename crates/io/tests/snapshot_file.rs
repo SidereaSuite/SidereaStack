@@ -4,7 +4,8 @@ mod common;
 
 use std::path::Path;
 
-use common::*;
+#[cfg(unix)]
+use common::TempDir;
 use stack_io::snapshot_file::{base_name, file_extension, file_name, next_name, silent_directory};
 
 fn p(path: &str) -> Option<&Path> {
