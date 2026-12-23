@@ -101,8 +101,8 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: true,
   appearance: 'force-dark',
-  // README.md documents how to write the docs; it is not a page.
-  srcExclude: ['README.md'],
+  // README.md documents how to write the docs and release.md how to cut a release of the app (SIDEREA-262); neither is a page.
+  srcExclude: ['README.md', 'release.md'],
   // The website lives at docs.siderea.de; the hostname makes the generated sitemap.xml absolute.
   sitemap: { hostname: 'https://docs.siderea.de' },
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }]],
