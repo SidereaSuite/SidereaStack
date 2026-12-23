@@ -9,11 +9,13 @@ const TEXT_KEYS = new Set(["edit.undo", "edit.redo"]);
 
 /**
  * The command a key press runs, or `null`. While a text field has the focus Undo and Redo are the field's, and on Windows and Linux so are
- * the shortcuts with Ctrl and Alt together, which a German keyboard types as AltGr + letter.
+ * the shortcuts with Ctrl and Alt together, which a German keyboard types as AltGr + letter. A command that is only taken while it is enabled
+ * (`whileEnabled`: the Option arrows of the loupe) leaves its key to the text field, and to the crosshair of the image when `enabled` says no.
  */
-export function commandForKey(event: KeyLike, platform: Platform, typing: boolean): string | null {
+export function commandForKey(event: KeyLike, platform: Platform, typing: boolean, enabled: (id: string) => boolean = () => true): string | null {
   for (const command of COMMANDS) {
     if (typing && TEXT_KEYS.has(command.id)) continue;
+    if (command.whileEnabled && (typing || !enabled(command.id))) continue;
     for (const binding of bindingsOf(command, platform)) {
       if (typing && platform !== "mac" && binding.alt && (binding.primary || binding.control)) continue;
       if (matches(event, binding, platform)) return command.id;

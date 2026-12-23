@@ -76,7 +76,7 @@ onBeforeUnmount(() => {
       <div class="main">
         <Surface class="area" />
         <MinimizedBar />
-        <HistoryStrip />
+        <HistoryStrip v-if="state.historyShown" />
       </div>
     </div>
     <StatusBar :start="startVisible()" />

@@ -19,6 +19,11 @@ export interface Command {
   other?: Shortcut;
   /** More bindings that run the command without being shown in the menu. */
   aliases?: readonly Shortcut[];
+  /**
+   * The key is the command's only while the command is enabled: Option and the arrows also move the pixel crosshair and walk through the
+   * words of a text field, so with nothing for the command to do the key goes on to them (the Mac's menu does the same with a disabled item).
+   */
+  whileEnabled?: boolean;
   /** The feature does not exist in this app yet: the item stays in the menu, disabled, and this is the ticket that brings it. */
   planned?: string;
 }
@@ -97,6 +102,8 @@ export const COMMANDS: readonly Command[] = [
 
   // View
   ...STEP_COMMANDS,
+  // The history strip below the image (Swift: View → History); the toolbar button does the same.
+  { id: "view.history", title: msg("History"), shortcut: { key: "h", ...SHIFT_CMD } },
   { id: "view.zoomIn", title: msg("Zoom In"), shortcut: { key: "+", primary: true }, aliases: [{ key: "=", primary: true }] },
   { id: "view.zoomOut", title: msg("Zoom Out"), shortcut: { key: "-", primary: true } },
   { id: "view.fit", title: msg("Fit in Window"), shortcut: { key: "0", primary: true } },
@@ -106,6 +113,12 @@ export const COMMANDS: readonly Command[] = [
   { id: "view.showMask", title: msg("Show Mask"), shortcut: { key: "k", ...OPTION_CMD } },
   { id: "view.paintMask", title: msg("Paint Mask"), shortcut: { key: "b", ...OPTION_CMD } },
   { id: "view.eraser", title: msg("Eraser"), shortcut: { key: "e", ...OPTION_CMD } },
+  // The loupe of the Analyze step: it opens in the middle of the frame, and Option and the arrows move it (Swift: View → Loupe at Center, Move Loupe).
+  { id: "view.loupeCenter", title: msg("Loupe at Center"), shortcut: { key: "l", ...OPTION_CMD } },
+  { id: "view.loupe.left", title: msg("Left"), shortcut: arrow("ArrowLeft", { alt: true }), whileEnabled: true },
+  { id: "view.loupe.right", title: msg("Right"), shortcut: arrow("ArrowRight", { alt: true }), whileEnabled: true },
+  { id: "view.loupe.up", title: msg("Up"), shortcut: arrow("ArrowUp", { alt: true }), whileEnabled: true },
+  { id: "view.loupe.down", title: msg("Down"), shortcut: arrow("ArrowDown", { alt: true }), whileEnabled: true },
   // What the active image window shows of its data, never the data itself (SIDEREA-268); the "Auto" pill of the window and the Linked
   // Channels switch of the toolbar do the same.
   { id: "view.autoStretch", title: msg("Auto-Stretch"), shortcut: { key: "a", ...SHIFT_CMD } },
@@ -126,6 +139,8 @@ export const COMMANDS: readonly Command[] = [
   { id: "window.stackQueue", title: msg("Stack Queue") },
   { id: "window.tile", title: msg("Tile Windows") },
   { id: "window.cascade", title: msg("Cascade Windows") },
+  // Every image window of the desktop follows the zoom and the part of the image of the active one (SIDEREA-275).
+  { id: "window.syncViews", title: msg("Sync Views") },
   { id: "window.compare", title: msg("Compare Windows") },
   { id: "window.link", title: msg("Link Compared Windows") },
   { id: "window.blink", title: msg("Blink Compared Images") },

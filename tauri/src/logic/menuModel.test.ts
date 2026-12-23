@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { COMMANDS } from "./commands";
-import { NO_CONTEXT, buildMenuBar, commandIdsOf, type Menu, type MenuContext, type MenuNode } from "./menuModel";
+import { NO_CONTEXT, buildMenuBar, commandIdsOf, isCommandEnabled, type Menu, type MenuContext, type MenuNode } from "./menuModel";
 
 const WORKING: MenuContext = {
   hasImage: true, hasProject: true, recents: [{ title: "~/M31", available: true }, { title: "Andromeda — /Volumes/Sky/M31", available: false }],
-  hasLights: true, stackRunning: false, viewerAvailable: true, waitingForGraxpert: false, step: "stretch", canApply: true, canCopySteps: true, canPasteSteps: true, canPaint: true, paintMode: true, erasing: false, showMask: true, showsImage: true, crosshair: false,
+  hasLights: true, stackRunning: false, historyShown: true, syncViews: false, loupe: { available: true, open: true }, viewerAvailable: true, waitingForGraxpert: false, step: "stretch", canApply: true, canCopySteps: true, canPasteSteps: true, canPaint: true, paintMode: true, erasing: false, showMask: true, showsImage: true, crosshair: false,
   windows: [
     { id: "a", title: "m31.fits", active: true, minimized: false },
     { id: "b", title: "m42.fits", active: false, minimized: false },
@@ -353,5 +353,61 @@ describe("the project commands of the File menu (SIDEREA-274)", () => {
   it("names the file manager of the system in Show Logs", () => {
     const title = (platform: "mac" | "windows" | "linux"): string => find(buildMenuBar(WORKING, platform), "file.showLogs").title;
     expect([title("mac"), title("windows"), title("linux")]).toEqual(["Show Logs in Finder", "Show Logs in Explorer", "Show Logs in Files"]);
+  });
+});
+
+describe("the History, Loupe and Sync Views items (SIDEREA-275)", () => {
+  const menu = (context: MenuContext, title: string, platform: "mac" | "windows" = "mac"): Menu => buildMenuBar(context, platform).find((entry) => entry.title === title)!;
+  const enabled = (context: MenuContext, id: string): boolean => find(buildMenuBar(context, "mac"), id).enabled;
+  const submenu = (context: MenuContext, title: string): Extract<MenuNode, { kind: "submenu" }> | undefined =>
+    menu(context, "View").items.find((node): node is Extract<MenuNode, { kind: "submenu" }> => node.kind === "submenu" && node.title === title);
+
+  it("puts History in the View menu right after the workflow steps, checked while the strip is shown", () => {
+    const ids = commandIdsOf([menu(WORKING, "View")]);
+    expect(ids.indexOf("view.history")).toBe(ids.indexOf("step.export") + 1);
+    expect(find(buildMenuBar(WORKING, "mac"), "view.history")).toMatchObject({ title: "History", checked: true, shortcut: "⇧⌘H", accelerator: "CmdOrCtrl+Shift+H" });
+    expect(find(buildMenuBar(WORKING, "windows"), "view.history").shortcut).toBe("Ctrl+Shift+H");
+    expect(find(buildMenuBar({ ...WORKING, historyShown: false }, "mac"), "view.history").checked).toBe(false);
+    expect(enabled(NO_CONTEXT, "view.history")).toBe(true);
+  });
+  it("puts Loupe at Center and Move Loupe behind the mask items, before the display items, usable where a frame can be magnified", () => {
+    const ids = commandIdsOf([menu(WORKING, "View")]);
+    expect(ids.indexOf("view.loupeCenter")).toBeGreaterThan(ids.indexOf("view.eraser"));
+    expect(ids.indexOf("view.loupe.left")).toBeGreaterThan(ids.indexOf("view.loupeCenter"));
+    expect(ids.indexOf("view.autoStretch")).toBeGreaterThan(ids.indexOf("view.loupe.down"));
+    expect(find(buildMenuBar(WORKING, "mac"), "view.loupeCenter").shortcut).toBe("⌥⌘L");
+    expect(find(buildMenuBar(WORKING, "windows"), "view.loupeCenter").shortcut).toBe("Ctrl+Alt+L");
+    expect(enabled(WORKING, "view.loupeCenter")).toBe(true);
+    expect(enabled({ ...WORKING, loupe: { available: false, open: false } }, "view.loupeCenter")).toBe(false);
+    expect(enabled(NO_CONTEXT, "view.loupeCenter")).toBe(false);
+  });
+  it("moves the loupe with the Option arrows (Alt on Windows and Linux), only while a loupe is open", () => {
+    const keys = (platform: "mac" | "windows"): (string | undefined)[] => ["left", "right", "up", "down"].map((side) => find(buildMenuBar(WORKING, platform), `view.loupe.${side}`).shortcut);
+    expect(keys("mac")).toEqual(["⌥←", "⌥→", "⌥↑", "⌥↓"]);
+    expect(keys("windows")).toEqual(["Alt+Left", "Alt+Right", "Alt+Up", "Alt+Down"]);
+    expect(submenu(WORKING, "Move Loupe")?.items.map((node) => (node.kind === "command" ? node.title : ""))).toEqual(["Left", "Right", "Up", "Down"]);
+    const unopened = { ...WORKING, loupe: { available: true, open: false } };
+    expect(submenu(WORKING, "Move Loupe")?.enabled).toBe(true);
+    expect(submenu(unopened, "Move Loupe")?.enabled).toBe(false);
+    for (const side of ["left", "right", "up", "down"]) {
+      expect(enabled(WORKING, `view.loupe.${side}`), side).toBe(true);
+      expect(enabled(unopened, `view.loupe.${side}`), side).toBe(false);
+    }
+  });
+  it("puts Sync Views in the Window menu after Cascade Windows: a toggle that needs two windows", () => {
+    const ids = commandIdsOf([menu(WORKING, "Window")]);
+    expect(ids.indexOf("window.syncViews")).toBe(ids.indexOf("window.cascade") + 1);
+    const on = find(buildMenuBar({ ...WORKING, syncViews: true }, "mac"), "window.syncViews");
+    expect(on).toMatchObject({ title: "Sync Views", checked: true, enabled: true });
+    expect(on.accelerator).toBeUndefined();
+    expect(find(buildMenuBar(WORKING, "mac"), "window.syncViews").checked).toBe(false);
+    expect(enabled({ ...WORKING, windows: WORKING.windows.slice(0, 1) }, "window.syncViews")).toBe(false);
+    expect(enabled(NO_CONTEXT, "window.syncViews")).toBe(false);
+  });
+  it("tells a key whether its command is enabled", () => {
+    expect(isCommandEnabled("view.loupe.left", WORKING)).toBe(true);
+    expect(isCommandEnabled("view.loupe.left", { ...WORKING, loupe: { available: true, open: false } })).toBe(false);
+    expect(isCommandEnabled("file.openImage", NO_CONTEXT)).toBe(true);
+    expect(isCommandEnabled("no.such.command", NO_CONTEXT)).toBe(false);
   });
 });

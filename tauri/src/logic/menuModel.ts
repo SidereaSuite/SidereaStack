@@ -6,6 +6,7 @@ import { APP_NAME, t } from "../i18n";
 import { commandById, shortcutOf, stepCommandId, type Command } from "./commands";
 import type { Platform } from "./platform";
 import { accelerator, display } from "./shortcuts";
+import { canSyncViews } from "./syncViews";
 import type { UndoItem } from "./undoTarget";
 import { WORKFLOW_STEPS, type WorkflowStepId } from "./workflow";
 
@@ -65,6 +66,12 @@ export interface MenuContext {
   /** What Undo and Redo act on now, with their titles (`logic/undoTarget.ts`). */
   undo: UndoItem;
   redo: UndoItem;
+  /** The history strip below the image is shown (View → History). */
+  historyShown: boolean;
+  /** Sync Views is on: the windows of the desktop follow the active one. */
+  syncViews: boolean;
+  /** The loupe of the Analyze step: a frame is shown to magnify (`available`), and the loupe is on it (`open`). */
+  loupe: { available: boolean; open: boolean };
   /** The Analyze step shows frames (`available`), whether its playback runs, and whether the shown frame is left out of the stack. */
   frame: { available: boolean; playing: boolean; excluded: boolean };
   /** How the active image window displays its image (SIDEREA-268): the stretch is on, the channels are linked, the image has color channels. */
@@ -72,7 +79,7 @@ export interface MenuContext {
 }
 
 export const NO_CONTEXT: MenuContext = {
-  hasImage: false, hasProject: false, hasLights: false, stackRunning: false, recents: [], viewerAvailable: false, waitingForGraxpert: false, step: "linear", canApply: false, canCopySteps: false, canPasteSteps: false, canPaint: false, paintMode: false, erasing: false,
+  hasImage: false, hasProject: false, hasLights: false, stackRunning: false, historyShown: true, syncViews: false, loupe: { available: false, open: false }, recents: [], viewerAvailable: false, waitingForGraxpert: false, step: "linear", canApply: false, canCopySteps: false, canPasteSteps: false, canPaint: false, paintMode: false, erasing: false,
   showMask: true, showsImage: true, crosshair: false, windows: [], canArrange: false, desktops: { labels: ["Desktop 1"], activeIndex: 0, canAdd: true }, compared: false, linked: false, blinking: false,
   frame: { available: false, playing: false, excluded: false },
   display: { autoStretch: false, linkedChannels: true, colorImage: false },
@@ -113,6 +120,9 @@ function enabledFor(command: Command, context: MenuContext): boolean {
     case "view.eraser": return context.paintMode;
     case "image.applyModule": return context.canApply;
     case "window.tile": case "window.cascade": return visible.length > 0;
+    case "window.syncViews": return canSyncViews(visible.length);
+    case "view.loupeCenter": return context.loupe.available;
+    case "view.loupe.left": case "view.loupe.right": case "view.loupe.up": case "view.loupe.down": return context.loupe.available && context.loupe.open;
     case "window.compare": return context.compared || visible.length >= 2;
     case "window.link": return context.compared;
     case "window.blink": return context.compared;
@@ -129,6 +139,8 @@ function checkedFor(command: Command, context: MenuContext): boolean | undefined
   if (command.id.startsWith("step.")) return command.id === stepCommandId(context.step);
   switch (command.id) {
     case "view.pixelCrosshair": return context.crosshair;
+    case "view.history": return context.historyShown;
+    case "window.syncViews": return context.syncViews;
     case "view.showMask": return context.showMask;
     case "view.paintMask": return context.paintMode;
     case "view.eraser": return context.erasing;
@@ -136,6 +148,12 @@ function checkedFor(command: Command, context: MenuContext): boolean | undefined
     case "view.linkedChannels": return context.display.linkedChannels;
     default: return undefined;
   }
+}
+
+/** Whether a command can run now in this window; false for an id that is not a command. The key handler asks it for the keys that are only the command's while it can run. */
+export function isCommandEnabled(id: string, context: MenuContext): boolean {
+  const command = commandById(id);
+  return command !== undefined && enabledFor(command, context);
 }
 
 /** The file manager of the system, by name, for Show Logs. */
@@ -189,7 +207,7 @@ function windowMenu(context: MenuContext, platform: Platform): MenuNode[] {
   return [
     ...(platform === "mac" ? [predefined("minimize"), predefined("zoom"), separator] : []),
     it("window.stackQueue"), separator,
-    it("window.tile"), it("window.cascade"),
+    it("window.tile"), it("window.cascade"), it("window.syncViews"),
     separator,
     it("window.compare"), it("window.link"), it("window.blink"),
     separator,
@@ -248,9 +266,12 @@ export function buildMenuBar(context: MenuContext, platform: Platform): Menu[] {
   const view: Menu = {
     title: t("View"),
     items: [
-      ...WORKFLOW_STEPS.map((step) => it(stepCommandId(step.id))), separator,
+      ...WORKFLOW_STEPS.map((step) => it(stepCommandId(step.id))), it("view.history"), separator,
       it("view.zoomIn"), it("view.zoomOut"), it("view.fit"), it("view.actualSize"), separator,
       it("view.pixelCrosshair"), it("view.showMask"), it("view.paintMask"), it("view.eraser"), separator,
+      it("view.loupeCenter"),
+      { kind: "submenu", title: t("Move Loupe"), enabled: context.loupe.available && context.loupe.open, items: ["left", "right", "up", "down"].map((side) => it(`view.loupe.${side}`)) },
+      separator,
       it("view.autoStretch"), it("view.linkedChannels"),
       ...(mac ? [separator, predefined("fullscreen")] : []),
     ],

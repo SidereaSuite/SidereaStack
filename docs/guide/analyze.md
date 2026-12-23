@@ -135,7 +135,7 @@ full-resolution frame, not from the preview, with every pixel as a square. Choos
 somewhere else, click the close button or press <kbd>Esc</kbd>. When you select another frame, the loupe stays at the same spot of the image, so you can compare frames there. The
 panel moves to another corner (bottom ones first) when the marked spot would be under it. The select in the panel's header chooses how the crop is drawn. **Stars** (the default) is made to judge star shapes: hot pixels are corrected like in the analysis, the picture is brightness only, and the stretch is made for the spot, with the sky dark and the brightest star's core white, so noise and color speckles do not distract. **Preview** shows the colors with the stretch of the preview.
 
-Without a pointer: while the loupe is open and the preview has the keyboard focus (<kbd>Tab</kbd> until it has the ring), the arrow keys move it by a quarter of the region it shows; the step is smaller at 8× than at 2×.
+Without a pointer: **View → Loupe at Center** (<kbd>⌥</kbd><kbd>⌘</kbd><kbd>L</kbd> / <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>L</kbd>) opens the loupe in the middle of the frame, and while it is open <kbd>⌥</kbd> / <kbd>Alt</kbd> with an arrow key (**View → Move Loupe**) moves it by a quarter of the region it shows; the step is smaller at 8× than at 2×. The keys work wherever the focus is, except in a text field.
 
 In the [Frames step](./window#the-frames-step), **Review Selected Frames** in the context menu opens this step with only the selected lights in the table.
 

@@ -75,6 +75,7 @@ In a text field the keys undo the typing first. In the Frames step they act on t
 | Command | macOS | Windows and Linux |
 |---------|-------|-------------------|
 | Workflow step 1 to 7 (**Frames**, **Analyze**, **Stack**, **Linear**, **Stretch**, **Finish**, **Export**) | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>1</kbd> to <kbd>⌥</kbd><kbd>⌘</kbd><kbd>7</kbd> | <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>1</kbd> to <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>7</kbd> |
+| **History** (shows or hides the history strip below the image) | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>H</kbd> | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>H</kbd> |
 | **Zoom In** | <kbd>⌘</kbd><kbd>+</kbd> and <kbd>⌘</kbd><kbd>=</kbd> | <kbd>Ctrl</kbd><kbd>+</kbd> and <kbd>Ctrl</kbd><kbd>=</kbd> |
 | **Zoom Out** | <kbd>⌘</kbd><kbd>−</kbd> | <kbd>Ctrl</kbd><kbd>−</kbd> |
 | **Fit in Window** | <kbd>⌘</kbd><kbd>0</kbd> | <kbd>Ctrl</kbd><kbd>0</kbd> |
@@ -82,6 +83,8 @@ In a text field the keys undo the typing first. In the Frames step they act on t
 | **Show Mask** (the mask of the open step as a tint on the image, see [Masks](/guide/masks#showing-the-mask)) | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>K</kbd> | <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>K</kbd> |
 | **Paint Mask** (paint the mask on the image, see [Masks](/guide/masks#painted-mask)) | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>B</kbd> | <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>B</kbd> |
 | **Eraser** (the brush turns into the eraser while painting the mask) | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>E</kbd> | <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>E</kbd> |
+| **Loupe at Center** (Analyze step: opens the [loupe](/guide/analyze#the-preview) in the middle of the frame) | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>L</kbd> | <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>L</kbd> |
+| **Move Loupe** ▸ **Left**, **Right**, **Up**, **Down** (only while a loupe is open) | <kbd>⌥</kbd> and an arrow key | <kbd>Alt</kbd> and an arrow key |
 
 On the Mac the menu also has the full screen command of the system.
 
@@ -99,6 +102,7 @@ On the Mac the menu also has the full screen command of the system.
 |---------|-------|-------------------|
 | **Stack Queue** (opens the dialog of the [stack queue](/guide/stacking#stack-queue)) | – | – |
 | **Tile Windows**, **Cascade Windows** | – | – |
+| **Sync Views** (every window of the desktop follows the zoom and position of the active one; needs two windows) | – | – |
 | **Compare Windows**, **Link Compared Windows**, **Blink Compared Images** (see [Comparing the variants of a stack](/guide/window#comparing-the-variants-of-a-stack)) | – | – |
 | **Next Image Window** / **Previous Image Window** | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>→</kbd> / <kbd>⌥</kbd><kbd>⌘</kbd><kbd>←</kbd>, also <kbd>⌘</kbd><kbd>`</kbd> / <kbd>⇧</kbd><kbd>⌘</kbd><kbd>`</kbd> | <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>→</kbd> / <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>←</kbd>, also <kbd>Ctrl</kbd><kbd>`</kbd> / <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>`</kbd> |
 | **Minimize Image** | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>M</kbd> | <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>M</kbd> |
@@ -147,7 +151,7 @@ a key from a text field or a menu.
 | A menu of the Frames and Analyze steps (the menu of the frames, of a session, of a preset) | <kbd>↑</kbd> / <kbd>↓</kbd> move, <kbd>Return</kbd> / <kbd>Enter</kbd> or <kbd>Space</kbd> choose, <kbd>Esc</kbd> closes |
 | [Night chart](/guide/analyze#the-night-chart) of the Analyze step | <kbd>←</kbd> / <kbd>→</kbd> move to the previous or next frame in the order they were taken, <kbd>Return</kbd> / <kbd>Enter</kbd> or <kbd>Space</kbd> select it (<kbd>Shift</kbd> adds it to the selection or takes it out), <kbd>Esc</kbd> leaves the chart's cursor |
 | Limit line of the night chart (the handle at its left edge) | <kbd>↑</kbd> / <kbd>↓</kbd> move the line, <kbd>Delete</kbd>, <kbd>Backspace</kbd> or <kbd>Esc</kbd> remove it |
-| Preview of the Frames and Analyze steps with the loupe open | Arrow keys move the loupe (by a quarter of the area it shows), <kbd>Esc</kbd> closes it |
+| Preview of the Frames and Analyze steps with the loupe open | Arrow keys move the loupe in the Frames step (by a quarter of the area it shows); in the Analyze step <kbd>⌥</kbd> / <kbd>Alt</kbd> and an arrow key do (the **Move Loupe** commands). <kbd>Esc</kbd> closes it |
 | Picture of the [Export step](/guide/window#the-overlay) with an overlay | <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> move the selected overlay block by 0.1 % of the picture's height (<kbd>Shift</kbd> by 1 %), <kbd>Tab</kbd> / <kbd>Shift</kbd><kbd>Tab</kbd> select the next or previous block |
 | Title bar of an image window | Arrow keys move the window by 10 points (<kbd>⌥</kbd> / <kbd>Alt</kbd> by 1 point), <kbd>Shift</kbd> with an arrow key resizes it |
 | Image while painting the mask | Hold <kbd>Space</kbd> and drag to pan; the mouse paints otherwise (painting needs the pointer) |

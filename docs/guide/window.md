@@ -193,6 +193,7 @@ In the menu **Window**:
 | **Stack Queue** | Opens the window of the [stack queue](/guide/stacking#stack-queue). |
 | **Tile Windows** | Arranges all visible windows of the shown desktop side by side in equal cells. The toolbar button does the same. |
 | **Cascade Windows** | Staggers the windows, each a little right of and below the one behind it. The toolbar button does the same. |
+| **Sync Views** | A switch (checked while on, off at the start; it needs two windows). While it is on, every window of the shown desktop shows the zoom and the part of the image of the active one: zooming or panning the active window moves the others, and a window you bring to the front gives the others its view. Windows on other desktops keep theirs. |
 | **Compare Windows**, **Link Compared Windows**, **Blink Compared Images** | See [Comparing windows](#comparing-windows). |
 | **Next Image Window**, **Previous Image Window** | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>→</kbd> / <kbd>⌥</kbd><kbd>⌘</kbd><kbd>←</kbd> on the Mac, <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>→</kbd> / <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>←</kbd> on Windows and Linux (also <kbd>⌘</kbd><kbd>`</kbd> / <kbd>Ctrl</kbd><kbd>`</kbd> and, with <kbd>Shift</kbd>, backwards): make the next or previous visible window the active one. Repeating it visits every visible window. Below the commands the menu lists the images of the shown desktop by name; choosing one makes it active and brings it back from the minimized bar. |
 | **Minimize Image** | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>M</kbd> / <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>M</kbd>: shrinks the active window to the minimized bar, like the **Minimize** button. |
@@ -657,6 +658,8 @@ Each applied module adds a step to the history. **Undo** (<kbd>⌘</kbd><kbd>Z</
 **Redo** (<kbd>⇧</kbd><kbd>⌘</kbd><kbd>Z</kbd> / <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Z</kbd>) puts back the step you removed last; applying a new module ends what
 could be redone. In a text field the same keys undo and redo the typing instead. The original file on disk
 is never changed.
+
+**View → History** (<kbd>⇧</kbd><kbd>⌘</kbd><kbd>H</kbd> / <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>H</kbd>) shows or hides the history strip below the image; Siderea Stack remembers the choice. Undo and Redo keep working with the strip hidden.
 
 ### Copy steps to another image
 

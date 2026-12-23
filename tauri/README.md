@@ -246,7 +246,7 @@ decisions are the crates' (`stack-stacking`: `FrameAnalyzer`, `FrameTable`, `Nig
   is SVG drawn here (no chart library) with a text summary and a spoken name for each point; every action has a keyboard way.
   **Transport** (SIDEREA-270, `AnalyzeTransport.vue`, `analyze/logic/transport.ts`): Previous, Play/Pause, Next, a speed of 1 to 8 frames per second
   and Skip excluded, as in Swift; playback wraps at the end and ends when no other frame is left to show. ← → Space X (no modifier) act while the
-  table or the image has the focus (the image's loupe moves with ⌥ and the arrows, as in Swift); the Frame menu (⌘[ ⌘] ⇧⌘P ⌘E) works anywhere in the
+  table or the image has the focus (the loupe moves with ⌥ and the arrows, which since SIDEREA-275 are the commands View → Move Loupe: `whileEnabled` commands, taken only while a loupe is open, so the pixel crosshair of an image and the words of a text field keep the key otherwise; View → Loupe at Center ⌥⌘L opens it; the spot is `analyze.loupe`); the Frame menu (⌘[ ⌘] ⇧⌘P ⌘E) works anywhere in the
   step. The preview keeps the pictures around the shown frame ready (`AnalyzePreview.vue`: 2 ahead while stepping, 6 while playing).
 - **Export rules:** a file is never replaced without the question (Cancel / Replace / Keep Both); the question takes the focus on Keep
   Both, so Return keeps both. The overlay is burned into the exported picture only, never into the project's FITS result.

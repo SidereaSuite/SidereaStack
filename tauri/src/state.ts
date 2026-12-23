@@ -14,7 +14,8 @@ import { actualSize, clampPan, fitView, zoomAt, type Size, type View } from "./l
 import { movedCrosshair, viewKeepingVisible, visibleCenterPixel, type Pixel } from "./logic/crosshair";
 import { EMPTY_CANVAS, activeLayout, viewFromState, viewStateOf, type CanvasDto, type ViewState } from "./logic/canvas";
 import type { Appearance } from "./logic/theme";
-import { preselected, toggled, type CopyableStep, type SessionSnapshot } from "./logic/history";
+import { historyShownFrom, preselected, toggled, type CopyableStep, type SessionSnapshot } from "./logic/history";
+import { canSyncViews, syncFollowers } from "./logic/syncViews";
 import { defaultValues, type ModuleInfo, type ParameterValue, type ParameterValues } from "./logic/parameters";
 import { CROP_MODULE_ID } from "./logic/crop";
 import { openChoices, otherImages, referenceTo, withDefaultImages, type ImageChoices, type ImageWindow } from "./logic/imageParameters";
@@ -48,6 +49,15 @@ export interface WindowState {
   pendingView: ViewState | null;
 }
 
+const HISTORY_KEY = "historyShown";
+/** What was stored for the history strip; storage that cannot be read is the same as nothing stored. */
+function storedHistory(): string | null {
+  try {
+    return localStorage.getItem(HISTORY_KEY);
+  } catch {
+    return null;
+  }
+}
 const NO_VIEW: View = { scale: 1, x: 0, y: 0 };
 const NO_BOX: Size = { w: 0, h: 0 };
 
@@ -121,6 +131,10 @@ export const state = reactive({
   notice: null as string | null,
   /** The open workflow step: it decides what the tool panel shows. */
   step: "linear" as WorkflowStepId,
+  /** The history strip below the image is shown (View → History); kept between runs. */
+  historyShown: historyShownFrom(storedHistory()),
+  /** Sync Views: every window of the desktop shows the zoom and part of the image of the active one. */
+  syncViews: false,
   /** The Text Size setting in percent. */
   textSize: DEFAULT_TEXT_SIZE,
   /** The mask of the open module (`StepMask`), and the brush of the painted mask. */
@@ -390,6 +404,7 @@ function activeChanged(): void {
   state.exportedKey = null;
   if (state.blink && state.activeId !== state.blinkLead) stopBlink();
   void refreshHistogram();
+  syncOthers();
 }
 
 async function arrange(call: () => Promise<CanvasDto>): Promise<void> {
@@ -620,6 +635,7 @@ const groupOf = (id: string): api.GroupDto | undefined => state.groups.find((gro
 let syncing = false;
 let syncAgain: string | null = null;
 function viewChanged(id: string): void {
+  if (state.activeId === id) syncOthers();
   const group = groupOf(id);
   if (!group || !group.isLinked || state.activeId !== id) return;
   if (syncing) {
@@ -639,6 +655,37 @@ function viewChanged(id: string): void {
       syncAgain = null;
       if (again) viewChanged(again);
     });
+}
+
+// MARK: Sync Views and the history strip
+
+/** The windows of the shown desktop take the view of the active one while Sync Views is on (Swift: `Workspace.syncOthersToActive`). Windows with no area yet wait. */
+function syncOthers(): void {
+  const id = state.activeId;
+  const lead = id ? state.windows[id] : undefined;
+  if (!state.syncViews || !id || !lead || lead.box.w === 0) return;
+  const shown = activeLayout(state.canvas).windows.map((window) => window.id).filter((other) => state.windows[other]?.box.w);
+  follow(syncFollowers(shown, id, linkedViewOf(lead)));
+}
+
+/** Sync Views on or off; switching it on makes the other windows follow the active one at once. Needs a second window to be switched on. */
+export function toggleSyncViews(): void {
+  if (!state.syncViews && !canSyncViews(activeLayout(state.canvas).windows.length)) {
+    state.notice = t("Sync Views needs two image windows.");
+    return;
+  }
+  state.syncViews = !state.syncViews;
+  syncOthers();
+}
+
+/** Shows or hides the history strip. */
+export function toggleHistory(): void {
+  state.historyShown = !state.historyShown;
+  try {
+    localStorage.setItem(HISTORY_KEY, String(state.historyShown));
+  } catch {
+    // The choice then holds until the app closes.
+  }
 }
 
 /** Makes these windows a compare group (the first is the lead): what "Open with Its Variants" does with the results of one run. */

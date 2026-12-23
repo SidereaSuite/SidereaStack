@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { preselected, stripItems, toggled, type CopyableStep, type SessionSnapshot } from "./history";
+import { historyShownFrom, preselected, stripItems, toggled, type CopyableStep, type SessionSnapshot } from "./history";
 
 const snapshot = (active: number, names: string[]): SessionSnapshot => ({
   revision: 1,
@@ -55,5 +55,14 @@ describe("Copy Steps", () => {
   });
   it("never ticks a step that cannot be copied", () => {
     expect(toggled(steps, [1], 2)).toEqual([1]);
+  });
+});
+
+describe("whether the history strip is shown", () => {
+  it("is shown until someone hides it", () => {
+    expect(historyShownFrom(null)).toBe(true);
+    expect(historyShownFrom("true")).toBe(true);
+    expect(historyShownFrom("something else")).toBe(true);
+    expect(historyShownFrom("false")).toBe(false);
   });
 });

@@ -190,6 +190,7 @@ Im Menü **Fenster**:
 | **Stack-Warteschlange** | Öffnet das Fenster der [Stack-Warteschlange](/de/guide/stacking#stack-warteschlange). |
 | **Fenster nebeneinander anordnen** | Ordnet alle sichtbaren Fenster des gezeigten Desktops in gleich großen Feldern nebeneinander an. Der Knopf in der Symbolleiste macht dasselbe. |
 | **Fenster staffeln** | Staffelt die Fenster, jedes ein Stück rechts und unterhalb des Fensters dahinter. Der Knopf in der Symbolleiste macht dasselbe. |
+| **Ansichten koppeln** | Ein Schalter (angehakt, solange er an ist; zu Beginn aus; er braucht zwei Fenster). Solange er an ist, zeigt jedes Fenster des angezeigten Desktops Zoom und Bildausschnitt des aktiven: Zoomen oder Verschieben im aktiven Fenster bewegt die anderen, und ein Fenster, das du nach vorn holst, gibt den anderen seine Ansicht. Fenster auf anderen Desktops behalten ihre. |
 | **Fenster vergleichen**, **Verglichene Fenster koppeln**, **Verglichene Bilder blinken lassen** | Siehe [Fenster vergleichen](#fenster-vergleichen). |
 | **Nächstes Bildfenster**, **Vorheriges Bildfenster** | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>→</kbd> / <kbd>⌥</kbd><kbd>⌘</kbd><kbd>←</kbd> auf dem Mac, <kbd>Strg</kbd><kbd>Alt</kbd><kbd>→</kbd> / <kbd>Strg</kbd><kbd>Alt</kbd><kbd>←</kbd> unter Windows und Linux (auch <kbd>⌘</kbd><kbd>`</kbd> / <kbd>Strg</kbd><kbd>`</kbd> und, mit <kbd>Umschalt</kbd>, rückwärts): machen das nächste oder vorherige sichtbare Fenster zum aktiven. Wiederholt besuchst du so jedes sichtbare Fenster. Unter den Befehlen listet das Menü alle Bilder des gezeigten Desktops mit Namen; ein Eintrag macht das Fenster aktiv und holt es aus der Leiste der minimierten Fenster zurück. |
 | **Bild minimieren** | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>M</kbd> / <kbd>Strg</kbd><kbd>Umschalt</kbd><kbd>M</kbd>: schiebt das aktive Fenster in die Leiste der minimierten Fenster, wie der Knopf **Minimieren**. |
@@ -675,6 +676,8 @@ Jedes angewendete Modul fügt dem Verlauf einen Schritt hinzu. **Widerrufen** (<
 **Wiederholen** (<kbd>⇧</kbd><kbd>⌘</kbd><kbd>Z</kbd> / <kbd>Strg</kbd><kbd>Umschalt</kbd><kbd>Z</kbd>) holt den zuletzt entfernten Schritt zurück; ein neu angewendetes Modul beendet,
 was sich noch wiederholen ließe. In einem Textfeld machen dieselben Tasten stattdessen die Eingabe rückgängig oder stellen sie wieder her. Die
 Originaldatei auf der Festplatte wird nie verändert.
+
+**Ansicht → Verlauf** (<kbd>⇧</kbd><kbd>⌘</kbd><kbd>H</kbd> / <kbd>Strg</kbd><kbd>Umschalt</kbd><kbd>H</kbd>) zeigt oder verbirgt den Verlaufsstreifen unter dem Bild; Siderea Stack merkt sich die Wahl. Widerrufen und Wiederholen funktionieren auch bei verborgenem Streifen.
 
 ### Schritte auf ein anderes Bild übertragen
 

@@ -92,3 +92,6 @@ export function toggled(steps: readonly CopyableStep[], selected: readonly numbe
   const next = selected.includes(position) ? selected.filter((entry) => entry !== position) : [...selected, position];
   return next.sort((a, b) => a - b);
 }
+
+/** Whether the history strip is shown, from what was stored: it is, unless the stored choice is "false". */
+export const historyShownFrom = (stored: string | null): boolean => stored !== "false";

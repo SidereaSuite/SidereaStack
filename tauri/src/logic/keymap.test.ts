@@ -35,6 +35,13 @@ describe("commandForKey", () => {
     expect(commandForKey(press("Z", { ctrlKey: true, shiftKey: true }), "windows", true)).toBeNull();
     expect(commandForKey(press("o", { metaKey: true }), "mac", true)).toBe("file.openImage");
   });
+  it("leaves the Option and Alt arrows to a field: they walk through its words", () => {
+    const left = press("ArrowLeft", { altKey: true }, "ArrowLeft");
+    expect(commandForKey(left, "mac", false)).toBe("view.loupe.left");
+    expect(commandForKey(left, "windows", false)).toBe("view.loupe.left");
+    expect(commandForKey(left, "mac", true)).toBeNull();
+    expect(commandForKey(left, "windows", true)).toBeNull();
+  });
   it("leaves Ctrl+Alt letters to a field on Windows, where they are AltGr", () => {
     expect(commandForKey(press("b", { ctrlKey: true, altKey: true }, "KeyB"), "windows", true)).toBeNull();
     expect(commandForKey(press("b", { ctrlKey: true, altKey: true }, "KeyB"), "windows", false)).toBe("view.paintMask");
@@ -46,8 +53,10 @@ describe("commandForKey", () => {
     expect(commandForKey(press("P", { metaKey: true, shiftKey: true }, "KeyP"), "mac", false)).toBe("frame.play");
   });
   it("leaves Option and an arrow key alone: they move the crosshair in the image area and the loupe in the preview, not a window", () => {
-    expect(commandForKey(press("ArrowRight", { altKey: true }, "ArrowRight"), "mac", false)).toBeNull();
-    expect(commandForKey(press("ArrowRight", { altKey: true }, "ArrowRight"), "windows", false)).toBeNull();
+    // Without a loupe to move the command is disabled, and the key goes on to the crosshair of the image.
+    expect(commandForKey(press("ArrowRight", { altKey: true }, "ArrowRight"), "mac", false, () => false)).toBeNull();
+    expect(commandForKey(press("ArrowRight", { altKey: true }, "ArrowRight"), "windows", false, () => false)).toBeNull();
+    expect(commandForKey(press("ArrowRight", { altKey: true }, "ArrowRight"), "mac", false, (id) => id === "view.loupe.right")).toBe("view.loupe.right");
   });
   it("knows no command for a plain letter", () => {
     expect(commandForKey(press("o"), "mac", false)).toBeNull();

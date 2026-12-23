@@ -7,6 +7,7 @@ import { errorText } from "../api";
 import { t } from "../i18n";
 import { NO_SELECTION, click, contextClick, move, ordered, prune, selectAll, type Modifiers, type Selection } from "../frames/logic/selection";
 import { reviewRequest, toggleSort } from "./logic/review";
+import { movedLoupe } from "../frames/logic/loupe";
 import { SPEED, clampSpeed, nextFrame, playbackInterval, playbackTarget, type TransportAction } from "./logic/transport";
 import type { AnalyzeEvent, Chart, Field, Menu, Metric, Row, SortKey, Stars, Status, TableAnswer, TableRequest } from "./types";
 
@@ -54,6 +55,12 @@ export const analyze = reactive({
   field: null as Field | null,
   message: null as string | null,
   announcement: "",
+  /** The preview shows a frame, so a loupe can magnify it; the preview sets it. */
+  loupeAvailable: false,
+  /** Where the loupe stands on the frame (0...1 each way), `null` without a loupe; the preview draws it and asks Rust for its picture. */
+  loupe: null as { x: number; y: number } | null,
+  /** The region of the frame the loupe shows, to step it by a quarter of that; the preview sets it with every picture. */
+  loupeRegion: null as { region: { x: number; y: number; width: number; height: number }; frameWidth: number; frameHeight: number } | null,
 });
 
 let project: string | null = null;
@@ -301,6 +308,21 @@ export function runTransport(action: TransportAction): void {
   else if (action === "next") stepFrame(1);
   else if (action === "togglePlay") togglePlaying();
   else void toggleExcludeShown();
+}
+
+// MARK: The loupe (View → Loupe at Center, Move Loupe)
+
+/** The loupe opens in the middle of the frame, or goes back there. */
+export function centerLoupe(): void {
+  if (analyze.loupeAvailable) analyze.loupe = { x: 0.5, y: 0.5 };
+}
+
+/** One step of the loupe: `columns` to the right and `rows` down, each a quarter of the region it shows. Nothing without a loupe. */
+export function moveLoupe(columns: number, rows: number): void {
+  const at = analyze.loupe;
+  const shown = analyze.loupeRegion;
+  if (!at || !shown) return;
+  analyze.loupe = movedLoupe(at, columns, rows, shown.region, shown.frameWidth, shown.frameHeight);
 }
 
 // MARK: Edits

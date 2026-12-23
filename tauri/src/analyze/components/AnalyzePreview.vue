@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, toRef, watch } from "vue";
 import { t } from "../../i18n";
 import Icon from "../../components/Icon.vue";
 import { errorText } from "../../api";
@@ -217,7 +217,8 @@ const skyStars = computed(() => {
 
 // MARK: Loupe
 
-const loupe = ref<{ x: number; y: number } | null>(null);
+// The spot is in the state of the step, so the View menu can open the loupe in the middle and move it (`centerLoupe`, `moveLoupe`).
+const loupe = toRef(analyze, "loupe");
 const loupeZoom = ref(DEFAULT_ZOOM);
 const loupeMode = ref<"stars" | "preview">("stars");
 const loupePicture = ref<LoupePicture | null>(null);
@@ -252,6 +253,7 @@ async function askLoupe(): Promise<void> {
     const answer = await api.loupe({ url: current.url, x: loupe.value.x, y: loupe.value.y, zoom: loupeZoom.value, panel: side.value, mode: loupeMode.value, autoStretch: true }, analyze.sharedStretch);
     if (token === loupeToken && loupe.value) {
       loupePicture.value = answer;
+      analyze.loupeRegion = { region: answer.region, frameWidth: answer.frameWidth, frameHeight: answer.frameHeight };
       stale.value = false;
       await nextTick();
       draw(loupeCanvas.value, answer);
@@ -272,7 +274,6 @@ function place(event: PointerEvent): void {
   const at = positionAt(event.clientX - box.left, event.clientY - box.top, shown.value);
   if (!at) return;
   loupe.value = at;
-  void askLoupe();
 }
 function onDown(event: PointerEvent): void {
   if (single.value.kind !== "frame" || !picture.value) return;
@@ -285,11 +286,12 @@ function onMove(event: PointerEvent): void {
 function closeLoupe(): void {
   loupe.value = null;
   loupePicture.value = null;
+  analyze.loupeRegion = null;
   loupeToken++;
   void api.closeLoupe().catch(() => undefined);
 }
 function onKey(event: KeyboardEvent): void {
-  // The image takes the keys of the transport (← → Space X); the loupe moves with Option and the arrow keys, as in the Swift app.
+  // The image takes the keys of the transport (← → Space X); the loupe moves with Option and the arrow keys, which are the commands View → Move Loupe.
   const action = transportAction(event);
   if (action) {
     event.preventDefault();
@@ -303,20 +305,16 @@ function onKey(event: KeyboardEvent): void {
     closeLoupe();
     return;
   }
-  const arrows: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
-  const step = event.altKey ? arrows[event.key] : undefined;
-  const pic = loupePicture.value;
-  if (!step || !pic) return;
-  event.preventDefault();
-  event.stopPropagation();
-  const pixels = (extent: number): number => Math.max(2, extent / 4);
-  loupe.value = {
-    x: Math.min(1, Math.max(0, loupe.value.x + (step[0] * pixels(pic.region.width)) / pic.frameWidth)),
-    y: Math.min(1, Math.max(0, loupe.value.y + (step[1] * pixels(pic.region.height)) / pic.frameHeight)),
-  };
-  void askLoupe();
 }
-watch([loupeZoom, loupeMode], () => void askLoupe());
+// Every new spot asks for its picture, whoever set it: a click, a drag or the View menu.
+watch([loupe, loupeZoom, loupeMode], () => void askLoupe());
+// A loupe can open while a frame is shown; leaving the step takes the spot with it.
+watch(picture, (shownNow) => (analyze.loupeAvailable = shownNow !== null), { immediate: true });
+onBeforeUnmount(() => {
+  analyze.loupeAvailable = false;
+  analyze.loupe = null;
+  analyze.loupeRegion = null;
+});
 watch(() => (single.value.kind === "frame" ? single.value.url : single.value.kind), schedule, { immediate: true });
 
 const READS = { none: "Select a frame to preview it.", many: "Select a single frame to preview it.", missing: "The file of this frame was not found." } as const;

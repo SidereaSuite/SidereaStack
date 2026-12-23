@@ -50,6 +50,9 @@ describe("the command table", () => {
     expect(mac("file.reviewFrames")).toBe("⇧⌘R");
     expect(mac("file.addFrames")).toBe("⇧⌘I");
     expect(mac("file.addFolders")).toBe("⌥⇧⌘I");
+    expect(mac("view.history")).toBe("⇧⌘H");
+    expect(mac("view.loupeCenter")).toBe("⌥⌘L");
+    expect(["left", "right", "up", "down"].map((side) => mac(`view.loupe.${side}`))).toEqual(["⌥←", "⌥→", "⌥↑", "⌥↓"]);
     expect(mac("edit.undo")).toBe("⌘Z");
     expect(mac("edit.redo")).toBe("⇧⌘Z");
     expect(mac("edit.copySteps")).toBe("⇧⌘C");
@@ -104,6 +107,12 @@ describe("the command table", () => {
       return shortcut ? [accelerator(shortcut)] : [];
     });
     expect([...new Set(all)].sort()).toEqual([...fixture].sort());
+  });
+
+  it("keeps the Option arrows of the loupe for the loupe: the key is only taken while the loupe can move", () => {
+    // The same keys move the pixel crosshair of an image and walk through the words of a text field.
+    for (const side of ["left", "right", "up", "down"]) expect(commandById(`view.loupe.${side}`)?.whileEnabled, side).toBe(true);
+    expect(COMMANDS.filter((command) => command.whileEnabled).map((command) => command.id)).toEqual(["view.loupe.left", "view.loupe.right", "view.loupe.up", "view.loupe.down"]);
   });
 
   it("has a command for each workflow step", () => {

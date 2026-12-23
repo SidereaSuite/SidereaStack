@@ -71,3 +71,12 @@ export function chooseCorner(current: Corner, areaWidth: number, areaHeight: num
   const clear = [current, ...CORNERS.filter((corner) => corner !== current)].find((corner) => corner !== current && !touches(corner, PANEL_HYSTERESIS));
   return clear ?? current;
 }
+
+/** Where the loupe stands after a step: `columns` and `rows` count steps of a quarter of the region it magnifies, at least two pixels. */
+export function movedLoupe(position: { x: number; y: number }, columns: number, rows: number, region: Box, frameWidth: number, frameHeight: number): { x: number; y: number } {
+  const pixels = (extent: number): number => Math.max(2, extent / 4);
+  return {
+    x: Math.min(1, Math.max(0, position.x + (columns * pixels(region.width)) / frameWidth)),
+    y: Math.min(1, Math.max(0, position.y + (rows * pixels(region.height)) / frameHeight)),
+  };
+}

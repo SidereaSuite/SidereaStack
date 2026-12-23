@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chooseCorner, fit, markerBox, panelBox, panelSide, positionAt } from "./loupe";
+import { chooseCorner, fit, markerBox, movedLoupe, panelBox, panelSide, positionAt } from "./loupe";
 
 describe("fit", () => {
   it("centres the picture and keeps its proportions", () => {
@@ -54,5 +54,22 @@ describe("chooseCorner", () => {
   });
   it("stays when the marker covers every corner", () => {
     expect(chooseCorner("bottomLeft", area.w, area.h, side, header, { x: 0, y: 0, width: 800, height: 600 })).toBe("bottomLeft");
+  });
+});
+
+describe("movedLoupe", () => {
+  const region = { x: 0, y: 0, width: 80, height: 40 };
+  it("moves by a quarter of the region it magnifies", () => {
+    const moved = movedLoupe({ x: 0.5, y: 0.5 }, 1, -1, region, 1000, 500);
+    expect(moved.x).toBeCloseTo(0.52, 10);
+    expect(moved.y).toBeCloseTo(0.48, 10);
+  });
+  it("moves by two pixels at least, however small the region is", () => {
+    const moved = movedLoupe({ x: 0.5, y: 0.5 }, -1, 1, { x: 0, y: 0, width: 4, height: 4 }, 1000, 500);
+    expect(moved.x).toBeCloseTo(0.498, 10);
+    expect(moved.y).toBeCloseTo(0.504, 10);
+  });
+  it("stays on the frame", () => {
+    expect(movedLoupe({ x: 0.999, y: 0.001 }, 1, -1, region, 1000, 500)).toEqual({ x: 1, y: 0 });
   });
 });

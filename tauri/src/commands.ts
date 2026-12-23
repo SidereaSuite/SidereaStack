@@ -12,7 +12,7 @@ import { isBrowserKey } from "./logic/browserKeys";
 import { nextZoomStop } from "./logic/inputGestures";
 import { DoubleRunGuard, commandForKey } from "./logic/keymap";
 import { isPainted } from "./logic/mask";
-import { buildMenuBar, type MenuContext } from "./logic/menuModel";
+import { buildMenuBar, isCommandEnabled, type MenuContext } from "./logic/menuModel";
 import { detectPlatform, isMac, type Platform } from "./logic/platform";
 import { display } from "./logic/shortcuts";
 import { undoItem, undoTarget, type UndoInputs } from "./logic/undoTarget";
@@ -26,13 +26,13 @@ import {
 import { askClearProject, addToProject, followProject, importMasterFrames, newStack, openCalibration, openSessionManager, reviewAllFrames, showLogs } from "./frames/projectCommands";
 import { frames, redo as redoFrames, undo as undoFrames } from "./frames/state";
 import type { TransportAction } from "./analyze/logic/transport";
-import { analyze, refresh as refreshAnalyze, rowOf, runTransport, shownUrl } from "./analyze/state";
+import { analyze, centerLoupe, moveLoupe, refresh as refreshAnalyze, rowOf, runTransport, shownUrl } from "./analyze/state";
 import { addFoldersToQueue, isRunning as stackIsRunning, refresh as refreshStack, showQueue, stack } from "./stack/state";
 import {
   activateNeighbour, activateWindow, addDesktop, cascadeWindows, closeActiveWindow, exportAs, fit, minimizeWindow, moveWindowToDesktop,
   moveWindowToNewDesktop, nudgeWindow, openCopySteps, openDialog, openDropped, openRawSensorDialog, openSessionDialog, pasteSteps, redo, redoPaint, saveSessionAs, selectDesktop,
   setBrush, setPaintMode, showActualSize, showHeader, showStep, state, stepBlink, tileWindows, toggleBlink, toggleBlinkRunning, toggleComparison,
-  toggleLink, undo, undoPaint, applySelected, zoomBy, toggleCrosshair, toggleAutoStretch, toggleLinkedChannels,
+  toggleLink, undo, undoPaint, applySelected, zoomBy, toggleCrosshair, toggleAutoStretch, toggleLinkedChannels, toggleHistory, toggleSyncViews,
 } from "./state";
 
 export const platform: Platform = detectPlatform(navigator.userAgent);
@@ -105,6 +105,9 @@ export function menuContext(): MenuContext {
     compared: group !== undefined,
     linked: group?.isLinked ?? false,
     blinking: state.blink !== null,
+    historyShown: state.historyShown,
+    syncViews: state.syncViews,
+    loupe: { available: state.step === "analyze" && analyze.loupeAvailable, open: analyze.loupe !== null },
     frame: { available: analyzeShowsFrames(), playing: analyze.playing, excluded: rowOf(shownUrl() ?? "")?.isExcluded ?? false },
     display: {
       autoStretch: state.doc?.autoStretch ?? false, linkedChannels: state.doc?.linkedChannels ?? true, colorImage: (state.doc?.channels ?? 0) === 3,
@@ -180,6 +183,13 @@ async function showCrosshairFromMenu(): Promise<void> {
 }
 
 const ACTIONS: Record<string, () => Promise<void> | void> = {
+  "view.history": toggleHistory,
+  "view.loupeCenter": centerLoupe,
+  "view.loupe.left": () => moveLoupe(-1, 0),
+  "view.loupe.right": () => moveLoupe(1, 0),
+  "view.loupe.up": () => moveLoupe(0, -1),
+  "view.loupe.down": () => moveLoupe(0, 1),
+  "window.syncViews": toggleSyncViews,
   "app.about": showAbout,
   "app.quit": () => quitApp(),
   "file.openImage": openDialog,
@@ -306,7 +316,8 @@ function onKeyDown(event: KeyboardEvent): void {
     event.preventDefault();
     return;
   }
-  const id = commandForKey(event, platform, textFieldIn(event.target));
+  // The Option arrows are the loupe's only while there is a loupe to move; else they are the crosshair's or the text field's.
+  const id = commandForKey(event, platform, textFieldIn(event.target), (command) => isCommandEnabled(command, menuContext()));
   if (id) {
     event.preventDefault();
     void runCommand(id, "key");

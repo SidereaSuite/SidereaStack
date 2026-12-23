@@ -75,6 +75,7 @@ In einem Textfeld machen die Tasten zuerst die Eingabe rückgängig. Im Schritt 
 | Befehl | macOS | Windows und Linux |
 |--------|-------|-------------------|
 | Arbeitsschritt 1 bis 7 (**Frames**, **Analysieren**, **Stacken**, **Linear**, **Stretch**, **Finish**, **Exportieren**) | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>1</kbd> bis <kbd>⌥</kbd><kbd>⌘</kbd><kbd>7</kbd> | <kbd>Strg</kbd><kbd>Alt</kbd><kbd>1</kbd> bis <kbd>Strg</kbd><kbd>Alt</kbd><kbd>7</kbd> |
+| **Verlauf** (zeigt oder verbirgt den Verlaufsstreifen unter dem Bild) | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>H</kbd> | <kbd>Strg</kbd><kbd>Umschalt</kbd><kbd>H</kbd> |
 | **Vergrößern** | <kbd>⌘</kbd><kbd>+</kbd> und <kbd>⌘</kbd><kbd>=</kbd> | <kbd>Strg</kbd><kbd>+</kbd> und <kbd>Strg</kbd><kbd>=</kbd> |
 | **Verkleinern** | <kbd>⌘</kbd><kbd>−</kbd> | <kbd>Strg</kbd><kbd>−</kbd> |
 | **In Fenster einpassen** | <kbd>⌘</kbd><kbd>0</kbd> | <kbd>Strg</kbd><kbd>0</kbd> |
@@ -82,6 +83,8 @@ In einem Textfeld machen die Tasten zuerst die Eingabe rückgängig. Im Schritt 
 | **Maske zeigen** (die Maske des geöffneten Schritts als Einfärbung auf dem Bild, siehe [Masken](/de/guide/masks#die-maske-anzeigen)) | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>K</kbd> | <kbd>Strg</kbd><kbd>Alt</kbd><kbd>K</kbd> |
 | **Maske malen** (die Maske auf dem Bild malen, siehe [Masken](/de/guide/masks#gemalte-maske)) | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>B</kbd> | <kbd>Strg</kbd><kbd>Alt</kbd><kbd>B</kbd> |
 | **Radierer** (der Pinsel wird beim Malen der Maske zum Radierer) | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>E</kbd> | <kbd>Strg</kbd><kbd>Alt</kbd><kbd>E</kbd> |
+| **Lupe in der Mitte** (Schritt Analysieren: öffnet die [Lupe](/de/guide/analyze#die-vorschau) in der Mitte des Frames) | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>L</kbd> | <kbd>Strg</kbd><kbd>Alt</kbd><kbd>L</kbd> |
+| **Lupe verschieben** ▸ **Links**, **Rechts**, **Nach oben**, **Nach unten** (nur bei geöffneter Lupe) | <kbd>⌥</kbd> und eine Pfeiltaste | <kbd>Alt</kbd> und eine Pfeiltaste |
 
 Auf dem Mac hat das Menü außerdem den Vollbild-Befehl des Systems.
 
@@ -99,6 +102,7 @@ Auf dem Mac hat das Menü außerdem den Vollbild-Befehl des Systems.
 |--------|-------|-------------------|
 | **Stack-Warteschlange** (öffnet den Dialog der [Stack-Warteschlange](/de/guide/stacking#stack-warteschlange)) | – | – |
 | **Fenster nebeneinander anordnen**, **Fenster staffeln** | – | – |
+| **Ansichten koppeln** (alle Fenster des Desktops folgen Zoom und Ausschnitt des aktiven; braucht zwei Fenster) | – | – |
 | **Fenster vergleichen**, **Verglichene Fenster koppeln**, **Verglichene Bilder blinken lassen** (siehe [Die Varianten eines Stacks vergleichen](/de/guide/window#die-varianten-eines-stacks-vergleichen)) | – | – |
 | **Nächstes Bildfenster** / **Vorheriges Bildfenster** | <kbd>⌥</kbd><kbd>⌘</kbd><kbd>→</kbd> / <kbd>⌥</kbd><kbd>⌘</kbd><kbd>←</kbd>, auch <kbd>⌘</kbd><kbd>`</kbd> / <kbd>⇧</kbd><kbd>⌘</kbd><kbd>`</kbd> | <kbd>Strg</kbd><kbd>Alt</kbd><kbd>→</kbd> / <kbd>Strg</kbd><kbd>Alt</kbd><kbd>←</kbd>, auch <kbd>Strg</kbd><kbd>`</kbd> / <kbd>Strg</kbd><kbd>Umschalt</kbd><kbd>`</kbd> |
 | **Bild minimieren** | <kbd>⇧</kbd><kbd>⌘</kbd><kbd>M</kbd> | <kbd>Strg</kbd><kbd>Umschalt</kbd><kbd>M</kbd> |
@@ -147,7 +151,7 @@ Sie nehmen nie einem Textfeld oder einem Menü eine Taste weg.
 | Ein Menü der Schritte Frames und Analysieren (das Menü der Frames, einer Session, eines Presets) | <kbd>↑</kbd> / <kbd>↓</kbd> bewegen, <kbd>Return</kbd> / <kbd>Eingabe</kbd> oder <kbd>Leertaste</kbd> wählen, <kbd>Esc</kbd> schließt |
 | [Nachtdiagramm](/de/guide/analyze#das-nachtdiagramm) im Schritt Analysieren | <kbd>←</kbd> / <kbd>→</kbd> gehen zum vorigen oder nächsten Frame in der Reihenfolge, in der sie aufgenommen wurden, <kbd>Return</kbd> / <kbd>Eingabe</kbd> oder <kbd>Leertaste</kbd> wählen es (<kbd>Umschalt</kbd> nimmt es zur Auswahl hinzu oder heraus), <kbd>Esc</kbd> verlässt den Cursor des Diagramms |
 | Grenzlinie des Nachtdiagramms (der Griff am linken Rand) | <kbd>↑</kbd> / <kbd>↓</kbd> verschieben die Linie, <kbd>Entf</kbd>, <kbd>Rücktaste</kbd> oder <kbd>Esc</kbd> entfernen sie |
-| Vorschau der Schritte Frames und Analysieren bei geöffneter Lupe | Pfeiltasten bewegen die Lupe (um ein Viertel des Bereichs, den sie zeigt), <kbd>Esc</kbd> schließt sie |
+| Vorschau der Schritte Frames und Analysieren bei geöffneter Lupe | Pfeiltasten bewegen die Lupe im Schritt Frames (um ein Viertel des Bereichs, den sie zeigt); im Schritt Analysieren tun das <kbd>⌥</kbd> / <kbd>Alt</kbd> und eine Pfeiltaste (die Befehle **Lupe verschieben**). <kbd>Esc</kbd> schließt sie |
 | Bild des [Schritts Exportieren](/de/guide/window#das-overlay) mit Overlay | <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> bewegen den gewählten Overlay-Block um 0,1 % der Bildhöhe (<kbd>Umschalt</kbd> um 1 %), <kbd>Tab</kbd> / <kbd>Umschalt</kbd><kbd>Tab</kbd> wählen den nächsten oder vorigen Block |
 | Titelleiste eines Bildfensters | Pfeiltasten bewegen das Fenster um 10 Punkte (<kbd>⌥</kbd> / <kbd>Alt</kbd> um 1 Punkt), <kbd>Umschalt</kbd> mit einer Pfeiltaste ändert seine Größe |
 | Bild beim Malen der Maske | Halte die <kbd>Leertaste</kbd> und ziehe, um zu verschieben; sonst malt die Maus (Malen braucht den Zeiger) |
