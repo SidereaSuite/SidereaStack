@@ -1,0 +1,10 @@
+{
+  "bundle": {
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDg3ODcxRDgzNUVBQUQ3MjIKUldRaTE2cGVneDJIaCtFeEJLVUlvY0VYcmJkOVNNS05PbW82T21HSHBTSjJXMjlRb2REdlRCUC8K"
+    }
+  }
+}

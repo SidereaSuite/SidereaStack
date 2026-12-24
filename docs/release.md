@@ -30,9 +30,13 @@ again.
   `bundle.resources` of `tauri/src-tauri/tauri.conf.json` puts into the installer. Keep the ZIP step in `release.yml` in step with that list.
   It needs the WebView2 runtime of Windows 10/11.
 - Windows files are **not signed** (see "Signing on Windows"). The release text says how to get past SmartScreen.
-- There is no updater yet: the app has no updater plugin, so no `latest.json`, no `.sig` files and no updater key. When it gets one, add
-  `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` to the secrets, a `tauri.release.conf.json` with
-  `createUpdaterArtifacts` and `uploadUpdaterJson: true` to the build step (as in `../SidereaPlanets`).
+- Updates (since 1.0.1): `tauri/src-tauri/tauri.release.conf.json` switches on `createUpdaterArtifacts`, so every platform gets a signed
+  update bundle (`Siderea-Stack_<version>_macOS-universal.app.tar.gz`, the setup `.exe`, the `.AppImage`) with its `.sig`, and
+  `uploadUpdaterJson: true` writes `latest.json`. Siderea Launcher installs and updates the app from
+  `https://github.com/SidereaSuite/SidereaStack/releases/latest/download/latest.json` and checks the signatures against the public key in
+  its `catalog.json`. The app itself has no updater plugin, but the Tauri CLI refuses to sign update bundles without
+  `plugins.updater.pubkey`, so `tauri.release.conf.json` carries the public key too. If the app ever gets the plugin, its `tauri.conf.json`
+  takes the same key.
 - The portable ZIP also holds `LICENSE`.
 - For a pre-release tag such as `v1.0.0-rc.1` the bundles (and so the file names) carry `1.0.0`: the version files say `1.0.0`, see "Test tag".
 
@@ -71,9 +75,24 @@ way is **organization secrets** in `SidereaSuite` with access for `SidereaStack`
 | `APPLE_API_ISSUER` | issuer ID of the same key (a UUID) |
 | `APPLE_API_KEY_CONTENT` | content of `AuthKey_<ID>.p8`, including the `-----BEGIN PRIVATE KEY-----` lines |
 | `APPLE_PROVISIONING_PROFILE` | the Developer ID provisioning profile of `de.kuhlmay.siderea.stack`, base64 encoded |
+| `TAURI_SIGNING_PRIVATE_KEY` | the updater key of this app (its own, not shared with the other apps), content of the key file |
+| `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | the password of that key |
 
 The first job (`preflight`) stops the run with a list of the missing ones before any draft exists and before a macOS runner starts.
-Windows and Linux need no secret.
+Windows and Linux need only the updater key.
+
+**Updater key.** Made once, on Philipp's Mac; the private half never leaves the key file and the secret:
+
+```bash
+pnpm --dir tauri tauri signer generate -w ~/.tauri/siderea-stack.key     # asks for a password
+gh secret set TAURI_SIGNING_PRIVATE_KEY --repo SidereaSuite/SidereaStack < ~/.tauri/siderea-stack.key
+gh secret set TAURI_SIGNING_PRIVATE_KEY_PASSWORD --repo SidereaSuite/SidereaStack
+```
+
+The public half (`~/.tauri/siderea-stack.key.pub`) is not secret: it goes into `plugins.updater.pubkey` of
+`tauri/src-tauri/tauri.release.conf.json` and into the `stack` entry of Siderea Launcher's `catalog.json`.
+**Keep a backup of the key file.** Without it no release can be signed for the installed apps; a new key makes every installed copy deaf
+to updates until the launcher's catalog carries the new public key.
 
 **Export the certificate.** Keychain Access, login, "My Certificates": expand "Developer ID Application: … (75QWYYP7DB)" (the private key has
 to hang below it), right-click, "Export", format `.p12`, set a password. Then:
