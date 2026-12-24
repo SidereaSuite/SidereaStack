@@ -9,6 +9,14 @@ says otherwise. Windows has no 0.5.1 (0.5.2 follows 0.5.0 there) and no 0.6.2 to
 Mac version below. The badge under each version says which apps have it: **Mac** and **Windows**, or **Mac only** /
 **Windows only** until the other app has caught up.
 
+## 1.0.1 — 2026-12-24
+
+<Badge type="tip" text="macOS · Windows · Linux" />
+
+### New
+
+- **Install and update through Siderea Launcher**: from this version on, Siderea Launcher can install Siderea Stack on macOS, Windows and Linux and keep it up to date. Every update is signed, and the launcher checks the signature before it installs anything.
+
 ## 1.0.0 — 2026-12-24
 
 <Badge type="tip" text="macOS · Windows · Linux" />
