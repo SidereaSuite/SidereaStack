@@ -264,9 +264,18 @@ jobs:
           APPLE_PROVISIONING_PROFILE: ${{ secrets.APPLE_PROVISIONING_PROFILE }}
         run: |
           profile="$RUNNER_TEMP/embedded.provisionprofile"
-          printf '%s' "$APPLE_PROVISIONING_PROFILE" | base64 --decode > "$profile"
-          security cms -D -i "$profile" > "$RUNNER_TEMP/profile.plist"
           plist="$RUNNER_TEMP/profile.plist"
+          printf '%s' "$APPLE_PROVISIONING_PROFILE" | base64 --decode > "$profile" \
+            || { echo "::error::APPLE_PROVISIONING_PROFILE is not valid base64"; exit 1; }
+          echo "Decoded profile: $(wc -c < "$profile") bytes on macOS $(sw_vers -productVersion)"
+          # The first run on the Intel runner stopped here without a word; every command now says what failed, and the profile is
+          # read with openssl when security cannot decode it.
+          set -x
+          if ! security cms -D -i "$profile" > "$plist"; then
+            echo "security cms could not decode the profile, trying openssl"
+            openssl smime -inform der -verify -noverify -in "$profile" -out "$plist" \
+              || { echo "::error::The provisioning profile cannot be decoded"; exit 1; }
+          fi
           [ "$(plutil -extract Entitlements.com\\.apple\\.application-identifier raw "$plist")" = "75QWYYP7DB.de.kuhlmay.siderea.stack" ] \
             || { echo "::error::The provisioning profile is not for 75QWYYP7DB.de.kuhlmay.siderea.stack"; exit 1; }
           containers="$(plutil -extract Entitlements.com\\.apple\\.developer\\.icloud-container-identifiers json -o - "$plist")"
