@@ -268,8 +268,7 @@ jobs:
           printf '%s' "$APPLE_PROVISIONING_PROFILE" | base64 --decode > "$profile" \
             || { echo "::error::APPLE_PROVISIONING_PROFILE is not valid base64"; exit 1; }
           echo "Decoded profile: $(wc -c < "$profile") bytes on macOS $(sw_vers -productVersion)"
-          # The first run on the Intel runner stopped here without a word; every command now says what failed, and the profile is
-          # read with openssl when security cannot decode it.
+          # Traced, so a failing command shows; the profile is read with openssl when security cannot decode it.
           set -x
           if ! security cms -D -i "$profile" > "$plist"; then
             echo "security cms could not decode the profile, trying openssl"
@@ -278,8 +277,9 @@ jobs:
           fi
           [ "$(plutil -extract Entitlements.com\\.apple\\.application-identifier raw "$plist")" = "75QWYYP7DB.de.kuhlmay.siderea.stack" ] \
             || { echo "::error::The provisioning profile is not for 75QWYYP7DB.de.kuhlmay.siderea.stack"; exit 1; }
-          containers="$(plutil -extract Entitlements.com\\.apple\\.developer\\.icloud-container-identifiers json -o - "$plist")"
-          [[ "$containers" == *'"iCloud.de.kuhlmay.siderea"'* ]] \
+          # XML, not JSON: plutil of macOS 15 writes no JSON for a list ("invalid object in plist for destination format").
+          containers="$(plutil -extract Entitlements.com\\.apple\\.developer\\.icloud-container-identifiers xml1 -o - "$plist")"
+          [[ "$containers" == *'<string>iCloud.de.kuhlmay.siderea</string>'* ]] \
             || { echo "::error::The provisioning profile does not list the iCloud container iCloud.de.kuhlmay.siderea"; exit 1; }
           expires="$(plutil -extract ExpirationDate raw "$plist")"
           [[ "$expires" > "$(date -u +%Y-%m-%dT%H:%M:%SZ)" ]] || { echo "::error::The provisioning profile expired on $expires"; exit 1; }
