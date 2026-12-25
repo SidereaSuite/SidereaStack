@@ -411,6 +411,7 @@ meaning; the table above holds for the other three schemes.
   feel, the field for precision.
 - Density over air: 28 pt rows, text of 11 to 13 pt, nothing smaller. The target user compares with dedicated astro processing tools, not with Photos.
 - Text through the system font and the `locales/` catalogs (`tauri/src/locales/{en,de}.json`); no custom fonts in the bundle.
+- Rounded ends: Carbon keeps `rPill` for switches and counters; Siderea Stack also gives it to its progress and bar tracks (queue, run panel, compare strip, stack top bar), whose ends were already half their height. Decided on 2026-12-25 (SIDEREA-228).
 
 ## Reference images
 
