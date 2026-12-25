@@ -23,17 +23,25 @@ Rust code was ported and measured against). Only the iPhone/iPad viewer stays Sw
 - **Docs per ticket**: user documentation lives in `docs/` (VitePress, English + German), published as a
   website (https://docs.siderea.de, Dokploy) and bundled into the app as offline help. A ticket that changes what users see or do updates both
   languages in the same commit and adds its line to the "What's new" page (`docs/whats-new.md`) — rules in `docs/README.md`.
-- No CI on purpose (macOS runners are too expensive for a private repo) — run `scripts/check-rust.sh` locally;
-  keep tests focused on pixel math and file formats rather than broad coverage. A plan to build the Windows installer in GitHub Actions
-  is parked on the local branch `windows-ci`.
-- GitHub: `SidereaSuite/SidereaStack` (private; renamed from `siderea`, the folder carries the same name)
+- CI (SIDEREA-262): `.github/workflows/ci.yml` checks every push and pull request on macOS, Windows and Linux (the repository is public, so
+  the runners are free). Still run `scripts/check-rust.sh` locally before a commit; keep tests focused on pixel math and file formats rather
+  than broad coverage. The local branch `windows-ci` holds an older plan for this and is left alone.
+- GitHub: `SidereaSuite/SidereaStack`, **public** (GPL-3.0-or-later) since SIDEREA-261, with a fresh history. The private history up to then
+  lives in `SidereaSuite/SidereaStack-history` (remote `history`, read only). Commits use the GitHub noreply address.
 - "Stackr" was the original working title, dropped because the name is taken.
   The desktop app is "Siderea Stack" (Tauri product name, bundle id `de.kuhlmay.siderea.stack`, `Siderea Stack.app`; until SIDEREA-260 the
   Tauri build ran next to the Swift app as "Siderea Stack Next", `de.kuhlmay.siderea.stack.next`, and `identifier_migration.rs` copies its folder
   on the first start). The viewer is "Siderea Viewer" (target and scheme `SidereaViewer`, bundle id `de.kuhlmay.siderea.viewer`); it has its own small
   Swift package `SidereaViewerKit` (SIDEREA-233). Kept on purpose from the old name: the iCloud container `iCloud.de.kuhlmay.siderea`
   (folder iCloud Drive/Siderea, shared by both apps), the UTType identifiers, file extensions, `Application Support/Siderea` folder names.
-- Versions are `1.x`; the release tag is `v<version>` (built by `scripts/package-tauri.sh`, checked by `scripts/check-version.sh`); `/release` has the steps.
+- Versions are `1.x`; the release tag is `v<version>`, checked by `scripts/check-version.sh`. Pushing it runs `.github/workflows/release.yml`:
+  signed and notarized macOS dmg and `.app.tar.gz`, Windows setup and portable ZIP (unsigned), Linux AppImage and `.deb`, `SHA256SUMS.txt` and
+  `latest.json`, all in a **draft** release that Philipp publishes. Tags only after Philipp's OK. Details and secrets: `docs/release.md`;
+  `scripts/package-tauri.sh` still builds the Mac disk image locally.
+- **Siderea Launcher** installs and updates the app from `latest.json` (`.../releases/latest/download/latest.json`) and checks the
+  signatures against the public key in its `catalog.json`. The updater key (secret `TAURI_SIGNING_PRIVATE_KEY`, public half in
+  `tauri/src-tauri/tauri.release.conf.json`) must never change, and the shape of `latest.json` must stay, or installed launchers refuse every
+  Stack update.
 
 ## Tech stack
 
