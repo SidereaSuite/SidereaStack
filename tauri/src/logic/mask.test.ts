@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  brushCursorSize, brushPayload, clampBrush, DEFAULT_BRUSH, isActive, isPainted, MASK_TINT, NO_MASK, overlayWorksOutside, stepMaskPayload,
+  brushCursorSize, brushPayload, clampBrush, DEFAULT_BRUSH, isActive, isPainted, maskTint, NO_MASK, overlayWorksOutside, stepMaskPayload,
   usesStars,
 } from "./mask";
 
@@ -19,9 +19,14 @@ describe("the step mask", () => {
     expect([isActive("none"), isActive("painted")]).toEqual([false, true]);
     expect([overlayWorksOutside("outsidePainted"), overlayWorksOutside("painted")]).toEqual([true, false]);
   });
-  it("tints in the colour of the maskTint token at half opacity", () => {
-    expect(MASK_TINT.opacity).toBe(0.5);
-    expect(Math.round(MASK_TINT.red * 255)).toBe(0xe8);
+  it("tints in the colour of the --mask-tint token at half opacity", () => {
+    const tint = maskTint(" #E83F3A ");
+    expect(tint.opacity).toBe(0.5);
+    expect([tint.red, tint.green, tint.blue].map((channel) => Math.round(channel * 255))).toEqual([0xe8, 0x3f, 0x3a]);
+  });
+  it("reads the short form too, and tints in no colour for a value that is none", () => {
+    expect(maskTint("#f00")).toMatchObject({ red: 1, green: 0, blue: 0 });
+    expect(maskTint("")).toMatchObject({ red: 0, green: 0, blue: 0 });
   });
 });
 

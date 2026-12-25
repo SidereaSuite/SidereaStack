@@ -3,26 +3,26 @@
    system's Increase Contrast (`prefers-contrast: more`) the high-contrast pairs of the token table take over. */
 :root,
 [data-theme="dark"] {
-  --icon-red: #ff6b6b;
-  --icon-green: #4cc38a;
-  --icon-blue: #5b9bff;
-  --icon-star: #f2c14e;
-  --icon-geometry: #3cc4c9;
-  --icon-intensity: #f0a04b;
-  --icon-detail: #b48cff;
-  --icon-orange: #f08a3c;
+  --icon-red: #ff6b6b; /* carbon-ok: app-own module icon colour, per appearance */
+  --icon-green: #4cc38a; /* carbon-ok: app-own module icon colour, per appearance */
+  --icon-blue: #5b9bff; /* carbon-ok: app-own module icon colour, per appearance */
+  --icon-star: #f2c14e; /* carbon-ok: app-own module icon colour, per appearance */
+  --icon-geometry: #3cc4c9; /* carbon-ok: app-own module icon colour, per appearance */
+  --icon-intensity: #f0a04b; /* carbon-ok: app-own module icon colour, per appearance */
+  --icon-detail: #b48cff; /* carbon-ok: app-own module icon colour, per appearance */
+  --icon-orange: #f08a3c; /* carbon-ok: app-own module icon colour, per appearance */
   /* The mask overlay's tint: the same in every appearance, the image area is dark in all of them. */
-  --mask-tint: #e83f3a;
+  --mask-tint: #e83f3a; /* carbon-ok: app-own mask tint, same in every appearance */
 }
 [data-theme="light"] {
-  --icon-red: #d93636;
-  --icon-green: #1e8e55;
-  --icon-blue: #2f6fe0;
-  --icon-star: #b57b0e;
-  --icon-geometry: #11868c;
-  --icon-intensity: #b5650e;
-  --icon-detail: #7c4ddb;
-  --icon-orange: #e07a1f;
+  --icon-red: #d93636; /* carbon-ok: app-own module icon colour, per appearance */
+  --icon-green: #1e8e55; /* carbon-ok: app-own module icon colour, per appearance */
+  --icon-blue: #2f6fe0; /* carbon-ok: app-own module icon colour, per appearance */
+  --icon-star: #b57b0e; /* carbon-ok: app-own module icon colour, per appearance */
+  --icon-geometry: #11868c; /* carbon-ok: app-own module icon colour, per appearance */
+  --icon-intensity: #b5650e; /* carbon-ok: app-own module icon colour, per appearance */
+  --icon-detail: #7c4ddb; /* carbon-ok: app-own module icon colour, per appearance */
+  --icon-orange: #e07a1f; /* carbon-ok: app-own module icon colour, per appearance */
 }
 [data-theme="redlight"] {
   --icon-red: var(--icon);
@@ -36,23 +36,23 @@
 }
 @media (prefers-contrast: more) {
   [data-theme="dark"] {
-    --icon-red: #ffabab;
-    --icon-green: #7bd3a8;
-    --icon-blue: #9dc3ff;
-    --icon-star: #f4ca69;
-    --icon-geometry: #67d1d5;
-    --icon-intensity: #f3b573;
-    --icon-detail: #cfb5ff;
-    --icon-orange: #f5b380;
+    --icon-red: #ffabab; /* carbon-ok: app-own module icon colour, per appearance */
+    --icon-green: #7bd3a8; /* carbon-ok: app-own module icon colour, per appearance */
+    --icon-blue: #9dc3ff; /* carbon-ok: app-own module icon colour, per appearance */
+    --icon-star: #f4ca69; /* carbon-ok: app-own module icon colour, per appearance */
+    --icon-geometry: #67d1d5; /* carbon-ok: app-own module icon colour, per appearance */
+    --icon-intensity: #f3b573; /* carbon-ok: app-own module icon colour, per appearance */
+    --icon-detail: #cfb5ff; /* carbon-ok: app-own module icon colour, per appearance */
+    --icon-orange: #f5b380; /* carbon-ok: app-own module icon colour, per appearance */
   }
   [data-theme="light"] {
-    --icon-red: #a52929;
-    --icon-green: #15653c;
-    --icon-blue: #2455ac;
-    --icon-star: #775109;
-    --icon-geometry: #0c6266;
-    --icon-intensity: #844a0a;
-    --icon-detail: #6740b6;
-    --icon-orange: #864913;
+    --icon-red: #a52929; /* carbon-ok: app-own module icon colour, per appearance */
+    --icon-green: #15653c; /* carbon-ok: app-own module icon colour, per appearance */
+    --icon-blue: #2455ac; /* carbon-ok: app-own module icon colour, per appearance */
+    --icon-star: #775109; /* carbon-ok: app-own module icon colour, per appearance */
+    --icon-geometry: #0c6266; /* carbon-ok: app-own module icon colour, per appearance */
+    --icon-intensity: #844a0a; /* carbon-ok: app-own module icon colour, per appearance */
+    --icon-detail: #6740b6; /* carbon-ok: app-own module icon colour, per appearance */
+    --icon-orange: #864913; /* carbon-ok: app-own module icon colour, per appearance */
   }
 }

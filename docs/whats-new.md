@@ -9,6 +9,12 @@ says otherwise. Windows has no 0.5.1 (0.5.2 follows 0.5.0 there) and no 0.6.2 to
 Mac version below. The badge under each version says which apps have it: **Mac** and **Windows**, or **Mac only** /
 **Windows only** until the other app has caught up.
 
+## Unreleased
+
+### Improved
+
+- **Overlays and the frame report in the suite's design**: the dimming outside a crop, the labels on the image and the export frame use the shared Carbon values in every appearance (darker in **Red light**), and the frame report prints its accent in Carbon's darker orange.
+
 ## 1.0.1 — 2026-12-24
 
 <Badge type="tip" text="macOS · Windows · Linux" />

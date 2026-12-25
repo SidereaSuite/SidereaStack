@@ -87,7 +87,7 @@ async function act(work: () => Promise<void>): Promise<void> {
   gap: var(--s-4);
   padding: 0 var(--s-8);
   border: var(--hairline) solid color-mix(in srgb, var(--muted) 60%, transparent);
-  border-radius: 12px;
+  border-radius: var(--r-pill);
   background: transparent;
   color: var(--muted);
 }

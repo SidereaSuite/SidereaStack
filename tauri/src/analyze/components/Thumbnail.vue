@@ -46,7 +46,7 @@ watch(() => props.url, () => void draw());
   height: 38px;
   object-fit: contain;
   background: var(--canvas);
-  border-radius: var(--r-s, 2px);
+  border-radius: 2px; /* carbon-ok: thumbnail corner, meant to be nearly square (Carbon has no --r-s) */
   display: block;
 }
 </style>

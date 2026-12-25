@@ -45,8 +45,14 @@ export function stepMaskPayload(choice: MaskChoice): { kind: MaskKind; growth?: 
  * painted part only for `outsidePainted`. */
 export const overlayWorksOutside = (kind: MaskKind): boolean => kind === "outsidePainted";
 
-/** The tint of the mask overlay: the `maskTint` token `#E83F3A` at half opacity, the same in every appearance (the image area is dark). */
-export const MASK_TINT = { red: 0xe8 / 255, green: 0x3f / 255, blue: 0x3a / 255, opacity: 0.5 };
+/** The tint of the mask overlay: the `--mask-tint` token (`styles/icons.css`, the one place of the value) at half opacity, the same in
+ * every appearance (the image area is dark). `value` is the token as the style sheet gives it: `#rrggbb` or `#rgb`; anything else tints black. */
+export function maskTint(value: string): { red: number; green: number; blue: number; opacity: number } {
+  const hex = value.trim().replace(/^#/, "");
+  const full = hex.length === 3 ? [...hex].map((digit) => digit + digit).join("") : hex;
+  const [red, green, blue] = /^[0-9a-f]{6}$/i.test(full) ? [0, 2, 4].map((at) => parseInt(full.slice(at, at + 2), 16) / 255) : [0, 0, 0];
+  return { red, green, blue, opacity: 0.5 };
+}
 
 export type BrushMode = "paint" | "erase";
 

@@ -82,7 +82,7 @@ watch(
   width: 28px;
   height: 18px;
   background: var(--canvas);
-  border-radius: 2px;
+  border-radius: 2px; /* carbon-ok: thumbnail corner, meant to be nearly square */
 }
 .name {
   max-width: 160px;

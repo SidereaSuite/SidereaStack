@@ -2,16 +2,16 @@
    small building blocks its dialogs and pages share. */
 :root,
 [data-theme="dark"] {
-  --frame-light: #e8c77a;
-  --frame-dark: #9b8ce0;
-  --frame-flat: #5fb8c9;
-  --frame-bias: #8fbf7a;
+  --frame-light: #e8c77a; /* carbon-ok: app-own frame-type colour, per appearance */
+  --frame-dark: #9b8ce0; /* carbon-ok: app-own frame-type colour, per appearance */
+  --frame-flat: #5fb8c9; /* carbon-ok: app-own frame-type colour, per appearance */
+  --frame-bias: #8fbf7a; /* carbon-ok: app-own frame-type colour, per appearance */
 }
 [data-theme="light"] {
-  --frame-light: #6f5209;
-  --frame-dark: #5847a7;
-  --frame-flat: #185f6e;
-  --frame-bias: #366127;
+  --frame-light: #6f5209; /* carbon-ok: app-own frame-type colour, per appearance */
+  --frame-dark: #5847a7; /* carbon-ok: app-own frame-type colour, per appearance */
+  --frame-flat: #185f6e; /* carbon-ok: app-own frame-type colour, per appearance */
+  --frame-bias: #366127; /* carbon-ok: app-own frame-type colour, per appearance */
 }
 [data-theme="redlight"] {
   --frame-light: var(--series-2);

@@ -80,7 +80,7 @@ onBeforeUnmount(() => {
             @click="submenu = node.title"
           >
             <span class="label">{{ node.title }}</span>
-            <span class="arrow" aria-hidden="true">&#9656;</span>
+            <span class="arrow" aria-hidden="true">▸</span>
             <div v-if="submenu === node.title && node.enabled" class="menu-panel sub" role="menu" :aria-label="node.title">
               <template v-for="(inner, innerPosition) in node.items" :key="innerPosition">
                 <hr v-if="inner.kind === 'separator'" class="sep" role="separator" />

@@ -275,7 +275,7 @@ function manage(): void {
 .swatch {
   width: 10px;
   height: 10px;
-  border-radius: 2px;
+  border-radius: 2px; /* carbon-ok: 10px colour swatch, meant to be nearly square */
 }
 .sticky {
   position: sticky;
@@ -313,7 +313,7 @@ function manage(): void {
   text-align: left;
   color: var(--text);
   background: var(--raised);
-  border: var(--bw, 1px) var(--bs, solid) var(--line);
+  border: var(--bw, var(--hairline)) var(--bs, solid) var(--line);
   border-radius: var(--r);
 }
 button.cell:hover {
@@ -383,7 +383,7 @@ button.cell:hover {
   width: 14px;
   height: 14px;
   border: 1px solid var(--line-strong);
-  border-radius: 3px;
+  border-radius: var(--r);
 }
 .checks {
   width: 280px;
@@ -483,7 +483,7 @@ footer .btn {
   color: var(--accent-ink);
   display: flex;
   justify-content: center;
-  padding-top: 3px;
+  padding-top: var(--s-2);
 }
 .lines {
   display: flex;

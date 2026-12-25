@@ -185,7 +185,7 @@ const value = computed(() => {
 }
 .halo {
   fill: none;
-  stroke: rgba(0, 0, 0, 0.5);
+  stroke: var(--scrim);
   stroke-width: 3;
 }
 .line {

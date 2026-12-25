@@ -131,7 +131,7 @@ header {
   flex: 1;
   height: 8px;
   background: var(--field);
-  border-radius: 4px;
+  border-radius: var(--r-pill);
   overflow: hidden;
 }
 .fill {
@@ -173,7 +173,7 @@ header {
   grid-column: 1 / -1;
   height: 4px;
   background: var(--field);
-  border-radius: 2px;
+  border-radius: var(--r-pill);
   overflow: hidden;
 }
 .side {

@@ -60,7 +60,7 @@ const openQueue = showQueue;
 .badge {
   margin-left: var(--s-6);
   padding: 0 var(--s-6);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--accent-soft);
   color: var(--accent-ink);
   font-size: var(--fs-s);

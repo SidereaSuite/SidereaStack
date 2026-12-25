@@ -328,10 +328,10 @@ const kindColor = (kind: string): string => (kind === "night" ? "var(--accent)" 
   border-radius: 50%;
 }
 .meta {
-  padding-left: 16px;
+  padding-left: var(--s-16);
 }
 .badge {
-  margin-left: 16px;
+  margin-left: var(--s-16);
   padding: 0 var(--s-6);
   font-size: var(--fs-xs);
   color: var(--danger);
@@ -458,7 +458,7 @@ const kindColor = (kind: string): string => (kind === "night" ? "var(--accent)" 
 .swatch {
   width: 10px;
   height: 10px;
-  border-radius: 2px;
+  border-radius: 2px; /* carbon-ok: 10px colour swatch, meant to be nearly square */
 }
 .grow {
   flex: 1;

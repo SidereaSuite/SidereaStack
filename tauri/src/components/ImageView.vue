@@ -10,7 +10,7 @@ import ComparisonDivider from "./ComparisonDivider.vue";
 import CropOverlay from "./CropOverlay.vue";
 import { CROP_MODULE_ID } from "../logic/crop";
 import { clipRightInset } from "../logic/comparison";
-import { brushCursorSize, isPainted, MASK_TINT, overlayWorksOutside } from "../logic/mask";
+import { brushCursorSize, isPainted, maskTint, overlayWorksOutside } from "../logic/mask";
 import {
   activateWindow, fit, hideCrosshair, moveCrosshair, panTo, refreshCrosshairReadout, setBox, setDpr, state, strokeEnd, strokeMove, strokeStart, viewControl,
   zoomBy, type TileTiming,
@@ -69,7 +69,7 @@ const nextFrame = (): Promise<void> => new Promise((resolve) => {
 /** The painted mask is laid over the tile while a painted mask kind is chosen and there is something painted. */
 const overlay = (): api.RenderRequest["overlay"] =>
   isActive.value && state.showMask && win.value?.session?.paint.hasMask && isPainted(state.mask.kind)
-    ? { ...MASK_TINT, outside: overlayWorksOutside(state.mask.kind) }
+    ? { ...maskTint(getComputedStyle(document.documentElement).getPropertyValue("--mask-tint")), outside: overlayWorksOutside(state.mask.kind) }
     : undefined;
 
 const keyOfState = (): string => {
@@ -453,7 +453,7 @@ const label = computed(() => (shown.value ? t("%@, %lld by %lld pixels", shown.v
   transform: translate(-50%, -50%);
   border: var(--hairline) solid var(--on-canvas);
   border-radius: 50%;
-  box-shadow: 0 0 0 var(--hairline) rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 0 var(--hairline) var(--scrim);
   pointer-events: none;
 }
 /* The focus ring sits inside the area, where the window around it does not cut it off. */
@@ -470,7 +470,7 @@ const label = computed(() => (shown.value ? t("%@, %lld by %lld pixels", shown.v
   fill: none;
 }
 .crosshair .dark {
-  stroke: rgba(0, 0, 0, 0.7);
+  stroke: var(--scrim);
   stroke-width: 3px;
 }
 .crosshair .light {

@@ -1,4 +1,4 @@
-// Copied from SidereaDesign e88580a by scripts/sync-carbon.sh.
+// Copied from SidereaDesign 13a9ac3 by scripts/sync-carbon.sh.
 // Siderea Carbon — generated from tokens/carbon.json by scripts/build.ts. Do not edit.
 // swiftlint:disable all
 import CoreGraphics

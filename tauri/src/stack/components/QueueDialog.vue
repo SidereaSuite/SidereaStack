@@ -145,7 +145,7 @@ const canRemove = (entry: QueueEntry): boolean => entry.status !== "running";
   flex: 1;
   height: 6px;
   background: var(--field);
-  border-radius: 3px;
+  border-radius: var(--r-pill);
   overflow: hidden;
 }
 .fill {

@@ -9,6 +9,7 @@
 pub mod csv;
 pub mod field;
 pub mod model;
+mod paper;
 pub mod pdf;
 mod pdf_layout;
 mod pdf_text;

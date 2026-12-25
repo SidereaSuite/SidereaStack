@@ -11,6 +11,7 @@ use std::collections::BTreeSet;
 use unicode_segmentation::UnicodeSegmentation;
 
 use super::model::{FileRow, FrameReport, ReportLevel, StatusKind};
+use super::paper::paper;
 use super::pdf_text::PdfFace;
 use crate::calibration_sets::MasterSlot;
 use crate::frame_table::FrameStatus;
@@ -32,16 +33,6 @@ impl Color {
         )
     }
 }
-
-// Carbon on white paper, the same colours as the screen layout; every text colour has at least 4.5:1 on white.
-const INK: Color = Color(0x2A2622);
-const MUTED: Color = Color(0x6A645C);
-const LINE: Color = Color(0xD6D1C9);
-const PANEL: Color = Color(0xEDEAE4);
-const ACCENT: Color = Color(0xD97A1E);
-const ACCENT_TEXT: Color = Color(0xA85A0F);
-const WARNING_TEXT: Color = Color(0xB04A12);
-const PAPER: Color = Color(0xFFFFFF);
 
 // Page geometry in points, A4 with margins of 15 mm.
 pub(super) const MARGIN_X: f64 = 42.5;
@@ -415,11 +406,11 @@ impl<'a> Layout<'a> {
     // MARK: Styles
 
     fn body() -> Style {
-        Style::regular(10.0, INK)
+        Style::regular(10.0, paper().ink)
     }
 
     fn small() -> Style {
-        Style::regular(8.5, INK)
+        Style::regular(8.5, paper().ink)
     }
 
     /// The file tables have up to twelve columns, so their type is the smallest.
@@ -430,7 +421,7 @@ impl<'a> Layout<'a> {
             } else {
                 7.0
             },
-            INK,
+            paper().ink,
         )
     }
 
@@ -460,13 +451,13 @@ impl<'a> Layout<'a> {
 
     fn masthead(&mut self, parent: usize) {
         self.begin_artifact(ArtifactKind::Layout);
-        self.rectangle(MARGIN_X, self.y - 10.0, CONTENT_WIDTH, 3.0, ACCENT);
+        self.rectangle(MARGIN_X, self.y - 10.0, CONTENT_WIDTH, 3.0, paper().accent);
         self.end_artifact();
         let report = self.report;
         self.paragraph(
             "Siderea Stack · Frame report",
             Role::P,
-            Style::bold(9.0, MUTED),
+            Style::bold(9.0, paper().muted),
             parent,
             0.0,
             2.0,
@@ -477,7 +468,7 @@ impl<'a> Layout<'a> {
                 level: 1,
                 title: String::new(),
             },
-            Style::bold(20.0, INK),
+            Style::bold(20.0, paper().ink),
             parent,
             0.0,
             3.0,
@@ -485,7 +476,7 @@ impl<'a> Layout<'a> {
         self.paragraph(
             &report.result_line,
             Role::P,
-            Style::regular(10.0, MUTED),
+            Style::regular(10.0, paper().muted),
             parent,
             0.0,
             6.0,
@@ -494,7 +485,7 @@ impl<'a> Layout<'a> {
             self.paragraph(
                 &report.span_line,
                 Role::P,
-                Style::bold(13.0, INK),
+                Style::bold(13.0, paper().ink),
                 parent,
                 0.0,
                 2.0,
@@ -503,7 +494,7 @@ impl<'a> Layout<'a> {
         self.paragraph(
             &report.created_line,
             Role::P,
-            Style::regular(10.0, MUTED),
+            Style::regular(10.0, paper().muted),
             parent,
             0.0,
             2.0,
@@ -516,7 +507,7 @@ impl<'a> Layout<'a> {
             self.paragraph(
                 &field.source_line,
                 Role::P,
-                Style::regular(8.5, MUTED),
+                Style::regular(8.5, paper().muted),
                 parent,
                 0.0,
                 2.0,
@@ -534,9 +525,9 @@ impl<'a> Layout<'a> {
         let (gap, padding) = (8.0, 7.0);
         let tile_width = (CONTENT_WIDTH - gap * (count - 1.0)) / count;
         let inner = tile_width - 2.0 * padding - 3.0;
-        let value_style = Style::bold(16.0, INK);
-        let label_style = Style::bold(8.5, INK);
-        let note_style = Style::regular(7.5, MUTED);
+        let value_style = Style::bold(16.0, paper().ink);
+        let label_style = Style::bold(8.5, paper().ink);
+        let note_style = Style::regular(7.5, paper().muted);
         struct Laid {
             value: String,
             label: Vec<String>,
@@ -567,8 +558,8 @@ impl<'a> Layout<'a> {
         self.begin_artifact(ArtifactKind::Layout);
         for index in 0..laid.len() {
             let x = MARGIN_X + index as f64 * (tile_width + gap);
-            self.rectangle(x, self.y, tile_width, height, PANEL);
-            self.rectangle(x, self.y, 3.0, height, ACCENT);
+            self.rectangle(x, self.y, tile_width, height, paper().panel);
+            self.rectangle(x, self.y, 3.0, height, paper().accent);
         }
         self.end_artifact();
         let list = self.add(parent, Role::L);
@@ -617,20 +608,20 @@ impl<'a> Layout<'a> {
                 if let Some(out) = &night.left_out {
                     lines.push(CellLine::new(
                         out.as_str(),
-                        Style::regular(small.size, MUTED),
+                        Style::regular(small.size, paper().muted),
                     ));
                 }
                 if lines.is_empty() {
                     lines.push(CellLine::new(
                         super::model::DASH,
-                        Style::regular(small.size, MUTED),
+                        Style::regular(small.size, paper().muted),
                     ));
                 }
                 TableRow {
                     cells: vec![
                         TableCell::new(vec![CellLine::new(
                             night.title.as_str(),
-                            Style::bold(small.size, INK),
+                            Style::bold(small.size, paper().ink),
                         )]),
                         TableCell::new(lines),
                         Self::number(&night.flats),
@@ -672,7 +663,7 @@ impl<'a> Layout<'a> {
                 cells: vec![
                     TableCell::new(vec![CellLine::new(
                         tile.title.as_str(),
-                        Style::bold(small.size, INK),
+                        Style::bold(small.size, paper().ink),
                     )]),
                     Self::number(&tile.lights),
                     Self::number(&tile.exposure),
@@ -706,14 +697,14 @@ impl<'a> Layout<'a> {
         };
         let small = Self::small();
         let excluded = FrameStatus::Excluded.text();
-        let muted_small = Style::regular(small.size, MUTED);
+        let muted_small = Style::regular(small.size, paper().muted);
         // The columns go into several tables of about the same size when they would get narrower than `minimum_column_width`; every table
         // repeats the session column.
         let minimum_column_width = 56.0;
         let widest_title = calibration
             .rows
             .iter()
-            .map(|row| self.width(&row.title, &Style::bold(small.size, INK)))
+            .map(|row| self.width(&row.title, &Style::bold(small.size, paper().ink)))
             .fold(0.0, f64::max);
         let first = (widest_title + 8.0).clamp(60.0, CONTENT_WIDTH * 0.34);
         let fitting = (((CONTENT_WIDTH - first) / minimum_column_width).floor() as usize).max(1);
@@ -732,7 +723,14 @@ impl<'a> Layout<'a> {
                     .map(|row| {
                         let mut row_header = vec![CellLine::new(
                             row.title.as_str(),
-                            Style::bold(small.size, if row.is_excluded { MUTED } else { INK }),
+                            Style::bold(
+                                small.size,
+                                if row.is_excluded {
+                                    paper().muted
+                                } else {
+                                    paper().ink
+                                },
+                            ),
                         )];
                         if row.is_excluded {
                             row_header.push(CellLine::new(excluded.as_str(), muted_small));
@@ -784,7 +782,7 @@ impl<'a> Layout<'a> {
                 cells: vec![
                     TableCell::new(vec![CellLine::new(
                         row.session.as_str(),
-                        Style::bold(small.size, INK),
+                        Style::bold(small.size, paper().ink),
                     )]),
                     Self::number(&row.lights),
                     Self::number(&row.flat),
@@ -858,7 +856,7 @@ impl<'a> Layout<'a> {
             self.heading(
                 3,
                 &night.title,
-                Style::bold(13.0, INK),
+                Style::bold(13.0, paper().ink),
                 section,
                 12.0,
                 2.0,
@@ -870,7 +868,7 @@ impl<'a> Layout<'a> {
                 self.heading(
                     4,
                     &block.title,
-                    Style::bold(10.0, MUTED),
+                    Style::bold(10.0, paper().muted),
                     section,
                     8.0,
                     2.0,
@@ -885,7 +883,14 @@ impl<'a> Layout<'a> {
             }
         }
         for note in &report.footnotes {
-            self.paragraph(note, Role::P, Style::regular(8.0, MUTED), section, 6.0, 0.0);
+            self.paragraph(
+                note,
+                Role::P,
+                Style::regular(8.0, paper().muted),
+                section,
+                6.0,
+                0.0,
+            );
         }
     }
 
@@ -893,9 +898,9 @@ impl<'a> Layout<'a> {
         let text = self.file_text();
         let status_style = match row.status_kind {
             StatusKind::Used => text,
-            StatusKind::Reference => Style::bold(text.size, ACCENT_TEXT),
-            StatusKind::Skipped => Style::bold(text.size, WARNING_TEXT),
-            StatusKind::Left => Style::regular(text.size, MUTED),
+            StatusKind::Reference => Style::bold(text.size, paper().accent_text),
+            StatusKind::Skipped => Style::bold(text.size, paper().warning_text),
+            StatusKind::Left => Style::regular(text.size, paper().muted),
         };
         let cell = |value: &str, style: Option<Style>| {
             TableCell::new(vec![CellLine::new(value, style.unwrap_or(text))])
@@ -908,7 +913,7 @@ impl<'a> Layout<'a> {
         let mut cells = vec![
             TableCell::new(vec![CellLine::new(
                 row.name.as_str(),
-                Style::bold(text.size, INK),
+                Style::bold(text.size, paper().ink),
             )]),
             cell(&row.utc, None),
             cell(&local, None),
@@ -926,10 +931,12 @@ impl<'a> Layout<'a> {
         }
         TableRow {
             cells,
-            note: row
-                .note
-                .as_ref()
-                .map(|note| CellLine::new(note.as_str(), Style::regular(text.size, WARNING_TEXT))),
+            note: row.note.as_ref().map(|note| {
+                CellLine::new(
+                    note.as_str(),
+                    Style::regular(text.size, paper().warning_text),
+                )
+            }),
         }
     }
 
@@ -1166,7 +1173,7 @@ impl<'a> Layout<'a> {
     }
 
     fn heading2(&mut self, text: &str, parent: usize, following: f64) {
-        let style = Style::bold(11.0, INK);
+        let style = Style::bold(11.0, paper().ink);
         self.heading(2, text, style, parent, 18.0, 0.0, following + 8.0);
         self.begin_artifact(ArtifactKind::Layout);
         self.rule(
@@ -1174,7 +1181,7 @@ impl<'a> Layout<'a> {
             MARGIN_X + CONTENT_WIDTH,
             self.y + 1.5,
             1.0,
-            ACCENT,
+            paper().accent,
         );
         self.end_artifact();
         self.y += 7.0;
@@ -1197,7 +1204,7 @@ impl<'a> Layout<'a> {
     }
 
     fn warning_paragraph(&mut self, text: &str, word: &str, parent: usize) {
-        let style = Style::regular(9.0, INK);
+        let style = Style::regular(9.0, paper().ink);
         let indent = 16.0;
         let lines = self.wrap_lines(text, &style, CONTENT_WIDTH - indent);
         let height = lines.len() as f64 * style.line_height();
@@ -1237,14 +1244,14 @@ impl<'a> Layout<'a> {
             center_x: x,
             center_y,
             radius,
-            color: WARNING_TEXT,
+            color: paper().warning_text,
         });
         self.end_artifact();
         self.begin_content(span, Some(actual_text.to_string()));
         let mark_width = self.bold.width("!", 8.0);
         self.text(
             "!",
-            &Style::bold(8.0, PAPER),
+            &Style::bold(8.0, paper().paper),
             x - mark_width / 2.0,
             center_y + 2.8,
         );
@@ -1267,7 +1274,7 @@ impl<'a> Layout<'a> {
         style: Option<Style>,
     ) -> Vec<TableColumn> {
         let style = style.unwrap_or_else(Self::small);
-        let header_style = Style::bold(style.size, MUTED);
+        let header_style = Style::bold(style.size, paper().muted);
         let count = header.len();
         let gap = gap(&style);
         let mut natural: Vec<f64> = header
@@ -1392,7 +1399,7 @@ impl<'a> Layout<'a> {
         style: Option<Style>,
     ) -> TablePlan {
         let style = style.unwrap_or_else(Self::small);
-        let header_style = Style::bold(style.size, MUTED);
+        let header_style = Style::bold(style.size, paper().muted);
         let count = header.len();
         let gap = gap(&style);
         // Header texts wrap too.
@@ -1655,7 +1662,7 @@ impl<'a> Layout<'a> {
             MARGIN_X + CONTENT_WIDTH,
             top + plan.header_height - 0.5,
             1.0,
-            INK,
+            paper().ink,
         );
         self.end_artifact();
         self.y = top + plan.header_height;
@@ -1778,7 +1785,13 @@ impl<'a> Layout<'a> {
             bottom += row.note_height;
         }
         self.begin_artifact(ArtifactKind::Layout);
-        self.rule(MARGIN_X, MARGIN_X + CONTENT_WIDTH, bottom - 0.25, 0.5, LINE);
+        self.rule(
+            MARGIN_X,
+            MARGIN_X + CONTENT_WIDTH,
+            bottom - 0.25,
+            0.5,
+            paper().line,
+        );
         self.end_artifact();
         self.y = bottom;
     }
@@ -1787,7 +1800,7 @@ impl<'a> Layout<'a> {
 
     /// "Page 2 of 5" and the title on every page: decoration for the reader, so artifacts.
     fn footers(&mut self) {
-        let style = Style::regular(8.0, MUTED);
+        let style = Style::regular(8.0, paper().muted);
         let total = self.pages.len();
         let report = self.report;
         for index in 0..total {
@@ -1816,7 +1829,7 @@ impl<'a> Layout<'a> {
                     x2: MARGIN_X + CONTENT_WIDTH,
                     y: baseline - 11.0,
                     thickness: 0.5,
-                    color: LINE,
+                    color: paper().line,
                 },
                 Op::Text {
                     text: title,

@@ -145,7 +145,7 @@ onBeforeUnmount(() => {
   white-space: nowrap;
 }
 .heading {
-  padding: var(--s-6) var(--s-8) var(--s-2) 20px;
+  padding: var(--s-6) var(--s-8) var(--s-2) var(--s-24);
   font-size: var(--fs-xs);
   color: var(--muted);
   text-transform: uppercase;

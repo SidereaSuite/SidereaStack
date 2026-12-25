@@ -9,6 +9,12 @@ Zeile nichts anderes sagt. Windows hat keine 0.5.1 (dort folgt 0.5.2 auf 0.5.0) 
 ersten Mac-Version weiter unten. Das Badge unter jeder Version zeigt, welche Apps sie haben: **Mac** und **Windows**, oder
 **Nur Mac** / **Nur Windows**, bis die andere App nachgezogen hat.
 
+## Unveröffentlicht
+
+### Verbessert
+
+- **Überlagerungen und Frame-Bericht im Design der Suite**: Die Abdunklung außerhalb eines Zuschnitts, die Beschriftungen auf dem Bild und der Exportrahmen nutzen in jeder Erscheinung die gemeinsamen Carbon-Werte (in **Rotlicht** dunkler), und der Frame-Bericht druckt seinen Akzent im dunkleren Orange von Carbon.
+
 ## 1.0.1 — 2026-12-24
 
 <Badge type="tip" text="macOS · Windows · Linux" />

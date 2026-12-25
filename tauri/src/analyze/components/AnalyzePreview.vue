@@ -456,16 +456,16 @@ const canShowObjects = computed(() => field.value?.state === "solved");
   stroke-dasharray: 2 2;
 }
 .label-box {
-  fill: rgba(0, 0, 0, 0.62);
+  fill: var(--canvas-chrome);
 }
 .label-text {
-  fill: #fff;
-  font-size: 11px;
+  fill: var(--on-canvas);
+  font-size: var(--fs-xs);
 }
 .marker {
   position: absolute;
   border: 1px solid var(--accent);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 0 var(--hairline) var(--scrim);
   pointer-events: none;
 }
 .note {
@@ -511,7 +511,7 @@ const canShowObjects = computed(() => field.value?.state === "solved");
 .crop {
   display: block;
   image-rendering: pixelated;
-  background: #000;
+  background: var(--present-bg);
 }
 .crop.stale {
   opacity: 0.5;

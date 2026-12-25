@@ -238,13 +238,13 @@ const cursor = computed(() => {
   pointer-events: none;
 }
 .dim {
-  fill: rgba(0, 0, 0, 0.55);
+  fill: var(--scrim);
 }
 .border {
   fill: none;
 }
 .border.under {
-  stroke: rgba(0, 0, 0, 0.6);
+  stroke: var(--scrim);
   stroke-width: 3;
 }
 .border.over {
@@ -252,7 +252,7 @@ const cursor = computed(() => {
   stroke-width: 1;
 }
 .thirds .under {
-  stroke: rgba(0, 0, 0, 0.35);
+  stroke: var(--scrim);
   stroke-width: 2;
 }
 .thirds .over {
@@ -262,7 +262,7 @@ const cursor = computed(() => {
 }
 .grip {
   fill: var(--on-canvas);
-  stroke: rgba(0, 0, 0, 0.7);
+  stroke: var(--scrim);
   stroke-width: 1;
 }
 .plate {
@@ -270,14 +270,14 @@ const cursor = computed(() => {
   padding: var(--s-2) var(--s-4);
   font-size: var(--fs-xs);
   color: var(--on-canvas);
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--canvas-chrome);
   border-radius: var(--r);
   pointer-events: none;
   white-space: nowrap;
 }
 @media (prefers-reduced-transparency: reduce) {
   .plate {
-    background: #000;
+    background: var(--present-bg);
   }
 }
 </style>
