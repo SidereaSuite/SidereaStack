@@ -3195,7 +3195,7 @@ checksum = "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596"
 
 [[package]]
 name = "stack-app"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "block2",
  "iana-time-zone",
@@ -3221,7 +3221,7 @@ dependencies = [
 
 [[package]]
 name = "stack-astrometry"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "serde",
  "serde_json",
@@ -3231,7 +3231,7 @@ dependencies = [
 
 [[package]]
 name = "stack-benchmark"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "serde_json",
  "stack-core",
@@ -3242,7 +3242,7 @@ dependencies = [
 
 [[package]]
 name = "stack-core"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "rayon",
  "serde",
@@ -3252,7 +3252,7 @@ dependencies = [
 
 [[package]]
 name = "stack-io"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "ab_glyph_rasterizer",
  "base64 0.22.1",
@@ -3273,14 +3273,14 @@ dependencies = [
 
 [[package]]
 name = "stack-libraw"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "cc",
 ]
 
 [[package]]
 name = "stack-modules"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "serde",
  "serde_json",
@@ -3290,7 +3290,7 @@ dependencies = [
 
 [[package]]
 name = "stack-reference"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "serde",
  "serde_json",
@@ -3298,7 +3298,7 @@ dependencies = [
 
 [[package]]
 name = "stack-session"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "base64 0.22.1",
  "serde",
@@ -3312,7 +3312,7 @@ dependencies = [
 
 [[package]]
 name = "stack-stacking"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "base64 0.22.1",
  "harfrust",

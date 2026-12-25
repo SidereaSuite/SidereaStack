@@ -9,7 +9,9 @@ Zeile nichts anderes sagt. Windows hat keine 0.5.1 (dort folgt 0.5.2 auf 0.5.0) 
 ersten Mac-Version weiter unten. Das Badge unter jeder Version zeigt, welche Apps sie haben: **Mac** und **Windows**, oder
 **Nur Mac** / **Nur Windows**, bis die andere App nachgezogen hat.
 
-## Unveröffentlicht
+## 1.0.2 — 2026-12-25
+
+<Badge type="tip" text="macOS · Windows · Linux" />
 
 ### Verbessert
 
